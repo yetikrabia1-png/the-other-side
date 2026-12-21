@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Celestial Archive | THE OTHER SIDE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#080b16;
+--bg2:#0c1121;
+--panel:#11182a;
+--gold:#c4a36a;
+--gold2:#ead5a9;
+--cream:#eee8dc;
+--muted:#a6a5b0;
+--plum:#48354f;
+--line:rgba(198,166,107,.23);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:'Montserrat',sans-serif;
+overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit;}
+
+#stars{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+z-index:-5;
+pointer-events:none;
+}
+
+#nebula{
+position:fixed;
+inset:0;
+z-index:-4;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 18% 23%,rgba(91,56,119,.20),transparent 38%),
+radial-gradient(ellipse at 80% 45%,rgba(40,68,112,.17),transparent 40%),
+radial-gradient(ellipse at 55% 90%,rgba(83,46,83,.12),transparent 45%);
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+z-index:10;
+pointer-events:none;
+opacity:.12;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+}
+
+/* NAVIGATION */
+
+nav{
+height:78px;
+padding:0 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:relative;
+z-index:20;
+background:rgba(7,10,21,.82);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line);
+}
+
+.logo{
+font-family:'Cinzel',serif;
+font-size:17px;
+letter-spacing:4px;
+color:var(--gold2);
+white-space:nowrap;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+font-size:9px;
+letter-spacing:1.7px;
+color:#c2bdc4;
+transition:.3s;
+}
+
+.nav-links a:hover{color:var(--gold2);}
+
+.menu-btn{
+display:none;
+background:transparent;
+border:1px solid var(--line);
+color:var(--gold2);
+padding:9px 13px;
+}
+
+/* HERO */
+
+.hero{
+min-height:760px;
+position:relative;
+display:grid;
+grid-template-columns:.9fr 1.1fr;
+align-items:center;
+padding:70px 8%;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:760px;
+height:760px;
+border:1px solid rgba(198,166,107,.09);
+border-radius:50%;
+right:-140px;
+top:50%;
+transform:translateY(-50%);
+box-shadow:
+0 0 0 55px rgba(198,166,107,.018),
+0 0 0 110px rgba(198,166,107,.012),
+0 0 100px rgba(92,67,122,.12);
+}
+
+.hero-copy{
+position:relative;
+z-index:3;
+}
+
+.eyebrow{
+font-size:9px;
+letter-spacing:5px;
+color:var(--gold);
+display:flex;
+align-items:center;
+gap:13px;
+}
+
+.eyebrow::before{
+content:"";
+width:35px;
+height:1px;
+background:var(--gold);
+}
+
+.hero h1{
+font-family:'Cinzel',serif;
+font-size:clamp(39px,5vw,72px);
+line-height:1.19;
+font-weight:400;
+letter-spacing:1px;
+color:var(--gold2);
+margin-top:28px;
+}
+
+.hero-sub{
+font-family:'Cormorant Garamond',serif;
+font-size:31px;
+font-style:italic;
+color:#c4b4a4;
+margin-top:20px;
+}
+
+.hero-rule{
+height:1px;
+width:100px;
+background:linear-gradient(90deg,var(--gold),transparent);
+margin:30px 0;
+}
+
+.hero-copy p{
+max-width:440px;
+font-size:11px;
+line-height:2.4;
+color:#b1afba;
+}
+
+.hero-cta{
+display:inline-flex;
+align-items:center;
+gap:22px;
+margin-top:38px;
+padding:16px 22px;
+border:1px solid rgba(198,166,107,.45);
+font-size:9px;
+letter-spacing:2px;
+color:var(--gold2);
+transition:.35s;
+}
+
+.hero-cta:hover{
+background:rgba(198,166,107,.13);
+box-shadow:0 0 30px rgba(198,166,107,.12);
+}
+
+.hero-meta{
+display:flex;
+gap:30px;
+margin-top:55px;
+}
+
+.hero-meta div{
+border-left:1px solid var(--gold);
+padding-left:13px;
+}
+
+.hero-meta strong{
+display:block;
+font-family:'Cinzel',serif;
+font-size:22px;
+font-weight:400;
+color:var(--gold2);
+}
+
+.hero-meta span{
+display:block;
+font-size:8px;
+letter-spacing:1.5px;
+color:#9693a0;
+margin-top:7px;
+}
+
+/* HERO SKY */
+
+.hero-sky{
+position:relative;
+z-index:2;
+min-height:550px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero-sky svg{
+width:100%;
+max-width:660px;
+overflow:visible;
+}
+
+.hero-sky .orbit{
+fill:none;
+stroke:rgba(198,166,107,.18);
+stroke-width:.7;
+}
+
+.hero-sky .const-line{
+fill:none;
+stroke:#d0b47e;
+stroke-width:1.5;
+opacity:.8;
+}
+
+.hero-sky .star{
+fill:#f7e5bd;
+filter:drop-shadow(0 0 6px #e4c58b);
+}
+
+.hero-sky .star-big{
+filter:drop-shadow(0 0 13px #f3d7a2);
+}
+
+.hero-sky text{
+font-family:'Montserrat',sans-serif;
+fill:#d1bd9b;
+font-size:9px;
+letter-spacing:1.5px;
+}
+
+.hero-sky .dim-text{fill:#817e91;}
+
+.hero-caption{
+position:absolute;
+bottom:12px;
+right:3%;
+font-size:8px;
+letter-spacing:3px;
+color:#9b91a0;
+}
+
+/* GENERAL */
+
+.section{
+padding:110px 7%;
+position:relative;
+}
+
+.section-head{
+text-align:center;
+max-width:760px;
+margin:0 auto 65px;
+}
+
+.section-head .number{
+color:var(--gold);
+font-size:9px;
+letter-spacing:5px;
+}
+
+.section-head h2{
+font-family:'Cinzel',serif;
+font-size:clamp(27px,4vw,43px);
+font-weight:400;
+color:var(--gold2);
+margin:19px 0;
+}
+
+.section-head p{
+font-size:11px;
+line-height:2.3;
+color:#aaa8b3;
+}
+
+/* INTRO EDITORIAL */
+
+.intro{
+background:linear-gradient(180deg,transparent,rgba(30,26,47,.35),transparent);
+}
+
+.intro-layout{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1.1fr;
+gap:65px;
+align-items:center;
+}
+
+.intro-art{
+height:400px;
+position:relative;
+border:1px solid var(--line);
+background:
+radial-gradient(circle at center,rgba(98,68,115,.3),transparent 65%),
+linear-gradient(145deg,#12182a,#090e1c);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.intro-art::before{
+content:"";
+position:absolute;
+width:290px;
+height:290px;
+border:1px solid rgba(198,166,107,.2);
+border-radius:50%;
+}
+
+.intro-art::after{
+content:"";
+position:absolute;
+width:220px;
+height:220px;
+border:1px solid rgba(198,166,107,.12);
+border-radius:50%;
+}
+
+.intro-art svg{
+width:85%;
+position:relative;
+z-index:2;
+}
+
+.intro-art line{
+stroke:var(--gold);
+stroke-width:1.5;
+}
+
+.intro-art circle{
+fill:var(--gold2);
+filter:drop-shadow(0 0 6px var(--gold));
+}
+
+.intro-copy small{
+font-size:9px;
+letter-spacing:4px;
+color:var(--gold);
+}
+
+.intro-copy h2{
+font-family:'Cormorant Garamond',serif;
+font-size:42px;
+font-weight:400;
+color:var(--gold2);
+margin:20px 0;
+}
+
+.intro-copy p{
+font-size:11px;
+line-height:2.35;
+color:#b0adb8;
+margin-bottom:15px;
+}
+
+.intro-quote{
+margin-top:27px;
+padding:17px 22px;
+border-left:2px solid var(--gold);
+font-family:'Cormorant Garamond',serif;
+font-size:22px;
+font-style:italic;
+color:#d4c2a8;
+}
+
+/* ATLAS */
+
+.atlas-section{
+background:
+radial-gradient(ellipse at center,rgba(40,40,70,.34),transparent 75%);
+}
+
+.atlas-shell{
+max-width:1350px;
+margin:auto;
+border:1px solid rgba(198,166,107,.27);
+background:rgba(9,14,29,.86);
+box-shadow:0 25px 90px rgba(0,0,0,.3);
+}
+
+.atlas-toolbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 26px;
+border-bottom:1px solid var(--line);
+gap:20px;
+}
+
+.atlas-toolbar strong{
+font-family:'Cinzel',serif;
+font-size:12px;
+font-weight:400;
+letter-spacing:3px;
+color:var(--gold2);
+}
+
+.atlas-toolbar span{
+font-size:8px;
+letter-spacing:2px;
+color:#9694a3;
+}
+
+.atlas-main{
+display:grid;
+grid-template-columns:1fr 310px;
+}
+
+.chart-wrap{
+position:relative;
+min-height:650px;
+background:
+radial-gradient(ellipse at center,rgba(53,55,88,.38),transparent 70%),
+#080f20;
+overflow:hidden;
+border-right:1px solid var(--line);
+}
+
+.chart-wrap::before{
+content:"";
+position:absolute;
+inset:7%;
+border:1px solid rgba(198,166,107,.16);
+border-radius:50%;
+}
+
+.chart-wrap::after{
+content:"";
+position:absolute;
+inset:17%;
+border:1px solid rgba(198,166,107,.1);
+border-radius:50%;
+}
+
+.chart-grid{
+position:absolute;
+inset:0;
+background:
+linear-gradient(90deg,transparent 49.9%,rgba(198,166,107,.1) 50%,transparent 50.1%),
+linear-gradient(0deg,transparent 49.9%,rgba(198,166,107,.1) 50%,transparent 50.1%);
+}
+
+.chart-grid::before{
+content:"";
+position:absolute;
+width:70%;
+height:70%;
+left:15%;
+top:15%;
+border:1px dashed rgba(198,166,107,.1);
+border-radius:50%;
+}
+
+.chart-svg{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+z-index:2;
+}
+
+.chart-svg .lines{
+fill:none;
+stroke:#c6a66b;
+stroke-width:1.6;
+stroke-linejoin:round;
+stroke-linecap:round;
+opacity:.75;
+}
+
+.chart-svg .starsmall{
+fill:#e5d5b5;
+filter:drop-shadow(0 0 3px #d6b981);
+}
+
+.chart-svg .starbright{
+fill:#fff0cf;
+filter:drop-shadow(0 0 10px #e7c98d);
+}
+
+.chart-svg .star-medium{
+fill:#f3dfb8;
+filter:drop-shadow(0 0 6px #d9b87d);
+}
+
+.chart-svg .label{
+font-family:'Montserrat',sans-serif;
+font-size:10px;
+letter-spacing:1px;
+fill:#cbb994;
+}
+
+.chart-svg .sub-label{
+font-family:'Montserrat',sans-serif;
+font-size:8px;
+letter-spacing:1px;
+fill:#88869a;
+}
+
+.chart-svg .crosshair{
+stroke:rgba(198,166,107,.22);
+stroke-width:.7;
+}
+
+.chart-svg .star-glow{
+fill:none;
+stroke:rgba(230,201,146,.25);
+stroke-width:1;
+}
+
+.chart-title{
+position:absolute;
+top:25px;
+left:25px;
+z-index:3;
+font-family:'Cinzel',serif;
+font-size:10px;
+letter-spacing:3px;
+color:#b7a887;
+}
+
+.chart-coordinates{
+position:absolute;
+bottom:20px;
+left:25px;
+right:25px;
+display:flex;
+justify-content:space-between;
+font-size:8px;
+letter-spacing:1px;
+color:#8f8c9b;
+z-index:3;
+}
+
+.atlas-panel{
+padding:28px 23px;
+display:flex;
+flex-direction:column;
+}
+
+.panel-index{
+font-family:'Cinzel',serif;
+font-size:46px;
+color:rgba(198,166,107,.4);
+}
+
+.atlas-panel h3{
+font-family:'Cormorant Garamond',serif;
+font-size:40px;
+font-weight:500;
+color:var(--gold2);
+margin:5px 0 14px;
+}
+
+.atlas-panel p{
+font-size:10px;
+line-height:2.2;
+color:#b3afbb;
+}
+
+.panel-data{
+margin-top:24px;
+border-top:1px solid var(--line);
+}
+
+.panel-data div{
+display:flex;
+justify-content:space-between;
+gap:8px;
+padding:13px 0;
+border-bottom:1px solid rgba(198,166,107,.12);
+font-size:8px;
+}
+
+.panel-data span:first-child{
+color:#858493;
+letter-spacing:1px;
+}
+
+.panel-data span:last-child{
+color:var(--gold2);
+text-align:right;
+}
+
+.atlas-tabs{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-top:25px;
+}
+
+.atlas-tabs button{
+padding:11px 5px;
+background:transparent;
+border:1px solid rgba(198,166,107,.23);
+color:#b9b0a5;
+font-family:'Montserrat',sans-serif;
+font-size:8px;
+letter-spacing:1px;
+cursor:pointer;
+transition:.3s;
+}
+
+.atlas-tabs button:hover,
+.atlas-tabs button.active{
+background:rgba(198,166,107,.15);
+border-color:var(--gold);
+color:var(--gold2);
+}
+
+.panel-note{
+margin-top:auto;
+padding-top:24px;
+font-size:8px;
+line-height:1.9;
+color:#858392;
+}
+
+.chart-legend{
+display:flex;
+gap:22px;
+flex-wrap:wrap;
+padding:16px 25px;
+border-top:1px solid var(--line);
+}
+
+.legend-item{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:8px;
+letter-spacing:1px;
+color:#aaa5b0;
+}
+
+.legend-dot{
+width:6px;
+height:6px;
+border-radius:50%;
+background:#f2d9a9;
+box-shadow:0 0 6px #e4c58b;
+}
+
+/* CONSTELLATION DETAIL */
+
+.catalogue{
+max-width:1250px;
+margin:auto;
+}
+
+.catalogue-item{
+display:grid;
+grid-template-columns:.85fr 1.15fr;
+margin-bottom:30px;
+border:1px solid rgba(198,166,107,.2);
+background:linear-gradient(120deg,rgba(29,32,53,.84),rgba(10,15,30,.9));
+min-height:380px;
+overflow:hidden;
+}
+
+.catalogue-item:nth-child(even){
+grid-template-columns:1.15fr .85fr;
+}
+
+.catalogue-item:nth-child(even) .catalogue-visual{
+order:2;
+}
+
+.catalogue-visual{
+position:relative;
+min-height:330px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(ellipse at center,rgba(90,68,113,.25),transparent 70%);
+overflow:hidden;
+}
+
+.catalogue-visual::before{
+content:"";
+position:absolute;
+width:75%;
+aspect-ratio:1;
+border:1px solid rgba(198,166,107,.11);
+border-radius:50%;
+}
+
+.catalogue-visual svg{
+width:92%;
+max-width:480px;
+position:relative;
+z-index:2;
+}
+
+.catalogue-visual line,
+.catalogue-visual polyline,
+.catalogue-visual path{
+stroke:#c9a971;
+stroke-width:1.6;
+fill:none;
+}
+
+.catalogue-visual circle{
+fill:#f1dfbb;
+filter:drop-shadow(0 0 6px #d7b981);
+}
+
+.catalogue-visual text{
+fill:#c9b78f;
+font-size:9px;
+font-family:'Montserrat',sans-serif;
+}
+
+.catalogue-copy{
+padding:48px 42px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.catalogue-copy small{
+color:var(--gold);
+font-size:8px;
+letter-spacing:4px;
+}
+
+.catalogue-copy h3{
+font-family:'Cinzel',serif;
+font-size:30px;
+font-weight:400;
+color:var(--gold2);
+margin:15px 0;
+}
+
+.catalogue-copy p{
+font-size:10px;
+line-height:2.2;
+color:#b5b0bc;
+}
+
+.catalogue-facts{
+display:flex;
+gap:24px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.catalogue-facts div{
+border-left:1px solid var(--gold);
+padding-left:11px;
+}
+
+.catalogue-facts span{
+display:block;
+font-size:7px;
+color:#8e8997;
+letter-spacing:1px;
+margin-bottom:6px;
+}
+
+.catalogue-facts strong{
+font-size:9px;
+color:#dfcba8;
+font-weight:400;
+}
+
+/* MYTHOLOGY */
+
+.mythology-section{
+background:linear-gradient(180deg,transparent,rgba(42,30,52,.32),transparent);
+}
+
+.myth-intro{
+max-width:850px;
+margin:0 auto 55px;
+text-align:center;
+}
+
+.myth-intro p{
+font-family:'Cormorant Garamond',serif;
+font-size:23px;
+line-height:1.8;
+color:#c8bdad;
+}
+
+.myth-grid{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.myth-card{
+position:relative;
+padding:35px;
+border:1px solid rgba(198,166,107,.2);
+background:rgba(15,20,38,.82);
+overflow:hidden;
+}
+
+.myth-card::after{
+content:attr(data-symbol);
+position:absolute;
+right:20px;
+top:5px;
+font-family:'Cormorant Garamond',serif;
+font-size:110px;
+color:rgba(198,166,107,.055);
+pointer-events:none;
+}
+
+.myth-card small{
+color:var(--gold);
+font-size:8px;
+letter-spacing:3px;
+}
+
+.myth-card h3{
+font-family:'Cormorant Garamond',serif;
+font-size:33px;
+font-weight:500;
+color:var(--gold2);
+margin:14px 0;
+}
+
+.myth-card p{
+position:relative;
+z-index:1;
+color:#b4afba;
+font-size:10px;
+line-height:2.3;
+margin-bottom:13px;
+}
+
+.myth-source{
+margin-top:20px;
+padding-top:15px;
+border-top:1px solid rgba(198,166,107,.16);
+font-size:8px;
+color:#9c91a1;
+letter-spacing:1px;
+}
+
+/* CULTURES */
+
+.culture-strip{
+max-width:1200px;
+margin:60px auto 0;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+border:1px solid var(--line);
+}
+
+.culture{
+padding:27px 20px;
+background:rgba(15,20,38,.65);
+border-right:1px solid var(--line);
+}
+
+.culture:last-child{border:0;}
+
+.culture h4{
+font-family:'Cormorant Garamond',serif;
+font-size:25px;
+font-weight:500;
+color:var(--gold2);
+margin-bottom:12px;
+}
+
+.culture p{
+font-size:9px;
+line-height:2;
+color:#aaa5b0;
+}
+
+/* READING THE SKY */
+
+.learning{
+max-width:1200px;
+margin:auto;
+}
+
+.learning-feature{
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+border:1px solid var(--line);
+background:rgba(15,20,38,.82);
+margin-bottom:22px;
+}
+
+.learning-visual{
+min-height:330px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle,rgba(86,65,107,.26),transparent 70%);
+position:relative;
+}
+
+.learning-visual svg{
+width:85%;
+max-width:340px;
+}
+
+.learning-visual circle{
+fill:#f0dcb5;
+filter:drop-shadow(0 0 5px #e0c38d);
+}
+
+.learning-visual line,
+.learning-visual path{
+stroke:#c6a66b;
+stroke-width:1.5;
+fill:none;
+}
+
+.learning-copy{
+padding:40px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.learning-copy small{
+color:var(--gold);
+font-size:8px;
+letter-spacing:3px;
+}
+
+.learning-copy h3{
+font-family:'Cormorant Garamond',serif;
+font-size:34px;
+font-weight:500;
+color:var(--gold2);
+margin:14px 0;
+}
+
+.learning-copy p{
+font-size:10px;
+line-height:2.2;
+color:#b2adb9;
+}
+
+.learning-steps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.learning-step{
+padding:25px;
+background:rgba(18,24,43,.8);
+border-top:1px solid var(--gold);
+}
+
+.learning-step .step-no{
+font-family:'Cinzel',serif;
+font-size:29px;
+color:rgba(198,166,107,.55);
+}
+
+.learning-step h4{
+font-family:'Cormorant Garamond',serif;
+font-size:24px;
+color:var(--gold2);
+margin:10px 0;
+}
+
+.learning-step p{
+font-size:9px;
+line-height:2;
+color:#aaa5b0;
+}
+
+/* ASTRONOMY NOTES */
+
+.notes-section{
+background:rgba(25,26,45,.28);
+}
+
+.notes-grid{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.note-card{
+padding:28px;
+border:1px solid rgba(198,166,107,.19);
+background:rgba(11,16,31,.83);
+}
+
+.note-card .icon{
+font-family:'Cormorant Garamond',serif;
+font-size:37px;
+color:var(--gold);
+}
+
+.note-card h3{
+font-family:'Cormorant Garamond',serif;
+font-size:25px;
+color:var(--gold2);
+font-weight:500;
+margin:12px 0;
+}
+
+.note-card p{
+font-size:9px;
+line-height:2.1;
+color:#aaa6b1;
+}
+
+/* END */
+
+.ending{
+text-align:center;
+padding:135px 20px;
+position:relative;
+overflow:hidden;
+}
+
+.ending::before{
+content:"";
+position:absolute;
+width:550px;
+height:550px;
+border:1px solid rgba(198,166,107,.1);
+border-radius:50%;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+box-shadow:0 0 0 45px rgba(198,166,107,.015);
+}
+
+.ending-content{
+position:relative;
+z-index:2;
+}
+
+.ending-ornament{
+font-size:27px;
+letter-spacing:14px;
+color:var(--gold);
+}
+
+.ending h2{
+font-family:'Cinzel',serif;
+font-size:clamp(25px,4vw,43px);
+font-weight:400;
+color:var(--gold2);
+margin:28px 0;
+}
+
+.ending p{
+font-family:'Cormorant Garamond',serif;
+font-size:23px;
+font-style:italic;
+color:#b9adac;
+}
+
+.ending-rule{
+width:85px;
+height:1px;
+background:var(--gold);
+margin:30px auto;
+}
+
+footer{
+padding:30px;
+text-align:center;
+border-top:1px solid var(--line);
+color:#817d8d;
+font-size:8px;
+letter-spacing:3px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero-copy p{margin:auto;}
+.hero-copy .eyebrow{justify-content:center;}
+.hero-rule{margin:25px auto;}
+.hero-meta{justify-content:center;}
+.hero-sky{min-height:430px;}
+
+.atlas-main{grid-template-columns:1fr;}
+.chart-wrap{border-right:0;border-bottom:1px solid var(--line);}
+
+.intro-layout{gap:30px;}
+.catalogue-item,
+.catalogue-item:nth-child(even){
+grid-template-columns:1fr;
+}
+
+.catalogue-item:nth-child(even) .catalogue-visual{order:0;}
+
+}
+
+@media(max-width:680px){
+
+nav{height:70px;padding:0 6%;}
+.logo{font-size:14px;}
+
+.menu-btn{display:block;}
+
+.nav-links{
+display:none;
+position:absolute;
+top:69px;
+left:0;
+right:0;
+background:#0b1020;
+padding:25px;
+flex-direction:column;
+border-bottom:1px solid var(--line);
+}
+
+.nav-links.open{display:flex;}
+
+.hero{
+padding:70px 7% 35px;
+min-height:900px;
+}
+
+.hero h1{font-size:40px;}
+.hero-sky{min-height:330px;}
+.hero-meta{gap:15px;}
+.hero-meta strong{font-size:18px;}
+
+.section{padding:75px 6%;}
+
+.intro-layout,
+.learning-feature{
+grid-template-columns:1fr;
+}
+
+.intro-art{height:300px;}
+.intro-copy h2{font-size:34px;}
+
+.chart-wrap{min-height:440px;}
+.atlas-toolbar{flex-direction:column;align-items:flex-start;}
+.atlas-panel{padding:23px 18px;}
+
+.catalogue-copy{padding:30px 23px;}
+.catalogue-copy h3{font-size:25px;}
+.catalogue-visual{min-height:270px;}
+
+.myth-grid{grid-template-columns:1fr;}
+.myth-card{padding:27px 23px;}
+
+.culture-strip{grid-template-columns:1fr 1fr;}
+.culture:nth-child(2){border-right:0;}
+.culture:nth-child(3){border-top:1px solid var(--line);}
+.culture:nth-child(4){border-top:1px solid var(--line);}
+
+.learning-steps{grid-template-columns:1fr;}
+.learning-copy{padding:28px 23px;}
+
+.notes-grid{grid-template-columns:1fr;}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div id="nebula"></div>
+
+<nav>
+<a href="../astrology.html" class="logo">THE OTHER SIDE</a>
+
+<button class="menu-btn" id="menuBtn">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="../astrology.html">ASTROLOJİ</a>
+<a href="history.html">TARİH</a>
+<a href="mythology.html">MİTOLOJİ</a>
+<a href="planets.html">GEZEGENLER</a>
+<a href="archive.html">ARŞİV</a>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div class="hero-copy">
+
+<div class="eyebrow">THE OTHER SIDE · CELESTIAL ARCHIVE</div>
+
+<h1>GÖKYÜZÜNÜN<br>GİZLİ HARİTASI</h1>
+
+<div class="hero-sub">Yıldızların arasında saklı evren</div>
+
+<div class="hero-rule"></div>
+
+<p>
+İnsanlık, binlerce yıldır gecenin karanlığında aynı yıldızlara
+baktı. Onları birleştirdi, isimlendirdi ve gökyüzünü tanrılarla,
+kahramanlarla, krallarla ve efsanevi yaratıklarla doldurdu.
+Şimdi bu kadim haritanın izini sür.
+</p>
+
+<a href="#atlas" class="hero-cta">
+GÖKYÜZÜ ATLASINI KEŞFET <span>↗</span>
+</a>
+
+<div class="hero-meta">
+<div>
+<strong>88</strong>
+<span>RESMÎ TAKIMYILDIZ</span>
+</div>
+<div>
+<strong>2.000+</strong>
+<span>YILLIK GÖZLEM GELENEĞİ</span>
+</div>
+<div>
+<strong>∞</strong>
+<span>KEŞFEDİLECEK HİKÂYE</span>
+</div>
+</div>
+
+</div>
+
+<div class="hero-sky">
+
+<svg viewBox="0 0 650 570">
+
+<circle class="orbit" cx="325" cy="285" r="245"/>
+<circle class="orbit" cx="325" cy="285" r="195"/>
+<circle class="orbit" cx="325" cy="285" r="130"/>
+
+<path class="orbit" d="M325 35 V535 M75 285 H575"/>
+<path class="orbit" d="M148 108 L502 462 M502 108 L148 462"/>
+
+<g class="const-line">
+<path d="M115 125 L205 175 L275 255 L365 185 L475 105"/>
+<path d="M205 175 L190 340 L275 255 L385 375 L475 105"/>
+<path d="M190 340 L285 445 L385 375"/>
+<path d="M275 255 L340 300 L410 330"/>
+</g>
+
+<g>
+<circle class="star star-big" cx="115" cy="125" r="7"/>
+<circle class="star" cx="205" cy="175" r="5"/>
+<circle class="star star-big" cx="275" cy="255" r="8"/>
+<circle class="star" cx="365" cy="185" r="5"/>
+<circle class="star star-big" cx="475" cy="105" r="8"/>
+<circle class="star" cx="190" cy="340" r="5"/>
+<circle class="star star-big" cx="385" cy="375" r="7"/>
+<circle class="star" cx="285" cy="445" r="4"/>
+<circle class="star" cx="340" cy="300" r="4"/>
+<circle class="star" cx="410" cy="330" r="4"/>
+</g>
+
+<g>
+<text x="65" y="105">BETELGEUSE</text>
+<text x="485" y="95">BELLATRIX</text>
+<text x="390" y="400">RIGEL</text>
+<text x="275" y="480">SAIPH</text>
+<text x="285" y="235">MINTAKA</text>
+<text x="290" y="20" class="dim-text">ORION · 01</text>
+</g>
+
+<g opacity=".45">
+<circle class="star" cx="90" cy="250" r="2"/>
+<circle class="star" cx="535" cy="250" r="2"/>
+<circle class="star" cx="525" cy="400" r="2"/>
+<circle class="star" cx="130" cy="450" r="2"/>
+<circle class="star" cx="330" cy="80" r="2"/>
+</g>
+
+</svg>
+
+<div class="hero-caption">PLATE I · ORION CONSTELLATION</div>
+
+</div>
+</header>
+
+<!-- INTRO -->
+
+<section class="section intro">
+
+<div class="intro-layout">
+
+<div class="intro-art">
+
+<svg viewBox="0 0 420 350">
+<path d="M65 70 L145 115 L220 175 L315 105 L365 55 M145 115 L135 250 L220 175 L300 270 L365 55 M135 250 L215 315 L300 270"
+stroke="#c6a66b" stroke-width="1.5" fill="none"/>
+
+<circle cx="65" cy="70" r="6"/>
+<circle cx="145" cy="115" r="5"/>
+<circle cx="220" cy="175" r="7"/>
+<circle cx="315" cy="105" r="5"/>
+<circle cx="365" cy="55" r="7"/>
+<circle cx="135" cy="250" r="5"/>
+<circle cx="300" cy="270" r="6"/>
+<circle cx="215" cy="315" r="4"/>
+
+</svg>
+
+</div>
+
+<div class="intro-copy">
+
+<small>THE LANGUAGE OF THE STARS</small>
+
+<h2>Gökyüzü, İnsanlığın İlk Haritasıydı.</h2>
+
+<p>
+Takımyıldızlar, gökyüzünde belirli şekiller oluşturuyormuş
+gibi görünen yıldız desenleridir. Eski toplumlar bu desenleri
+yalnızca seyretmekle kalmadı; onları takvim oluşturmak,
+mevsimleri takip etmek, yön bulmak ve kültürel hikâyelerini
+gelecek kuşaklara aktarmak için kullandı.
+</p>
+
+<p>
+Mezopotamya'dan Antik Yunan'a, Mısır'dan Çin'e kadar
+farklı uygarlıklar gökyüzünü kendi düşünce dünyalarıyla
+yorumladı. Bugün kullandığımız takımyıldız adlarının
+önemli bir kısmı bu tarihsel mirasın izlerini taşır.
+</p>
+
+<div class="intro-quote">
+"Yıldızlara bakmak, insanlığın en eski meraklarından biridir."
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ATLAS -->
+
+<section class="section atlas-section" id="atlas">
+
+<div class="section-head">
+<div class="number">01 — THE ASTRONOMICAL ATLAS</div>
+<h2>Yıldız Haritası</h2>
+<p>
+Gökyüzünün farklı bölgelerinde yer alan takımyıldızları
+incele. Yıldızların isimlerini, parlaklıklarını ve
+birbirleriyle oluşturdukları desenleri keşfet.
+</p>
+</div>
+
+<div class="atlas-shell">
+
+<div class="atlas-toolbar">
+<strong>THE CELESTIAL OBSERVATORY</strong>
+<span>STAR CATALOGUE · INTERACTIVE EDITION</span>
+</div>
+
+<div class="atlas-main">
+
+<div class="chart-wrap">
+
+<div class="chart-grid"></div>
+<div class="chart-title">CELESTIAL CHART · NORTHERN SKY</div>
+
+<svg class="chart-svg" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid meet">
+
+<!-- ORION -->
+<g id="map-orion">
+
+<path class="lines" d="
+M140 105 L245 160 L315 270
+L440 180 L560 100
+M245 160 L220 395
+M220 395 L315 270
+M315 270 L445 400
+M445 400 L560 100
+M220 395 L330 505
+M330 505 L445 400
+M315 270 L380 320 L445 365
+"/>
+
+<circle class="starbright" cx="140" cy="105" r="8"/>
+<circle class="star-medium" cx="245" cy="160" r="5"/>
+<circle class="starbright" cx="315" cy="270" r="8"/>
+<circle class="star-medium" cx="440" cy="180" r="5"/>
+<circle class="starbright" cx="560" cy="100" r="9"/>
+<circle class="star-medium" cx="220" cy="395" r="5"/>
+<circle class="starbright" cx="445" cy="400" r="8"/>
+<circle class="starsmall" cx="330" cy="505" r="4"/>
+<circle class="starsmall" cx="380" cy="320" r="4"/>
+<circle class="starsmall" cx="445" cy="365" r="4"/>
+
+<text class="label" x="75" y="85">BETELGEUSE</text>
+<text class="label" x="570" y="90">BELLATRIX</text>
+<text class="label" x="455" y="430">RIGEL</text>
+<text class="label" x="175" y="420">SAIPH</text>
+<text class="sub-label" x="315" y="240">ORION'S BELT</text>
+<text class="sub-label" x="350" y="555">ORION</text>
+
+</g>
+
+<!-- CASSIOPEIA -->
+<g id="map-cassiopeia" style="display:none">
+
+<path class="lines" d="M105 370 L245 170 L390 360 L555 150 L720 355"/>
+
+<circle class="starbright" cx="105" cy="370" r="8"/>
+<circle class="star-medium" cx="245" cy="170" r="6"/>
+<circle class="starbright" cx="390" cy="360" r="8"/>
+<circle class="star-medium" cx="555" cy="150" r="6"/>
+<circle class="starbright" cx="720" cy="355" r="8"/>
+
+<text class="label" x="65" y="395">SCHEDAR</text>
+<text class="label" x="215" y="145">CAPH</text>
+<text class="label" x="400" y="385">GAMMA CAS</text>
+<text class="label" x="565" y="130">RUCHBAH</text>
+<text class="label" x="730" y="380">SEGIN</text>
+<text class="sub-label" x="360" y="555">CASSIOPEIA</text>
+
+</g>
+
+<!-- CYGNUS -->
+<g id="map-cygnus" style="display:none">
+
+<path class="lines" d="
+M450 65 L450 190 L450 315 L450 480
+M450 190 L220 290
+M450 190 L680 290
+M220 290 L110 400
+M680 290 L790 400
+"/>
+
+<circle class="starbright" cx="450" cy="65" r="9"/>
+<circle class="star-medium" cx="450" cy="190" r="6"/>
+<circle class="starbright" cx="450" cy="315" r="8"/>
+<circle class="star-medium" cx="450" cy="480" r="6"/>
+<circle class="star-medium" cx="220" cy="290" r="6"/>
+<circle class="star-medium" cx="680" cy="290" r="6"/>
+<circle class="starsmall" cx="110" cy="400" r="4"/>
+<circle class="starsmall" cx="790" cy="400" r="4"/>
+
+<text class="label" x="465" y="60">DENEB</text>
+<text class="label" x="465" y="185">SADR</text>
+<text class="label" x="465" y="315">GIENAH</text>
+<text class="sub-label" x="360" y="555">CYGNUS · NORTHERN CROSS</text>
+
+</g>
+
+<!-- URSA MAJOR -->
+<g id="map-ursa" style="display:none">
+
+<path class="lines" d="
+M105 175 L230 100 L355 145 L345 285
+L210 340 L390 385 L545 455
+"/>
+
+<circle class="starbright" cx="105" cy="175" r="8"/>
+<circle class="star-medium" cx="230" cy="100" r="6"/>
+<circle class="star-medium" cx="355" cy="145" r="6"/>
+<circle class="star-medium" cx="345" cy="285" r="6"/>
+<circle class="star-medium" cx="210" cy="340" r="6"/>
+<circle class="starbright" cx="390" cy="385" r="7"/>
+<circle class="starbright" cx="545" cy="455" r="8"/>
+
+<text class="label" x="65" y="155">DUBHE</text>
+<text class="label" x="230" y="78">MERAK</text>
+<text class="label" x="360" y="130">PHECDA</text>
+<text class="label" x="560" y="475">ALKAID</text>
+<text class="sub-label" x="350" y="555">URSA MAJOR · THE GREAT BEAR</text>
+
+</g>
+
+<!-- SCORPIUS -->
+<g id="map-scorpius" style="display:none">
+
+<path class="lines" d="
+M120 110 L240 175 L345 260 L420 350
+L535 395 L650 340 L720 245
+L765 160
+"/>
+
+<circle class="star-medium" cx="120" cy="110" r="6"/>
+<circle class="star-medium" cx="240" cy="175" r="6"/>
+<circle class="starbright" cx="345" cy="260" r="9"/>
+<circle class="star-medium" cx="420" cy="350" r="6"/>
+<circle class="star-medium" cx="535" cy="395" r="6"/>
+<circle class="star-medium" cx="650" cy="340" r="6"/>
+<circle class="star-medium" cx="720" cy="245" r="6"/>
+<circle class="starbright" cx="765" cy="160" r="7"/>
+
+<text class="label" x="310" y="245">ANTARES</text>
+<text class="sub-label" x="350" y="555">SCORPIUS</text>
+
+</g>
+
+<!-- LEO -->
+<g id="map-leo" style="display:none">
+
+<path class="lines" d="
+M115 270 L200 155 L310 100
+L405 175 L475 280
+L590 310 L720 240
+L780 310 L665 400
+L590 310
+"/>
+
+<circle class="starbright" cx="115" cy="270" r="8"/>
+<circle class="star-medium" cx="200" cy="155" r="6"/>
+<circle class="star-medium" cx="310" cy="100" r="6"/>
+<circle class="star-medium" cx="405" cy="175" r="6"/>
+<circle class="star-medium" cx="475" cy="280" r="6"/>
+<circle class="starbright" cx="590" cy="310" r="8"/>
+<circle class="star-medium" cx="720" cy="240" r="6"/>
+<circle class="star-medium" cx="780" cy="310" r="5"/>
+<circle class="star-medium" cx="665" cy="400" r="5"/>
+
+<text class="label" x="65" y="250">REGULUS</text>
+<text class="label" x="600" y="295">DENEBOLA</text>
+<text class="sub-label" x="350" y="555">LEO · THE LION</text>
+
+</g>
+
+<!-- TAURUS -->
+<g id="map-taurus" style="display:none">
+
+<path class="lines" d="
+M105 170 L230 230 L350 190
+L470 90 L590 165
+L350 190 L440 330
+L550 405
+"/>
+
+<circle class="starbright" cx="105" cy="170" r="8"/>
+<circle class="star-medium" cx="230" cy="230" r="6"/>
+<circle class="starbright" cx="350" cy="190" r="8"/>
+<circle class="star-medium" cx="470" cy="90" r="6"/>
+<circle class="star-medium" cx="590" cy="165" r="6"/>
+<circle class="star-medium" cx="440" cy="330" r="6"/>
+<circle class="star-medium" cx="550" cy="405" r="6"/>
+
+<text class="label" x="70" y="145">ALDEBARAN</text>
+<text class="label" x="480" y="70">ELNATH</text>
+<text class="sub-label" x="350" y="555">TAURUS · THE BULL</text>
+
+</g>
+
+<!-- LYRA -->
+<g id="map-lyra" style="display:none">
+
+<path class="lines" d="
+M410 80 L250 180 L325 330
+L495 330 L570 180
+L410 80
+"/>
+
+<circle class="starbright" cx="410" cy="80" r="9"/>
+<circle class="star-medium" cx="250" cy="180" r="6"/>
+<circle class="star-medium" cx="325" cy="330" r="6"/>
+<circle class="star-medium" cx="495" cy="330" r="6"/>
+<circle class="star-medium" cx="570" cy="180" r="6"/>
+
+<text class="label" x="425" y="65">VEGA</text>
+<text class="sub-label" x="350" y="555">LYRA · THE LYRE</text>
+
+</g>
+
+</svg>
+
+<div class="chart-coordinates">
+<span>CELESTIAL NORTH</span>
+<span>STELLAR REFERENCE MAP</span>
+<span>CELESTIAL SOUTH</span>
+</div>
+
+</div>
+
+<aside class="atlas-panel">
+
+<div class="panel-index" id="atlasNumber">01</div>
+
+<h3 id="atlasName">Orion</h3>
+
+<p id="atlasDescription">
+Kış gökyüzünün en tanınan takımyıldızlarından biri.
+Avcı figürü, kemerini oluşturan üç yıldız ve parlak
+yıldızlarıyla dikkat çeker.
+</p>
+
+<div class="panel-data">
+<div><span>LATİNCE ADI</span><span id="atlasLatin">Orion</span></div>
+<div><span>EN PARLAK YILDIZI</span><span id="atlasBright">Rigel</span></div>
+<div><span>GÖRÜNÜRLÜK</span><span id="atlasSeason">Kış</span></div>
+<div><span>GÖK KÜRESİ</span><span id="atlasHemisphere">Kuzey</span></div>
+<div><span>İLGİLİ FIGÜR</span><span id="atlasFigure">Avcı</span></div>
+</div>
+
+<div class="atlas-tabs">
+<button class="active" data-star="orion">ORION</button>
+<button data-star="cassiopeia">CASSIOPEIA</button>
+<button data-star="cygnus">CYGNUS</button>
+<button data-star="ursa">URSA MAJOR</button>
+<button data-star="scorpius">SCORPIUS</button>
+<button data-star="leo">LEO</button>
+<button data-star="taurus">TAURUS</button>
+<button data-star="lyra">LYRA</button>
+</div>
+
+<div class="panel-note">
+Haritalar, yıldız desenlerini tanıtmak için hazırlanmış
+şematik çizimlerdir. Canlı gökyüzü konumlarını göstermez.
+</div>
+
+</aside>
+
+</div>
+
+<div class="chart-legend">
+<div class="legend-item"><span class="legend-dot"></span> Parlak yıldız</div>
+<div class="legend-item"><span class="legend-dot" style="width:4px;height:4px"></span> Diğer yıldızlar</div>
+<div class="legend-item">— Takımyıldız bağlantıları</div>
+<div class="legend-item">◎ Harita referans halkaları</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONSTELLATION CATALOGUE -->
+
+<section class="section">
+
+<div class="section-head">
+<div class="number">02 — THE CONSTELLATION COLLECTION</div>
+<h2>Göksel Figürler ve Yıldızlar</h2>
+<p>
+Her takımyıldızın kendine özgü bir yıldız düzeni,
+astronomik özellikleri ve tarih boyunca anlatılmış
+hikâyeleri bulunur.
+</p>
+</div>
+
+<div class="catalogue">
+
+<article class="catalogue-item">
+
+<div class="catalogue-visual">
+<svg viewBox="0 0 480 340">
+<path d="M75 65 L155 110 L235 190 L320 105 L405 55 M155 110 L145 245 L235 190 L335 270 L405 55 M145 245 L235 315 L335 270"
+stroke="#c6a66b" fill="none" stroke-width="1.7"/>
+<circle cx="75" cy="65" r="7"/>
+<circle cx="155" cy="110" r="5"/>
+<circle cx="235" cy="190" r="7"/>
+<circle cx="320" cy="105" r="5"/>
+<circle cx="405" cy="55" r="8"/>
+<circle cx="145" cy="245" r="5"/>
+<circle cx="335" cy="270" r="7"/>
+<circle cx="235" cy="315" r="4"/>
+<text x="45" y="45">BETELGEUSE</text>
+<text x="345" y="295">RIGEL</text>
+</svg>
+</div>
+
+<div class="catalogue-copy">
+<small>01 · THE HUNTER</small>
+<h3>Orion — Avcı</h3>
+<p>
+Orion, gökyüzünün en kolay tanınan takımyıldızlarından
+biridir. Gövdesini oluşturan yıldızlar ve ortasındaki
+üçlü kemer, gökyüzünde belirgin bir geometrik desen
+oluşturur. Betelgeuse kırmızımsı görünümüyle, Rigel ise
+parlak mavi-beyaz ışığıyla dikkat çeker. Orion'un Kemeri
+olarak bilinen üç yıldız, çevresindeki diğer yıldızları
+bulmak için de yararlı bir başlangıç noktasıdır.
+</p>
+<div class="catalogue-facts">
+<div><span>PARLAK YILDIZ</span><strong>Rigel</strong></div>
+<div><span>GÖRÜNÜRLÜK</span><strong>Kış</strong></div>
+<div><span>ÖZELLİK</span><strong>Orion Bulutsusu</strong></div>
+</div>
+</div>
+
+</article>
+
+<article class="catalogue-item">
+
+<div class="catalogue-visual">
+<svg viewBox="0 0 480 340">
+<path d="M50 235 L145 85 L245 240 L345 85 L430 225"
+stroke="#c6a66b" fill="none" stroke-width="1.7"/>
+<circle cx="50" cy="235" r="7"/>
+<circle cx="145" cy="85" r="6"/>
+<circle cx="245" cy="240" r="7"/>
+<circle cx="345" cy="85" r="6"/>
+<circle cx="430" cy="225" r="7"/>
+<text x="35" y="260">SCHEDAR</text>
+<text x="355" y="65">RUCHBAH</text>
+</svg>
+</div>
+
+<div class="catalogue-copy">
+<small>02 · THE QUEEN</small>
+<h3>Cassiopeia — Kraliçe</h3>
+<p>
+Cassiopeia, beş belirgin yıldızının oluşturduğu W veya
+ters W biçimiyle tanınır. Kuzey gökyüzünde birçok
+konumdan gözlemlenebilir. Takımyıldızın adı, Yunan
+mitolojisinde Etiyopya Kraliçesi Cassiopeia ile
+ilişkilendirilir. Gökyüzündeki karakteristik şekli,
+özellikle başlangıç seviyesindeki gözlemciler için
+ayırt edilmesini kolaylaştırır.
+</p>
+<div class="catalogue-facts">
+<div><span>PARLAK YILDIZ</span><strong>Schedar</strong></div>
+<div><span>GÖRÜNÜRLÜK</span><strong>Kuzey gökyüzü</strong></div>
+<div><span>ŞEKİL</span><strong>W biçimi</strong></div>
+</div>
+</div>
+
+</article>
+
+<article class="catalogue-item">
+
+<div class="catalogue-visual">
+<svg viewBox="0 0 480 340">
+<path d="M240 35 L240 155 L240 280 M240 155 L105 220 M240 155 L375 220"
+stroke="#c6a66b" fill="none" stroke-width="1.7"/>
+<circle cx="240" cy="35" r="8"/>
+<circle cx="240" cy="155" r="6"/>
+<circle cx="240" cy="280" r="6"/>
+<circle cx="105" cy="220" r="6"/>
+<circle cx="375" cy="220" r="6"/>
+<text x="255" y="35">DENEB</text>
+<text x="255" y="150">SADR</text>
+</svg>
+</div>
+
+<div class="catalogue-copy">
+<small>03 · THE SWAN</small>
+<h3>Cygnus — Kuğu</h3>
+<p>
+Cygnus, Samanyolu'nun parlak yıldızlarla dolu bir
+bölgesinde yer alır. Deneb yıldızı, Yaz Üçgeni'nin
+köşelerinden biridir. Takımyıldızın merkezinden geçen
+uzun yıldız dizilimi ve iki yana uzanan kolları,
+Kuzey Haçı adı verilen belirgin deseni oluşturur.
+</p>
+<div class="catalogue-facts">
+<div><span>PARLAK YILDIZ</span><strong>Deneb</strong></div>
+<div><span>GÖRÜNÜRLÜK</span><strong>Yaz</strong></div>
+<div><span>ÖZELLİK</span><strong>Kuzey Haçı</strong></div>
+</div>
+</div>
+
+</article>
+
+<article class="catalogue-item">
+
+<div class="catalogue-visual">
+<svg viewBox="0 0 480 340">
+<path d="M55 125 L160 65 L260 115 L250 230 L150 280 L320 290 L425 250"
+stroke="#c6a66b" fill="none" stroke-width="1.7"/>
+<circle cx="55" cy="125" r="7"/>
+<circle cx="160" cy="65" r="6"/>
+<circle cx="260" cy="115" r="6"/>
+<circle cx="250" cy="230" r="6"/>
+<circle cx="150" cy="280" r="6"/>
+<circle cx="320" cy="290" r="6"/>
+<circle cx="425" cy="250" r="7"/>
+<text x="25" y="105">DUBHE</text>
+<text x="365" y="235">ALKAID</text>
+</svg>
+</div>
+
+<div class="catalogue-copy">
+<small>04 · THE GREAT BEAR</small>
+<h3>Ursa Major — Büyük Ayı</h3>
+<p>
+Büyük Ayı takımyıldızı, yedi parlak yıldızın oluşturduğu
+Büyük Kepçe deseniyle geniş kitlelerce tanınır. Büyük
+Kepçe başlı başına bir takımyıldız değil, Ursa Major
+içinde yer alan bir yıldız desenidir. Kepçenin uç
+yıldızlarından yararlanılarak Polaris'in bulunduğu
+yön yaklaşık olarak belirlenebilir.
+</p>
+<div class="catalogue-facts">
+<div><span>PARLAK YILDIZ</span><strong>Alioth</strong></div>
+<div><span>GÖRÜNÜRLÜK</span><strong>Kuzey</strong></div>
+<div><span>DESEN</span><strong>Büyük Kepçe</strong></div>
+</div>
+</div>
+
+</article>
+
+</div>
+</section>
+
+<!-- MYTHOLOGY -->
+
+<section class="section mythology-section">
+
+<div class="section-head">
+<div class="number">03 — MYTHS WRITTEN IN THE SKY</div>
+<h2>Gökyüzüne Yazılan Efsaneler</h2>
+<p>
+Takımyıldızların isimleri yalnızca yıldızların biçimlerinden
+gelmez. Onların arkasında tanrılar, kahramanlar, krallar
+ve farklı uygarlıkların dünyayı anlama biçimleri vardır.
+</p>
+</div>
+
+<div class="myth-intro">
+<p>
+"İnsanlar, ulaşamadıkları gökyüzünü hikâyelerle
+anlamlandırdı. Yıldızlar ise bu hikâyelerin
+nesiller boyunca aktarılan işaretleri oldu."
+</p>
+</div>
+
+<div class="myth-grid">
+
+<article class="myth-card" data-symbol="♔">
+<small>GREEK MYTHOLOGY · ORION</small>
+<h3>Orion'un Efsanesi</h3>
+
+<p>
+Yunan mitolojisinde Orion, olağanüstü gücü ve avcılık
+yeteneğiyle tanınan bir avcıdır. Hikâyenin farklı
+anlatımlarında deniz tanrısı Poseidon ile bağlantılı
+bir aileden geldiği aktarılır. Orion'un öyküsü,
+tanrılarla ve doğanın güçlü figürleriyle kesişir.
+</p>
+
+<p>
+En bilinen anlatılardan birinde Orion, avcı kimliği
+ve kibriyle dikkat çeker. Tanrıça Artemis ile ilişkili
+anlatılarında onun kaderi farklı biçimlerde aktarılır.
+Bazı kaynaklarda bir akreple karşılaşması, ölümünün
+ve ardından yıldızlar arasına yerleştirilmesinin
+merkezinde yer alır.
+</p>
+
+<p>
+Gökyüzünde Orion ve Scorpius'un aynı anda kolayca
+gözlemlenememesi, bu hikâyenin kültürel yorumunu
+daha da etkileyici kılar: Avcı ve akrep, gökyüzünün
+karşıt bölgelerinde anılır.
+</p>
+
+<div class="myth-source">GELENEK: ANTİK YUNAN · ORION VE SCORPIUS ANLATILARI</div>
+</article>
+
+<article class="myth-card" data-symbol="♛">
+<small>GREEK MYTHOLOGY · CASSIOPEIA</small>
+<h3>Kraliçe Cassiopeia</h3>
+
+<p>
+Cassiopeia, Yunan mitolojisinde Etiyopya'nın kraliçesi
+olarak anlatılır. Kızı Andromeda'nın güzelliği ve
+kraliçenin övünmesi çevresinde şekillenen efsane,
+Poseidon'un öfkesine uzanır.
+</p>
+
+<p>
+Anlatıya göre kraliçenin sözleri deniz perileriyle
+ilişkilendirilen Nereidler'i kızdırır. Bunun üzerine
+Poseidon'un gönderdiği deniz canavarıyla ilgili
+tehlike, Andromeda'nın kaderini belirleyen bir
+olaya dönüşür. Perseus'un ortaya çıkışıyla hikâye
+başka bir yöne evrilir.
+</p>
+
+<p>
+Cassiopeia'nın gökyüzüne yerleştirilmesi, bu anlatının
+kalıcı simgelerinden biri olarak yorumlanır. Takımyıldızın
+W biçimindeki görünümü, kuzey göğünde adeta bir taht
+veya kraliçe figürünü çağrıştırır.
+</p>
+
+<div class="myth-source">GELENEK: ANTİK YUNAN · PERSEUS VE ANDROMEDA DÖNGÜSÜ</div>
+</article>
+
+<article class="myth-card" data-symbol="✧">
+<small>GREEK MYTHOLOGY · CYGNUS</small>
+<h3>Kuğuya Dönüşen Hikâyeler</h3>
+
+<p>
+Cygnus adı, Latince kuğu anlamına gelir. Bu takımyıldız
+farklı mitolojik anlatılarla ilişkilendirilmiştir.
+Yunan geleneğinde kuğu figürü, dönüşüm, bağlılık,
+yas ve tanrısal müdahale gibi temalarla karşımıza çıkar.
+</p>
+
+<p>
+Bazı anlatılarda Cygnus adı, Phaethon'un yakın arkadaşı
+olan Cycnus ile ilişkilendirilir. Phaethon'un trajik
+hikâyesinin ardından Cycnus'un duyduğu üzüntü ve
+dönüşüm teması, kuğu figürüyle aktarılır.
+</p>
+
+<p>
+Bu nedenle Cygnus, yalnızca bir hayvan figürü değil,
+aynı zamanda insan duygularının ve dönüşümün
+gökyüzündeki sembolik anlatımlarından biri olarak
+okunabilir.
+</p>
+
+<div class="myth-source">GELENEK: ANTİK YUNAN · CYCNUS ANLATILARI</div>
+</article>
+
+<article class="myth-card" data-symbol="✦">
+<small>GREEK MYTHOLOGY · LEO</small>
+<h3>Nemea Aslanı</h3>
+
+<p>
+Leo takımyıldızı, Yunan mitolojisindeki Nemea Aslanı
+ile ilişkilendirilir. Bu aslan, olağanüstü gücü ve
+yenilmez postuyla tanınan efsanevi bir yaratıktır.
+</p>
+
+<p>
+Herakles'in on iki görevinden ilki, Nemea Aslanı'nı
+yenmek olarak anlatılır. Efsanede aslanın postunun
+sıradan silahlara karşı dayanıklı olduğu vurgulanır.
+Herakles'in başarısı, gücün yanı sıra zekâ ve
+kararlılığın da önemini simgeler.
+</p>
+
+<p>
+Leo'nun gökyüzündeki belirgin yıldız düzeni, aslanın
+başını ve gövdesini andıran bir biçim oluşturur.
+Regulus ise takımyıldızın en dikkat çekici yıldızıdır.
+</p>
+
+<div class="myth-source">GELENEK: ANTİK YUNAN · HERAKLES'İN ON İKİ GÖREVİ</div>
+</article>
+
+</div>
+
+<div class="culture-strip">
+
+<div class="culture">
+<h4>Mezopotamya</h4>
+<p>
+Erken yıldız katalogları, gökyüzünün sistematik biçimde
+gözlemlenmesi ve takvimlerin oluşturulması açısından
+önemli bir miras bıraktı.
+</p>
+</div>
+
+<div class="culture">
+<h4>Antik Mısır</h4>
+<p>
+Yıldızların doğuşu ve gökyüzündeki döngüler, zaman
+ölçümü, dini törenler ve mimari yönelimlerle
+ilişkilendirildi.
+</p>
+</div>
+
+<div class="culture">
+<h4>Antik Yunan</h4>
+<p>
+Takımyıldızlar mitolojik karakterlerle ilişkilendirildi;
+astronomik gözlemler matematiksel açıklamalarla
+birlikte geliştirildi.
+</p>
+</div>
+
+<div class="culture">
+<h4>Çin</h4>
+<p>
+Gökyüzü, imparatorluk düzeni ve kozmik düşünceyle
+ilişkilendirilen farklı yıldız bölgeleri ve
+geleneksel kataloglarla incelendi.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- LEARNING -->
+
+<section class="section">
+
+<div class="section-head">
+<div class="number">04 — THE OBSERVER'S HANDBOOK</div>
+<h2>Gökyüzünü Okuma Rehberi</h2>
+<p>
+Bir yıldız haritasını anlamak, yalnızca yıldızların
+isimlerini ezberlemek değildir. Gökyüzünün nasıl
+düzenlendiğini ve gözlemin nasıl yapıldığını öğrenmektir.
+</p>
+</div>
+
+<div class="learning">
+
+<div class="learning-feature">
+
+<div class="learning-visual">
+<svg viewBox="0 0 400 320">
+
+<circle cx="200" cy="160" r="125" stroke="rgba(198,166,107,.22)" fill="none"/>
+<circle cx="200" cy="160" r="85" stroke="rgba(198,166,107,.15)" fill="none"/>
+<path d="M200 35 V285 M75 160 H325" stroke="rgba(198,166,107,.35)" fill="none"/>
+<path d="M200 45 L255 105 L285 175 L210 235 L140 180 L200 45"
+stroke="#c6a66b" fill="none" stroke-width="1.6"/>
+<circle cx="200" cy="45" r="6"/>
+<circle cx="255" cy="105" r="5"/>
+<circle cx="285" cy="175" r="7"/>
+<circle cx="210" cy="235" r="5"/>
+<circle cx="140" cy="180" r="5"/>
+
+</svg>
+</div>
+
+<div class="learning-copy">
+<small>HOW TO READ A STAR CHART</small>
+<h3>Bir Yıldız Haritası Nasıl Okunur?</h3>
+<p>
+Yıldız haritaları, gökyüzünün belirli bir andaki veya
+bölgedeki görünümünü iki boyutlu bir düzlem üzerinde
+gösterir. Haritada yön, ölçek, yıldız parlaklığı ve
+takımyıldız sınırları gibi bilgiler bulunabilir.
+</p>
+<p>
+Önce haritanın hangi gökyüzü bölgesini gösterdiğini
+anla. Daha sonra kuzey ve güney yönlerini, parlak
+yıldızları ve kolay tanınan yıldız desenlerini
+belirle. Böylece haritadaki sembolleri gerçek
+gökyüzüyle eşleştirmeye başlayabilirsin.
+</p>
+</div>
+
+</div>
+
+<div class="learning-steps">
+
+<div class="learning-step">
+<div class="step-no">01</div>
+<h4>Yıldız Parlaklığı</h4>
+<p>
+Yıldız haritalarında parlak yıldızlar genellikle daha
+büyük sembollerle gösterilir. Astronomide görünür
+parlaklık kadir sistemiyle ifade edilir. Sayısal
+değer küçüldükçe yıldız daha parlak görünür.
+</p>
+</div>
+
+<div class="learning-step">
+<div class="step-no">02</div>
+<h4>Göksel Koordinatlar</h4>
+<p>
+Gökyüzünde bir cismin konumu sağ açıklık ve dik açıklık
+koordinatlarıyla tanımlanır. Bu sistem, Dünya üzerindeki
+boylam ve enlem kavramlarına benzer bir mantıkla
+gökyüzündeki konumu belirtir.
+</p>
+</div>
+
+<div class="learning-step">
+<div class="step-no">03</div>
+<h4>Takımyıldız Sınırları</h4>
+<p>
+Modern astronomide takımyıldızlar yalnızca yıldız
+çizgilerinden ibaret değildir. Uluslararası Astronomi
+Birliği gökyüzünü 88 resmî takımyıldız bölgesine
+ayırmıştır.
+</p>
+</div>
+
+<div class="learning-step">
+<div class="step-no">04</div>
+<h4>Mevsimsel Görünürlük</h4>
+<p>
+Dünya'nın Güneş çevresindeki hareketi nedeniyle
+gece gökyüzünde görülen takımyıldızlar yıl boyunca
+değişir. Bir takımyıldızın görünürlüğü bulunduğun
+enleme ve gözlem saatine de bağlıdır.
+</p>
+</div>
+
+<div class="learning-step">
+<div class="step-no">05</div>
+<h4>Yıldız Desenleri</h4>
+<p>
+Takımyıldızların içindeki bazı belirgin yıldız
+gruplarına asterizm denir. Büyük Kepçe ve Kuzey
+Haçı bunun bilinen örnekleridir.
+</p>
+</div>
+
+<div class="learning-step">
+<div class="step-no">06</div>
+<h4>Işık Kirliliği</h4>
+<p>
+Şehir aydınlatmaları, gökyüzündeki sönük yıldızların
+görünmesini zorlaştırır. Daha karanlık bir gözlem
+alanı, daha fazla yıldızı fark etmeyi sağlar.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ASTRONOMY KNOWLEDGE -->
+
+<section class="section notes-section">
+
+<div class="section-head">
+<div class="number">05 — BEYOND THE STARS</div>
+<h2>Yıldızların Ötesinde</h2>
+<p>
+Takımyıldızları anlamak, yıldızların gerçek doğasını
+ve gökyüzünün astronomik yapısını keşfetmekle başlar.
+</p>
+</div>
+
+<div class="notes-grid">
+
+<article class="note-card">
+<div class="icon">✧</div>
+<h3>Yıldızlar Birbirine Yakın mı?</h3>
+<p>
+Bir takımyıldızdaki yıldızlar Dünya'dan bakıldığında
+aynı şeklin parçaları gibi görünür. Ancak uzayda
+birbirlerinden çok farklı uzaklıklarda bulunabilirler.
+Aralarındaki görünür bağlantı, bakış açımızın
+oluşturduğu bir desendir.
+</p>
+</article>
+
+<article class="note-card">
+<div class="icon">◌</div>
+<h3>Samanyolu'nun İçinde</h3>
+<p>
+Pek çok takımyıldız, Samanyolu'nun yıldızlarla dolu
+görüş alanlarıyla kesişir. Özellikle Cygnus gibi
+takımyıldızlar, galaksimizin yıldız yoğunluğu yüksek
+bölgelerini gözlemlemek için ilgi çekicidir.
+</p>
+</article>
+
+<article class="note-card">
+<div class="icon">✦</div>
+<h3>Yıldızların Işığı</h3>
+<p>
+Bir yıldızdan gelen ışık uzayda yol alır. Bu nedenle
+gökyüzüne baktığımızda yıldızların geçmişte yaydığı
+ışığı görürüz. Uzak yıldızları gözlemlemek,
+evrenin geçmişine bakmak gibidir.
+</p>
+</article>
+
+</div>
+</section>
+
+<!-- END -->
+
+<section class="ending">
+
+<div class="ending-content">
+<div class="ending-ornament">✧　✦　✧</div>
+
+<h2>Her Yıldız Bir Hikâye Taşır.</h2>
+
+<p>Gökyüzü, keşfedilmeyi bekleyen sonsuz bir arşivdir.</p>
+
+<div class="ending-rule"></div>
+</div>
+
+</section>
+
+<footer>
+THE OTHER SIDE · BEYOND WHAT WE KNOW
+</footer>
+
+<script>
+
+/* STARFIELD */
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+let starList=[];
+let W=0,H=0;
+
+function setupStars(){
+
+const dpr=Math.min(window.devicePixelRatio||1,2);
+
+W=window.innerWidth;
+H=window.innerHeight;
+
+canvas.width=W*dpr;
+canvas.height=H*dpr;
+
+canvas.style.width=W+"px";
+canvas.style.height=H+"px";
+
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+starList=[];
+
+const count=Math.min(260,Math.floor(W*H/3800));
+
+for(let i=0;i<count;i++){
+
+starList.push({
+x:Math.random()*W,
+y:Math.random()*H,
+r:Math.random()*1.5+.2,
+a:Math.random()*.7+.15,
+speed:Math.random()*.0015+.0004,
+phase:Math.random()*6,
+drift:(Math.random()-.5)*.1
+});
+
+}
+
+}
+
+function renderStars(time){
+
+ctx.clearRect(0,0,W,H);
+
+starList.forEach(s=>{
+
+const glow=.45+Math.sin(time*s.speed+s.phase)*.4;
+
+s.x+=s.drift;
+
+if(s.x>W)s.x=0;
+if(s.x<0)s.x=W;
+
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+ctx.fillStyle=`rgba(237,220,190,${s.a*glow})`;
+ctx.shadowBlur=7;
+ctx.shadowColor="#d8b981";
+ctx.fill();
+ctx.shadowBlur=0;
+
+});
+
+requestAnimationFrame(renderStars);
+
+}
+
+window.addEventListener("resize",setupStars);
+setupStars();
+requestAnimationFrame(renderStars);
+
+
+/* ATLAS INTERACTION */
+
+const starData={
+
+orion:{
+number:"01",
+name:"Orion",
+description:"Avcı figürüyle tanınan Orion, kış gökyüzünün en belirgin takımyıldızlarından biridir. Betelgeuse, Bellatrix, Rigel ve Saiph yıldızlarıyla tanınır.",
+latin:"Orion",
+bright:"Rigel",
+season:"Kış",
+hemisphere:"Kuzey",
+figure:"Avcı"
+},
+
+cassiopeia:{
+number:"02",
+name:"Cassiopeia",
+description:"Beş parlak yıldızın oluşturduğu W biçimiyle tanınır. Kuzey gökyüzünde kolayca ayırt edilen takımyıldızlardan biridir.",
+latin:"Cassiopeia",
+bright:"Schedar",
+season:"Sonbahar",
+hemisphere:"Kuzey",
+figure:"Kraliçe"
+},
+
+cygnus:{
+number:"03",
+name:"Cygnus",
+description:"Deneb yıldızını barındıran Cygnus, Samanyolu'nun zengin yıldız alanında bulunur. Kuzey Haçı deseniyle tanınır.",
+latin:"Cygnus",
+bright:"Deneb",
+season:"Yaz",
+hemisphere:"Kuzey",
+figure:"Kuğu"
+},
+
+ursa:{
+number:"04",
+name:"Ursa Major",
+description:"Büyük Ayı, Büyük Kepçe asterizmini de içeren geniş bir takımyıldızdır. Kuzey gökyüzünde önemli bir yön bulma referansıdır.",
+latin:"Ursa Major",
+bright:"Alioth",
+season:"İlkbahar",
+hemisphere:"Kuzey",
+figure:"Büyük Ayı"
+},
+
+scorpius:{
+number:"05",
+name:"Scorpius",
+description:"Akrep biçimini andıran kavisli yıldız düzeniyle tanınır. Kırmızımsı Antares yıldızı, bu takımyıldızın en belirgin üyelerindendir.",
+latin:"Scorpius",
+bright:"Antares",
+season:"Yaz",
+hemisphere:"Güney ağırlıklı",
+figure:"Akrep"
+},
+
+leo:{
+number:"06",
+name:"Leo",
+description:"Aslan figürüyle ilişkilendirilen Leo, Regulus yıldızı ve karakteristik yıldız düzeniyle ilkbahar gökyüzünde dikkat çeker.",
+latin:"Leo",
+bright:"Regulus",
+season:"İlkbahar",
+hemisphere:"Kuzey",
+figure:"Aslan"
+},
+
+taurus:{
+number:"07",
+name:"Taurus",
+description:"Boğa figürüyle tanınan Taurus, Aldebaran ve Ülker yıldız kümesiyle bilinir. Kış gökyüzünün önemli takımyıldızlarındandır.",
+latin:"Taurus",
+bright:"Aldebaran",
+season:"Kış",
+hemisphere:"Kuzey",
+figure:"Boğa"
+},
+
+lyra:{
+number:"08",
+name:"Lyra",
+description:"Küçük ama dikkat çekici Lyra, Vega yıldızını barındırır. Vega, Yaz Üçgeni'nin köşelerinden biridir.",
+latin:"Lyra",
+bright:"Vega",
+season:"Yaz",
+hemisphere:"Kuzey",
+figure:"Lir"
+}
+
+};
+
+function selectStar(name){
+
+const d=starData[name];
+
+if(!d)return;
+
+document.getElementById("atlasNumber").textContent=d.number;
+document.getElementById("atlasName").textContent=d.name;
+document.getElementById("atlasDescription").textContent=d.description;
+document.getElementById("atlasLatin").textContent=d.latin;
+document.getElementById("atlasBright").textContent=d.bright;
+document.getElementById("atlasSeason").textContent=d.season;
+document.getElementById("atlasHemisphere").textContent=d.hemisphere;
+document.getElementById("atlasFigure").textContent=d.figure;
+
+document.querySelectorAll(".chart-svg g").forEach(g=>{
+g.style.display="none";
+});
+
+const selected=document.getElementById("map-"+name);
+
+if(selected)selected.style.display="block";
+
+document.querySelectorAll("[data-star]").forEach(button=>{
+button.classList.toggle("active",button.dataset.star===name);
+});
+
+}
+
+document.querySelectorAll("[data-star]").forEach(button=>{
+button.addEventListener("click",()=>{
+selectStar(button.dataset.star);
+});
+});
+
+
+/* MOBILE MENU */
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navLinks").classList.remove("open");
+});
+});
+
+</script>
+
+</body>
+</html>

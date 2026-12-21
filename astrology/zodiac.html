@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodyakın 12 Burcu | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#090d19;
+ --bg2:#11182b;
+ --panel:#171e32;
+ --cream:#eee7da;
+ --muted:#a7a8b5;
+ --gold:#c9aa75;
+ --gold2:#e5cda4;
+ --plum:#76546f;
+ --line:rgba(201,170,117,.25);
+ --serif:'Cormorant Garamond',serif;
+ --sans:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:var(--sans);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 15% 15%,rgba(78,76,128,.19),transparent 40%),
+ radial-gradient(ellipse at 85% 55%,rgba(112,66,105,.14),transparent 40%),
+ radial-gradient(ellipse at 50% 100%,rgba(35,65,95,.15),transparent 45%);
+}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+.topbar{
+ height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 5%;
+ border-bottom:1px solid var(--line);
+ background:rgba(9,13,25,.78);
+ backdrop-filter:blur(14px);
+ position:relative;
+ z-index:5;
+}
+.logo{
+ font-family:var(--serif);
+ font-size:23px;
+ letter-spacing:3px;
+ color:var(--gold2);
+}
+.logo span{
+ display:block;
+ font-family:var(--sans);
+ font-size:8px;
+ letter-spacing:4px;
+ color:var(--muted);
+ margin-top:2px;
+}
+.nav{display:flex;gap:27px;font-size:10px;letter-spacing:1.5px;color:#c4c1c9}
+.nav a:hover{color:var(--gold2)}
+.back-link{
+ border:1px solid var(--line);
+ padding:10px 15px;
+ color:var(--gold2);
+ font-size:10px;
+ letter-spacing:1px;
+ transition:.3s;
+}
+.back-link:hover{background:rgba(201,170,117,.1)}
+
+/* HERO */
+.hero{
+ min-height:590px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:35px;
+ padding:65px 0 75px;
+}
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:24px;
+}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{
+ font-family:var(--serif);
+ font-size:clamp(58px,7vw,91px);
+ font-weight:400;
+ line-height:.91;
+}
+.hero h1 em{color:var(--gold2);font-weight:400}
+.hero-desc{
+ color:#b5b5c1;
+ font-size:12px;
+ line-height:2.1;
+ max-width:465px;
+ margin-top:27px;
+}
+.hero-actions{display:flex;align-items:center;gap:18px;margin-top:32px}
+.gold-button{
+ display:inline-block;
+ padding:14px 22px;
+ background:var(--gold);
+ color:#111522;
+ font-size:9px;
+ letter-spacing:1.7px;
+ transition:.3s;
+}
+.gold-button:hover{background:var(--gold2)}
+.hero-note{font-size:9px;color:#9295a5;letter-spacing:1px}
+
+/* ORNATE OPENING CIRCLE */
+.hero-art{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:440px;
+ position:relative;
+}
+.zodiac-emblem{
+ width:min(420px,85vw);
+ aspect-ratio:1;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.emblem-ring{
+ position:absolute;
+ border-radius:50%;
+ border:1px solid rgba(205,174,120,.45);
+}
+.ring-one{inset:2%;box-shadow:0 0 35px rgba(201,170,117,.08)}
+.ring-two{inset:8%;border-style:dashed;border-color:rgba(205,174,120,.35)}
+.ring-three{inset:15%;border-color:rgba(205,174,120,.28)}
+.ring-four{inset:23%;border-color:rgba(205,174,120,.5)}
+.ring-five{inset:29%;border-color:rgba(205,174,120,.2)}
+.emblem-center{
+ width:43%;
+ aspect-ratio:1;
+ border-radius:50%;
+ border:1px solid var(--gold);
+ background:
+ radial-gradient(circle at 50% 40%,rgba(117,83,119,.35),transparent 65%),
+ #10172a;
+ box-shadow:0 0 45px rgba(159,117,155,.17),inset 0 0 30px rgba(201,170,117,.08);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ position:relative;
+ z-index:2;
+}
+.emblem-center .central-star{
+ font-family:var(--serif);
+ font-size:76px;
+ line-height:1;
+ color:var(--gold2);
+ text-shadow:0 0 24px rgba(201,170,117,.35);
+}
+.emblem-center small{
+ font-size:8px;
+ letter-spacing:4px;
+ color:#c6b38f;
+ margin-top:7px;
+}
+.emblem-center span:last-child{
+ font-size:7px;
+ letter-spacing:2px;
+ color:#9295a5;
+ margin-top:7px;
+}
+.emblem-glyph{
+ position:absolute;
+ width:42px;
+ height:42px;
+ border:1px solid rgba(201,170,117,.45);
+ border-radius:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#11182b;
+ color:var(--gold2);
+ font-family:var(--serif);
+ font-size:26px;
+ box-shadow:0 0 17px rgba(201,170,117,.12);
+ z-index:3;
+}
+.g1{top:0;left:calc(50% - 21px)}
+.g2{top:7%;right:15%}
+.g3{top:calc(25% - 21px);right:1%}
+.g4{top:calc(50% - 21px);right:-1%}
+.g5{bottom:7%;right:15%}
+.g6{bottom:0;left:calc(50% - 21px)}
+.g7{bottom:7%;left:15%}
+.g8{top:calc(50% - 21px);left:-1%}
+.g9{top:calc(25% - 21px);left:1%}
+.g10{top:7%;left:15%}
+.g11{top:calc(14% - 21px);left:calc(50% - 21px)}
+.g12{bottom:calc(14% - 21px);left:calc(50% - 21px)}
+.emblem-rays{
+ position:absolute;
+ inset:19%;
+ border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(201,170,117,.13) 0deg 1deg,transparent 1deg 15deg);
+ mask:radial-gradient(circle,transparent 0 65%,#000 66% 67%,transparent 68%);
+}
+.emblem-orbit{
+ position:absolute;
+ inset:4%;
+ border-radius:50%;
+ border:1px solid transparent;
+ border-top-color:rgba(226,199,153,.8);
+ border-bottom-color:rgba(226,199,153,.35);
+ animation:spin 65s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SECTION HEADINGS */
+.section-kicker{
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:3px;
+ margin-bottom:13px;
+}
+.section-title{
+ font-family:var(--serif);
+ font-size:clamp(39px,5vw,57px);
+ font-weight:400;
+ line-height:1;
+}
+.section-title em{color:var(--gold2);font-weight:400}
+
+/* ZODIAC WHEEL AREA */
+.sign-section{
+ padding:75px 0 88px;
+ border-top:1px solid var(--line);
+ background:linear-gradient(180deg,rgba(19,25,43,.35),transparent);
+}
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:25px;
+ margin-bottom:40px;
+}
+.section-heading p{
+ max-width:340px;
+ color:#a5a6b3;
+ font-size:11px;
+ line-height:1.9;
+}
+.sign-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+}
+.wheel-column{display:flex;flex-direction:column;align-items:center}
+.wheel{
+ width:min(420px,100%);
+ aspect-ratio:1;
+ border-radius:50%;
+ position:relative;
+ border:1px solid rgba(201,170,117,.52);
+ background:
+ radial-gradient(circle,rgba(117,83,119,.12),transparent 58%),
+ repeating-conic-gradient(from -15deg,rgba(201,170,117,.08) 0deg 29deg,rgba(201,170,117,.28) 29.5deg 30deg);
+ box-shadow:0 0 45px rgba(201,170,117,.07),inset 0 0 45px rgba(201,170,117,.06);
+}
+.wheel:before{
+ content:"";
+ position:absolute;
+ inset:7%;
+ border:1px solid rgba(201,170,117,.38);
+ border-radius:50%;
+}
+.wheel:after{
+ content:"";
+ position:absolute;
+ inset:23%;
+ border:1px solid rgba(201,170,117,.3);
+ border-radius:50%;
+}
+.wheel-center{
+ position:absolute;
+ inset:35%;
+ z-index:1;
+ border-radius:50%;
+ border:1px solid rgba(201,170,117,.55);
+ background:radial-gradient(circle,#292039,#11182b 72%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ box-shadow:0 0 30px rgba(118,84,111,.2);
+}
+.wheel-center span{font-family:var(--serif);font-size:48px;color:var(--gold2)}
+.wheel-center small{font-size:7px;letter-spacing:2px;color:#b7a78d}
+.wheel-button{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:48px;
+ height:48px;
+ margin:-24px;
+ border-radius:50%;
+ border:1px solid rgba(201,170,117,.45);
+ background:#12192c;
+ color:var(--gold2);
+ font-family:var(--serif);
+ font-size:28px;
+ cursor:pointer;
+ z-index:3;
+ transition:.3s;
+ box-shadow:0 0 12px rgba(201,170,117,.08);
+}
+.wheel-button:hover{
+ transform:scale(1.16);
+ border-color:var(--gold2);
+ box-shadow:0 0 23px rgba(201,170,117,.32);
+}
+.wheel-button.active{
+ background:var(--gold2);
+ color:#111522;
+ border-color:#f0d9ae;
+ box-shadow:0 0 25px rgba(201,170,117,.55);
+ transform:scale(1.12);
+}
+.wheel-button:nth-of-type(1){transform:rotate(0deg) translateY(-172px)}
+.wheel-button:nth-of-type(2){transform:rotate(30deg) translateY(-172px) rotate(-30deg)}
+.wheel-button:nth-of-type(3){transform:rotate(60deg) translateY(-172px) rotate(-60deg)}
+.wheel-button:nth-of-type(4){transform:rotate(90deg) translateY(-172px) rotate(-90deg)}
+.wheel-button:nth-of-type(5){transform:rotate(120deg) translateY(-172px) rotate(-120deg)}
+.wheel-button:nth-of-type(6){transform:rotate(150deg) translateY(-172px) rotate(-150deg)}
+.wheel-button:nth-of-type(7){transform:rotate(180deg) translateY(-172px) rotate(-180deg)}
+.wheel-button:nth-of-type(8){transform:rotate(210deg) translateY(-172px) rotate(-210deg)}
+.wheel-button:nth-of-type(9){transform:rotate(240deg) translateY(-172px) rotate(-240deg)}
+.wheel-button:nth-of-type(10){transform:rotate(270deg) translateY(-172px) rotate(-270deg)}
+.wheel-button:nth-of-type(11){transform:rotate(300deg) translateY(-172px) rotate(-300deg)}
+.wheel-button:nth-of-type(12){transform:rotate(330deg) translateY(-172px) rotate(-330deg)}
+
+/* FILTERS ATTACHED TO WHEEL */
+.element-filters{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:30px;
+}
+.element-filter{
+ border:1px solid rgba(201,170,117,.3);
+ background:rgba(255,255,255,.025);
+ color:#c9c5ce;
+ padding:9px 13px;
+ font-size:8px;
+ letter-spacing:1.2px;
+ cursor:pointer;
+ transition:.3s;
+}
+.element-filter:hover{border-color:var(--gold);color:var(--gold2)}
+.element-filter.active{
+ color:#111522;
+ background:var(--gold2);
+ border-color:var(--gold2);
+ box-shadow:0 0 16px rgba(201,170,117,.23);
+}
+.filter-caption{
+ color:#858b9c;
+ text-align:center;
+ font-size:9px;
+ margin-top:10px;
+ letter-spacing:.8px;
+}
+
+/* SIGN DETAIL */
+.sign-detail{
+ min-height:430px;
+ padding:34px 35px;
+ border:1px solid rgba(201,170,117,.3);
+ background:
+ radial-gradient(circle at 100% 0%,rgba(118,84,111,.2),transparent 42%),
+ linear-gradient(145deg,#1b2238,#111829);
+ position:relative;
+ overflow:hidden;
+}
+.sign-detail:after{
+ content:"";
+ position:absolute;
+ width:230px;height:230px;
+ border:1px solid rgba(201,170,117,.1);
+ border-radius:50%;
+ right:-115px;bottom:-120px;
+ box-shadow:0 0 0 18px rgba(201,170,117,.025),0 0 0 38px rgba(201,170,117,.02);
+ pointer-events:none;
+}
+.detail-meta{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding-bottom:17px;
+ border-bottom:1px solid var(--line);
+}
+.detail-meta span:first-child{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.detail-tag{
+ border:1px solid var(--line);
+ padding:7px 11px;
+ color:var(--gold2);
+ font-size:8px;
+ letter-spacing:1px;
+}
+.detail-symbol{
+ color:var(--gold2);
+ font-family:var(--serif);
+ font-size:66px;
+ line-height:1;
+ margin-top:25px;
+ text-shadow:0 0 25px rgba(201,170,117,.2);
+}
+.detail-name{
+ font-family:var(--serif);
+ font-size:48px;
+ font-weight:400;
+ margin-top:2px;
+}
+.detail-date{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:5px;
+}
+.detail-description{
+ color:#c0bfca;
+ font-size:11px;
+ line-height:2;
+ margin-top:22px;
+ max-width:470px;
+}
+.detail-facts{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-top:25px;
+}
+.fact{
+ padding:13px 10px;
+ background:rgba(255,255,255,.025);
+ border-top:1px solid var(--line);
+}
+.fact small{
+ display:block;
+ color:#979aaa;
+ font-size:8px;
+ letter-spacing:1.3px;
+ margin-bottom:6px;
+}
+.fact strong{
+ font-family:var(--serif);
+ color:var(--gold2);
+ font-size:19px;
+ font-weight:500;
+}
+
+/* MYTHOLOGY */
+.myth-section{
+ padding:90px 0 100px;
+ border-top:1px solid var(--line);
+}
+.myth-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:30px;
+ margin-bottom:38px;
+}
+.myth-heading p{
+ max-width:355px;
+ color:#a8a8b5;
+ font-size:11px;
+ line-height:2;
+}
+.myth-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.myth-card{
+ background:linear-gradient(145deg,#191f33,#111829);
+ border:1px solid rgba(201,170,117,.19);
+ overflow:hidden;
+ transition:.35s;
+}
+.myth-card:hover{
+ transform:translateY(-5px);
+ border-color:rgba(201,170,117,.62);
+ box-shadow:0 15px 35px rgba(0,0,0,.22);
+}
+.myth-image{
+ height:220px;
+ position:relative;
+ overflow:hidden;
+ background:#171c2b;
+}
+.myth-image img{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ filter:brightness(.8) saturate(.78);
+ transition:transform .7s,filter .5s;
+}
+.myth-card:hover .myth-image img{
+ transform:scale(1.055);
+ filter:brightness(.95) saturate(.95);
+}
+.myth-image:after{
+ content:"";
+ position:absolute;
+ inset:45% 0 0;
+ background:linear-gradient(transparent,rgba(12,17,30,.45));
+}
+.myth-content{padding:22px 23px 25px}
+.myth-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ padding-bottom:12px;
+}
+.myth-number{font-size:8px;letter-spacing:2px;color:var(--gold)}
+.myth-glyph{font-family:var(--serif);font-size:25px;color:var(--gold2)}
+.myth-content h3{
+ font-family:var(--serif);
+ font-size:29px;
+ font-weight:500;
+ line-height:1.05;
+ margin-top:15px;
+}
+.myth-content p{
+ color:#b0b0bc;
+ font-size:10px;
+ line-height:1.95;
+ margin-top:12px;
+}
+.myth-tag{
+ display:inline-block;
+ color:var(--gold);
+ font-size:8px;
+ letter-spacing:1.4px;
+ margin-top:17px;
+}
+
+/* CLOSING */
+.closing{
+ padding:90px 20px 100px;
+ text-align:center;
+ border-top:1px solid var(--line);
+ background:
+ radial-gradient(ellipse at center,rgba(102,72,105,.2),transparent 65%);
+ position:relative;
+}
+.closing-symbol{
+ color:var(--gold);
+ font-family:var(--serif);
+ font-size:40px;
+ margin-bottom:20px;
+}
+.closing blockquote{
+ max-width:760px;
+ margin:auto;
+ font-family:var(--serif);
+ font-size:clamp(31px,4.5vw,48px);
+ line-height:1.2;
+ font-weight:400;
+ color:var(--cream);
+}
+.closing blockquote em{color:var(--gold2);font-weight:400}
+.closing p{
+ color:#9295a5;
+ font-size:9px;
+ letter-spacing:3px;
+ margin-top:25px;
+}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:28px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ color:#777e90;
+ font-size:9px;
+ letter-spacing:1.4px;
+}
+footer strong{
+ font-family:var(--serif);
+ font-size:19px;
+ letter-spacing:3px;
+ color:var(--gold2);
+ font-weight:400;
+}
+
+.reveal{
+ opacity:0;
+ transform:translateY(20px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding:60px 0}
+ .hero-art{min-height:390px}
+ .sign-layout{grid-template-columns:1fr;gap:35px}
+ .wheel{width:min(420px,90vw)}
+ .myth-grid{grid-template-columns:repeat(2,1fr)}
+ .nav{gap:13px}
+}
+@media(max-width:600px){
+ .topbar{height:66px}
+ .logo{font-size:19px}
+ .nav{display:none}
+ .hero{padding:48px 0 55px;gap:10px}
+ .hero h1{font-size:61px}
+ .hero-art{min-height:330px}
+ .zodiac-emblem{width:310px}
+ .emblem-glyph{width:34px;height:34px;font-size:21px}
+ .g1{left:calc(50% - 17px)}
+ .g6{left:calc(50% - 17px)}
+ .g11{left:calc(50% - 17px)}
+ .g12{left:calc(50% - 17px)}
+ .section-heading,.myth-heading{display:block}
+ .section-heading p,.myth-heading p{margin-top:15px}
+ .sign-section{padding:55px 0}
+ .wheel{width:min(350px,88vw)}
+ .wheel-button{width:40px;height:40px;margin:-20px;font-size:23px}
+ .wheel-button:nth-of-type(1){transform:rotate(0deg) translateY(-143px)}
+ .wheel-button:nth-of-type(2){transform:rotate(30deg) translateY(-143px) rotate(-30deg)}
+ .wheel-button:nth-of-type(3){transform:rotate(60deg) translateY(-143px) rotate(-60deg)}
+ .wheel-button:nth-of-type(4){transform:rotate(90deg) translateY(-143px) rotate(-90deg)}
+ .wheel-button:nth-of-type(5){transform:rotate(120deg) translateY(-143px) rotate(-120deg)}
+ .wheel-button:nth-of-type(6){transform:rotate(150deg) translateY(-143px) rotate(-150deg)}
+ .wheel-button:nth-of-type(7){transform:rotate(180deg) translateY(-143px) rotate(-180deg)}
+ .wheel-button:nth-of-type(8){transform:rotate(210deg) translateY(-143px) rotate(-210deg)}
+ .wheel-button:nth-of-type(9){transform:rotate(240deg) translateY(-143px) rotate(-240deg)}
+ .wheel-button:nth-of-type(10){transform:rotate(270deg) translateY(-143px) rotate(-270deg)}
+ .wheel-button:nth-of-type(11){transform:rotate(300deg) translateY(-143px) rotate(-300deg)}
+ .wheel-button:nth-of-type(12){transform:rotate(330deg) translateY(-143px) rotate(-330deg)}
+ .wheel-center{inset:35%}
+ .wheel-center span{font-size:39px}
+ .element-filters{gap:5px;margin-top:25px}
+ .element-filter{padding:9px 10px;font-size:7px}
+ .sign-detail{padding:25px 22px;min-height:400px}
+ .detail-name{font-size:42px}
+ .detail-facts{gap:5px}
+ .fact{padding:11px 7px}
+ .fact strong{font-size:16px}
+ .myth-section{padding:65px 0}
+ .myth-grid{grid-template-columns:1fr;gap:16px}
+ .myth-image{height:235px}
+ .myth-content{padding:20px}
+ .myth-content h3{font-size:30px}
+ .myth-content p{font-size:11px}
+ .closing{padding:70px 20px}
+ footer{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<header class="topbar">
+ <a href="../astrology.html" class="logo">
+  THE OTHER SIDE
+  <span>BEYOND WHAT WE KNOW</span>
+ </a>
+ <nav class="nav">
+  <a href="../astrology.html">ASTROLOJİ</a>
+  <a href="#signs">BURÇLAR</a>
+  <a href="#myths">MİTOLOJİ</a>
+ </nav>
+ <a href="../astrology.html" class="back-link">← GERİ DÖN</a>
+</header>
+
+<main>
+
+<!-- AÇILIŞ -->
+<section class="container hero">
+ <div>
+  <div class="eyebrow">CELESTIAL ARCHIVE · 01</div>
+  <h1>Zodyakın<br><em>12 İşareti</em></h1>
+  <p class="hero-desc">
+   İnsanlık, binlerce yıldır gece gökyüzüne bakarak
+   yıldızların arasında anlamlar aradı. Takımyıldızlar
+   zamanla mitlere, sembollere ve kadim anlatılara dönüştü.
+   Zodyak ise bu göksel hikâyelerin en tanınan haritalarından
+   biri olarak günümüze ulaştı.
+  </p>
+  <div class="hero-actions">
+   <a href="#signs" class="gold-button">ÇEMBERİ KEŞFET</a>
+   <span class="hero-note">12 SEMBOL · 4 ELEMENT · KADİM HİKÂYELER</span>
+  </div>
+ </div>
+
+ <div class="hero-art">
+  <div class="zodiac-emblem">
+   <div class="emblem-ring ring-one"></div>
+   <div class="emblem-ring ring-two"></div>
+   <div class="emblem-ring ring-three"></div>
+   <div class="emblem-ring ring-four"></div>
+   <div class="emblem-ring ring-five"></div>
+   <div class="emblem-rays"></div>
+   <div class="emblem-orbit"></div>
+
+   <span class="emblem-glyph g1">♈</span>
+   <span class="emblem-glyph g2">♉</span>
+   <span class="emblem-glyph g3">♊</span>
+   <span class="emblem-glyph g4">♋</span>
+   <span class="emblem-glyph g5">♌</span>
+   <span class="emblem-glyph g6">♍</span>
+   <span class="emblem-glyph g7">♎</span>
+   <span class="emblem-glyph g8">♏</span>
+   <span class="emblem-glyph g9">♐</span>
+   <span class="emblem-glyph g10">♑</span>
+   <span class="emblem-glyph g11">♒</span>
+   <span class="emblem-glyph g12">♓</span>
+
+   <div class="emblem-center">
+    <span class="central-star">✧</span>
+    <small>THE ZODIAC</small>
+    <span>CELESTIAL MAP</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- GÖKYÜZÜNÜN İŞARETLERİ -->
+<section class="sign-section" id="signs">
+ <div class="container">
+
+  <div class="section-heading reveal">
+   <div>
+    <div class="section-kicker">THE CELESTIAL SIGNS</div>
+    <h2 class="section-title">Gökyüzünün <em>İşaretleri</em></h2>
+   </div>
+   <p>
+    Zodyak çemberindeki bir sembolü seç.
+    Her burcun tarihini, elementini, niteliğini
+    ve geleneksel yönetici gezegenini keşfet.
+   </p>
+  </div>
+
+  <div class="sign-layout">
+
+   <div class="wheel-column reveal">
+    <div class="wheel" id="wheel">
+     <div class="wheel-center">
+      <span>✧</span>
+      <small>12 BURÇ</small>
+     </div>
+
+     <button class="wheel-button active" data-sign="0" aria-label="Koç">♈</button>
+     <button class="wheel-button" data-sign="1" aria-label="Boğa">♉</button>
+     <button class="wheel-button" data-sign="2" aria-label="İkizler">♊</button>
+     <button class="wheel-button" data-sign="3" aria-label="Yengeç">♋</button>
+     <button class="wheel-button" data-sign="4" aria-label="Aslan">♌</button>
+     <button class="wheel-button" data-sign="5" aria-label="Başak">♍</button>
+     <button class="wheel-button" data-sign="6" aria-label="Terazi">♎</button>
+     <button class="wheel-button" data-sign="7" aria-label="Akrep">♏</button>
+     <button class="wheel-button" data-sign="8" aria-label="Yay">♐</button>
+     <button class="wheel-button" data-sign="9" aria-label="Oğlak">♑</button>
+     <button class="wheel-button" data-sign="10" aria-label="Kova">♒</button>
+     <button class="wheel-button" data-sign="11" aria-label="Balık">♓</button>
+    </div>
+
+    <div class="element-filters">
+     <button class="element-filter active" data-filter="all">✧ TÜMÜ</button>
+     <button class="element-filter" data-filter="Ateş">🔥 ATEŞ</button>
+     <button class="element-filter" data-filter="Toprak">✦ TOPRAK</button>
+     <button class="element-filter" data-filter="Hava">☾ HAVA</button>
+     <button class="element-filter" data-filter="Su">❋ SU</button>
+    </div>
+    <div class="filter-caption" id="filterCaption">12 BURCUN TAMAMI GÖSTERİLİYOR</div>
+   </div>
+
+   <div class="sign-detail reveal">
+    <div class="detail-meta">
+     <span id="detailIndex">01 / 12 · ZODYAK</span>
+     <span class="detail-tag" id="detailElement">ATEŞ ELEMENTİ</span>
+    </div>
+
+    <div class="detail-symbol" id="detailSymbol">♈</div>
+    <h3 class="detail-name" id="detailName">Koç</h3>
+    <div class="detail-date" id="detailDate">21 MART — 19 NİSAN</div>
+
+    <p class="detail-description" id="detailDescription">
+     Zodyakın ilk burcu olan Koç, başlangıçları ve harekete
+     geçme fikrini temsil eder. Astrolojik sembolizmde
+     cesaret, girişim ve öncülük kavramlarıyla ilişkilendirilir.
+    </p>
+
+    <div class="detail-facts">
+     <div class="fact">
+      <small>ELEMENT</small>
+      <strong id="detailFactElement">Ateş</strong>
+     </div>
+     <div class="fact">
+      <small>NİTELİK</small>
+      <strong id="detailQuality">Öncü</strong>
+     </div>
+     <div class="fact">
+      <small>YÖNETİCİ</small>
+      <strong id="detailPlanet">Mars</strong>
+     </div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- EFSANELER -->
+<section class="myth-section" id="myths">
+ <div class="container">
+
+  <div class="myth-heading reveal">
+   <div>
+    <div class="section-kicker">MYTHS WRITTEN IN THE STARS</div>
+    <h2 class="section-title">Efsanelerin<br><em>Gökyüzündeki İzleri</em></h2>
+   </div>
+   <p>
+    Her sembolün ardında tanrılar, kahramanlar ve
+    unutulmuş hikâyeler bulunur. Antik dünyanın
+    mitleri, yıldızların arasında yaşamaya devam eder.
+   </p>
+  </div>
+
+  <div class="myth-grid">
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-aries.jpg" alt="Altın Post'un Koçu" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">01 · KOÇ</span><span class="myth-glyph">♈</span></div>
+     <h3>Altın Post'un Koçu</h3>
+     <p>
+      Yunan mitolojisinde Phrixus ve Helle, üvey annelerinin
+      kurduğu tehlikeden kurtulmak için gökten gönderilen
+      kanatlı bir koçun sırtına biner. Altın postlu koç,
+      iki kardeşi uzak diyarlara taşır; ancak yolculuk
+      sırasında Helle denize düşer. Phrixus ise Kolhis'e
+      ulaşır ve koçu Zeus'a adar. Koçun altın postu,
+      daha sonra Iason ve Argonotların efsanevi arayışının
+      merkezine yerleşir.
+     </p>
+     <span class="myth-tag">ALTIN POST EFSANESİ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-taurus.jpg" alt="Zeus ve Europa" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">02 · BOĞA</span><span class="myth-glyph">♉</span></div>
+     <h3>Zeus ve Europa</h3>
+     <p>
+      Fenike prensesi Europa'nın güzelliğinden etkilenen
+      Zeus, ona yaklaşmak için beyaz ve uysal bir boğa
+      görünümüne bürünür. Europa hayvana güvenerek sırtına
+      biner. Zeus onu denizi aşarak Girit'e götürür.
+      Bu hikâye, Avrupa adının kökenine ilişkin mitolojik
+      anlatılardan biri olarak da aktarılır. Boğa figürü,
+      gökyüzünde Taurus takımyıldızıyla ilişkilendirilir.
+     </p>
+     <span class="myth-tag">ZEUS'UN DÖNÜŞÜMÜ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-gemini.jpg" alt="Kastor ve Polluks" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">03 · İKİZLER</span><span class="myth-glyph">♊</span></div>
+     <h3>Kastor ve Polluks</h3>
+     <p>
+      Dioskurlar olarak bilinen Kastor ve Polluks,
+      mitolojinin en ünlü kardeş çiftlerinden biridir.
+      Kastor ölümlü, Polluks ise ölümsüzdür.
+      Kastor'un ölümünden sonra Polluks, ölümsüzlüğünü
+      kardeşiyle paylaşmak ister. Anlatının farklı
+      versiyonlarında Zeus, iki kardeşi gökyüzüne
+      yerleştirerek İkizler takımyıldızıyla ilişkilendirir.
+     </p>
+     <span class="myth-tag">DİOSKURLARIN HİKÂYESİ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-cancer.jpg" alt="Herakles ve yengeç" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">04 · YENGEÇ</span><span class="myth-glyph">♋</span></div>
+     <h3>Hera'nın Gönderdiği Yengeç</h3>
+     <p>
+      Herakles, ikinci görevi sırasında Lerna bataklığında
+      çok başlı Hydra ile mücadele eder. Hera, kahramanın
+      işini zorlaştırmak için büyük bir yengeç gönderir.
+      Yengeç Herakles'in dikkatini dağıtmaya çalışsa da
+      mücadelede yenilir. Hera, kendisine yardım etmeye
+      çalışan bu canlıyı gökyüzüne yerleştirir.
+      Böylece Yengeç takımyıldızının mitolojik anlatısı doğar.
+     </p>
+     <span class="myth-tag">HERAKLES'İN İKİNCİ GÖREVİ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-leo.jpg" alt="Nemea Aslanı" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">05 · ASLAN</span><span class="myth-glyph">♌</span></div>
+     <h3>Nemea Aslanı</h3>
+     <p>
+      Nemea bölgesinde yaşayan efsanevi aslanın derisinin
+      silahlarla delinmediği anlatılır. Herakles'in ilk
+      görevi bu yaratığı alt etmektir. Silahlarının işe
+      yaramadığını anlayınca onunla kendi gücüyle mücadele
+      eder. Daha sonra aslanın postunu zırh olarak kullanır.
+      Efsane, Aslan takımyıldızının kökenine bağlanır.
+     </p>
+     <span class="myth-tag">HERAKLES'İN İLK GÖREVİ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-virgo.jpg" alt="Demeter ve Persephone" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">06 · BAŞAK</span><span class="myth-glyph">♍</span></div>
+     <h3>Demeter ve Persephone</h3>
+     <p>
+      Demeter, toprağın bereketini ve hasadı koruyan
+      tanrıçadır. Kızı Persephone'nin yeraltı dünyasına
+      götürülmesiyle Demeter'in üzüntüsü yeryüzündeki
+      bereketi etkiler. Persephone'nin yılın bir bölümünü
+      annesiyle, diğer bölümünü yeraltında geçirmesi
+      mevsimlerin döngüsünü açıklayan mitlerden biridir.
+      Başak sembolü, hasat ve bereket imgeleriyle anılır.
+     </p>
+     <span class="myth-tag">MEVSİMLERİN EFSANESİ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-libra.jpg" alt="Themis ve adalet terazisi" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">07 · TERAZİ</span><span class="myth-glyph">♎</span></div>
+     <h3>Adaletin Terazisi</h3>
+     <p>
+      Terazi, gökyüzündeki zodyak sembolleri arasında
+      bir canlı yerine nesneyle temsil edilmesiyle
+      dikkat çeker. Antik anlatılarda adalet, düzen ve
+      ölçü kavramları Themis ve Astraea gibi figürlerle
+      ilişkilendirilmiştir. Terazinin iki kefesi,
+      karşıtlıkların dengelenmesini ve doğru ölçüyü
+      simgeleyen güçlü bir imgeye dönüşmüştür.
+     </p>
+     <span class="myth-tag">THEMIS · ADALET VE DÜZEN</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-scorpio.jpg" alt="Orion ve Akrep" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">08 · AKREP</span><span class="myth-glyph">♏</span></div>
+     <h3>Orion ve Akrep</h3>
+     <p>
+      Orion, mitolojide olağanüstü bir avcı olarak
+      anlatılır. Efsanenin farklı versiyonlarında
+      onunla mücadele eden akrep, Gaia ya da Artemis
+      tarafından gönderilir. Akrep, Orion'u alt eder.
+      Gökyüzündeki Orion ve Akrep takımyıldızlarının
+      birbirine zıt konumlarda yer alması, bu hikâyeyle
+      ilişkilendirilen en dikkat çekici ayrıntılardandır.
+     </p>
+     <span class="myth-tag">AVCI VE AKREP</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-sagittarius.jpg" alt="Kheiron" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">09 · YAY</span><span class="myth-glyph">♐</span></div>
+     <h3>Bilge Kentavr Kheiron</h3>
+     <p>
+      Kheiron, yarı insan yarı at görünümündeki
+      kentavrlar arasında bilgeliğiyle ayrılır.
+      Tıp, müzik, avcılık ve savaş sanatları konusunda
+      ustadır. Akhilleus ve Asklepios gibi mitolojik
+      kahramanların eğitiminde rol oynar. Yay sembolü,
+      okçu figürü üzerinden bu kadim kentavr anlatılarıyla
+      ilişkilendirilir.
+     </p>
+     <span class="myth-tag">BİLGELİK VE EĞİTİM</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-capricorn.jpg" alt="Deniz keçisi" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">10 · OĞLAK</span><span class="myth-glyph">♑</span></div>
+     <h3>Deniz Keçisi</h3>
+     <p>
+      Oğlak sembolü, keçi başı ve balık kuyruğundan
+      oluşan sıra dışı bir figürdür. Bu görüntü,
+      Mezopotamya sanatında da karşımıza çıkan eski
+      deniz keçisi sembolleriyle bağlantılıdır.
+      Yunan mitolojisinde Pan'ın Typhon'dan kaçarken
+      suya girip biçim değiştirmesiyle ilgili anlatı,
+      Oğlak figürüyle ilişkilendirilen hikâyelerden biridir.
+     </p>
+     <span class="myth-tag">PAN VE DENİZ KEÇİSİ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-aquarius.jpg" alt="Ganymedes" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">11 · KOVA</span><span class="myth-glyph">♒</span></div>
+     <h3>Ganymedes'in Hikâyesi</h3>
+     <p>
+      Ganymedes, Troya kökenli genç bir prens olarak
+      anlatılır. Zeus onu Olympos'a götürür ve tanrıların
+      sakisi görevini verir. Elinde kap taşıyan figürü,
+      gökyüzünde su döken bir insan biçiminde tasvir edilir.
+      Kova takımyıldızının mitolojik anlatısı,
+      bu su taşıyıcısı imgesiyle özdeşleşmiştir.
+     </p>
+     <span class="myth-tag">OLYMPOS'UN SAKİSİ</span>
+    </div>
+   </article>
+
+   <article class="myth-card reveal">
+    <div class="myth-image"><img src="../images/zodiac-pisces.jpg" alt="Aphrodite ve Eros" loading="lazy"></div>
+    <div class="myth-content">
+     <div class="myth-top"><span class="myth-number">12 · BALIK</span><span class="myth-glyph">♓</span></div>
+     <h3>Aphrodite ve Eros</h3>
+     <p>
+      Yunan mitolojisinin bir anlatısında Aphrodite
+      ve oğlu Eros, canavar Typhon'dan kaçarken balığa
+      dönüşür. Birbirlerinden uzaklaşmamak için
+      aralarına bir bağ yerleştirdikleri söylenir.
+      Gökyüzündeki iki balık figürü, bu hikâyenin
+      sembolik izlerinden biri olarak yorumlanır.
+     </p>
+     <span class="myth-tag">İKİ BALIK EFSANESİ</span>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- KAPANIŞ -->
+<section class="closing">
+ <div class="closing-symbol">✧</div>
+ <blockquote>
+  “Gökyüzüne baktığımızda yalnızca yıldızları değil,
+  <em>insanlığın binlerce yıldır anlattığı hikâyeleri</em> de görürüz.”
+ </blockquote>
+ <p>THE OTHER SIDE · BEYOND WHAT WE KNOW</p>
+</section>
+
+</main>
+
+<footer>
+ <strong>THE OTHER SIDE</strong>
+ <span>CELESTIAL ARCHIVE</span>
+ <span>© 2026</span>
+</footer>
+
+<script>
+// YILDIZLI ARKA PLAN
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resizeCanvas(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ stars=Array.from({length:110},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.25+.2,
+  phase:Math.random()*6,
+  speed:Math.random()*.012+.002
+ }));
+}
+function drawStars(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ stars.forEach(s=>{
+  s.phase+=s.speed;
+  let alpha=.2+Math.abs(Math.sin(s.phase))*.6;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(231,216,190,${alpha})`;
+  ctx.fill();
+ });
+ requestAnimationFrame(drawStars);
+}
+resizeCanvas();
+drawStars();
+window.addEventListener("resize",resizeCanvas);
+
+
+// BURÇ BİLGİLERİ
+const signs=[
+ {name:"Koç",symbol:"♈",date:"21 MART — 19 NİSAN",element:"Ateş",quality:"Öncü",planet:"Mars",description:"Zodyakın ilk burcu olan Koç, başlangıçları ve harekete geçme fikrini temsil eder. Astrolojik sembolizmde cesaret, girişim ve öncülük kavramlarıyla ilişkilendirilir. Mars'ın yönetimindeki bu burç, geleneksel yorumlarda hareket ve mücadele temalarıyla anılır."},
+ {name:"Boğa",symbol:"♉",date:"20 NİSAN — 20 MAYIS",element:"Toprak",quality:"Sabit",planet:"Venüs",description:"Boğa, doğa, üretkenlik ve maddi dünya ile ilişkilendirilir. Venüs yönetimindeki bu burcun sembolizminde güzellik, istikrar, sabır ve güven temaları öne çıkar. Boğa figürü, antik kültürlerde güç ve bereketin de sembollerinden biri olmuştur."},
+ {name:"İkizler",symbol:"♊",date:"21 MAYIS — 20 HAZİRAN",element:"Hava",quality:"Değişken",planet:"Merkür",description:"İkizler, iletişim, merak ve bilgi alışverişinin sembolüdür. Merkür ile ilişkilendirilen bu burç, düşüncelerin hareketini ve farklı bakış açılarını temsil eder. İki figürün birlikteliği, mitolojik anlatılarda kardeşlik ve bağlılıkla da anılır."},
+ {name:"Yengeç",symbol:"♋",date:"21 HAZİRAN — 22 TEMMUZ",element:"Su",quality:"Öncü",planet:"Ay",description:"Yengeç, Ay ile ilişkilendirilen bir burçtur. Geleneksel sembolizmde ev, aidiyet, hafıza ve duygusal bağlar üzerinden anlatılır. Yengeç figürü, antik mitlerde koruyuculuk ve bağlılık temalarını hatırlatır."},
+ {name:"Aslan",symbol:"♌",date:"23 TEMMUZ — 22 AĞUSTOS",element:"Ateş",quality:"Sabit",planet:"Güneş",description:"Aslan, Güneş ve Nemea Aslanı anlatısıyla ilişkilendirilir. Antik kültürlerde aslan güç ve hükümdarlığın sembollerinden biri olmuştur. Astrolojik gelenekte yaratıcılık, görünürlük ve kendini ifade etme temalarıyla anılır."},
+ {name:"Başak",symbol:"♍",date:"23 AĞUSTOS — 22 EYLÜL",element:"Toprak",quality:"Değişken",planet:"Merkür",description:"Başak, hasat ve bereket imgeleriyle ilişkilendirilir. Demeter ve Persephone anlatıları bu sembolün kültürel arka planını zenginleştirir. Geleneksel astrolojik yorumlarda düzen, emek, ayrıntı ve gözlem kavramlarıyla anılır."},
+ {name:"Terazi",symbol:"♎",date:"23 EYLÜL — 22 EKİM",element:"Hava",quality:"Öncü",planet:"Venüs",description:"Terazi, zodyakta bir nesneyle temsil edilen tek burçtur. Terazi sembolü denge, adalet ve ölçü fikrini taşır. Venüs ile ilişkilendirilen bu burç, geleneksel yorumlarda uyum, estetik ve ilişkiler üzerinden ele alınır."},
+ {name:"Akrep",symbol:"♏",date:"23 EKİM — 21 KASIM",element:"Su",quality:"Sabit",planet:"Plüton",description:"Akrep, dönüşüm, gizem ve derinlik kavramlarıyla ilişkilendirilir. Orion ile akrep arasındaki mitolojik anlatı, bu sembolün en dikkat çekici hikâyelerindendir. Geleneksel astrolojide Mars, modern astrolojide ise Plüton ile ilişkilendirilir."},
+ {name:"Yay",symbol:"♐",date:"22 KASIM — 21 ARALIK",element:"Ateş",quality:"Değişken",planet:"Jüpiter",description:"Yay, okçu figürüyle temsil edilir. Kheiron gibi bilge kentavrların hikâyeleri bu figürün mitolojik dünyasını zenginleştirir. Jüpiter ile ilişkilendirilen Yay, geleneksel yorumlarda keşif, öğrenme ve uzak diyarlar temalarıyla anılır."},
+ {name:"Oğlak",symbol:"♑",date:"22 ARALIK — 19 OCAK",element:"Toprak",quality:"Öncü",planet:"Satürn",description:"Oğlak, keçi başı ve balık kuyruğundan oluşan deniz keçisi figürüyle temsil edilir. Mezopotamya sanatında da benzer sembollere rastlanır. Satürn ile ilişkilendirilen bu burç, geleneksel anlatılarda zaman, dayanıklılık ve sorumluluk temalarıyla anılır."},
+ {name:"Kova",symbol:"♒",date:"20 OCAK — 18 ŞUBAT",element:"Hava",quality:"Sabit",planet:"Satürn",description:"Kova, elinde su kabı taşıyan insan figürüyle temsil edilir. Ganymedes'in hikâyesi bu sembolün bilinen mitolojik anlatılarından biridir. Su taşıyan figürüne rağmen hava elementine ait olan Kova, bilgi ve toplumsal düşünce temalarıyla ilişkilendirilir."},
+ {name:"Balık",symbol:"♓",date:"19 ŞUBAT — 20 MART",element:"Su",quality:"Değişken",planet:"Jüpiter",description:"Balık sembolü, birbirine bağlanmış iki balıktan oluşur. Aphrodite ve Eros'un Typhon'dan kaçarken balığa dönüştüğü anlatısı bu sembolle ilişkilendirilir. Geleneksel yorumlarda sezgi, hayal gücü ve birliktelik temaları öne çıkar."}
+];
+
+const wheelButtons=document.querySelectorAll(".wheel-button");
+const filterButtons=document.querySelectorAll(".element-filter");
+const caption=document.getElementById("filterCaption");
+
+function selectSign(index){
+ const sign=signs[index];
+ if(!sign)return;
+
+ wheelButtons.forEach((button,i)=>{
+  button.classList.toggle("active",i===index);
+ });
+
+ document.getElementById("detailIndex").textContent=
+  String(index+1).padStart(2,"0")+" / 12 · ZODYAK";
+ document.getElementById("detailElement").textContent=
+  sign.element.toLocaleUpperCase("tr-TR")+" ELEMENTİ";
+ document.getElementById("detailSymbol").textContent=sign.symbol;
+ document.getElementById("detailName").textContent=sign.name;
+ document.getElementById("detailDate").textContent=sign.date;
+ document.getElementById("detailDescription").textContent=sign.description;
+ document.getElementById("detailFactElement").textContent=sign.element;
+ document.getElementById("detailQuality").textContent=sign.quality;
+ document.getElementById("detailPlanet").textContent=sign.planet;
+}
+
+wheelButtons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectSign(Number(button.dataset.sign));
+ });
+});
+
+function filterSigns(element){
+ filterButtons.forEach(button=>{
+  button.classList.toggle("active",button.dataset.filter===element);
+ });
+
+ let visibleIndexes=[];
+
+ wheelButtons.forEach((button,index)=>{
+  const visible=element==="all"||signs[index].element===element;
+  button.style.display=visible?"flex":"none";
+  if(visible)visibleIndexes.push(index);
+ });
+
+ if(element==="all"){
+  caption.textContent="12 BURCUN TAMAMI GÖSTERİLİYOR";
+ }else{
+  caption.textContent=element.toLocaleUpperCase("tr-TR")+" ELEMENTİ · 3 BURÇ";
+ }
+
+ if(visibleIndexes.length){
+  selectSign(visibleIndexes[0]);
+ }
+}
+
+filterButtons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  filterSigns(button.dataset.filter);
+ });
+});
+
+
+// SAYFA GÖRÜNME ANİMASYONU
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.1});
+
+document.querySelectorAll(".reveal").forEach(item=>{
+ observer.observe(item);
+});
+</script>
+
+</body>
+</html>

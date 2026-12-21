@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doğum Haritası | THE OTHER SIDE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #090b18;
+  --bg2: #101326;
+  --gold: #c9a96e;
+  --gold-light: #e6d2a7;
+  --cream: #eee5d4;
+  --muted: #a49caf;
+  --plum: #51364f;
+  --line: rgba(201,169,110,.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(72,51,87,.22), transparent 35%),
+    radial-gradient(ellipse at 85% 55%, rgba(36,56,91,.2), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(111,75,83,.13), transparent 40%);
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 80px 90px, #d9c59c, transparent),
+    radial-gradient(1px 1px at 150px 50px, #fff, transparent),
+    radial-gradient(1px 1px at 210px 130px, #fff, transparent),
+    radial-gradient(1px 1px at 280px 20px, #d9c59c, transparent);
+  background-size: 320px 180px;
+  animation: starMove 35s linear infinite;
+}
+
+@keyframes starMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-180px); }
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; }
+
+/* NAVIGATION */
+
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8,10,23,.82);
+  backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  letter-spacing: 4px;
+  color: var(--gold-light);
+}
+
+.logo span {
+  display: block;
+  font-family: Manrope, sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #c7bfcc;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+
+.back-link {
+  color: var(--gold-light) !important;
+  border: 1px solid var(--line);
+  padding: 10px 15px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 470px;
+  padding: 95px 8% 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "✧";
+  position: absolute;
+  right: 12%;
+  top: 55px;
+  font-size: 230px;
+  color: rgba(201,169,110,.055);
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 83px);
+  line-height: .98;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.hero h1 em {
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.hero p {
+  max-width: 470px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 27px;
+}
+
+.hero-symbol {
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(201,169,110,.32);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  margin-right: 5%;
+  animation: slowRotate 45s linear infinite;
+}
+
+.hero-symbol::before,
+.hero-symbol::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(201,169,110,.22);
+  border-radius: 50%;
+}
+
+.hero-symbol::after {
+  inset: 35px;
+  border-style: dashed;
+}
+
+.hero-symbol span {
+  font-size: 82px;
+  color: var(--gold);
+}
+
+@keyframes slowRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* SECTION COMMON */
+
+.section {
+  padding: 85px 8%;
+  border-top: 1px solid rgba(201,169,110,.14);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 9px;
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 400;
+  margin-top: 13px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 550px;
+  margin: 15px auto 0;
+}
+
+/* CHART WHEEL */
+
+.chart-section {
+  background: linear-gradient(180deg, rgba(18,20,40,.5), rgba(9,11,24,.15));
+}
+
+.chart-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.1fr) minmax(260px, .9fr);
+  gap: 55px;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.wheel-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  position: relative;
+}
+
+.wheel-wrap svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 25px rgba(201,169,110,.09));
+}
+
+.wheel-segment {
+  fill: rgba(20,24,45,.9);
+  stroke: rgba(201,169,110,.55);
+  stroke-width: 1.1;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.wheel-segment:hover,
+.wheel-segment.active {
+  fill: rgba(112,79,103,.8);
+  stroke: var(--gold-light);
+  stroke-width: 2;
+}
+
+.wheel-label {
+  fill: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.wheel-number {
+  fill: #a99aaf;
+  font-size: 8px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.wheel-center {
+  fill: #11152a;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+}
+
+.wheel-center-text {
+  fill: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  text-anchor: middle;
+}
+
+.wheel-center-sub {
+  fill: #a99aaf;
+  font-size: 7px;
+  letter-spacing: 2px;
+  text-anchor: middle;
+}
+
+.wheel-info {
+  border-left: 1px solid var(--line);
+  padding: 20px 0 20px 35px;
+  min-height: 280px;
+}
+
+.info-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.wheel-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 400;
+  margin: 14px 0;
+  color: var(--gold-light);
+}
+
+.wheel-info p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.info-keyword {
+  display: inline-block;
+  margin-top: 25px;
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.wheel-hint {
+  color: #817b8c;
+  font-size: 10px;
+  text-align: center;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+
+/* BIG THREE */
+
+.big-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.three-card {
+  padding: 35px 25px;
+  min-height: 260px;
+  background: linear-gradient(145deg, rgba(36,34,57,.7), rgba(14,17,34,.8));
+  border: 1px solid var(--line);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.three-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  background: linear-gradient(145deg, rgba(65,47,71,.65), rgba(14,17,34,.9));
+}
+
+.three-card .symbol {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 53px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.three-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.three-card small {
+  display: block;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 9px;
+  margin: 10px 0 15px;
+}
+
+.three-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* PLANETS */
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.planet-button {
+  min-height: 150px;
+  border: 1px solid rgba(201,169,110,.2);
+  background: rgba(19,22,42,.7);
+  color: var(--cream);
+  cursor: pointer;
+  padding: 20px 10px;
+  transition: .3s;
+}
+
+.planet-button:hover,
+.planet-button.active {
+  background: rgba(79,55,78,.55);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.planet-symbol {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.planet-button strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.planet-button small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 6px;
+}
+
+.planet-detail {
+  max-width: 750px;
+  margin: 35px auto 0;
+  padding: 30px 35px;
+  border: 1px solid var(--line);
+  background: rgba(16,19,38,.75);
+  text-align: center;
+  min-height: 145px;
+}
+
+.planet-detail h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.planet-detail p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ELEMENTS */
+
+.element-layout {
+  max-width: 950px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.element-card {
+  border-top: 1px solid var(--gold);
+  padding: 25px 18px;
+  background: rgba(21,24,44,.65);
+  text-align: center;
+}
+
+.element-card .element-icon {
+  font-size: 32px;
+  color: var(--gold-light);
+  margin-bottom: 13px;
+}
+
+.element-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.element-card p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+
+/* ASPECTS */
+
+.aspect-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.aspect-card {
+  background: rgba(20,23,43,.75);
+  border: 1px solid var(--line);
+  padding: 25px 17px;
+  text-align: center;
+}
+
+.aspect-card .aspect-symbol {
+  font-size: 34px;
+  color: var(--gold);
+}
+
+.aspect-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0 8px;
+}
+
+.aspect-card p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* SAMPLE CHART */
+
+.example-box {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  border: 1px solid var(--line);
+  background: linear-gradient(120deg, rgba(50,39,62,.45), rgba(13,17,35,.85));
+}
+
+.example-art {
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: radial-gradient(circle, rgba(120,88,111,.24), transparent 65%);
+}
+
+.example-orbit {
+  width: 220px;
+  height: 220px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--gold-light);
+  font-size: 65px;
+}
+
+.example-orbit::before,
+.example-orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(201,169,110,.5);
+  border-radius: 50%;
+}
+
+.example-orbit::before { inset: 15px; }
+.example-orbit::after { inset: 37px; border-style: dashed; }
+
+.example-text {
+  padding: 45px 40px;
+}
+
+.example-text small {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.example-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.example-text p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.example-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.example-tags span {
+  border: 1px solid var(--line);
+  padding: 8px 11px;
+  color: var(--gold-light);
+  font-size: 9px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 45px 8%;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  background: rgba(5,7,17,.7);
+}
+
+footer h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-light);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: #777487;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .hero { padding: 75px 7%; }
+  .hero-symbol { width: 160px; height: 160px; margin: 0; }
+  .hero-symbol span { font-size: 60px; }
+  .chart-layout { grid-template-columns: 1fr; gap: 20px; }
+  .wheel-wrap { max-width: 460px; }
+  .wheel-info {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 25px 5px;
+    text-align: center;
+  }
+  .planet-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media(max-width: 600px) {
+  nav { padding: 0 5%; height: 68px; }
+  .nav-links { gap: 10px; }
+  .nav-links a { font-size: 9px; }
+  .nav-links a:not(.back-link) { display: none; }
+  .hero {
+    min-height: auto;
+    padding: 75px 7%;
+    display: block;
+  }
+  .hero-symbol {
+    width: 125px;
+    height: 125px;
+    margin: 40px auto 0;
+  }
+  .hero-symbol span { font-size: 45px; }
+  .hero-symbol::after { inset: 25px; }
+  .hero h1 { font-size: 55px; }
+  .section { padding: 65px 6%; }
+  .big-three { grid-template-columns: 1fr; }
+  .three-card { min-height: 220px; }
+  .planet-grid { grid-template-columns: repeat(2, 1fr); }
+  .element-layout { grid-template-columns: repeat(2, 1fr); }
+  .aspect-grid { grid-template-columns: repeat(2, 1fr); }
+  .example-box { grid-template-columns: 1fr; }
+  .example-text { padding: 30px 23px; }
+  .wheel-info h3 { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<nav>
+  <a href="../astrology.html" class="logo">
+    THE OTHER SIDE
+    <span>BEYOND WHAT WE KNOW</span>
+  </a>
+
+  <div class="nav-links">
+    <a href="#wheel">HARİTA</a>
+    <a href="#planets">GEZEGENLER</a>
+    <a href="#aspects">AÇILAR</a>
+    <a href="../astrology.html" class="back-link">← ASTROLOJİ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE LANGUAGE OF THE STARS · 01</div>
+    <h1>Doğum<br><em>Haritası</em></h1>
+    <p>
+      Gökyüzünün sembolik dili, gezegenlerin konumları ve
+      yıldızların oluşturduğu eşsiz düzen... Doğum haritasının
+      katmanlarını keşfet ve evrenin astrolojik haritasını okumayı öğren.
+    </p>
+  </div>
+
+  <div class="hero-symbol">
+    <span>☉</span>
+  </div>
+</header>
+
+<!-- WHEEL -->
+
+<section class="section chart-section" id="wheel">
+  <div class="section-heading">
+    <small>THE TWELVE HOUSES</small>
+    <h2>Haritanın On İki Kapısı</h2>
+    <p>
+      Astrolojik harita on iki eve ayrılır. Her ev hayatın farklı
+      bir alanını temsil eder. Çarkın bölümlerine dokunarak
+      bu sembolik alanları keşfet.
+    </p>
+  </div>
+
+  <div class="chart-layout">
+    <div>
+      <div class="wheel-wrap">
+        <svg id="houseWheel" viewBox="0 0 500 500" aria-label="On iki ev astroloji çarkı">
+          <circle cx="250" cy="250" r="238" fill="none" stroke="#c9a96e" stroke-opacity=".35"/>
+          <circle cx="250" cy="250" r="222" fill="none" stroke="#c9a96e" stroke-opacity=".5"/>
+          <circle cx="250" cy="250" r="195" fill="none" stroke="#c9a96e" stroke-opacity=".4"/>
+          <circle cx="250" cy="250" r="105" fill="none" stroke="#c9a96e" stroke-opacity=".45"/>
+          <g id="wheelSegments"></g>
+          <circle cx="250" cy="250" r="83" class="wheel-center"/>
+          <text x="250" y="245" class="wheel-center-text">THE</text>
+          <text x="250" y="266" class="wheel-center-text">NATAL</text>
+          <text x="250" y="283" class="wheel-center-sub">CHART</text>
+        </svg>
+      </div>
+      <div class="wheel-hint">✧ ÇARKIN HERHANGİ BİR BÖLÜMÜNE DOKUN ✧</div>
+    </div>
+
+    <div class="wheel-info" aria-live="polite">
+      <div class="info-number" id="houseNumber">HOUSE 01 / 12</div>
+      <h3 id="houseTitle">Birinci Ev</h3>
+      <p id="houseDescription">
+        Birinci ev, astrolojide kişinin kendisini dünyaya nasıl
+        sunduğuyla ilişkilendirilir. Dış görünüş, ilk izlenim,
+        kişisel duruş ve hayata yaklaşım bu evin sembolik alanlarıdır.
+      </p>
+      <div class="info-keyword" id="houseKeyword">KİMLİK · BENLİK · BAŞLANGIÇ</div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG THREE -->
+
+<section class="section" id="bigthree">
+  <div class="section-heading">
+    <small>THE ASTROLOGICAL TRINITY</small>
+    <h2>Gökyüzünün Büyük Üçlüsü</h2>
+    <p>
+      Astrolojide kişisel yorumların temelini oluşturan üç önemli
+      sembol: Güneş, Ay ve yükselen.
+    </p>
+  </div>
+
+  <div class="big-three">
+    <div class="three-card">
+      <div class="symbol">☉</div>
+      <h3>Güneş Burcu</h3>
+      <small>THE CORE · ÖZ BENLİK</small>
+      <p>
+        Temel kimliği, iradeyi, yaşam enerjisini ve kişinin
+        kendisini ifade etme biçimini temsil eder.
+      </p>
+    </div>
+
+    <div class="three-card">
+      <div class="symbol">☽</div>
+      <h3>Ay Burcu</h3>
+      <small>THE INNER WORLD · İÇ DÜNYA</small>
+      <p>
+        Duygusal ihtiyaçları, içgüdüleri, alışkanlıkları ve
+        kişinin güven aradığı alanları simgeler.
+      </p>
+    </div>
+
+    <div class="three-card">
+      <div class="symbol">↗</div>
+      <h3>Yükselen Burç</h3>
+      <small>THE HORIZON · DIŞA YANSIYAN</small>
+      <p>
+        Hayata yaklaşımı, ilk izlenimi ve kişinin dünyayla
+        kurduğu ilk temas biçimini anlatır.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANETS -->
+
+<section class="section" id="planets">
+  <div class="section-heading">
+    <small>CELESTIAL BODIES</small>
+    <h2>Gezegenlerin Sembolik Dili</h2>
+    <p>
+      Her gezegen astrolojik yorumda farklı bir yaşam temasını
+      temsil eder. Bir gezegen seç ve onun sembolik anlamını keşfet.
+    </p>
+  </div>
+
+  <div class="planet-grid">
+    <button class="planet-button active" data-planet="sun">
+      <span class="planet-symbol">☉</span>
+      <strong>Güneş</strong>
+      <small>Kimlik ve irade</small>
+    </button>
+
+    <button class="planet-button" data-planet="moon">
+      <span class="planet-symbol">☽</span>
+      <strong>Ay</strong>
+      <small>Duygular ve içgüdüler</small>
+    </button>
+
+    <button class="planet-button" data-planet="mercury">
+      <span class="planet-symbol">☿</span>
+      <strong>Merkür</strong>
+      <small>Zihin ve iletişim</small>
+    </button>
+
+    <button class="planet-button" data-planet="venus">
+      <span class="planet-symbol">♀</span>
+      <strong>Venüs</strong>
+      <small>Sevgi ve değerler</small>
+    </button>
+
+    <button class="planet-button" data-planet="mars">
+      <span class="planet-symbol">♂</span>
+      <strong>Mars</strong>
+      <small>Enerji ve eylem</small>
+    </button>
+
+    <button class="planet-button" data-planet="jupiter">
+      <span class="planet-symbol">♃</span>
+      <strong>Jüpiter</strong>
+      <small>Büyüme ve keşif</small>
+    </button>
+
+    <button class="planet-button" data-planet="saturn">
+      <span class="planet-symbol">♄</span>
+      <strong>Satürn</strong>
+      <small>Sorumluluk ve sınırlar</small>
+    </button>
+
+    <button class="planet-button" data-planet="uranus">
+      <span class="planet-symbol">♅</span>
+      <strong>Uranüs</strong>
+      <small>Özgürlük ve değişim</small>
+    </button>
+
+    <button class="planet-button" data-planet="neptune">
+      <span class="planet-symbol">♆</span>
+      <strong>Neptün</strong>
+      <small>Hayal gücü ve sezgi</small>
+    </button>
+
+    <button class="planet-button" data-planet="pluto">
+      <span class="planet-symbol">♇</span>
+      <strong>Plüton</strong>
+      <small>Dönüşüm ve güç</small>
+    </button>
+  </div>
+
+  <div class="planet-detail" aria-live="polite">
+    <h3 id="planetTitle">☉ Güneş</h3>
+    <p id="planetDescription">
+      Güneş, astrolojide temel kimliği, iradeyi ve yaşam enerjisini
+      temsil eder. Haritadaki burç konumu, kişinin kendisini
+      nasıl ifade ettiğiyle ilişkilendirilir.
+    </p>
+  </div>
+</section>
+
+<!-- ELEMENTS -->
+
+<section class="section">
+  <div class="section-heading">
+    <small>THE FOUR ELEMENTS</small>
+    <h2>Evrenin Dört Elementi</h2>
+    <p>
+      Burçlar dört temel element altında sınıflandırılır.
+      Her element farklı bir sembolik yaklaşımı temsil eder.
+    </p>
+  </div>
+
+  <div class="element-layout">
+    <div class="element-card">
+      <div class="element-icon">🔥</div>
+      <h3>Ateş</h3>
+      <p>Koç · Aslan · Yay<br>Hareket, cesaret ve ilham.</p>
+    </div>
+
+    <div class="element-card">
+      <div class="element-icon">🌿</div>
+      <h3>Toprak</h3>
+      <p>Boğa · Başak · Oğlak<br>Güven, düzen ve somutluk.</p>
+    </div>
+
+    <div class="element-card">
+      <div class="element-icon">🌬</div>
+      <h3>Hava</h3>
+      <p>İkizler · Terazi · Kova<br>Düşünce, iletişim ve fikirler.</p>
+    </div>
+
+    <div class="element-card">
+      <div class="element-icon">🌊</div>
+      <h3>Su</h3>
+      <p>Yengeç · Akrep · Balık<br>Duygular, sezgiler ve derinlik.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ASPECTS -->
+
+<section class="section" id="aspects">
+  <div class="section-heading">
+    <small>PLANETARY CONNECTIONS</small>
+    <h2>Gezegenler Arasındaki Açılar</h2>
+    <p>
+      Gezegenlerin haritada birbirleriyle oluşturduğu açılar,
+      astrolojik yorumun önemli parçalarından biridir.
+    </p>
+  </div>
+
+  <div class="aspect-grid">
+    <div class="aspect-card">
+      <div class="aspect-symbol">☌</div>
+      <h3>Kavuşum</h3>
+      <p>İki gezegenin aynı veya birbirine çok yakın derecelerde bulunması. Birleşme ve yoğunlaşma teması.</p>
+    </div>
+
+    <div class="aspect-card">
+      <div class="aspect-symbol">□</div>
+      <h3>Kare</h3>
+      <p>Yaklaşık 90 derecelik açı. Gerilim, mücadele ve gelişim ihtiyacıyla ilişkilendirilir.</p>
+    </div>
+
+    <div class="aspect-card">
+      <div class="aspect-symbol">△</div>
+      <h3>Üçgen</h3>
+      <p>Yaklaşık 120 derecelik açı. Akış, uyum ve kolaylık temalarını temsil eder.</p>
+    </div>
+
+    <div class="aspect-card">
+      <div class="aspect-symbol">☍</div>
+      <h3>Karşıt</h3>
+      <p>Yaklaşık 180 derecelik açı. İki farklı tema arasında denge kurma ihtiyacını simgeler.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLE -->
+
+<section class="section">
+  <div class="section-heading">
+    <small>READING THE CHART</small>
+    <h2>Bir Harita Nasıl Yorumlanır?</h2>
+    <p>
+      Doğum haritasını okumak, tek bir burcun özelliklerini
+      bilmekten çok daha fazlasıdır.
+    </p>
+  </div>
+
+  <div class="example-box">
+    <div class="example-art">
+      <div class="example-orbit">☼</div>
+    </div>
+
+    <div class="example-text">
+      <small>THE ART OF INTERPRETATION</small>
+      <h3>Sembolleri Bir Araya Getir</h3>
+      <p>
+        Bir harita yorumlanırken önce Güneş, Ay ve yükselen
+        birlikte değerlendirilir. Ardından gezegenlerin bulunduğu
+        burçlar, yerleştikleri evler ve birbirleriyle oluşturdukları
+        açılar incelenir.
+        <br><br>
+        Örneğin Venüs'ün bulunduğu burç sevgi ve değerlerle
+        ilgili sembolik yaklaşımı, bulunduğu ev ise bu temanın
+        hayatın hangi alanında öne çıkabileceğini anlatır.
+        Tek bir yerleşim, bütün haritayı açıklamak için yeterli değildir.
+      </p>
+
+      <div class="example-tags">
+        <span>BURÇ</span>
+        <span>EV</span>
+        <span>GEZEGEN</span>
+        <span>AÇI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>THE OTHER SIDE</h3>
+  <p>BEYOND WHAT WE KNOW · EXPLORE THE UNKNOWN</p>
+</footer>
+
+<script>
+/* HOUSE WHEEL DATA */
+
+const houses = [
+  {
+    name: "Birinci Ev",
+    title: "Benlik ve Kimlik",
+    text: "Birinci ev, kişinin kendisini dünyaya nasıl sunduğuyla ilişkilendirilir. İlk izlenim, kişisel duruş, dış görünüş ve hayata yaklaşım bu evin sembolik alanlarıdır.",
+    keyword: "KİMLİK · BENLİK · BAŞLANGIÇ"
+  },
+  {
+    name: "İkinci Ev",
+    title: "Değerler ve Kaynaklar",
+    text: "İkinci ev maddi kaynaklar, kişisel değerler, sahip olunan yetenekler ve güven duygusuyla ilişkilendirilir. Kişinin neye değer verdiğini anlamaya yardımcı olur.",
+    keyword: "DEĞER · GÜVEN · KAYNAKLAR"
+  },
+  {
+    name: "Üçüncü Ev",
+    title: "Zihin ve İletişim",
+    text: "Üçüncü ev düşünme biçimi, öğrenme, iletişim, yakın çevre ve kardeşlerle ilişkilendirilir. Bilginin nasıl alındığı ve aktarıldığı bu evin temaları arasındadır.",
+    keyword: "İLETİŞİM · ÖĞRENME · ZİHİN"
+  },
+  {
+    name: "Dördüncü Ev",
+    title: "Kökler ve Yuva",
+    text: "Dördüncü ev aile, çocukluk, kökler, özel yaşam ve aidiyet duygusuyla ilişkilendirilir. Kişinin kendisini güvende hissettiği alanları sembolize eder.",
+    keyword: "AİLE · KÖKLER · AİDİYET"
+  },
+  {
+    name: "Beşinci Ev",
+    title: "Yaratıcılık ve İfade",
+    text: "Beşinci ev yaratıcılık, hobiler, sahneye çıkma, romantik deneyimler ve kendini özgün biçimde ifade etme temalarını kapsar.",
+    keyword: "YARATICILIK · KEYİF · İFADE"
+  },
+  {
+    name: "Altıncı Ev",
+    title: "Günlük Yaşam ve Düzen",
+    text: "Altıncı ev günlük rutinler, çalışma alışkanlıkları, sorumluluklar, hizmet ve yaşam düzeniyle ilişkilendirilir.",
+    keyword: "RUTİN · EMEK · DÜZEN"
+  },
+  {
+    name: "Yedinci Ev",
+    title: "İlişkiler ve Ortaklıklar",
+    text: "Yedinci ev bire bir ilişkileri, ortaklıkları, anlaşmaları ve kişinin karşısındaki insanlarla kurduğu bağları temsil eder.",
+    keyword: "ORTAKLIK · İLİŞKİ · DENGE"
+  },
+  {
+    name: "Sekizinci Ev",
+    title: "Dönüşüm ve Derinlik",
+    text: "Sekizinci ev dönüşüm, psikolojik derinlik, ortak kaynaklar, paylaşımlar ve değişim süreçleriyle ilişkilendirilir.",
+    keyword: "DÖNÜŞÜM · DERİNLİK · PAYLAŞIM"
+  },
+  {
+    name: "Dokuzuncu Ev",
+    title: "Keşif ve Ufuklar",
+    text: "Dokuzuncu ev yüksek öğrenim, uzak yolculuklar, felsefe, inanç sistemleri ve kişinin dünyaya bakışını genişletmesiyle ilişkilendirilir.",
+    keyword: "KEŞİF · FELSEFE · UFKUN GENİŞLEMESİ"
+  },
+  {
+    name: "Onuncu Ev",
+    title: "Kariyer ve Hedefler",
+    text: "Onuncu ev kariyer, toplumsal konum, uzun vadeli hedefler ve kişinin toplum önündeki duruşuyla ilişkilendirilir.",
+    keyword: "KARİYER · HEDEF · TOPLUMSAL ROL"
+  },
+  {
+    name: "On Birinci Ev",
+    title: "Hayaller ve Topluluklar",
+    text: "On birinci ev arkadaşlıklar, sosyal çevre, gruplar, gelecek hedefleri ve toplumsal ideallerle ilişkilendirilir.",
+    keyword: "ARKADAŞLIK · GELECEK · TOPLULUK"
+  },
+  {
+    name: "On İkinci Ev",
+    title: "Bilinçaltı ve İç Dünya",
+    text: "On ikinci ev içe dönüş, bilinçaltı, rüyalar, yalnız kalma ihtiyacı ve kişinin kendi iç dünyasını keşfetmesiyle ilişkilendirilir.",
+    keyword: "İÇ DÜNYA · RÜYALAR · SEZGİ"
+  }
+];
+
+/* DRAW THE WHEEL */
+
+const svgNS = "http://www.w3.org/2000/svg";
+const segmentGroup = document.getElementById("wheelSegments");
+
+function point(cx, cy, radius, angle) {
+  const rad = angle * Math.PI / 180;
+  return {
+    x: cx + radius * Math.cos(rad),
+    y: cy + radius * Math.sin(rad)
+  };
+}
+
+function createSegmentPath(startAngle, endAngle) {
+  const outer1 = point(250, 250, 195, startAngle);
+  const outer2 = point(250, 250, 195, endAngle);
+  const inner2 = point(250, 250, 105, endAngle);
+  const inner1 = point(250, 250, 105, startAngle);
+
+  return `M ${outer1.x} ${outer1.y}
+          A 195 195 0 0 1 ${outer2.x} ${outer2.y}
+          L ${inner2.x} ${inner2.y}
+          A 105 105 0 0 0 ${inner1.x} ${inner1.y} Z`;
+}
+
+houses.forEach((house, index) => {
+  const start = -105 + index * 30;
+  const end = start + 30;
+  const middle = start + 15;
+
+  const group = document.createElementNS(svgNS, "g");
+  group.style.cursor = "pointer";
+
+  const path = document.createElementNS(svgNS, "path");
+  path.setAttribute("d", createSegmentPath(start, end));
+  path.setAttribute("class", "wheel-segment");
+  path.dataset.index = index;
+
+  const labelPosition = point(250, 250, 150, middle);
+
+  const number = document.createElementNS(svgNS, "text");
+  number.setAttribute("x", labelPosition.x);
+  number.setAttribute("y", labelPosition.y - 12);
+  number.setAttribute("class", "wheel-number");
+  number.textContent = String(index + 1).padStart(2, "0");
+
+  const label = document.createElementNS(svgNS, "text");
+  label.setAttribute("x", labelPosition.x);
+  label.setAttribute("y", labelPosition.y + 7);
+  label.setAttribute("class", "wheel-label");
+  label.textContent = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][index];
+
+  group.appendChild(path);
+  group.appendChild(number);
+  group.appendChild(label);
+  segmentGroup.appendChild(group);
+
+  group.addEventListener("click", () => selectHouse(index));
+});
+
+function selectHouse(index) {
+  document.querySelectorAll(".wheel-segment").forEach(segment => {
+    segment.classList.remove("active");
+  });
+
+  const selected = document.querySelector(
+    `.wheel-segment[data-index="${index}"]`
+  );
+
+  if (selected) selected.classList.add("active");
+
+  const house = houses[index];
+
+  document.getElementById("houseNumber").textContent =
+    `HOUSE ${String(index + 1).padStart(2, "0")} / 12`;
+
+  document.getElementById("houseTitle").textContent = house.title;
+  document.getElementById("houseDescription").textContent = house.text;
+  document.getElementById("houseKeyword").textContent = house.keyword;
+}
+
+selectHouse(0);
+
+
+/* PLANET DETAILS */
+
+const planets = {
+  sun: {
+    title: "☉ Güneş",
+    text: "Güneş, astrolojide temel kimliği, iradeyi ve yaşam enerjisini temsil eder. Haritadaki burç konumu, kişinin kendisini nasıl ifade ettiği ve hangi konularda parlamak istediğiyle ilişkilendirilir."
+  },
+  moon: {
+    title: "☽ Ay",
+    text: "Ay; duygusal ihtiyaçlar, içgüdüler, alışkanlıklar ve güven arayışıyla ilişkilendirilir. Astrolojik yorumlarda kişinin iç dünyasına açılan sembolik bir kapı olarak değerlendirilir."
+  },
+  mercury: {
+    title: "☿ Merkür",
+    text: "Merkür düşünme, öğrenme, konuşma, yazma ve bilgi alışverişini temsil eder. Kişinin iletişim kurma ve bilgiyi işleme biçimiyle ilişkilendirilir."
+  },
+  venus: {
+    title: "♀ Venüs",
+    text: "Venüs sevgi, ilişkiler, estetik, uyum ve kişisel değerlerle ilişkilendirilir. Nelerden hoşlanıldığını ve kişinin ilişkilerde neye önem verdiğini sembolize eder."
+  },
+  mars: {
+    title: "♂ Mars",
+    text: "Mars hareket, cesaret, mücadele, girişim ve motivasyonu temsil eder. Kişinin harekete geçme ve hedefleri için çaba gösterme biçimiyle ilişkilendirilir."
+  },
+  jupiter: {
+    title: "♃ Jüpiter",
+    text: "Jüpiter büyüme, keşif, öğrenme, inanç ve fırsatlarla ilişkilendirilir. Astrolojik sembolizmde kişinin ufkunu genişlettiği alanları temsil eder."
+  },
+  saturn: {
+    title: "♄ Satürn",
+    text: "Satürn sorumluluk, disiplin, sınırlar, zaman ve sabır temalarını temsil eder. Kişinin yapı kurduğu ve emek vererek olgunlaştığı alanlarla ilişkilendirilir."
+  },
+  uranus: {
+    title: "♅ Uranüs",
+    text: "Uranüs yenilik, özgürlük, bağımsızlık ve beklenmedik değişimlerle ilişkilendirilir. Alışılmışın dışına çıkma ve farklı yollar keşfetme temasını simgeler."
+  },
+  neptune: {
+    title: "♆ Neptün",
+    text: "Neptün hayal gücü, sezgi, ilham, sanat ve ideallerle ilişkilendirilir. Astrolojik yorumlarda gerçeklik ile hayal arasındaki sembolik alanı temsil eder."
+  },
+  pluto: {
+    title: "♇ Plüton",
+    text: "Plüton dönüşüm, güç, derin psikolojik süreçler ve yeniden yapılanma temalarıyla ilişkilendirilir. Değişimin ve yenilenmenin sembolü olarak değerlendirilir."
+  }
+};
+
+const planetButtons = document.querySelectorAll(".planet-button");
+
+planetButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    planetButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const planet = planets[button.dataset.planet];
+
+    document.getElementById("planetTitle").textContent = planet.title;
+    document.getElementById("planetDescription").textContent = planet.text;
+  });
+});
+</script>
+
+</body>
+</html>

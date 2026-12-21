@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gökyüzünün Tarihi | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#101522;
+ --bg2:#151b2b;
+ --panel:#1b2132;
+ --panel2:#222638;
+ --plum:#49364d;
+ --plum2:#76566f;
+ --gold:#c9ad78;
+ --gold2:#e0c99d;
+ --cream:#eee8dc;
+ --muted:#aaa9ad;
+ --line:rgba(201,173,120,.25);
+ --serif:'Cormorant Garamond',serif;
+ --sans:'DM Sans',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:var(--sans);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ opacity:.23;
+ background-image:
+ radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 72% 12%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 88% 68%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 32% 78%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 56% 42%,#fff 50%,transparent 100%);
+ background-size:260px 240px;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+button{font:inherit}
+
+/* HEADER */
+.header{
+ position:sticky;
+ top:0;
+ z-index:50;
+ height:72px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ background:rgba(16,21,34,.91);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(16px);
+}
+.logo{
+ font-family:var(--serif);
+ font-size:23px;
+ letter-spacing:3px;
+ color:var(--gold2);
+}
+.logo span{
+ display:block;
+ font:8px var(--sans);
+ letter-spacing:4px;
+ color:var(--muted);
+ margin-top:-2px;
+}
+.header-links{display:flex;gap:28px;font-size:11px;color:#c5c0ba}
+.header-links a:hover{color:var(--gold2)}
+.menu-label{font-size:10px;letter-spacing:2px;color:var(--gold)}
+
+.container{width:min(1120px,88%);margin:auto}
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+.section-title{
+ font:500 clamp(35px,5vw,54px)/.98 var(--serif);
+ color:var(--cream);
+ letter-spacing:-1px;
+}
+.section-intro{
+ max-width:650px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+ margin-top:17px;
+}
+
+/* HERO */
+.hero{
+ min-height:570px;
+ position:relative;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:45px;
+ padding:78px 7% 85px;
+ overflow:hidden;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ width:560px;height:560px;
+ border:1px solid rgba(201,173,120,.13);
+ border-radius:50%;
+ right:-140px;top:20px;
+ box-shadow:0 0 0 35px rgba(201,173,120,.025),0 0 0 75px rgba(201,173,120,.02);
+ pointer-events:none;
+}
+.hero-copy{position:relative;z-index:2;max-width:570px}
+.hero h1{
+ font:500 clamp(55px,7vw,88px)/.87 var(--serif);
+ letter-spacing:-2px;
+ margin:25px 0;
+}
+.hero h1 em{color:var(--gold2);font-weight:400}
+.hero-desc{
+ max-width:480px;
+ font-size:13px;
+ line-height:2;
+ color:#b9b8bd;
+}
+.hero-meta{
+ display:flex;
+ gap:24px;
+ margin-top:35px;
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+.hero-image{
+ position:relative;
+ height:410px;
+ z-index:2;
+}
+.hero-image img{
+ height:100%;
+ border-radius:48% 48% 3px 3px;
+ filter:saturate(.72) brightness(.82);
+}
+.hero-image:before{
+ content:"";
+ position:absolute;
+ inset:-13px 13px 13px -13px;
+ border:1px solid var(--gold);
+ border-radius:48% 48% 3px 3px;
+ opacity:.5;
+}
+.image-caption{
+ position:absolute;
+ bottom:18px;left:18px;
+ background:rgba(16,21,34,.82);
+ padding:10px 14px;
+ font-size:9px;
+ letter-spacing:1.5px;
+ color:var(--gold2);
+}
+
+/* INTRO STRIP */
+.intro-strip{
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ background:linear-gradient(90deg,rgba(73,54,77,.3),rgba(21,27,43,.4));
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ gap:25px;
+ align-items:center;
+}
+.intro-strip p{
+ font:italic 22px var(--serif);
+ color:#ddd1bd;
+ max-width:680px;
+}
+.intro-strip span{font-size:9px;letter-spacing:2px;color:var(--gold);white-space:nowrap}
+
+/* TIMELINE */
+.timeline-section{padding:105px 0 95px}
+.section-heading{margin-bottom:42px}
+.timeline{
+ display:flex;
+ gap:0;
+ overflow-x:auto;
+ padding:8px 0 24px;
+ scrollbar-color:var(--plum2) transparent;
+}
+.time-tab{
+ flex:1;
+ min-width:145px;
+ text-align:left;
+ padding:17px 15px;
+ border:0;
+ border-top:1px solid rgba(201,173,120,.3);
+ background:transparent;
+ color:#aaa8ad;
+ cursor:pointer;
+ transition:.25s;
+ position:relative;
+}
+.time-tab:before{
+ content:"";
+ width:8px;height:8px;
+ border:1px solid var(--gold);
+ border-radius:50%;
+ background:var(--bg);
+ position:absolute;
+ top:-5px;left:15px;
+}
+.time-tab.active{color:var(--gold2);background:linear-gradient(180deg,rgba(73,54,77,.32),transparent)}
+.time-tab.active:before{background:var(--gold);box-shadow:0 0 13px var(--gold)}
+.time-tab strong{display:block;font:600 20px var(--serif);margin-bottom:5px}
+.time-tab small{font-size:9px;letter-spacing:1px;color:var(--muted)}
+.timeline-display{
+ display:grid;
+ grid-template-columns:.9fr 1.1fr;
+ gap:45px;
+ background:linear-gradient(130deg,#1c2233,#171c2b 70%);
+ border:1px solid var(--line);
+ padding:22px;
+ min-height:330px;
+}
+.timeline-photo{height:290px;position:relative;overflow:hidden}
+.timeline-photo img{height:100%;filter:saturate(.75) brightness(.83);transition:.5s}
+.timeline-photo:after{
+ content:"";
+ position:absolute;inset:0;
+ background:linear-gradient(0deg,rgba(16,21,34,.42),transparent 50%);
+}
+.timeline-content{align-self:center;padding:15px 25px 15px 0}
+.timeline-date{color:var(--gold);font-size:10px;letter-spacing:2px}
+.timeline-content h3{font:500 39px var(--serif);margin:12px 0}
+.timeline-content p{color:#b8b7bd;font-size:12px;line-height:2}
+.archive-fact{
+ margin-top:22px;
+ border-left:2px solid var(--plum2);
+ padding:10px 15px;
+ background:rgba(73,54,77,.2);
+ color:#d8cdbf;
+ font:italic 16px var(--serif);
+}
+
+/* BABYLON FEATURE */
+.babylon-section{padding:90px 0;background:linear-gradient(110deg,#171b2a,#211c2b 60%,#171b29)}
+.babylon-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+}
+.babylon-image{position:relative;height:430px}
+.babylon-image img{height:100%;filter:saturate(.7) brightness(.83)}
+.babylon-image:after{
+ content:"";
+ position:absolute;inset:15px -15px -15px 15px;
+ border:1px solid var(--gold);
+ opacity:.5;
+ pointer-events:none;
+}
+.image-number{
+ position:absolute;top:18px;left:18px;
+ background:var(--gold);color:#171b27;
+ padding:9px 13px;font-size:10px;letter-spacing:2px;
+}
+.babylon-copy h2{font:500 49px/.95 var(--serif);margin:18px 0}
+.babylon-copy p{font-size:12px;line-height:2;color:#b9b7bd;margin:15px 0}
+.fact-line{
+ display:flex;gap:15px;
+ padding:15px 0;
+ border-top:1px solid var(--line);
+ margin-top:22px;
+}
+.fact-line b{font:500 25px var(--serif);color:var(--gold2);white-space:nowrap}
+.fact-line span{font-size:11px;line-height:1.8;color:#aaa9af}
+
+/* CIVILIZATIONS */
+.civilizations{padding:100px 0}
+.civilization-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+ margin-top:45px;
+}
+.civ-card{
+ background:linear-gradient(145deg,#202638,#191e2c);
+ border:1px solid rgba(201,173,120,.18);
+ overflow:hidden;
+ transition:.35s;
+}
+.civ-card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.civ-card img{height:205px;filter:saturate(.7) brightness(.82);transition:.5s}
+.civ-card:hover img{filter:saturate(.9) brightness(.95);transform:scale(1.025)}
+.civ-body{padding:23px}
+.civ-body small{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.civ-body h3{font:500 27px var(--serif);margin:9px 0}
+.civ-body p{font-size:11px;line-height:1.9;color:#aaa9b0}
+
+/* TWO APPROACHES */
+.approaches{
+ padding:105px 0 110px;
+ background:
+ radial-gradient(ellipse at 15% 40%,rgba(73,54,77,.28),transparent 42%),
+ linear-gradient(180deg,#141a29,#191d2d 50%,#141a28);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+.approach-heading{
+ display:flex;justify-content:space-between;align-items:end;gap:30px;
+ margin-bottom:45px;
+}
+.approach-heading .section-intro{max-width:380px;margin:0}
+.approach-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+.approach-card{
+ position:relative;
+ overflow:hidden;
+ min-height:520px;
+ padding:34px;
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,rgba(31,39,58,.96),rgba(24,27,43,.96));
+}
+.approach-card.astrology{
+ background:linear-gradient(145deg,rgba(61,43,65,.72),rgba(25,29,45,.98));
+}
+.approach-top{
+ display:flex;justify-content:space-between;align-items:center;
+ color:var(--gold);font-size:9px;letter-spacing:2px;
+}
+.approach-symbol{
+ width:54px;height:54px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ font:27px var(--serif);color:var(--gold2);
+}
+.approach-card h3{font:500 43px var(--serif);margin:23px 0 10px}
+.approach-card .lead{font:italic 19px var(--serif);color:#d8c8aa;margin-bottom:20px}
+.approach-card p{font-size:12px;line-height:2;color:#b8b8bf;margin:12px 0}
+.approach-card h4{
+ color:var(--gold2);font-size:10px;letter-spacing:1.5px;
+ margin:24px 0 9px;text-transform:uppercase;
+}
+.approach-list{list-style:none;margin-top:10px}
+.approach-list li{
+ padding:9px 0;border-top:1px solid rgba(201,173,120,.14);
+ color:#c3c0c2;font-size:11px;line-height:1.7;
+}
+.approach-list li:before{content:"✦";color:var(--gold);margin-right:10px}
+.approach-foot{
+ margin-top:24px;padding:15px;
+ background:rgba(201,173,120,.07);
+ border-left:2px solid var(--gold);
+ font:italic 16px/1.6 var(--serif);color:#e0d3bd;
+}
+.science-note{
+ margin-top:25px;
+ padding:20px 24px;
+ border:1px solid rgba(201,173,120,.2);
+ background:rgba(16,21,34,.55);
+ display:grid;grid-template-columns:45px 1fr;gap:15px;
+}
+.science-note b{font:28px var(--serif);color:var(--gold)}
+.science-note p{font-size:11px;line-height:1.9;color:#b6b5bc}
+
+/* INSTRUMENT GALLERY */
+.instruments{padding:110px 0 115px}
+.instrument-intro{
+ display:flex;justify-content:space-between;align-items:end;gap:30px;
+ margin-bottom:48px;
+}
+.instrument-intro .section-intro{max-width:390px;margin:0}
+.instrument-showcase{
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:20px;
+ align-items:stretch;
+}
+.instrument-main{
+ position:relative;
+ min-height:560px;
+ background:#1a2030;
+ overflow:hidden;
+}
+.instrument-main img{height:100%;position:absolute;inset:0;filter:saturate(.72) brightness(.72)}
+.instrument-main:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,rgba(12,17,28,.97),transparent 72%);
+}
+.instrument-main-content{
+ position:absolute;z-index:2;bottom:30px;left:30px;right:30px;
+}
+.instrument-index{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.instrument-main h3{font:500 43px var(--serif);margin:10px 0}
+.instrument-main p{font-size:11px;line-height:1.9;color:#d0cbd0;max-width:440px}
+.instrument-side{
+ display:grid;
+ grid-template-rows:1fr 1fr;
+ gap:20px;
+}
+.instrument-item{
+ display:grid;
+ grid-template-columns:.95fr 1.05fr;
+ background:linear-gradient(120deg,#24283a,#1a2030);
+ border:1px solid rgba(201,173,120,.2);
+ min-height:270px;
+ overflow:hidden;
+}
+.instrument-item img{height:100%;min-height:270px;filter:saturate(.7) brightness(.82)}
+.instrument-text{padding:25px 20px;align-self:center}
+.instrument-text small{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.instrument-text h3{font:500 29px var(--serif);margin:10px 0}
+.instrument-text p{font-size:10px;line-height:1.85;color:#b7b5bc}
+.instrument-tag{
+ display:inline-block;margin-top:15px;
+ padding:7px 9px;border:1px solid var(--line);
+ color:var(--gold2);font-size:8px;letter-spacing:1px;
+}
+
+/* CLOSING */
+.closing{
+ padding:90px 7%;
+ text-align:center;
+ background:linear-gradient(120deg,#242034,#171d2d 55%,#242034);
+ border-top:1px solid var(--line);
+}
+.closing .eyebrow{justify-content:center}
+.closing h2{font:500 clamp(38px,5vw,58px)/1 var(--serif);margin:22px auto;max-width:720px}
+.closing p{font-size:12px;line-height:2;color:#b9b7bd;max-width:620px;margin:auto}
+.closing-mark{color:var(--gold);font-size:22px;margin-top:28px;letter-spacing:12px}
+
+.footer{
+ padding:25px 7%;
+ display:flex;justify-content:space-between;gap:20px;
+ color:#777985;font-size:9px;letter-spacing:1px;
+ border-top:1px solid var(--line);
+}
+.footer a{color:var(--gold2)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:800px){
+ .header{padding:0 5%}
+ .header-links{gap:13px}
+ .hero{grid-template-columns:1fr;padding:65px 7%;gap:35px}
+ .hero-image{height:330px;width:85%;margin:auto}
+ .intro-strip{align-items:flex-start;flex-direction:column}
+ .timeline-display{grid-template-columns:1fr;gap:20px}
+ .timeline-photo{height:250px}
+ .timeline-content{padding:8px}
+ .babylon-layout{grid-template-columns:1fr;gap:40px}
+ .babylon-image{height:340px}
+ .civilization-grid{grid-template-columns:1fr 1fr}
+ .approach-heading,.instrument-intro{display:block}
+ .approach-heading .section-intro,.instrument-intro .section-intro{margin-top:18px}
+ .approach-grid{grid-template-columns:1fr}
+ .approach-card{min-height:auto}
+ .instrument-showcase{grid-template-columns:1fr}
+ .instrument-main{min-height:430px}
+ .instrument-side{grid-template-rows:auto}
+}
+@media(max-width:520px){
+ .header{height:64px}
+ .logo{font-size:19px}
+ .header-links{font-size:9px;gap:10px}
+ .menu-label{display:none}
+ .hero h1{font-size:59px}
+ .hero-image{height:280px;width:90%}
+ .section-title{font-size:40px}
+ .timeline-section,.civilizations,.instruments{padding:75px 0}
+ .timeline{margin-right:-6%;padding-right:6%}
+ .timeline-display{padding:13px}
+ .timeline-content h3{font-size:34px}
+ .civilization-grid{grid-template-columns:1fr}
+ .civ-card img{height:220px}
+ .approach-card{padding:23px}
+ .approach-card h3{font-size:37px}
+ .instrument-main{min-height:390px}
+ .instrument-item{grid-template-columns:1fr}
+ .instrument-item img{height:210px;min-height:210px}
+ .instrument-text{padding:22px}
+ .footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <a href="../astrology.html" class="logo">
+  THE OTHER SIDE
+  <span>BEYOND WHAT WE KNOW</span>
+ </a>
+ <nav class="header-links">
+  <a href="../astrology.html">Astroloji</a>
+  <a href="../index.html">Ana Sayfa</a>
+ </nav>
+ <div class="menu-label">GÖKYÜZÜ ARŞİVİ</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-copy reveal">
+  <div class="eyebrow">ASTROLOJİNİN TARİHİ VE KÖKENLERİ</div>
+  <h1>Gökyüzünün<br>ilk <em>hikâyesi.</em></h1>
+  <p class="hero-desc">
+   İnsanlık, gecenin karanlığında gökyüzüne baktığı ilk zamanlardan beri
+   yıldızların hareketlerini izledi. Önce mevsimleri anlamak, zamanı ölçmek
+   ve yön bulmak için başlayan bu gözlem geleneği, yüzyıllar içinde
+   mitlerin, takvimlerin ve astrolojik düşüncenin şekillenmesine dönüştü.
+  </p>
+  <div class="hero-meta">
+   <span>01 — ZAMANIN İZİNDE</span>
+   <span>•</span>
+   <span>ANTİK ÇAĞDAN GÜNÜMÜZE</span>
+  </div>
+ </div>
+
+ <div class="hero-image reveal">
+  <img src="../images/history-hero.jpg" alt="Antik gökyüzü atlası">
+  <div class="image-caption">COSMIC ARCHIVE · NO. 001</div>
+ </div>
+</section>
+
+<div class="intro-strip">
+ <p>“Gökyüzü, insanlığın okuyabildiği en eski kitaplardan biriydi.”</p>
+ <span>THE FIRST OBSERVERS</span>
+</div>
+
+<!-- TIMELINE -->
+<section class="timeline-section container">
+ <div class="section-heading reveal">
+  <div class="eyebrow">BİR ZAMAN YOLCULUĞU</div>
+  <h2 class="section-title" style="margin-top:18px">Gökyüzünün izini sürenler</h2>
+  <p class="section-intro">
+   Astrolojinin ve astronominin geçmişi tek bir uygarlığa ait değildir.
+   Farklı toplumlar gökyüzünü gözlemledi, kayıt altına aldı ve kendi
+   düşünce dünyaları içinde yorumladı. Zaman çizgisinde bir döneme dokun
+   ve o dönemin gökyüzü anlayışını keşfet.
+  </p>
+ </div>
+
+ <div class="timeline">
+  <button class="time-tab active" data-era="0">
+   <strong>Babil</strong><small>MÖ 2. BİNYIL</small>
+  </button>
+  <button class="time-tab" data-era="1">
+   <strong>Mısır</strong><small>ANTİK ÇAĞ</small>
+  </button>
+  <button class="time-tab" data-era="2">
+   <strong>Yunan</strong><small>MÖ 6–4. YY</small>
+  </button>
+  <button class="time-tab" data-era="3">
+   <strong>Helenistik</strong><small>MÖ 2. YY</small>
+  </button>
+  <button class="time-tab" data-era="4">
+   <strong>Orta Çağ</strong><small>8–15. YY</small>
+  </button>
+  <button class="time-tab" data-era="5">
+   <strong>Modern çağ</strong><small>16–17. YY</small>
+  </button>
+ </div>
+
+ <div class="timeline-display">
+  <div class="timeline-photo">
+   <img id="eraImage" src="../images/history-babylon.jpg" alt="Babil astronomi tableti">
+  </div>
+  <div class="timeline-content">
+   <div class="timeline-date" id="eraDate">MÖ 2. BİNYIL VE SONRASI</div>
+   <h3 id="eraTitle">Babil: Gökyüzünün kayıtları</h3>
+   <p id="eraText">
+    Mezopotamya'da gök olayları düzenli biçimde izleniyor ve kil tabletlere
+    kaydediliyordu. Ayın evreleri, tutulmalar, gezegenlerin konumları ve
+    yıldızların görünür hareketleri dikkatle takip ediliyordu. Bu kayıtlar
+    yalnızca merakın ürünü değildi; takvim oluşturma, tarımsal dönemleri
+    belirleme ve devlet yaşamını düzenleme açısından da önemliydi.
+   </p>
+   <div class="archive-fact" id="eraFact">
+    Babil astronomları, uzun süreli gözlemlerden yararlanarak tutulma
+    döngülerini anlamaya çalıştı.
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BABYLON -->
+<section class="babylon-section">
+ <div class="container babylon-layout">
+  <div class="babylon-image reveal">
+   <img src="../images/history-babylon.jpg" alt="Babil dönemine ait çivi yazılı kil tablet">
+   <div class="image-number">ARCHIVE 01 / BABYLON</div>
+  </div>
+  <div class="babylon-copy reveal">
+   <div class="eyebrow">İLK GÖZLEM GELENEKLERİ</div>
+   <h2>Taşa değil,<br>zamana yazılan kayıtlar.</h2>
+   <p>
+    Mezopotamya'da gökyüzü gözlemleri, nesiller boyunca biriken bilgilerin
+    korunmasıyla gelişti. Rahip-kâtipler Ay'ın görünüşünü, gezegenlerin
+    hareketlerini ve gökyüzündeki sıra dışı olayları çivi yazısıyla
+    kil tabletlere işledi.
+   </p>
+   <p>
+    Bu tabletler, gökyüzünün yalnızca mitolojik bir alan olarak
+    görülmediğini; aynı zamanda düzenli biçimde izlenen ve hesaplanan
+    bir doğa sistemi olarak ele alındığını gösterir. Özellikle Babil
+    döneminde gezegenlerin konumlarına ilişkin kayıtlar giderek
+    daha sistematik hâle geldi.
+   </p>
+   <p>
+    Babil geleneği, daha sonra gelişecek burç kuşağı ve horoskopik
+    astroloji için de önemli bir tarihsel zemin oluşturdu.
+   </p>
+   <div class="fact-line">
+    <b>12</b>
+    <span>Burç kuşağının on iki eşit bölüme ayrılması, Mezopotamya'daki
+    matematiksel ve göksel gözlem gelenekleriyle ilişkilidir.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CIVILIZATIONS -->
+<section class="civilizations container">
+ <div class="reveal">
+  <div class="eyebrow">KÜLTÜRLERİN GÖKYÜZÜ</div>
+  <h2 class="section-title" style="margin-top:18px">Aynı yıldızlar,<br>farklı dünyalar.</h2>
+  <p class="section-intro">
+   Gökyüzü her uygarlık için aynıydı; fakat ona yüklenen anlamlar,
+   kullanılan yöntemler ve anlatılan hikâyeler farklıydı.
+  </p>
+ </div>
+
+ <div class="civilization-grid">
+  <article class="civ-card reveal">
+   <img src="../images/history-egypt.jpg" alt="Dendera Zodyağı, Antik Mısır">
+   <div class="civ-body">
+    <small>02 / MISIR</small>
+    <h3>Zamanın göksel düzeni</h3>
+    <p>
+     Eski Mısır'da yıldızların doğuşu, özellikle Sirius'un görünür hâle
+     gelmesi, mevsimlerin ve Nil taşkınının takibiyle ilişkilendirildi.
+     Dekan adı verilen yıldız grupları gece saatlerinin belirlenmesinde
+     kullanıldı. Tapınak tavanlarındaki yıldız tasvirleri ise gökyüzünün
+     dinî ve kozmolojik düşüncedeki yerini yansıttı.
+    </p>
+   </div>
+  </article>
+
+  <article class="civ-card reveal">
+   <img src="../images/history-zodiac.jpg" alt="Antik zodyak mozaiği">
+   <div class="civ-body">
+    <small>03 / YUNAN VE HELENİSTİK DÜNYA</small>
+    <h3>Fikirlerin birleşimi</h3>
+    <p>
+     Yunan düşünürleri gök cisimlerinin hareketlerini geometrik modellerle
+     açıklamaya çalıştı. Helenistik dönemde Babil'in göksel hesapları ile
+     Yunan matematiksel ve felsefi yaklaşımları karşılaştı. Bugün bilinen
+     burç kuşağı ve doğum haritası geleneğinin önemli biçimleri bu
+     kültürel ortamda şekillendi.
+    </p>
+   </div>
+  </article>
+
+  <article class="civ-card reveal">
+   <img src="../images/history-islamic.jpg" alt="İslam dünyasından astronomi el yazması">
+   <div class="civ-body">
+    <small>04 / İSLAM DÜNYASI</small>
+    <h3>Hesap, gözlem ve aletler</h3>
+    <p>
+     Orta Çağ'da İslam dünyasındaki bilim insanları eski astronomi
+     metinlerini çevirdi, eleştirdi ve geliştirdi. Gözlemevleri kuruldu;
+     yıldız katalogları hazırlandı, gözlem sonuçları karşılaştırıldı.
+     Usturlap gibi araçlar geliştirildi ve astronomi çalışmaları
+     farklı coğrafyalara aktarıldı.
+    </p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<!-- ASTRONOMY VS ASTROLOGY -->
+<section class="approaches">
+ <div class="container">
+  <div class="approach-heading reveal">
+   <div>
+    <div class="eyebrow">AYNI GÖKYÜZÜ, İKİ FARKLI YAKLAŞIM</div>
+    <h2 class="section-title" style="margin-top:18px">Gözlem ve yorum<br>arasındaki çizgi.</h2>
+   </div>
+   <p class="section-intro">
+    Astronomi ve astroloji tarih boyunca zaman zaman iç içe geçmiş,
+    fakat farklı sorulara yönelmiş iki ayrı gelenektir.
+   </p>
+  </div>
+
+  <div class="approach-grid">
+   <article class="approach-card reveal">
+    <div class="approach-top">
+     <span>01 / BİLİMSEL İNCELEME</span>
+     <div class="approach-symbol">✧</div>
+    </div>
+    <h3>Astronomi</h3>
+    <div class="lead">Evren nasıl işler?</div>
+    <p>
+     Astronomi; yıldızları, gezegenleri, uyduları, galaksileri ve evrendeki
+     diğer gök cisimlerini inceleyen doğa bilimidir. Temel amacı,
+     gökyüzünde gözlenen olayların nasıl gerçekleştiğini açıklamak ve
+     evrenin fiziksel yapısını anlamaktır.
+    </p>
+    <p>
+     Bunun için teleskoplardan, uzay araçlarından, matematiksel
+     hesaplamalardan ve fizik yasalarından yararlanır. Bir gezegenin
+     yörüngesi, yıldızların yaşam döngüsü, bir galaksinin yapısı veya
+     ışığın uzayda nasıl yayıldığı astronominin araştırma konularıdır.
+    </p>
+    <h4>Astronominin çalışma alanları</h4>
+    <ul class="approach-list">
+     <li><b>Gözlemsel astronomi:</b> Teleskoplar ve farklı algılayıcılarla gök cisimlerinden veri toplar.</li>
+     <li><b>Astrofizik:</b> Gök cisimlerinin fiziksel ve kimyasal özelliklerini inceler.</li>
+     <li><b>Gök mekaniği:</b> Gezegenlerin, uyduların ve diğer cisimlerin hareketlerini matematikle açıklar.</li>
+     <li><b>Kozmoloji:</b> Evrenin kökenini, gelişimini ve büyük ölçekli yapısını araştırır.</li>
+    </ul>
+    <div class="approach-foot">
+     Astronomi, iddialarını gözlem, ölçüm, matematik ve sınanabilir
+     bilimsel açıklamalarla değerlendirir.
+    </div>
+   </article>
+
+   <article class="approach-card astrology reveal">
+    <div class="approach-top">
+     <span>02 / TARİHSEL VE SEMBOLİK GELENEK</span>
+     <div class="approach-symbol">☾</div>
+    </div>
+    <h3>Astroloji</h3>
+    <div class="lead">Gökyüzü nasıl yorumlandı?</div>
+    <p>
+     Astroloji, gök cisimlerinin konumları ve hareketleri ile yeryüzündeki
+     yaşam arasında anlamlı bağlantılar bulunduğunu öne süren tarihsel
+     ve sembolik bir yorum geleneğidir. Farklı kültürlerde farklı
+     biçimler almış; zamanla burçlar, gezegenler, evler ve açılar
+     üzerinden kurulan sistemler geliştirmiştir.
+    </p>
+    <p>
+     Batı astrolojisinde doğum haritası, kişinin doğduğu an ve yere göre
+     gökyüzünün sembolik bir haritası olarak hazırlanır. Güneş, Ay ve
+     gezegenlerin zodyaktaki konumları; burçlar, evler ve aralarındaki
+     açılar aracılığıyla yorumlanır.
+    </p>
+    <h4>Astrolojinin temel kavramları</h4>
+    <ul class="approach-list">
+     <li><b>Zodyak:</b> Güneş'in yıl boyunca izlediği görünür yol çevresindeki burç kuşağı.</li>
+     <li><b>Gezegenler:</b> Astrolojik yorumlarda farklı sembolik temalarla ilişkilendirilen gök cisimleri.</li>
+     <li><b>Evler:</b> Doğum haritasını yaşam alanlarına ayıran bölümler.</li>
+     <li><b>Açılar:</b> Haritadaki gök cisimlerinin birbirlerine göre oluşturduğu açısal ilişkiler.</li>
+    </ul>
+    <div class="approach-foot">
+     Astroloji kültür ve düşünce tarihi açısından incelenebilir;
+     kişilik veya gelecek hakkında güvenilir bilimsel tahminler
+     yaptığı gösterilmiş değildir.
+    </div>
+   </article>
+  </div>
+
+  <div class="science-note reveal">
+   <b>i</b>
+   <p>
+    <strong>Önemli ayrım:</strong> Astronomi günümüzde gözlem ve deneylerle
+    sınanabilen bir bilim dalıdır. Astroloji ise tarihsel kökenleri,
+    sembolleri ve kültürel etkileri bulunan bir inanç ve yorum sistemidir.
+    İkisinin geçmişte aynı gözlem ortamlarından beslenmiş olması,
+    günümüzde aynı bilimsel statüde oldukları anlamına gelmez.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- INSTRUMENTS -->
+<section class="instruments container">
+ <div class="instrument-intro reveal">
+  <div>
+   <div class="eyebrow">GEÇMİŞİN GÖZLEM ARAÇLARI</div>
+   <h2 class="section-title" style="margin-top:18px">Gökyüzünü anlamanın<br>eski araçları.</h2>
+  </div>
+  <p class="section-intro">
+   Gözlem, hesap ve kayıt... İnsanlar gökyüzünü anlamak için yalnızca
+   gözlerine güvenmedi. Zamanla geliştirdikleri araçlar, gök hareketlerini
+   ölçmelerine ve bilgiyi gelecek kuşaklara aktarmalarına yardımcı oldu.
+  </p>
+ </div>
+
+ <div class="instrument-showcase">
+  <!-- LARGE ASTROLABE FEATURE -->
+  <article class="instrument-main reveal">
+   <img src="../images/history-astrolabe.jpg" alt="Tarihî pirinç usturlap">
+   <div class="instrument-main-content">
+    <div class="instrument-index">OBJECT 01 · MEASUREMENT</div>
+    <h3>Usturlap</h3>
+    <p>
+     Usturlap, gök cisimlerinin yüksekliklerini ölçmek ve gökyüzündeki
+     konumlarından yararlanarak çeşitli hesaplamalar yapmak için
+     kullanılan tarihî bir astronomi aletidir. Güneşin veya bir yıldızın
+     ufuk üzerindeki açısı yardımıyla zaman ve konum hakkında bilgi
+     edinilmesine yardımcı olmuştur. Farklı dönemlerde özellikle
+     İslam dünyasında geliştirilmiş ve yaygın biçimde kullanılmıştır.
+    </p>
+   </div>
+  </article>
+
+  <div class="instrument-side">
+   <!-- CELESTIAL GLOBE -->
+   <article class="instrument-item reveal">
+    <img src="../images/history-globe.jpg" alt="Antik gök küresi">
+    <div class="instrument-text">
+     <small>OBJECT 02 · CELESTIAL MODEL</small>
+     <h3>Gök küresi</h3>
+     <p>
+      Takımyıldızları ve yıldızların gökyüzündeki göreli konumlarını
+      küresel bir model üzerinde gösterir. Gerçek gökyüzünün
+      üç boyutlu bir temsilidir; yeryüzündeki bir konumdan görülen
+      gök hareketlerini anlamayı kolaylaştırır.
+     </p>
+     <span class="instrument-tag">GÖKYÜZÜNÜN MODELİ</span>
+    </div>
+   </article>
+
+   <!-- CLAY TABLET -->
+   <article class="instrument-item reveal">
+    <img src="../images/history-tablet.jpg" alt="Babil döneminden astronomik çivi yazılı kil tablet">
+    <div class="instrument-text">
+     <small>OBJECT 03 · ANCIENT RECORD</small>
+     <h3>Gözlem kil tabletleri</h3>
+     <p>
+      Mezopotamyalı kâtipler Ay'ın evrelerini, tutulmaları ve gezegen
+      hareketlerini kil tabletlere kaydetti. Bu kayıtlar, gökyüzü
+      gözlemlerinin yüzyıllar boyunca biriktirilmesini ve
+      karşılaştırılmasını sağladı.
+     </p>
+     <span class="instrument-tag">BİLGİNİN HAFIZASI</span>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+ <div class="eyebrow">ARŞİV NOTU · SON KAYIT</div>
+ <h2>Gökyüzüne bakmak,<br>insanlığın hiç bitmeyen merakı.</h2>
+ <p>
+  İlk kil tabletlerden hassas teleskoplara kadar uzanan bu yolculuk,
+  insanın evrendeki yerini anlama çabasının bir parçası oldu.
+  Bazıları gökyüzünü ölçtü, bazıları ona hikâyeler anlattı.
+  Bugün bu iki yaklaşımın tarihini anlamak, geçmişin düşünce
+  dünyasına açılan ayrı bir pencere sunuyor.
+ </p>
+ <div class="closing-mark">✦ · ✧ · ✦</div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <span>THE OTHER SIDE © 2026</span>
+ <span>BEYOND WHAT WE KNOW</span>
+ <a href="../astrology.html">ASTROLOJİ ARŞİVİNE DÖN ↑</a>
+</footer>
+
+<script>
+// INTERACTIVE TIMELINE
+const eras = [
+ {
+  date:"MÖ 2. BİNYIL VE SONRASI",
+  title:"Babil: Gökyüzünün kayıtları",
+  image:"../images/history-babylon.jpg",
+  alt:"Babil astronomi tableti",
+  text:"Mezopotamya'da gök olayları düzenli biçimde izleniyor ve kil tabletlere kaydediliyordu. Ayın evreleri, tutulmalar, gezegenlerin konumları ve yıldızların görünür hareketleri dikkatle takip ediliyordu. Bu kayıtlar yalnızca merakın ürünü değildi; takvim oluşturma, tarımsal dönemleri belirleme ve devlet yaşamını düzenleme açısından da önemliydi.",
+  fact:"Babil astronomları, uzun süreli gözlemlerden yararlanarak tutulma döngülerini anlamaya çalıştı."
+ },
+ {
+  date:"MÖ 3. BİNYIL – ANTİK ÇAĞ",
+  title:"Mısır: Yıldızlarla ölçülen zaman",
+  image:"../images/history-egypt.jpg",
+  alt:"Antik Mısır Dendera Zodyağı",
+  text:"Eski Mısır'da gökyüzü, zamanın ve mevsimlerin takibinde önemli bir yere sahipti. Sirius yıldızının yıllık görünürlüğü Nil'in taşma dönemiyle ilişkilendiriliyordu. Dekan adı verilen yıldız grupları gece saatlerinin belirlenmesine yardımcı oluyor; tapınakların tavanları yıldız ve takımyıldız tasvirleriyle süsleniyordu.",
+  fact:"Mısırlıların yıldız gözlemleri, takvim ve zaman ölçümü geleneğinin önemli parçalarından biriydi."
+ },
+ {
+  date:"MÖ 6–4. YÜZYILLAR",
+  title:"Yunan dünyası: Evreni açıklama arayışı",
+  image:"../images/history-zodiac.jpg",
+  alt:"Antik dönem göksel semboller",
+  text:"Yunan düşünürleri gökyüzündeki düzeni geometrik ve felsefi modellerle açıklamaya yöneldi. Dünya'nın, Güneş'in ve gezegenlerin hareketleri üzerine farklı modeller geliştirildi. Gözlem ve matematik arasındaki ilişki güçlenirken, gök olaylarını doğal nedenlerle açıklama çabası da gelişti.",
+  fact:"Antik Yunan düşüncesinde geometri, gök hareketlerini açıklamak için temel araçlardan biri hâline geldi."
+ },
+ {
+  date:"MÖ 2. YÜZYIL VE SONRASI",
+  title:"Helenistik dönem: Yeni bir sentez",
+  image:"../images/history-zodiac.jpg",
+  alt:"Helenistik zodyak tasviri",
+  text:"Helenistik dönemde Babil'in uzun süreli gökyüzü kayıtları ile Yunan matematik ve felsefe gelenekleri karşılaştı. Burç kuşağının on iki eşit bölüme ayrılması ve doğum anındaki göksel konumları yorumlayan horoskopik astrolojinin gelişmesi bu kültürel ortamla yakından ilişkilidir.",
+  fact:"Bugün Batı astrolojisinde kullanılan birçok temel kavramın tarihsel biçimi Helenistik dönemde belirginleşti."
+ },
+ {
+  date:"8–15. YÜZYILLAR",
+  title:"İslam dünyası: Gözlem ve hesap",
+  image:"../images/history-islamic.jpg",
+  alt:"İslam dünyasından astronomi el yazması",
+  text:"Orta Çağ boyunca İslam dünyasında astronomi çalışmaları büyük bir gelişim gösterdi. Eski metinler çevrildi ve eleştirel biçimde incelendi; yeni yıldız katalogları hazırlandı, gözlemler yapıldı ve matematiksel modeller geliştirildi. Usturlap gibi aletler farklı alanlarda kullanıldı.",
+  fact:"Bu dönemde üretilen astronomi bilgisi, sonraki yüzyıllarda Avrupa'daki bilimsel çalışmaları da etkiledi."
+ },
+ {
+  date:"16–17. YÜZYILLAR",
+  title:"Modern çağ: Yeni bir evren tasarımı",
+  image:"../images/history-telescope.jpg",
+  alt:"Tarihî teleskop",
+  text:"Teleskobun astronomik gözlemlerde kullanılmaya başlanması, gökyüzüne ilişkin bilgiyi kökten değiştirdi. Gezegenlerin ve Ay'ın daha ayrıntılı gözlemlenmesi, eski kozmolojik modellerin yeniden değerlendirilmesine katkıda bulundu. Matematiksel açıklamalar ve gözlem sonuçları modern astronominin temellerini güçlendirdi.",
+  fact:"Teleskopla yapılan gözlemler, evrenin çıplak gözle görülebilenden çok daha geniş ve karmaşık olduğunu ortaya koydu."
+ }
+];
+
+const tabs=document.querySelectorAll(".time-tab");
+const eraImage=document.getElementById("eraImage");
+const eraDate=document.getElementById("eraDate");
+const eraTitle=document.getElementById("eraTitle");
+const eraText=document.getElementById("eraText");
+const eraFact=document.getElementById("eraFact");
+
+tabs.forEach(tab=>{
+ tab.addEventListener("click",()=>{
+  const index=Number(tab.dataset.era);
+  const era=eras[index];
+
+  tabs.forEach(item=>item.classList.remove("active"));
+  tab.classList.add("active");
+
+  eraImage.style.opacity="0";
+  eraImage.style.transform="scale(1.025)";
+
+  setTimeout(()=>{
+   eraImage.src=era.image;
+   eraImage.alt=era.alt;
+   eraDate.textContent=era.date;
+   eraTitle.textContent=era.title;
+   eraText.textContent=era.text;
+   eraFact.textContent=era.fact;
+   eraImage.style.opacity="1";
+   eraImage.style.transform="scale(1)";
+  },180);
+ });
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>

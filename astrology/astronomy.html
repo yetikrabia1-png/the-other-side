@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gökyüzüne İki Bakış | THE OTHER SIDE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090c14;
+    --bg2: #101522;
+    --gold: #c6a879;
+    --cream: #e9dfce;
+    --muted: #a5a5aa;
+    --line: rgba(198,168,121,.25);
+    --blue: #91b7d8;
+    --purple: #b6a0d3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .35;
+    background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 80% 30%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 40% 70%, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 80%, #d8c6a8 50%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, #fff 50%, transparent 100%);
+    background-size: 350px 350px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+section {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 57px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.section-title em {
+    color: var(--gold);
+    font-weight: 400;
+}
+
+.section-intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 620px;
+    margin-top: 20px;
+}
+
+/* ÜST MENÜ */
+
+header {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    position: relative;
+    z-index: 10;
+    background: rgba(9,12,20,.85);
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #aaaab0;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--cream);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    padding: 100px 8% 90px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 50px;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -100px;
+    top: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(95,110,155,.19), transparent 68%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6.4vw, 83px);
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 490px;
+    margin-top: 28px;
+    color: #a9abb3;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 38px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+}
+
+.hero-link span {
+    font-size: 20px;
+    transition: .3s;
+}
+
+.hero-link:hover span {
+    transform: translateY(5px);
+}
+
+.hero-visual {
+    height: 480px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(198,168,121,.25);
+    border-radius: 50%;
+    transform: rotate(-22deg);
+}
+
+.orbit.two {
+    width: 310px;
+    height: 470px;
+    transform: rotate(40deg);
+    border-color: rgba(145,183,216,.2);
+}
+
+.orbit.three {
+    width: 500px;
+    height: 280px;
+    transform: rotate(-42deg);
+    border-color: rgba(182,160,211,.17);
+}
+
+.hero-globe {
+    width: 245px;
+    height: 245px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,.7), transparent 3%),
+    radial-gradient(circle at 65% 35%, #a8a4a1 0%, #666a79 24%, #303c57 48%, #101827 72%);
+    box-shadow:
+    inset -30px -20px 50px rgba(0,0,0,.8),
+    0 0 80px rgba(112,137,181,.22),
+    0 0 140px rgba(112,137,181,.1);
+    animation: float 7s ease-in-out infinite;
+}
+
+.hero-globe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+    repeating-linear-gradient(25deg, transparent 0 17px, rgba(255,255,255,.035) 18px 20px),
+    radial-gradient(ellipse at 25% 55%, rgba(198,168,121,.2), transparent 35%);
+}
+
+.hero-globe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.13), transparent 60%);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: 12px;
+    right: 0;
+    color: #858995;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* GİRİŞ */
+
+.introduction {
+    padding: 100px 10%;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.07);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.025), transparent);
+}
+
+.quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.6;
+    color: #d9d0c2;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.quote span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.introduction .section-intro {
+    margin: 25px auto 0;
+    max-width: 760px;
+}
+
+/* İKİ BAKIŞ */
+
+.two-views {
+    padding: 120px 8%;
+}
+
+.two-views-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.view-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.view-card {
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.1);
+    background: linear-gradient(145deg, rgba(22,34,49,.92), rgba(12,16,27,.95));
+    transition: .5s;
+}
+
+.view-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(198,168,121,.45);
+}
+
+.view-card.symbolic {
+    background: linear-gradient(145deg, rgba(38,29,49,.95), rgba(15,15,27,.98));
+}
+
+.view-image {
+    height: 290px;
+    position: relative;
+    overflow: hidden;
+}
+
+.view-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease;
+}
+
+.view-card:hover .view-image img {
+    transform: scale(1.06);
+}
+
+.view-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(9,12,20,.85) 100%
+    );
+}
+
+.view-number {
+    position: absolute;
+    z-index: 2;
+    top: 22px;
+    left: 25px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #f0dfc2;
+    background: rgba(9,12,20,.55);
+    padding: 10px 14px;
+    backdrop-filter: blur(8px);
+}
+
+.view-content {
+    padding: 32px 38px 42px;
+}
+
+.view-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.view-card p {
+    color: #a9abb4;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.view-tag {
+    display: inline-block;
+    margin-top: 28px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+}
+
+/* KARŞILAŞTIRMA */
+
+.comparison {
+    padding: 110px 9%;
+    background: #0e1320;
+    border-top: 1px solid rgba(255,255,255,.07);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.comparison-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.comparison-table {
+    max-width: 1050px;
+    margin: auto;
+    border-top: 1px solid var(--line);
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.comparison-row > div {
+    padding: 24px 22px;
+    line-height: 1.8;
+    font-size: 13px;
+    color: #b4b5bc;
+}
+
+.comparison-row > div:first-child {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+}
+
+.comparison-row.head > div {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* SORULAR */
+
+.questions {
+    padding: 125px 9%;
+}
+
+.questions-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 80px;
+}
+
+.questions-list {
+    border-top: 1px solid var(--line);
+}
+
+.question {
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.question button {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--cream);
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+.question button span {
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    transition: .3s;
+}
+
+.question.active button span {
+    transform: rotate(45deg);
+}
+
+.answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease;
+}
+
+.answer p {
+    padding: 0 35px 24px 0;
+    color: #a5a7b0;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* TARİHSEL BAĞ */
+
+.history {
+    padding: 110px 9%;
+    background:
+    linear-gradient(rgba(9,12,20,.88), rgba(9,12,20,.94)),
+    radial-gradient(ellipse at 50% 50%, #29304a, #090c14 70%);
+}
+
+.history-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.history-content p {
+    color: #a8aab2;
+    line-height: 2.1;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.history-note {
+    margin-top: 50px;
+    padding: 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: #d5c5a9;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+/* KAPANIŞ */
+
+.closing {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 400;
+}
+
+.closing p {
+    color: var(--muted);
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 560px;
+}
+
+.closing a {
+    margin-top: 35px;
+    border: 1px solid var(--line);
+    padding: 15px 30px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.closing a:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+footer {
+    padding: 30px 8%;
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #777b86;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* KAYDIRMA ANİMASYONU */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBİL */
+
+@media(max-width: 850px) {
+    header {
+        padding: 0 6%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 90px 7% 50px;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-visual {
+        height: 400px;
+    }
+
+    .hero-caption {
+        right: 10%;
+    }
+
+    .view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .questions-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #0d1220;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 75px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .hero-visual {
+        height: 330px;
+    }
+
+    .hero-globe {
+        width: 190px;
+        height: 190px;
+    }
+
+    .orbit {
+        width: 290px;
+        height: 290px;
+    }
+
+    .orbit.two {
+        width: 240px;
+        height: 350px;
+    }
+
+    .orbit.three {
+        width: 350px;
+        height: 210px;
+    }
+
+    .introduction,
+    .two-views,
+    .comparison,
+    .questions,
+    .history {
+        padding: 80px 7%;
+    }
+
+    .view-image {
+        height: 230px;
+    }
+
+    .view-content {
+        padding: 28px 25px 34px;
+    }
+
+    .view-card h3 {
+        font-size: 32px;
+    }
+
+    .comparison-row {
+        grid-template-columns: 1fr;
+        padding: 10px 0;
+    }
+
+    .comparison-row > div {
+        padding: 9px 12px;
+    }
+
+    .comparison-row.head {
+        display: none;
+    }
+
+    .comparison-row > div:first-child {
+        color: var(--gold);
+        font-size: 19px;
+        padding-top: 18px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">THE OTHER SIDE</a>
+
+    <button class="menu-button" id="menuButton">MENÜ ☰</button>
+
+    <nav id="navigation">
+        <a href="#iki-bakis">İKİ BAKIŞ</a>
+        <a href="#karsilastirma">FARKLAR</a>
+        <a href="#sorular">MERAK EDİLENLER</a>
+        <a href="#gecmis">ORTAK GEÇMİŞ</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content reveal">
+        <div class="eyebrow">Gökyüzü üzerine bir inceleme</div>
+
+        <h1>
+            Aynı gökyüzü.<br>
+            <span>İki farklı bakış.</span>
+        </h1>
+
+        <p class="hero-description">
+            İnsanlık binlerce yıldır başını gökyüzüne kaldırıyor.
+            Kimi orada evrenin işleyişini anlamaya çalışıyor,
+            kimi ise yıldızların ve gezegenlerin sembolik anlamlarını
+            araştırıyor. Peki bu iki yaklaşım nerede ayrılıyor?
+        </p>
+
+        <a href="#iki-bakis" class="hero-link">
+            KEŞFETMEYE BAŞLA <span>↓</span>
+        </a>
+    </div>
+
+    <div class="hero-visual reveal">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <div class="orbit three"></div>
+        <div class="hero-globe"></div>
+        <div class="hero-caption">GÖZLEM • ANLAM • EVREN</div>
+    </div>
+
+</section>
+
+<section class="introduction reveal">
+    <div class="eyebrow">Bir soruyla başlayalım</div>
+
+    <p class="quote">
+        “Gökyüzüne baktığımızda yalnızca
+        <span>ne gördüğümüz</span> değil,
+        ona <span>nasıl yaklaştığımız</span> da önemlidir.”
+    </p>
+
+    <p class="section-intro">
+        Astronomi ve astroloji, tarih boyunca aynı gökyüzüne yönelmiş
+        iki farklı düşünce alanıdır. Ancak sordukları sorular,
+        kullandıkları yöntemler ve ulaştıkları sonuçlar birbirinden farklıdır.
+    </p>
+</section>
+
+<section class="two-views" id="iki-bakis">
+
+    <div class="two-views-heading reveal">
+        <div class="eyebrow">Birbirinden farklı iki yaklaşım</div>
+        <h2 class="section-title">Gökyüzünü anlamanın <em>iki yolu</em></h2>
+        <p class="section-intro" style="margin-left:auto;margin-right:auto;">
+            Bir tarafta ölçülebilen ve gözlemlenebilen evren,
+            diğer tarafta semboller ve tarihsel yorumlar bulunur.
+        </p>
+    </div>
+
+    <div class="view-grid">
+
+        <article class="view-card reveal">
+
+            <div class="view-image">
+                <div class="view-number">01 / BİLİMSEL YAKLAŞIM</div>
+                <img src="../images/astronomy.jpg"
+                     alt="Teleskopla gözlemlenen yıldızlarla dolu gece gökyüzü">
+            </div>
+
+            <div class="view-content">
+                <h3>Astronomi</h3>
+
+                <p>
+                    Astronomi; yıldızları, gezegenleri, galaksileri ve
+                    evrendeki diğer gök cisimlerini bilimsel yöntemlerle
+                    inceleyen doğa bilimidir.
+                    <br><br>
+                    Gözlem, matematik, fizik ve teknolojiden yararlanır.
+                    Bir gök cisminin hareketini hesaplamaya, yapısını
+                    araştırmaya ve evrenin nasıl işlediğini açıklamaya çalışır.
+                </p>
+
+                <div class="view-tag">GÖZLEM • VERİ • FİZİK • MATEMATİK</div>
+            </div>
+        </article>
+
+        <article class="view-card symbolic reveal">
+
+            <div class="view-image">
+                <div class="view-number">02 / SEMBOLİK YAKLAŞIM</div>
+                <img src="../images/astrology.jpg"
+                     alt="Altın sembollerle hazırlanmış eski astroloji ve zodyak haritası">
+            </div>
+
+            <div class="view-content">
+                <h3>Astroloji</h3>
+
+                <p>
+                    Astroloji; Güneş, Ay ve gezegenlerin gökyüzündeki
+                    konumlarını sembolik anlamlarla yorumlayan tarihsel
+                    bir inanç ve yorum sistemidir.
+                    <br><br>
+                    Burçlar, evler ve gezegen sembolleri aracılığıyla
+                    kişilik, yaşam deneyimleri ve dönemler üzerine
+                    yorumlar üretir. Bu yorumların bilimsel olarak
+                    güvenilir öngörüler sağladığı gösterilmemiştir.
+                </p>
+
+                <div class="view-tag">SEMBOLLER • YORUM • GELENEK • ANLAM</div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="comparison" id="karsilastirma">
+
+    <div class="comparison-heading reveal">
+        <div class="eyebrow">Aralarındaki temel farklar</div>
+        <h2 class="section-title">Aynı gökyüzü, <em>farklı sorular</em></h2>
+        <p class="section-intro" style="margin-left:auto;margin-right:auto;">
+            İki yaklaşımı birbirinden ayıran en önemli nokta,
+            gökyüzünü nasıl ele aldıklarıdır.
+        </p>
+    </div>
+
+    <div class="comparison-table reveal">
+
+        <div class="comparison-row head">
+            <div>İNCELEME ALANI</div>
+            <div>ASTRONOMİ</div>
+            <div>ASTROLOJİ</div>
+        </div>
+
+        <div class="comparison-row">
+            <div>Temel amacı</div>
+            <div>Evrenin yapısını ve işleyişini açıklamak.</div>
+            <div>Gökyüzü konumlarını sembolik olarak yorumlamak.</div>
+        </div>
+
+        <div class="comparison-row">
+            <div>Yöntemi</div>
+            <div>Gözlem, deney, matematik ve fizik.</div>
+            <div>Geleneksel semboller ve yorumlama sistemleri.</div>
+        </div>
+
+        <div class="comparison-row">
+            <div>Gezegenler</div>
+            <div>Fiziksel özellikleri, hareketleri ve oluşumları araştırılır.</div>
+            <div>Belirli temaları temsil eden semboller olarak yorumlanır.</div>
+        </div>
+
+        <div class="comparison-row">
+            <div>Doğrulanma</div>
+            <div>Bilimsel kanıtlarla sınanabilir ve güncellenebilir.</div>
+            <div>Bilimsel testlerde güvenilir öngörü gücü gösterilmemiştir.</div>
+        </div>
+
+        <div class="comparison-row">
+            <div>Sorduğu soru</div>
+            <div>Evren nasıl çalışıyor?</div>
+            <div>Gökyüzü sembolik olarak ne ifade ediyor?</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="questions" id="sorular">
+
+    <div class="questions-layout">
+
+        <div class="reveal">
+            <div class="eyebrow">Kavramları biraz daha yakından tanı</div>
+
+            <h2 class="section-title">
+                Peki, bu iki alan <em>neden karıştırılıyor?</em>
+            </h2>
+
+            <p class="section-intro">
+                Tarihsel olarak uzun süre iç içe gelişmiş olmaları,
+                bugün de birbirleriyle karıştırılmalarının
+                nedenlerinden biridir. Aşağıdaki sorular bu ayrımı
+                daha iyi anlamana yardımcı olacak.
+            </p>
+        </div>
+
+        <div class="questions-list reveal">
+
+            <div class="question">
+                <button>
+                    Astronomi ve astroloji aynı şey mi?
+                    <span>+</span>
+                </button>
+                <div class="answer">
+                    <p>
+                        Hayır. Astronomi bilimsel bir doğa bilimidir.
+                        Astroloji ise gökyüzü konumlarına sembolik
+                        anlamlar yükleyen bir yorum sistemidir.
+                        İkisi tarihsel olarak bağlantılı olsa da
+                        günümüzde yöntemleri ve amaçları farklıdır.
+                    </p>
+                </div>
+            </div>
+
+            <div class="question">
+                <button>
+                    Burçlar astronomide kullanılır mı?
+                    <span>+</span>
+                </button>
+                <div class="answer">
+                    <p>
+                        Astronomide ekliptik boyunca yer alan takımyıldız
+                        bölgeleri incelenir. Astrolojide ise burçlar,
+                        belirli bir sembolik zodyak sisteminin parçalarıdır.
+                        Astronomik takımyıldızlarla astrolojik burçlar
+                        aynı kavram değildir.
+                    </p>
+                </div>
+            </div>
+
+            <div class="question">
+                <button>
+                    Astroloji bilimsel olarak kanıtlandı mı?
+                    <span>+</span>
+                </button>
+                <div class="answer">
+                    <p>
+                        Astrolojinin kişilik özelliklerini veya gelecekteki
+                        olayları güvenilir biçimde öngördüğünü gösteren
+                        güçlü ve tekrarlanabilir bilimsel kanıtlar
+                        bulunmamaktadır. Bu nedenle modern bilimde
+                        bir bilim dalı olarak kabul edilmez.
+                    </p>
+                </div>
+            </div>
+
+            <div class="question">
+                <button>
+                    Astronomi ve astroloji neden tarih boyunca birlikteydi?
+                    <span>+</span>
+                </button>
+                <div class="answer">
+                    <p>
+                        Eski toplumlarda gökyüzünü gözlemlemek hem
+                        takvim oluşturmak ve mevsimleri takip etmek
+                        hem de göksel olaylara anlam vermek için
+                        kullanılıyordu. Zamanla bilimsel gökbilim
+                        ve astrolojik yorumlama farklı yönlerde gelişti.
+                    </p>
+                </div>
+            </div>
+
+            <div class="question">
+                <button>
+                    Astronomi öğrenmek için nereden başlanır?
+                    <span>+</span>
+                </button>
+                <div class="answer">
+                    <p>
+                        Önce Ay'ın evrelerini, gezegenlerin görünür
+                        hareketlerini, yıldızları ve takımyıldızları
+                        gözlemleyerek başlanabilir. Ardından temel
+                        fizik, ışık, kütleçekim ve teleskopların
+                        çalışma prensipleri öğrenilebilir.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="history" id="gecmis">
+
+    <div class="history-content reveal">
+
+        <div class="eyebrow">Geçmişten günümüze</div>
+
+        <h2 class="section-title">
+            İki alanın <em>ortak geçmişi</em>
+        </h2>
+
+        <p>
+            İnsanlar binlerce yıl önce gökyüzünü dikkatle izliyordu.
+            Güneş'in yıllık hareketi, Ay'ın evreleri ve yıldızların
+            mevsimlere göre değişen konumları; tarım, takvim ve
+            zaman ölçümü açısından büyük önem taşıyordu.
+        </p>
+
+        <p>
+            Aynı gözlemler, dönemin kültürlerinde göksel olaylara
+            sembolik ve dinsel anlamlar verilmesine de yol açtı.
+            Mezopotamya, Mısır ve Antik Yunan gibi uygarlıklarda
+            gökyüzü gözlemleri hem pratik hem de düşünsel yaşamın
+            önemli bir parçasıydı.
+        </p>
+
+        <p>
+            Yüzyıllar boyunca birlikte ilerleyen bu gelenekler,
+            bilimsel yöntemlerin gelişmesiyle farklılaştı.
+            Modern astronomi gözlem ve kanıt temelli bir bilim
+            olarak gelişirken astroloji sembolik yorum geleneğini
+            sürdürdü.
+        </p>
+
+        <div class="history-note">
+            “Bir zamanlar aynı soruların çevresinde gelişen iki yaklaşım,
+            bugün gökyüzüne farklı pencerelerden bakıyor.”
+        </div>
+
+    </div>
+</section>
+
+<section class="closing reveal">
+
+    <div class="eyebrow">THE OTHER SIDE</div>
+
+    <h2>Gökyüzüne bak.<br><em style="color:var(--gold);">Ama ne gördüğünü bil.</em></h2>
+
+    <p>
+        Bilim, evrenin nasıl işlediğini anlamamıza yardımcı olur.
+        Semboller ise insanların tarih boyunca gökyüzüne
+        yüklediği anlamları keşfetmemizi sağlar.
+    </p>
+
+    <a href="index.html">ANA SAYFAYA DÖN</a>
+
+</section>
+
+</main>
+
+<footer>
+    <div>THE OTHER SIDE © 2026</div>
+    <div>GÖKYÜZÜNE FARKLI BİR PENCEREDEN BAK.</div>
+</footer>
+
+<script>
+
+// MOBİL MENÜ
+
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
+
+menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+    });
+});
+
+// SORU - CEVAP ALANI
+
+document.querySelectorAll(".question button").forEach(button => {
+    button.addEventListener("click", () => {
+        const current = button.parentElement;
+        const answer = current.querySelector(".answer");
+        const isOpen = current.classList.contains("active");
+
+        document.querySelectorAll(".question").forEach(item => {
+            item.classList.remove("active");
+            item.querySelector(".answer").style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+            current.classList.add("active");
+            answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+    });
+});
+
+// KAYDIRMA ANİMASYONLARI
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
