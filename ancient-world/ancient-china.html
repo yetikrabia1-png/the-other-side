@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Antik Çin uygarlığını keşfedin: hanedanlıklar, imparatorlar, felsefe, bilim, İpek Yolu ve Çin Seddi.">
+<meta name="keywords" content="Antik Çin, Shang, Zhou, Qin, Han, Çin Seddi, Konfüçyüs, İpek Yolu">
+<title>Antik Çin | The Other Side</title>
+
+<style>
+:root {
+    --bg: #171716;
+    --panel: #22211e;
+    --gold: #c5a46d;
+    --cream: #eee8dc;
+    --muted: #b9b1a3;
+    --line: rgba(197,164,109,.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.topbar {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 19px;
+    letter-spacing: 4px;
+}
+
+.back {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.back:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 490px;
+    position: relative;
+    display: flex;
+    align-items: end;
+    padding: 70px 9%;
+    background:
+      linear-gradient(90deg, rgba(12,12,11,.88), rgba(12,12,11,.25)),
+      linear-gradient(0deg, rgba(12,12,11,.85), transparent 70%),
+      url("../images/ancient-china.jpg") center/cover;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font: 12px Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: normal;
+    line-height: 1.1;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #e0d8ca;
+    max-width: 620px;
+    font-size: 17px;
+}
+
+.layout {
+    width: min(1180px, 88%);
+    margin: 65px auto;
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.sidebar {
+    position: sticky;
+    top: 25px;
+    border-left: 1px solid var(--line);
+    padding-left: 22px;
+}
+
+.sidebar h3 {
+    color: var(--gold);
+    font: 12px Arial, sans-serif;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+.sidebar a {
+    display: block;
+    color: var(--muted);
+    font: 13px Arial, sans-serif;
+    padding: 7px 0;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    color: var(--gold);
+    transform: translateX(4px);
+}
+
+article section {
+    margin-bottom: 65px;
+    scroll-margin-top: 30px;
+}
+
+.section-number {
+    color: var(--gold);
+    font: 12px Arial, sans-serif;
+    letter-spacing: 3px;
+}
+
+article h2 {
+    color: var(--cream);
+    font-size: 31px;
+    font-weight: normal;
+    margin: 8px 0 20px;
+}
+
+article p {
+    color: #c9c1b4;
+    margin-bottom: 17px;
+    font-size: 16px;
+}
+
+article h3 {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: normal;
+    margin: 27px 0 10px;
+}
+
+.info-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 3px;
+}
+
+.info-box strong {
+    color: var(--gold);
+}
+
+.fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.fact {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px;
+}
+
+.fact span {
+    display: block;
+    color: var(--gold);
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.fact p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.timeline {
+    border-left: 1px solid var(--gold);
+    margin: 25px 0 25px 8px;
+    padding-left: 25px;
+}
+
+.event {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.event::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+.event strong {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.event p {
+    margin: 0;
+}
+
+.source-list {
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+.source-list li {
+    margin-bottom: 10px;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 35px 7%;
+    text-align: center;
+    color: var(--muted);
+    font: 12px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+@media(max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-top: 40px;
+    }
+
+    .sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 15px;
+    }
+
+    .sidebar h3 {
+        grid-column: 1 / -1;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 45px 7%;
+    }
+
+    article h2 {
+        font-size: 27px;
+    }
+}
+
+@media(max-width: 480px) {
+    .fact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 17px 6%;
+    }
+
+    .logo {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="logo" href="../index.html">THE OTHER SIDE</a>
+    <a class="back" href="../ancient-world.html">← Antik Dünya Arşivine Dön</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">ANTİK UYGARLIKLAR · DOĞU ASYA</div>
+        <h1>Antik Çin</h1>
+        <p>
+            Binlerce yıl boyunca şekillenen bir uygarlık…
+            İmparatorlukların, felsefenin, icatların ve kadim geleneklerin
+            doğduğu topraklara yolculuk.
+        </p>
+    </div>
+</section>
+
+<div class="layout">
+
+<nav class="sidebar">
+    <h3>KEŞİF REHBERİ</h3>
+    <a href="#overview">Uygarlığa Bakış</a>
+    <a href="#geography">Coğrafya</a>
+    <a href="#dynasties">İlk Hanedanlıklar</a>
+    <a href="#shang">Shang Hanedanlığı</a>
+    <a href="#zhou">Zhou Hanedanlığı</a>
+    <a href="#qin">Qin İmparatorluğu</a>
+    <a href="#han">Han Hanedanlığı</a>
+    <a href="#government">Yönetim Sistemi</a>
+    <a href="#philosophy">Felsefe ve Düşünce</a>
+    <a href="#science">Bilim ve İcatlar</a>
+    <a href="#writing">Yazı ve Eğitim</a>
+    <a href="#silk">İpek Yolu</a>
+    <a href="#wall">Çin Seddi</a>
+    <a href="#religion">İnançlar</a>
+    <a href="#society">Toplum ve Günlük Yaşam</a>
+    <a href="#timeline">Zaman Çizelgesi</a>
+    <a href="#legacy">Mirası</a>
+    <a href="#sources">Kaynaklar</a>
+</nav>
+
+<article>
+
+<section id="overview">
+    <div class="section-number">01 — GENEL BAKIŞ</div>
+    <h2>Bir uygarlığın binlerce yıllık hikâyesi</h2>
+
+    <p>
+        Antik Çin, dünyanın en eski ve en uzun süre devam eden uygarlık
+        geleneklerinden biridir. Doğu Asya'da, özellikle Sarı Irmak
+        (Huang He) ve Yangtze nehirlerinin çevresinde gelişen yerleşimler,
+        zamanla büyük siyasi ve kültürel merkezlere dönüştü.
+    </p>
+
+    <p>
+        Çin tarihini tek bir krallığın veya tek bir imparatorun hikâyesi
+        olarak düşünmek doğru değildir. Farklı dönemlerde birbirinden
+        bağımsız devletler, hanedanlıklar ve imparatorluklar ortaya çıktı.
+        Her dönem yönetim, sanat, düşünce ve teknoloji alanlarında
+        yeni izler bıraktı.
+    </p>
+
+    <p>
+        Çin uygarlığının tarihsel gelişiminde Shang, Zhou, Qin ve Han
+        hanedanlıkları özellikle önemlidir. Bu dönemlerde yazılı kayıtlar,
+        merkezi yönetim, hukuk, felsefe ve ticaret ağları gelişti.
+    </p>
+
+    <div class="fact-grid">
+        <div class="fact">
+            <span>MÖ 2. binyıl</span>
+            <p>Shang dönemine ait yazılı ve arkeolojik kanıtlar belirginleşir.</p>
+        </div>
+        <div class="fact">
+            <span>MÖ 221</span>
+            <p>Qin yönetimi Çin'in büyük bölümünü birleştirir.</p>
+        </div>
+        <div class="fact">
+            <span>Han</span>
+            <p>Yönetim, ticaret ve kültürel gelişim açısından önemli bir dönemdir.</p>
+        </div>
+        <div class="fact">
+            <span>Doğu Asya</span>
+            <p>Çin'in kültürel etkisi komşu toplumlarla uzun süre etkileşim içinde gelişir.</p>
+        </div>
+    </div>
+</section>
+
+<section id="geography">
+    <div class="section-number">02 — COĞRAFYA</div>
+    <h2>Nehirlerin şekillendirdiği topraklar</h2>
+
+    <p>
+        Antik Çin'in gelişiminde coğrafya belirleyici bir rol oynadı.
+        Sarı Irmak'ın taşıdığı verimli topraklar tarım topluluklarının
+        büyümesine katkı sağladı. Yangtze Nehri çevresinde ise özellikle
+        pirinç tarımı gelişti.
+    </p>
+
+    <p>
+        Kuzeyde daha kurak alanlar, batıda dağlık bölgeler ve doğuda
+        deniz kıyıları bulunuyordu. Bu çeşitlilik, farklı ekonomik
+        faaliyetlerin ve yerel kültürlerin ortaya çıkmasına zemin hazırladı.
+    </p>
+
+    <h3>Sarı Irmak: Çin uygarlığının beşiklerinden biri</h3>
+    <p>
+        Sarı Irmak, taşıdığı lös adı verilen ince ve verimli topraklar
+        sayesinde tarım açısından önemliydi. Ancak taşkınlar da yerleşimler
+        için ciddi sorunlar yaratabiliyordu. Nehrin kontrolü ve su
+        yönetimi, yöneticilerin önemli sorumlulukları arasındaydı.
+    </p>
+
+    <h3>Yangtze Nehri</h3>
+    <p>
+        Yangtze havzası, özellikle pirinç tarımı ve su yolları bakımından
+        önemliydi. Kuzey ve güney bölgelerinin iklim ve üretim farklılıkları,
+        Çin'in ekonomik çeşitliliğini artırdı.
+    </p>
+</section>
+
+<section id="dynasties">
+    <div class="section-number">03 — HANEDANLIKLAR</div>
+    <h2>Çin tarihini şekillendiren hanedanlıklar</h2>
+
+    <p>
+        Çin'in geleneksel tarih anlatısında Xia, Shang ve Zhou gibi erken
+        hanedanlıklar yer alır. Ancak bu dönemlerin tarihsel kanıtları
+        aynı düzeyde değildir. Shang Hanedanlığı arkeolojik buluntular
+        ve yazılı kayıtlarla güçlü biçimde belgelenmiştir. Xia dönemine
+        ilişkin bilgiler ise daha tartışmalıdır.
+    </p>
+
+    <p>
+        Hanedanlık sistemi, yönetimin belirli bir aile veya soy tarafından
+        sürdürülmesine dayanıyordu. Bir hanedanlığın gücü azaldığında
+        başka bir hanedanlık yönetimi ele geçirebiliyordu.
+    </p>
+
+    <div class="info-box">
+        <strong>Hanedanlık döngüsü:</strong>
+        Geleneksel Çin siyasi düşüncesinde bir hanedanlığın yükselmesi,
+        güçlenmesi, zamanla sorunlar yaşaması ve sonunda başka bir
+        yönetimle yer değiştirmesi sık kullanılan bir tarih yorumudur.
+    </div>
+</section>
+
+<section id="shang">
+    <div class="section-number">04 — SHANG HANEDANLIĞI</div>
+    <h2>Yazılı tarihin izleri</h2>
+
+    <p>
+        Shang Hanedanlığı, yaklaşık MÖ 1600–1046 yılları arasında
+        Kuzey Çin'de hüküm sürdü. Dönemin önemli merkezlerinden biri
+        Anyang yakınlarındaki Yin kalıntılarıdır.
+    </p>
+
+    <p>
+        Shang döneminin en dikkat çekici buluntuları, üzerine yazılar
+        kazınmış hayvan kemikleri ve kaplumbağa kabuklarıdır. Bu nesneler
+        günümüzde "kehanet kemikleri" olarak bilinir. Yöneticiler ve
+        rahipler, önemli konular hakkında sorular sorar ve bu sorulara
+        verilen yorumları kaydederdi.
+    </p>
+
+    <h3>Bronz işçiliği</h3>
+    <p>
+        Shang ustaları bronz dökümünde oldukça gelişmişti. Tören kapları,
+        silahlar ve çeşitli nesneler karmaşık desenlerle süslenirdi.
+        Bu eserler yalnızca günlük kullanım eşyaları değil, aynı zamanda
+        siyasi güç ve dini törenlerle ilişkili nesnelerdi.
+    </p>
+
+    <h3>Atalara saygı</h3>
+    <p>
+        Shang toplumunda ataların ruhlarının yaşayanların hayatını
+        etkileyebileceğine inanılıyordu. Bu nedenle atalara yönelik
+        törenler ve sunular önemli bir yer tutuyordu.
+    </p>
+</section>
+
+<section id="zhou">
+    <div class="section-number">05 — ZHOU HANEDANLIĞI</div>
+    <h2>Gök'ün buyruğu ve düşüncenin yükselişi</h2>
+
+    <p>
+        Zhou Hanedanlığı, geleneksel tarihlendirmeye göre yaklaşık
+        MÖ 1046 yılında Shang yönetiminin yerini aldı. Zhou hükümdarları,
+        yönetme haklarını "Gök'ün Buyruğu" (Tianming) düşüncesiyle
+        açıklıyordu.
+    </p>
+
+    <p>
+        Bu anlayışa göre hükümdar, adil ve sorumlu davranmalıydı.
+        Yönetici görevini kötüye kullanır ve toplumda büyük düzensizlik
+        ortaya çıkarsa Gök'ün buyruğunu kaybettiği düşünülebilirdi.
+        Böylece yeni bir hanedanlığın iktidara gelmesi meşrulaştırılabiliyordu.
+    </p>
+
+    <h3>İlkbahar ve Sonbahar dönemi</h3>
+    <p>
+        Zhou yönetiminin ilerleyen yüzyıllarında merkezi otorite zayıfladı.
+        Yerel devletler arasında rekabet arttı. Bu siyasi parçalanma,
+        farklı düşünce okullarının geliştiği bir döneme de zemin hazırladı.
+    </p>
+
+    <h3>Savaşan Devletler dönemi</h3>
+    <p>
+        MÖ 5. yüzyıldan MÖ 3. yüzyıla kadar uzanan bu dönemde birçok
+        devlet üstünlük mücadelesi verdi. Askerî örgütlenme, diplomasi,
+        yönetim ve strateji alanlarında önemli değişimler yaşandı.
+        Dönem, Qin'in yükselişiyle sona erdi.
+    </p>
+</section>
+
+<section id="qin">
+    <div class="section-number">06 — QIN İMPARATORLUĞU</div>
+    <h2>Çin'i birleştiren imparator</h2>
+
+    <p>
+        MÖ 221 yılında Qin hükümdarı Ying Zheng, rakip devletleri
+        yenerek Çin'in büyük bölümünü tek bir yönetim altında birleştirdi.
+        Kendisine Qin Shi Huang unvanını verdi. Bu unvan, ilk imparator
+        anlamına gelir.
+    </p>
+
+    <p>
+        Qin yönetimi, farklı bölgelerde kullanılan bazı yazı biçimlerini,
+        ölçü ve ağırlık standartlarını ve para sistemlerini ortaklaştırmaya
+        çalıştı. Bu düzenlemeler merkezi yönetimin güçlenmesine yardımcı oldu.
+    </p>
+
+    <h3>Merkezi yönetim</h3>
+    <p>
+        Qin yönetimi, eski yerel soyluların bağımsız gücünü azaltarak
+        ülkeyi merkezi görevliler aracılığıyla yönetmeye yöneldi.
+        Devletin emirleri ve yasaları daha geniş bir alanda uygulanmaya
+        başladı.
+    </p>
+
+    <h3>Terrakotta Ordusu</h3>
+    <p>
+        İlk imparatorun mezar kompleksinde bulunan Terrakotta Ordusu,
+        binlerce asker, at ve savaş arabası heykelinden oluşur.
+        Heykellerin amacı imparatorun ölümden sonraki dünyada da
+        korunmasını sağlamakla ilişkilendirilir.
+    </p>
+
+    <p>
+        1974 yılında çiftçiler tarafından tesadüfen ortaya çıkarılan
+        bu arkeolojik alan, antik Çin'in sanat, askerî düzen ve
+        imparatorluk anlayışını incelemek için eşsiz bilgiler sunar.
+    </p>
+
+    <div class="info-box">
+        <strong>Önemli not:</strong>
+        Qin Hanedanlığı kısa ömürlü oldu. İlk imparatorun ölümünden
+        sonra yaşanan siyasi karışıklıklar sonucunda hanedanlık
+        MÖ 206 civarında sona erdi.
+    </div>
+</section>
+
+<section id="han">
+    <div class="section-number">07 — HAN HANEDANLIĞI</div>
+    <h2>İmparatorluğun güçlenmesi</h2>
+
+    <p>
+        Han Hanedanlığı, Qin yönetiminin ardından MÖ 206 yılında
+        yükseldi. Han dönemi, Çin tarihinin en etkili dönemlerinden
+        biri kabul edilir. Han yönetimi, merkezi devlet yapısını
+        sürdürürken yönetim ve kültür alanlarında yeni gelişmeler
+        yaşanmasını sağladı.
+    </p>
+
+    <h3>İmparator Wu</h3>
+    <p>
+        Han İmparatoru Wu döneminde devletin sınırları genişledi.
+        Orta Asya ile ilişkiler güçlendi ve batıya uzanan ticaret
+        bağlantıları gelişti. Bu süreç, daha sonra İpek Yolu olarak
+        anılacak ağların önem kazanmasına katkı sağladı.
+    </p>
+
+    <h3>Bilgi ve üretim</h3>
+    <p>
+        Han döneminde tarih yazıcılığı, astronomi, tıp ve teknik
+        alanlarda çalışmalar yürütüldü. Devletin kayıt tutma
+        ihtiyacı da yazılı kültürün gelişmesini destekledi.
+    </p>
+
+    <p>
+        Han Hanedanlığı MS 220 yılında sona erdi. Ardından Çin'de
+        uzun süreli siyasi bölünmeler yaşandı.
+    </p>
+</section>
+
+<section id="government">
+    <div class="section-number">08 — YÖNETİM</div>
+    <h2>İmparatorluk nasıl yönetiliyordu?</h2>
+
+    <p>
+        Çin imparatorluk sisteminde en üst makam imparatora aitti.
+        İmparator, devletin siyasi otoritesini temsil eder ve geleneksel
+        anlayışta Gök ile insanlar arasında özel bir konuma sahip
+        kabul edilirdi.
+    </p>
+
+    <p>
+        Geniş toprakların yönetilmesi için merkezî görevliler,
+        bölgesel yöneticiler ve çeşitli devlet kurumları kullanılıyordu.
+        Vergilerin toplanması, tarım alanlarının düzenlenmesi,
+        askerî savunma ve kamu işleri bu yönetim yapısının
+        temel sorumlulukları arasındaydı.
+    </p>
+
+    <h3>Memurlar ve devlet hizmeti</h3>
+    <p>
+        Zaman içinde eğitimli görevlilerin devlet yönetimindeki
+        rolü arttı. Özellikle Konfüçyüsçü düşünce, yöneticilerin
+        ahlaki sorumlulukları ve eğitimli memurların önemi üzerinde
+        etkili oldu. Daha sonraki yüzyıllarda gelişen sınav sistemi,
+        devlet görevlisi seçiminin önemli bir aracı hâline geldi.
+    </p>
+</section>
+
+<section id="philosophy">
+    <div class="section-number">09 — FELSEFE</div>
+    <h2>İnsan, toplum ve düzen üzerine düşünceler</h2>
+
+    <p>
+        Antik Çin'in en kalıcı miraslarından biri felsefi düşünce
+        gelenekleridir. Özellikle Zhou döneminin sonlarına doğru
+        farklı düşünürler, toplumun nasıl düzenlenmesi gerektiği,
+        iyi bir yöneticinin nasıl davranacağı ve insanın doğayla
+        ilişkisi üzerine fikirler geliştirdi.
+    </p>
+
+    <h3>Konfüçyüsçülük</h3>
+    <p>
+        Konfüçyüs (Kong Fuzi), geleneksel olarak MÖ 551–479 yılları
+        arasında yaşamış kabul edilen bir düşünürdür. Öğretilerinde
+        ahlak, eğitim, aile bağları, saygı ve toplumsal sorumluluk
+        önemli yer tutar.
+    </p>
+
+    <p>
+        Konfüçyüsçü anlayışta iyi bir yönetici yalnızca güç kullanarak
+        değil, örnek davranışlarıyla da topluma yön vermelidir.
+    </p>
+
+    <h3>Daoizm</h3>
+    <p>
+        Daoizm, insanın doğanın akışıyla uyum içinde yaşamasını
+        vurgulayan bir düşünce geleneğidir. Dao kavramı, genel olarak
+        "yol" veya varoluşun temel düzeni şeklinde açıklanır.
+        Zorlamadan hareket etme düşüncesi, bu geleneğin önemli
+        kavramlarından biridir.
+    </p>
+
+    <h3>Legalizm</h3>
+    <p>
+        Legalist düşünürler, güçlü bir devlet için açık yasaların,
+        sıkı kuralların ve etkili yönetim mekanizmalarının gerekli
+        olduğunu savunuyordu. Qin yönetiminin uygulamalarında
+        bu yaklaşımın etkisi görülür.
+    </p>
+
+    <div class="info-box">
+        <strong>Üç farklı yaklaşım:</strong>
+        Konfüçyüsçülük ahlaki düzeni, Daoizm doğayla uyumu,
+        Legalizm ise güçlü yasalar ve devlet otoritesini öne çıkarır.
+        Bu gelenekler Çin düşünce tarihini farklı şekillerde etkilemiştir.
+    </div>
+</section>
+
+<section id="science">
+    <div class="section-number">10 — BİLİM VE İCATLAR</div>
+    <h2>Bilginin ve teknolojinin gelişimi</h2>
+
+    <p>
+        Antik Çin'de astronomi, matematik, tıp, metal işçiliği ve
+        mühendislik alanlarında önemli çalışmalar yapıldı.
+        Bu gelişmeler çoğu zaman tarım takvimi, devlet yönetimi,
+        savunma ve günlük ihtiyaçlarla bağlantılıydı.
+    </p>
+
+    <h3>Kâğıt</h3>
+    <p>
+        Çin'de kâğıt üretiminin erken örnekleri Han döneminden
+        önceye uzanır. MS 105 yılında saray görevlisi Cai Lun'un
+        kâğıt üretim yöntemini geliştirdiği geleneksel olarak
+        anlatılır. Kâğıt, zamanla yazı ve bilginin daha geniş
+        alanlara yayılmasında büyük rol oynadı.
+    </p>
+
+    <h3>Pusula</h3>
+    <p>
+        Çin'de manyetik taşların yön gösterme özellikleri erken
+        dönemlerden itibaren biliniyordu. İlk kullanımların bir
+        bölümü yön bulmaktan çok yön tayini ve geleneksel
+        uygulamalarla ilişkiliydi. Manyetik pusulanın denizcilikte
+        yaygınlaşması ise daha sonraki dönemlerde gerçekleşti.
+    </p>
+
+    <h3>Barut</h3>
+    <p>
+        Barut, Çin'de simya ve maddelerin özelliklerini araştıran
+        çalışmalar sırasında ortaya çıktı. İlk kullanımları ve
+        gelişimi zaman içinde değişti; daha sonraki dönemlerde
+        askerî ve başka amaçlarla kullanılmaya başlandı.
+    </p>
+
+    <h3>Matbaa ve baskı</h3>
+    <p>
+        Çin'de ahşap kalıpla baskı tekniği, metinlerin çoğaltılmasını
+        kolaylaştırdı. Bu gelişme, dini metinlerin, eğitim
+        materyallerinin ve yazılı bilginin yayılmasına katkı sağladı.
+    </p>
+
+    <h3>Astronomi ve tıp</h3>
+    <p>
+        Çinli gökbilimciler gökyüzündeki olayları gözlemleyerek
+        takvimler hazırladı ve gök olaylarını kaydetti. Geleneksel
+        Çin tıbbında ise bitkiler, beslenme, beden dengesi ve
+        farklı tedavi yaklaşımları üzerine geniş bir bilgi birikimi
+        oluştu. Tarihsel tıp uygulamalarını günümüz bilimsel
+        tıbbıyla aynı şey olarak değerlendirmemek gerekir.
+    </p>
+</section>
+
+<section id="writing">
+    <div class="section-number">11 — YAZI VE EĞİTİM</div>
+    <h2>Binlerce yıllık yazı geleneği</h2>
+
+    <p>
+        Çin yazısının en eski önemli örnekleri Shang dönemine ait
+        kehanet kemikleri üzerinde görülür. Bu işaretler, zamanla
+        gelişen Çin yazı sisteminin erken aşamalarını anlamamızı sağlar.
+    </p>
+
+    <p>
+        Çin yazısı, alfabetik sistemlerden farklı olarak karakterlere
+        dayanır. Bir karakter çoğu zaman bir heceyi veya anlam
+        birimini temsil eder. Yüzyıllar boyunca karakterlerin
+        biçimleri değişmiş, farklı yazı stilleri ortaya çıkmıştır.
+    </p>
+
+    <h3>Yazının toplumsal önemi</h3>
+    <p>
+        Yazı; devlet kayıtlarının tutulması, dini törenlerin
+        belgelenmesi, tarih anlatılarının aktarılması ve edebiyatın
+        gelişmesi açısından büyük önem taşıyordu.
+    </p>
+
+    <p>
+        Eğitimli yazıcılar ve devlet görevlileri, yönetimin
+        devamlılığında önemli rol oynuyordu. Yazılı kültür,
+        farklı dönemlerde Çin'in ortak tarih ve kültür
+        anlayışının gelişmesine katkıda bulundu.
+    </p>
+</section>
+
+<section id="silk">
+    <div class="section-number">12 — TİCARET</div>
+    <h2>İpek Yolu: Doğu ile Batı arasında bağlantı</h2>
+
+    <p>
+        İpek Yolu, tek bir yoldan oluşan sabit bir güzergâh değildi.
+        Çin'i Orta Asya, Güney Asya, Batı Asya ve Akdeniz dünyasına
+        bağlayan kara ve deniz ticaret ağlarının genel adıdır.
+    </p>
+
+    <p>
+        Han döneminde batıya yönelik diplomatik ve ticari ilişkiler
+        gelişti. İpek, Çin'den farklı bölgelere taşınan değerli
+        ürünlerden biriydi. Ancak bu ağlarda yalnızca ipek değil;
+        baharat, cam, metal ürünleri, değerli taşlar ve farklı
+        kültürel bilgiler de dolaşıyordu.
+    </p>
+
+    <h3>Kültürel etkileşim</h3>
+    <p>
+        Ticaret yolları yalnızca malların taşınmasını sağlamadı.
+        Dinler, sanat biçimleri, teknik bilgiler ve düşünceler de
+        bu güzergâhlar boyunca yayıldı. Budizm'in Orta Asya
+        üzerinden Çin'e ulaşması bu etkileşimin önemli örneklerinden biridir.
+    </p>
+
+    <div class="info-box">
+        <strong>Bir ticaret yolundan fazlası:</strong>
+        İpek Yolu, farklı toplumların birbirini tanımasını sağlayan
+        geniş bir kültürel etkileşim ağıydı.
+    </div>
+</section>
+
+<section id="wall">
+    <div class="section-number">13 — MİMARİ VE SAVUNMA</div>
+    <h2>Çin Seddi'nin uzun hikâyesi</h2>
+
+    <p>
+        Çin Seddi, Çin tarihinin en tanınmış yapılarından biridir.
+        Ancak bugün görülen duvarların tamamı tek bir imparator
+        tarafından aynı dönemde inşa edilmedi. Farklı devletler
+        ve hanedanlıklar, sınırlarını korumak amacıyla çeşitli
+        savunma duvarları yaptırdı.
+    </p>
+
+    <p>
+        Qin Shi Huang döneminde daha önce yapılmış bazı savunma
+        hatları birleştirildi ve genişletildi. Daha sonraki
+        hanedanlıklar da duvarları onardı, değiştirdi veya
+        yeni bölümler ekledi.
+    </p>
+
+    <h3>Savunmanın ötesinde</h3>
+    <p>
+        Duvarlar, gözetleme kuleleri ve geçitler askerî savunmanın
+        yanı sıra sınır kontrolü ve haberleşme amacıyla da
+        kullanılıyordu. Günümüzde en çok ziyaret edilen taş ve
+        tuğla bölümlerin önemli kısmı Ming Hanedanlığı döneminde
+        inşa edilmiş veya yenilenmiştir.
+    </p>
+
+    <h3>Terrakotta Ordusu ve mezar mimarisi</h3>
+    <p>
+        Qin Shi Huang'ın mezar kompleksi, antik Çin'in ölüm
+        sonrası yaşam anlayışı ve imparatorluk gücü hakkında
+        bilgi verir. Terrakotta askerleri, dönemin kıyafetleri,
+        askerî düzeni ve heykel sanatına dair önemli ayrıntılar
+        taşır.
+    </p>
+</section>
+
+<section id="religion">
+    <div class="section-number">14 — İNANÇLAR</div>
+    <h2>Atalar, doğa ve kutsal düzen</h2>
+
+    <p>
+        Antik Çin'de inançlar dönemlere ve bölgelere göre değişiyordu.
+        Atalara saygı, doğa güçleri, göksel düzen ve çeşitli
+        tanrısal varlıklara yönelik törenler önemliydi.
+    </p>
+
+    <h3>Gök inancı</h3>
+    <p>
+        Tian olarak adlandırılan Gök kavramı, özellikle Zhou
+        döneminin siyasi ve ahlaki düşüncesinde önemli bir yere
+        sahipti. Hükümdarın yönetme hakkı, Gök'ün buyruğuyla
+        ilişkilendiriliyordu.
+    </p>
+
+    <h3>Atalara saygı</h3>
+    <p>
+        Aile geçmişi ve atalarla kurulan sembolik bağ, Çin
+        toplumunda güçlü bir gelenek hâline geldi. Atalara
+        yönelik törenler, aile sürekliliğini ve toplumsal
+        sorumluluğu vurguluyordu.
+    </p>
+
+    <h3>Budizm'in gelişi</h3>
+    <p>
+        Budizm, Hindistan'da ortaya çıktıktan sonra ticaret ve
+        kültürel etkileşim ağları aracılığıyla Çin'e ulaştı.
+        Özellikle Han döneminin sonlarına doğru Çin'de
+        tanınmaya başladı ve sonraki yüzyıllarda etkisini artırdı.
+    </p>
+</section>
+
+<section id="society">
+    <div class="section-number">15 — TOPLUM VE GÜNLÜK YAŞAM</div>
+    <h2>İmparatorluktan sıradan insanlara</h2>
+
+    <p>
+        Antik Çin toplumu imparator, soylular, devlet görevlileri,
+        askerler, zanaatkârlar, tüccarlar ve çiftçiler gibi
+        farklı gruplardan oluşuyordu. Bu grupların konumu
+        dönemlere ve bölgelere göre değişebiliyordu.
+    </p>
+
+    <h3>Tarım ve üretim</h3>
+    <p>
+        Tarım, toplumun temel ekonomik faaliyetiydi. Kuzeyde
+        darı ve buğday, güneyde ise pirinç üretimi önemliydi.
+        Sulama sistemleri, tarım aletleri ve hayvan gücü
+        üretimin gelişmesinde etkili oldu.
+    </p>
+
+    <h3>Aile ve toplumsal düzen</h3>
+    <p>
+        Aile, toplumsal yaşamın merkezindeydi. Aile büyüklerine
+        saygı, kuşaklar arasındaki sorumluluklar ve atalara
+        bağlılık önemli değerler arasında yer alıyordu.
+    </p>
+
+    <h3>El sanatları ve ticaret</h3>
+    <p>
+        Seramik, bronz eşya, ipek dokuma ve ahşap işçiliği
+        gelişmiş üretim alanlarıydı. Özellikle ipek, hem
+        iç pazarda hem de uzak bölgelerle ticarette değerliydi.
+    </p>
+
+    <h3>Şehir yaşamı</h3>
+    <p>
+        Büyük yerleşimlerde yönetim merkezleri, pazar alanları,
+        atölyeler ve dini yapılar bulunuyordu. Şehirlerin
+        büyüklüğü ve düzeni hanedanlığa, bölgeye ve döneme
+        göre farklılık gösteriyordu.
+    </p>
+</section>
+
+<section id="timeline">
+    <div class="section-number">16 — TARİHSEL AKIŞ</div>
+    <h2>Antik Çin zaman çizelgesi</h2>
+
+    <div class="timeline">
+        <div class="event">
+            <strong>Geleneksel Xia dönemi — MÖ 2. binyılın başları</strong>
+            <p>Çin'in erken hanedanlık anlatılarında yer alır; tarihsel kanıtları tartışmalıdır.</p>
+        </div>
+
+        <div class="event">
+            <strong>Yaklaşık MÖ 1600–1046 — Shang</strong>
+            <p>Bronz işçiliği ve kehanet kemikleriyle belgelenen önemli dönem.</p>
+        </div>
+
+        <div class="event">
+            <strong>Yaklaşık MÖ 1046–256 — Zhou</strong>
+            <p>Gök'ün Buyruğu düşüncesi ve büyük felsefi geleneklerin gelişimi.</p>
+        </div>
+
+        <div class="event">
+            <strong>MÖ 5.–3. yüzyıllar — Savaşan Devletler</strong>
+            <p>Çeşitli devletler arasında siyasi ve askerî mücadeleler.</p>
+        </div>
+
+        <div class="event">
+            <strong>MÖ 221 — Qin birleşmesi</strong>
+            <p>Qin Shi Huang, Çin'in büyük bölümünü tek yönetim altında birleştirir.</p>
+        </div>
+
+        <div class="event">
+            <strong>MÖ 206–MS 220 — Han</strong>
+            <p>Devlet kurumları, ticaret ve kültürel gelişim açısından önemli dönem.</p>
+        </div>
+
+        <div class="event">
+            <strong>MS 220 — Han'ın sona ermesi</strong>
+            <p>Çin'de yeni bir siyasi bölünme dönemi başlar.</p>
+        </div>
+    </div>
+</section>
+
+<section id="legacy">
+    <div class="section-number">17 — MİRAS</div>
+    <h2>Günümüze ulaşan izler</h2>
+
+    <p>
+        Antik Çin'in etkisi yalnızca tarih kitaplarında kalmadı.
+        Yazı geleneği, felsefi düşünce, sanat, mimari, üretim
+        teknikleri ve yönetim anlayışı sonraki yüzyıllarda da
+        gelişmeye devam etti.
+    </p>
+
+    <p>
+        Kâğıt, baskı ve pusula gibi gelişmeler dünya tarihini
+        etkileyen teknolojik dönüşümlere katkıda bulundu.
+        Konfüçyüsçülük ve Daoizm gibi düşünce gelenekleri ise
+        Çin'in yanı sıra Doğu Asya'nın farklı toplumlarında
+        da etkili oldu.
+    </p>
+
+    <p>
+        Antik Çin'i önemli kılan yalnızca büyük imparatorlar
+        veya anıtsal yapılar değildir. Binlerce yıl boyunca
+        biriken bilgi, kültürel etkileşim ve toplumsal
+        dönüşüm de bu uygarlığın kalıcı mirasının parçasıdır.
+    </p>
+
+    <div class="info-box">
+        <strong>Keşfin sonu değil:</strong>
+        Arkeolojik kazılar, yazılı belgelerin incelenmesi ve
+        yeni araştırmalar sayesinde antik Çin tarihine ilişkin
+        bilgilerimiz gelişmeye devam ediyor.
+    </div>
+</section>
+
+<section id="sources">
+    <div class="section-number">18 — DAHA FAZLASINI KEŞFET</div>
+    <h2>Kaynakça ve araştırma notları</h2>
+
+    <p>
+        Bu sayfadaki bilgiler, antik Çin tarihinin genel kabul
+        gören tarihsel çerçevesini tanıtmak amacıyla hazırlanmıştır.
+        Özellikle erken hanedanlıkların tarihleri ve bazı geleneksel
+        anlatılar konusunda araştırmacılar arasında farklı
+        değerlendirmeler bulunabilir.
+    </p>
+
+    <ul class="source-list">
+        <li>Encyclopaedia Britannica — Ancient China ve Chinese Dynasties maddeleri</li>
+        <li>The Metropolitan Museum of Art — Çin sanatı ve Shang dönemi koleksiyonları</li>
+        <li>British Museum — Antik Çin eserleri ve tarihsel koleksiyonlar</li>
+        <li>UNESCO World Heritage Centre — Çin Seddi ve Terrakotta Ordusu alanları</li>
+        <li>Cambridge History of China — Çin tarihine ilişkin akademik çalışmalar</li>
+    </ul>
+
+    <p>
+        Efsaneler, geleneksel anlatılar ve arkeolojik olarak
+        doğrulanmış bilgiler birbirinden ayrılarak değerlendirilmelidir.
+        Tarih araştırmalarında tek bir kaynağa bağlı kalmamak önemlidir.
+    </p>
+</section>
+
+</article>
+</div>
+
+<footer>
+    THE OTHER SIDE · BEYOND WHAT WE KNOW
+    <br><br>
+    <a href="../ancient-world.html">ANTİK DÜNYA ARŞİVİNE DÖN</a>
+</footer>
+
+</body>
+</html>
