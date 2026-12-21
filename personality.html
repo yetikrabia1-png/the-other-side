@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>NOEMA | İç Dünyanın Atlası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --bg:#071323;--bg2:#0b1b30;--panel:#10243b;--panel2:#142b45;
+ --silver:#bdcbd9;--light:#e5edf5;--muted:#8da1b6;
+ --line:rgba(190,207,224,.17);--blue:#7795b3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 15% 5%,rgba(65,103,145,.19),transparent 35%),
+ radial-gradient(ellipse at 90% 55%,rgba(49,78,112,.15),transparent 35%),
+ var(--bg);
+ color:#e5edf5;font-family:'DM Sans',sans-serif;overflow-x:hidden
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,calc(100% - 42px));margin:auto}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif;font-weight:400}
+.eyebrow{font:10px 'Space Mono',monospace;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase}
+
+/* GENEL SAYFA ATMOSFERİ */
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.28;
+ background-image:
+ radial-gradient(1px 1px at 12% 18%,#dce9f5 50%,transparent 100%),
+ radial-gradient(1px 1px at 73% 32%,#dce9f5 50%,transparent 100%),
+ radial-gradient(1.5px 1.5px at 42% 77%,#dce9f5 50%,transparent 100%),
+ radial-gradient(1px 1px at 88% 84%,#dce9f5 50%,transparent 100%),
+ radial-gradient(1px 1px at 25% 59%,#dce9f5 50%,transparent 100%);
+ background-size:390px 330px;
+ animation:ambientDrift 45s linear infinite;
+}
+body:after{
+ content:"";position:fixed;z-index:-1;pointer-events:none;
+ width:380px;height:380px;border-radius:50%;
+ top:18%;left:-260px;
+ background:rgba(76,115,153,.08);
+ filter:blur(90px);
+ animation:ambientGlow 16s ease-in-out infinite alternate;
+}
+@keyframes ambientDrift{
+ from{background-position:0 0}
+ to{background-position:80px 120px}
+}
+@keyframes ambientGlow{
+ from{transform:translateY(-20px);opacity:.45}
+ to{transform:translate(180px,120px);opacity:1}
+}
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@keyframes softPulse{
+ 0%,100%{box-shadow:0 0 20px #9bb8d322}
+ 50%{box-shadow:0 0 35px #9bb8d355}
+}
+
+/* HEADER */
+header{
+ height:72px;position:sticky;top:0;z-index:20;
+ background:rgba(7,19,35,.92);backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line)
+}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font:25px 'Playfair Display',serif;letter-spacing:5px;color:var(--light)}
+.logo span{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:25px}
+.nav-link{font-size:11px;color:var(--muted);transition:.25s}
+.nav-link:hover{color:white}
+.nav-back{font-size:11px;color:var(--silver);border:1px solid var(--line);padding:10px 15px;transition:.25s}
+.nav-back:hover{background:var(--light);color:var(--bg)}
+
+/* HERO */
+.hero{padding:78px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:65px}
+.hero h1{font-size:clamp(48px,7vw,82px);line-height:1.06;margin:22px 0;letter-spacing:-2px}
+.hero h1 em{color:var(--silver);font-weight:400}
+.hero-copy{max-width:470px;font-size:14px;line-height:1.9;color:#9eafc0}
+.hero-actions{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}
+.primary-btn{
+ border:0;background:var(--light);color:#0a1a2d;padding:14px 21px;
+ font-size:10px;letter-spacing:1px;transition:.25s
+}
+.primary-btn:hover{background:white;transform:translateY(-3px);box-shadow:0 8px 25px #a9c2dc22}
+.text-btn{font-size:12px;color:var(--silver);border-bottom:1px solid #657e98;padding-bottom:5px}
+.hero-visual{
+ height:420px;position:relative;overflow:hidden;border:1px solid var(--line);
+ background:linear-gradient(145deg,#1b3857,#0a192c)
+}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82;transition:transform 1s}
+.hero-visual:hover img{transform:scale(1.035)}
+.hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,15,28,.65),transparent 65%);pointer-events:none}
+.hero-frame{position:absolute;inset:13px;border:1px solid rgba(219,230,240,.3);pointer-events:none}
+.hero-label{position:absolute;z-index:2;bottom:22px;left:24px;font:10px 'Space Mono';letter-spacing:2px;color:#e4edf5}
+.hero-index{position:absolute;z-index:2;right:23px;top:20px;font:10px 'Space Mono';color:#e4edf5}
+
+/* SECTIONS */
+.section{padding:82px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}
+.section-head h2{font-size:clamp(32px,4vw,48px);line-height:1.15;margin-top:12px}
+.section-intro{max-width:380px;color:var(--muted);font-size:13px;line-height:1.8}
+
+/* KARTLAR */
+.test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.test-card{
+ border:1px solid var(--line);background:var(--panel);overflow:hidden;
+ transition:transform .3s,border-color .3s,box-shadow .3s
+}
+.test-card:hover{transform:translateY(-5px);border-color:rgba(200,219,238,.55);box-shadow:0 20px 50px #020a14aa}
+.card-image{height:185px;position:relative;background:linear-gradient(135deg,#193754,#0a1a2d);overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:.5s}
+.test-card:hover .card-image img{transform:scale(1.04);opacity:.95}
+.card-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10243b,transparent 70%)}
+.card-number{position:absolute;z-index:2;top:17px;left:19px;font:10px 'Space Mono';letter-spacing:2px;color:#e1eaf3}
+.card-content{padding:5px 24px 23px}
+.card-content h3{font-size:27px;margin-bottom:9px}
+.card-content p{font-size:12px;color:var(--muted);line-height:1.8;min-height:43px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:19px}
+.card-meta{font:9px 'Space Mono';letter-spacing:1px;color:#8da4bb}
+.open-test{background:transparent;color:var(--light);border:1px solid var(--line);padding:10px 14px;font-size:10px;transition:.2s}
+.open-test:hover{background:var(--light);color:var(--bg)}
+
+/* TEST SCREEN */
+#testScreen{display:none;min-height:75vh;padding:55px 0 85px}
+#testScreen.active{display:block}
+.test-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.back-test{border:0;background:none;color:var(--muted);font-size:12px}
+.back-test:hover{color:white}
+.progress-wrap{height:3px;background:#20364e;margin-bottom:45px}
+.progress{height:100%;width:0;background:#d7e3ef;transition:width .35s}
+.test-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}
+.test-aside{border-right:1px solid var(--line);padding-right:30px}
+.test-aside h2{font-size:37px;line-height:1.15;margin:15px 0}
+.test-aside p{font-size:13px;color:var(--muted);line-height:1.9}
+.question-area{max-width:680px}
+.question-count{font:10px 'Space Mono';letter-spacing:2px;color:var(--blue)}
+.question-title{font:30px 'Playfair Display';line-height:1.4;margin:18px 0 27px}
+.answer-list{display:grid;gap:11px}
+.answer-option{
+ width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+ padding:17px;border:1px solid var(--line);background:#10243b;
+ color:#cbd8e5;font-size:13px;line-height:1.6;transition:.2s
+}
+.answer-option:hover{border-color:#a8bed4;background:#162f4b;transform:translateX(3px)}
+.answer-option.selected{background:#dce6ef;color:#09182b;border-color:#fff}
+.answer-letter{width:25px;height:25px;flex-shrink:0;border:1px solid currentColor;display:grid;place-items:center;font:10px 'Space Mono'}
+.question-actions{display:flex;justify-content:space-between;margin-top:27px}
+.secondary-btn{border:1px solid var(--line);background:transparent;color:var(--silver);padding:12px 18px;font-size:10px;transition:.2s}
+.secondary-btn:hover{border-color:var(--silver);background:#ffffff0a}
+.next-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* YENİ SONUÇ RAPORU */
+.result{display:none;max-width:850px;margin:auto}
+.result.active{display:block;animation:fadeUp .55s ease}
+.result h2{font-size:47px;margin:13px 0}
+.result-desc{font-size:14px;line-height:1.9;color:#adbdcc;max-width:760px}
+.result-kicker{font:10px 'Space Mono';letter-spacing:2px;color:#8da8c1;margin-top:30px}
+.result-panel{padding:25px;margin-top:18px;background:var(--panel);border:1px solid var(--line)}
+.result-panel h3{font-size:23px;margin-bottom:10px}
+.result-panel p{font-size:13px;line-height:1.9;color:#aebdcb}
+.result-stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px
+}
+.stat-card{
+ background:#0b1c30;border:1px solid var(--line);padding:18px;
+ min-height:112px
+}
+.stat-label{font:9px 'Space Mono';letter-spacing:1px;color:#8da4bb}
+.stat-value{font:30px 'Playfair Display';color:#e5edf5;margin-top:10px}
+.stat-sub{font-size:10px;color:#8298ae;margin-top:4px}
+.distribution{display:grid;gap:16px;margin-top:22px}
+.distribution-row{display:grid;grid-template-columns:145px 1fr 48px;align-items:center;gap:13px}
+.distribution-name{font-size:11px;color:#c5d2df}
+.distribution-track{height:8px;background:#071729;overflow:hidden;border-radius:10px}
+.distribution-fill{height:100%;width:0;background:linear-gradient(90deg,#6685a4,#d0deeb);border-radius:10px;transition:width 1s ease}
+.distribution-percent{font:10px 'Space Mono';color:#b9c9d8;text-align:right}
+.profile-insight{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px
+}
+.insight-card{padding:20px;background:#0b1c30;border:1px solid var(--line)}
+.insight-card .eyebrow{margin-bottom:12px}
+.insight-card h4{font:21px 'Playfair Display';margin-bottom:8px}
+.insight-card p{font-size:12px;line-height:1.8;color:#aebdcb}
+.reflection{margin-top:23px}
+.reflection label{display:block;font-size:12px;color:var(--silver);margin-bottom:10px}
+.reflection textarea{width:100%;min-height:100px;background:#09192b;border:1px solid var(--line);color:white;padding:14px;outline:none;resize:vertical}
+.reflection textarea:focus{border-color:#a4bad0}
+.reflection-help{font-size:10px;color:#8298ae;margin-top:8px;line-height:1.6}
+.save-status{font-size:11px;color:#b9cbdc;margin-top:10px;min-height:17px}
+.result-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+
+/* PERSONAL MAP */
+.map-panel{
+ display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;
+ border:1px solid var(--line);background:rgba(12,29,48,.8);padding:32px
+}
+.map-panel h3{font-size:29px;line-height:1.25;margin:12px 0}
+.map-panel>div:first-child>p{font-size:12px;color:var(--muted);line-height:1.8}
+.map-question{margin-top:18px}
+.map-question label{display:block;color:#c9d7e4;font-size:11px;margin-bottom:8px}
+.map-question input{width:100%;padding:13px;background:#09192b;border:1px solid var(--line);color:white;outline:none;font-size:12px}
+.map-question input:focus{border-color:#a4bad0;box-shadow:0 0 0 3px #7795b31a}
+.map-question input::placeholder{color:#647d96}
+.map-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* HARİTA */
+.map-stage{
+ min-height:390px;position:relative;overflow:hidden;
+ border:1px solid rgba(190,207,224,.2);
+ background:
+ radial-gradient(circle at 50% 50%,rgba(104,145,184,.2),transparent 30%),
+ radial-gradient(circle at 20% 25%,rgba(83,119,157,.12),transparent 25%),
+ radial-gradient(circle at 80% 75%,rgba(83,119,157,.12),transparent 25%),
+ linear-gradient(135deg,#0a1b2e,#102943 55%,#09192b);
+}
+.map-stage:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+ background-image:
+ linear-gradient(rgba(173,197,220,.09) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(173,197,220,.09) 1px,transparent 1px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(transparent,black 18%,black 82%,transparent);
+}
+.map-stage:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at center,transparent 25%,rgba(2,10,20,.4) 100%);
+}
+.map-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.map-center{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:75px;height:75px;border-radius:50%;border:1px solid #d6e2ed;
+ background:radial-gradient(circle at 35% 30%,#294969,#10243b 70%);
+ display:grid;place-items:center;color:#e5edf5;
+ font:12px 'Space Mono';letter-spacing:2px;z-index:2;
+ box-shadow:0 0 25px #9bb8d344,0 0 65px #9bb8d322;
+ animation:softPulse 5s ease-in-out infinite
+}
+.map-center:before,.map-center:after{
+ content:"";position:absolute;border:1px solid rgba(189,211,231,.25);
+ border-radius:50%;inset:-10px;
+}
+.map-center:after{inset:-20px;border-style:dashed;opacity:.6;animation:slowSpin 35s linear infinite}
+.map-node{
+ position:absolute;transform:translate(-50%,-50%);z-index:3;
+ border:1px solid #829bb4;background:rgba(16,41,67,.94);
+ color:#e1eaf2;border-radius:30px;padding:9px 13px;
+ font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;box-shadow:0 5px 18px #020a1466;
+ transition:.25s
+}
+.map-node:hover,.map-node.active{background:#e0e9f1;color:#071323;box-shadow:0 0 22px #c5d9ec66}
+.map-empty{
+ position:absolute;inset:0;display:grid;place-items:center;
+ text-align:center;color:#8398ad;font-size:12px;line-height:1.8;
+ padding:20px;z-index:2
+}
+
+/* ABOUT */
+.about-section{background:linear-gradient(180deg,rgba(13,32,53,.35),transparent)}
+.about-intro{max-width:690px;color:#aebdcb;font-size:14px;line-height:2;margin-bottom:30px}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.about-card{border:1px solid var(--line);background:rgba(14,32,54,.72);padding:25px;min-height:220px;position:relative;transition:.25s}
+.about-card:hover{border-color:#7795b366;transform:translateY(-3px)}
+.about-number{font:10px 'Space Mono';letter-spacing:2px;color:#7f9ab4}
+.about-card h3{font-size:23px;margin:25px 0 12px}
+.about-card p{font-size:12px;color:var(--muted);line-height:1.9}
+.about-bottom{margin-top:25px;border-left:1px solid #9aafc3;padding:8px 0 8px 20px;color:#c2d0dd;font:18px 'Playfair Display';line-height:1.6;max-width:760px}
+
+/* FEEDBACK */
+.feedback-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;padding:32px;background:var(--panel);border:1px solid var(--line)}
+.feedback-panel h2{font-size:35px;margin:12px 0}
+.feedback-panel p{font-size:13px;color:var(--muted);line-height:1.9}
+.feedback-form label{display:block;font-size:11px;color:var(--silver);margin-bottom:9px}
+.stars{display:flex;gap:8px;margin-bottom:20px}
+.star{border:0;background:none;color:#536b82;font-size:26px;transition:.2s}
+.star:hover,.star.active{color:#dce7f1;transform:scale(1.12)}
+.feedback-form select,.feedback-form textarea{width:100%;padding:13px;background:#09192b;color:#e5edf5;border:1px solid var(--line);margin-bottom:17px;outline:none}
+.feedback-form textarea{min-height:85px;resize:vertical}
+.feedback-message{font-size:11px;color:#9eafc0;margin-top:12px;line-height:1.6}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:35px 0 22px;text-align:center}
+.footer-quote{font:clamp(21px,3vw,29px) 'Playfair Display';color:#e1eaf2;line-height:1.5;max-width:700px;margin:0 auto}
+.footer-quote span{color:#94aec7}
+.footer-brand{font:20px 'Playfair Display';letter-spacing:5px;color:#b9c9d8;margin-top:23px}
+.footer-bottom{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:17px;margin-top:27px;font:9px 'Space Mono';letter-spacing:1px;color:#748ba2}
+
+/* SAYFA GENELİNDE YUMUŞAK GÖRÜNME */
+.reveal-ready .reveal-item{
+ opacity:0;transform:translateY(18px);
+ transition:opacity .75s ease,transform .75s ease
+}
+.reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero-visual{height:330px}
+ .test-layout{grid-template-columns:1fr;gap:25px}
+ .test-aside{border-right:0;border-bottom:1px solid var(--line);padding:0 0 22px}
+ .map-panel,.feedback-panel{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
+ .result-stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+ .container{width:calc(100% - 30px)}
+ .nav{height:66px}
+ header{height:66px}
+ .nav-right{gap:10px}
+ .nav-link{display:none}
+ .nav-back{font-size:9px;padding:9px}
+ .hero{padding:55px 0}
+ .hero h1{font-size:52px}
+ .section{padding:62px 0}
+ .section-head{display:block}
+ .section-intro{margin-top:14px}
+ .test-grid{grid-template-columns:1fr}
+ .card-image{height:170px}
+ .map-panel,.feedback-panel{padding:20px}
+ .map-stage{min-height:340px}
+ .question-title{font-size:25px}
+ .result h2{font-size:38px}
+ .result-stats{grid-template-columns:1fr 1fr}
+ .distribution-row{grid-template-columns:105px 1fr 40px;gap:8px}
+ .distribution-name{font-size:10px}
+ .profile-insight{grid-template-columns:1fr}
+ .footer-bottom{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .reveal-ready .reveal-item{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="container nav">
+  <a class="logo" href="index.html">NOEMA<span>.</span></a>
+  <div class="nav-right">
+   <a class="nav-link" href="#kesif">KEŞİF</a>
+   <a class="nav-link" href="#harita">KİŞİSEL HARİTA</a>
+   <a class="nav-back" href="index.html">← Ana sayfaya dön</a>
+  </div>
+ </div>
+</header>
+
+<main id="mainPage">
+<section class="hero reveal-item">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">NOEMA / İÇ DÜNYANIN ATLASI</div>
+   <h1>Kendine<br>başka bir <em>açıdan</em><br>bak.</h1>
+   <p class="hero-copy">Kişiliğin tek bir tanıma sığmaz. Düşünme biçimlerini, kararlarını, sosyal dünyanı ve yaratıcılığını farklı pencerelerden keşfet. Her deney, kendin hakkında yeni bir soru bırakır.</p>
+   <div class="hero-actions">
+    <a class="primary-btn" href="#kesif">KEŞFE BAŞLA ↗</a>
+    <a class="text-btn" href="#harita">Kendi haritanı oluştur</a>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <img src="images/personality-hero.jpg" alt="NOEMA kişilik keşfi" onerror="this.style.display='none'">
+   <div class="hero-frame"></div>
+   <div class="hero-index">FIG. 01 — SELF / STUDY</div>
+   <div class="hero-label">THE MANY SIDES OF YOU</div>
+  </div>
+ </div>
+</section>
+
+<section class="section reveal-item" id="kesif">
+ <div class="container">
+  <div class="section-head">
+   <div><div class="eyebrow">01 / DÖRT FARKLI PENCERE</div><h2>Kendini farklı<br>açılardan keşfet.</h2></div>
+   <p class="section-intro">Her deney kişiliğinin başka bir yönüne odaklanır. Sana en yakın gelen kapıdan başlayabilirsin.</p>
+  </div>
+  <div class="test-grid">
+   <article class="test-card">
+    <div class="card-image"><img src="images/kisilik-haritasi.jpg" alt="Kişilik haritası" onerror="this.style.display='none'"><span class="card-number">01 / PERSONALITY</span></div>
+    <div class="card-content"><h3>Kişilik Haritası</h3><p>Günlük tercihlerin, düşünme biçimin ve olaylara yaklaşımın üzerinden kendine ait bir profil keşfet.</p><div class="card-bottom"><span class="card-meta">8 SORU · DERİN KEŞİF</span><button type="button" class="open-test" data-test="personality">Deneyimi aç ↗</button></div></div>
+   </article>
+   <article class="test-card">
+    <div class="card-image"><img src="images/sosyal-kimlik.jpg" alt="Sosyal kimlik" onerror="this.style.display='none'"><span class="card-number">02 / SOCIAL</span></div>
+    <div class="card-content"><h3>Sosyal Kimlik</h3><p>İnsanlarla kurduğun iletişimi, grup içindeki rolünü ve sosyal ortamlardaki yaklaşımını incele.</p><div class="card-bottom"><span class="card-meta">8 SORU · SOSYAL DÜNYA</span><button type="button" class="open-test" data-test="social">Deneyimi aç ↗</button></div></div>
+   </article>
+   <article class="test-card">
+    <div class="card-image"><img src="images/karar-mekanizmasi.jpg" alt="Karar mekanizması" onerror="this.style.display='none'"><span class="card-number">03 / DECISION</span></div>
+    <div class="card-content"><h3>Karar Mekanizması</h3><p>Belirsizlik karşısındaki tutumunu, seçenekleri değerlendirme biçimini ve karar alışkanlıklarını keşfet.</p><div class="card-bottom"><span class="card-meta">8 SORU · DÜŞÜNME BİÇİMİ</span><button type="button" class="open-test" data-test="decision">Deneyimi aç ↗</button></div></div>
+   </article>
+   <article class="test-card">
+    <div class="card-image"><img src="images/yaraticilik-profili.jpg" alt="Yaratıcılık profili" onerror="this.style.display='none'"><span class="card-number">04 / CREATIVE</span></div>
+    <div class="card-content"><h3>Yaratıcılık Profili</h3><p>Fikir üretme, bağlantı kurma ve alışılmışın dışına çıkma biçimini farklı senaryolarla incele.</p><div class="card-bottom"><span class="card-meta">8 SORU · FİKİR DÜNYASI</span><button type="button" class="open-test" data-test="creative">Deneyimi aç ↗</button></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="testScreen">
+ <div class="container">
+  <div class="test-top">
+   <button type="button" class="back-test" id="backToTests">← Deneylere dön</button>
+   <span class="eyebrow">NOEMA / INTERACTIVE STUDY</span>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="test-layout" id="questionLayout">
+   <aside class="test-aside">
+    <div class="eyebrow" id="testEyebrow"></div>
+    <h2 id="testHeading"></h2>
+    <p id="testDescription"></p>
+    <p style="margin-top:22px;font:10px 'Space Mono';letter-spacing:1px;color:#718ba4">HER CEVAP BİR İPUCU.</p>
+   </aside>
+   <div class="question-area">
+    <div class="question-count" id="questionCount"></div>
+    <h3 class="question-title" id="questionTitle"></h3>
+    <div class="answer-list" id="answerList"></div>
+    <div class="question-actions">
+     <button type="button" class="secondary-btn" id="previousQuestion">← GERİ</button>
+     <button type="button" class="primary-btn next-btn" id="nextQuestion" disabled>DEVAM ET →</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="result" id="resultPanel">
+   <div class="eyebrow">NOEMA / YOUR PERSONAL REPORT</div>
+   <h2 id="resultTitle"></h2>
+   <p class="result-desc" id="resultDescription"></p>
+
+   <div class="result-kicker">01 / CEVAPLARININ DAĞILIMI</div>
+   <div class="result-panel">
+    <h3>Yanıt profili</h3>
+    <p>Her seçenek grubunda verdiğin cevapların dağılımı. Yüzdeler bu deneydeki sekiz yanıtına göre hesaplanır.</p>
+    <div class="result-stats">
+     <div class="stat-card">
+      <div class="stat-label">YANIT SAYISI</div>
+      <div class="stat-value" id="statTotal">8</div>
+      <div class="stat-sub">Tamamlanan soru</div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-label">BASKIN EĞİLİM</div>
+      <div class="stat-value" id="statDominant">—</div>
+      <div class="stat-sub">En çok seçilen yaklaşım</div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-label">İKİNCİ EĞİLİM</div>
+      <div class="stat-value" id="statSecond">—</div>
+      <div class="stat-sub">Diğer güçlü yaklaşım</div>
+     </div>
+    </div>
+    <div class="distribution" id="distribution"></div>
+   </div>
+
+   <div class="result-kicker">02 / PROFİLİNİN YORUMU</div>
+   <div class="result-panel">
+    <h3>Bu profil ne anlatıyor?</h3>
+    <p id="resultDetail"></p>
+   </div>
+
+   <div class="profile-insight">
+    <div class="insight-card">
+     <div class="eyebrow">ÖNE ÇIKAN YÖN</div>
+     <h4 id="strengthTitle">—</h4>
+     <p id="strengthText"></p>
+    </div>
+    <div class="insight-card">
+     <div class="eyebrow">DENGE NOKTASI</div>
+     <h4 id="balanceTitle">—</h4>
+     <p id="balanceText"></p>
+    </div>
+   </div>
+
+   <div class="reflection">
+    <label for="reflectionText">Kendimle ilgili fark ettiğim şey</label>
+    <textarea id="reflectionText" placeholder="Bu sonuçta kendime yakın bulduğum şey..."></textarea>
+    <div class="reflection-help">Düşünceni yazdıktan sonra kaydet. Notun bu cihazdaki tarayıcıda saklanır.</div>
+    <div class="result-actions">
+     <button type="button" class="primary-btn" id="saveReflection">NOTUMU KAYDET ↗</button>
+    </div>
+    <div class="save-status" id="saveStatus" aria-live="polite"></div>
+   </div>
+
+   <div class="result-actions">
+    <button type="button" class="primary-btn" id="restartTest">YENİDEN DENE ↗</button>
+    <button type="button" class="secondary-btn" id="resultBack">DİĞER DENEYLER</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section reveal-item" id="harita">
+ <div class="container">
+  <div class="section-head">
+   <div><div class="eyebrow">02 / PERSONAL CONSTELLATION</div><h2>Kendine ait küçük<br>bir harita oluştur.</h2></div>
+   <p class="section-intro">Soruları cevapla. Seçtiğin kelimeler ve yazdığın düşünceler sana ait küçük bir kişilik haritasına dönüşsün.</p>
+  </div>
+  <div class="map-panel">
+   <div>
+    <div class="eyebrow">YOUR WORDS / YOUR MAP</div>
+    <h3>Kendini birkaç<br>soruyla anlat.</h3>
+    <p>Her soruya aklına ilk gelen cevabı yaz. Cevaplarından kısa kelimeler seçerek haritanı oluşturacağız.</p>
+    <div class="map-question">
+     <label for="mapAnswer1">01 — Seni en çok ne heyecanlandırır?</label>
+     <input id="mapAnswer1" placeholder="Örneğin: Yeni şeyler keşfetmek">
+    </div>
+    <div class="map-question">
+     <label for="mapAnswer2">02 — Zor bir anda sana ne yardımcı olur?</label>
+     <input id="mapAnswer2" placeholder="Örneğin: Sakin kalmak">
+    </div>
+    <div class="map-question">
+     <label for="mapAnswer3">03 — Kendinde en değerli bulduğun özellik?</label>
+     <input id="mapAnswer3" placeholder="Örneğin: Merakım">
+    </div>
+    <div class="map-question">
+     <label for="mapAnswer4">04 — Hayatında daha fazla neye yer vermek istersin?</label>
+     <input id="mapAnswer4" placeholder="Örneğin: Özgürlük">
+    </div>
+    <div class="map-actions">
+     <button type="button" class="primary-btn" id="createMap">HARİTAMI OLUŞTUR ↗</button>
+     <button type="button" class="secondary-btn" id="resetMap">TEMİZLE</button>
+    </div>
+   </div>
+   <div class="map-stage" id="mapStage">
+    <div class="map-empty" id="mapEmpty">Cevaplarını yazdıktan sonra haritan burada oluşacak.</div>
+    <svg id="mapLines"></svg>
+    <div class="map-center">BEN</div>
+   </div>
+  </div>
+  <p id="mapDescription" style="font-size:12px;color:#8da1b6;margin-top:14px;min-height:20px"></p>
+ </div>
+</section>
+
+<section class="section about-section reveal-item">
+ <div class="container">
+  <div class="section-head">
+   <div><div class="eyebrow">03 / BEYOND THE RESULT</div><h2>Bir sonuçtan<br>daha fazlası.</h2></div>
+   <p class="section-intro">Kendini tanımak, birkaç soruya cevap vermekten çok daha geniş bir yolculuk.</p>
+  </div>
+  <p class="about-intro">
+   NOEMA'daki deneyimler sana kesin etiketler vermek için hazırlanmadı.
+   Amaç; düşünme biçimlerini, alışkanlıklarını ve farklı durumlarda verdiğin
+   tepkileri fark edebilmen için yeni pencereler açmak. Çünkü insan,
+   tek bir özelliğe veya tek bir sonuca indirgenemeyecek kadar çok yönlüdür.
+  </p>
+  <div class="about-grid">
+   <article class="about-card"><div class="about-number">01 / FARK ET</div><h3>Kendine dışarıdan bak.</h3><p>Bazen günlük hayatta üzerinde durmadığın tercihler, sana kendin hakkında yeni sorular sordurabilir. Küçük ayrıntıları fark etmek, büyük resmi görmenin başlangıcıdır.</p></article>
+   <article class="about-card"><div class="about-number">02 / SORGULA</div><h3>İlk cevabın son cevap değil.</h3><p>Bir soruya bugün verdiğin yanıt, başka bir zamanda değişebilir. Fikirlerinin değişmesine izin vermek, kendini daha geniş bir açıdan değerlendirmene yardımcı olur.</p></article>
+   <article class="about-card"><div class="about-number">03 / KEŞFET</div><h3>Kendi hikâyeni oluştur.</h3><p>Başkalarının tanımları yerine kendi gözlemlerini önemse. Deneyimlerden aldığın notları bir araya getirerek sana ait bir bakış açısı geliştirebilirsin.</p></article>
+  </div>
+  <div class="about-bottom">Burada doğru ya da yanlış bir kişilik yok. Yalnızca keşfedilmeyi bekleyen farklı yönlerin var.</div>
+ </div>
+</section>
+
+<section class="section reveal-item">
+ <div class="container">
+  <div class="feedback-panel">
+   <div>
+    <div class="eyebrow">04 / YOUR IMPRESSION</div>
+    <h2>Deneyim sende<br>ne bıraktı?</h2>
+    <p>NOEMA hakkındaki düşünceni paylaş. Hangi deneyimin sana daha yakın geldiğini ve nelerin geliştirilebileceğini öğrenmek isteriz.</p>
+   </div>
+   <div class="feedback-form">
+    <label>Genel deneyimini puanla</label>
+    <div class="stars" id="stars">
+     <button type="button" class="star" data-rating="1">★</button><button type="button" class="star" data-rating="2">★</button><button type="button" class="star" data-rating="3">★</button><button type="button" class="star" data-rating="4">★</button><button type="button" class="star" data-rating="5">★</button>
+    </div>
+    <label for="favoriteTest">En çok hangi deneyimi beğendin?</label>
+    <select id="favoriteTest">
+     <option value="">Bir deneyim seç</option>
+     <option>Kişilik Haritası</option><option>Sosyal Kimlik</option><option>Karar Mekanizması</option><option>Yaratıcılık Profili</option><option>Kişisel Harita</option>
+    </select>
+    <label for="feedbackText">Düşüncelerin</label>
+    <textarea id="feedbackText" placeholder="Deneyimde en sevdiğim şey..."></textarea>
+    <button type="button" class="primary-btn" id="sendFeedback">GÖRÜŞÜMÜ GÖNDER ↗</button>
+    <div class="feedback-message" id="feedbackMessage" aria-live="polite">Görüşlerini bizimle paylaşabilirsin. Yorumun NOEMA'nın geliştirilmesine yardımcı olur.</div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <p class="footer-quote">“Kişiliğin, kendine dair verdiğin <span>en uzun cevaptır.</span>”</p>
+  <div class="footer-brand">NOEMA.</div>
+  <div class="footer-bottom">
+   <span>NOEMA — THE INNER ATLAS</span>
+   <span>HER CEVAP YENİ BİR PENCERE.</span>
+   <span>© 2026</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+const $=id=>document.getElementById(id);
+
+/* SUPABASE BAĞLANTISI */
+const SUPABASE_URL = "https://wckmteobbehgkoogbkrr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_U2DGTi6rG2FyxdJLP5Cnug__0iyWtU5";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
+
+/* TEST EKRANINI ANA BÖLÜMÜN DIŞINA TAŞI */
+const testScreen=$("testScreen");
+$("mainPage").after(testScreen);
+
+const tests={
+personality:{
+ title:"Kişilik Haritası",eyebrow:"01 / PERSONALITY",
+ description:"Günlük tercihlerin ve düşünme biçimin üzerinden kişiliğinin farklı yönlerine bak.",
+ categories:["Gözlemci","Bağ kurucu","Keşifçi","Dengeli"],
+ questions:[
+ ["Yeni bir ortama girdiğinde genellikle ilk olarak ne yaparsın?",["Önce ortamı gözlemlerim.","Bir konuşmaya dahil olurum.","Dikkatimi çeken ayrıntıları incelerim.","Ortamın akışına göre hareket ederim."]],
+ ["Önünde tamamen boş bir gün var. Nasıl değerlendirirsin?",["Uzun zamandır düşündüğüm bir şeyi üretirim.","Yeni bir yer veya konu keşfederim.","Yakınlarımla vakit geçiririm.","Plansız ilerlerim."]],
+ ["Bir sorunla karşılaştığında ilk eğilimin hangisi?",["Parçalara ayırıp nedenini anlamak.","Farklı ihtimalleri hayal etmek.","Birinden fikir almak.","Büyük resmi değerlendirmek."]],
+ ["Bir arkadaşın senden fikir istediğinde ne yaparsın?",["Dürüstçe düşündüğümü söylerim.","Önce onu dinlerim.","Birden fazla seçenek sunarım.","Kendi kararını vermesi için alan bırakırım."]],
+ ["Seni bir projeye en çok ne bağlar?",["Somut bir sonuç çıkarmak.","Yeni bir şey öğrenmek.","Özgün bir fikir geliştirmek.","Birlikte başarmak."]],
+ ["Beklenmedik bir değişiklik olduğunda nasıl yaklaşırsın?",["Yeni bir plan kurarım.","Önce ne değiştiğini anlamaya çalışırım.","Yeni ihtimalleri ilginç bulurum.","Alışmak için zaman tanırım."]],
+ ["Bir konuda seni en çok ne tatmin eder?",["Bir şeyi derinlemesine anlamak.","Bir başkasına fayda sağlamak.","Yeni bir fikir bulmak.","Kendi kararımın arkasında durmak."]],
+ ["Kendini en iyi hangi cümle anlatır?",["Düşünmeden önce gözlemlerim.","İnsanlardan ve hikâyelerden beslenirim.","Sorularla yeni yollar açarım.","Değiştikçe kendimi yeniden tanırım."]]
+ ],
+ outcomes:[
+ ["Gözlemci Zihin","Detayları fark etmeye ve olayların arka planını anlamaya eğilimli bir yaklaşımın öne çıkıyor.","Gözlem gücün, acele etmeden düşünmene yardımcı olabilir. Bazen ayrıntılarda uzun süre kalmak yerine büyük resme dönmek de yeni kapılar açabilir.","Dikkatli gözlem ve derinlemesine değerlendirme."],
+ ["Bağ Kurucu Zihin","İnsanlar, deneyimler ve fikirler arasında bağ kurma eğilimin dikkat çekiyor.","Farklı bakış açılarını bir araya getirmek olayları daha geniş değerlendirmene yardımcı olabilir. Kendi ihtiyaçlarına da aynı dikkati göstermeyi unutma.","İlişkiler ve farklı fikirler arasında bağlantı kurma."],
+ ["Keşifçi Zihin","Merak, olasılık ve yeni fikirler senin yaklaşımında belirgin bir yer tutuyor.","Alışılmış yolların dışına çıkmak yeni deneyimler kazandırabilir. Fikirlerini küçük adımlarla denemek onları geliştirmene yardımcı olur.","Merak, yenilik ve farklı ihtimalleri araştırma."],
+ ["Dengeli Zihin","Koşullara göre farklı yaklaşımlar geliştirebilmen öne çıkıyor.","Tek bir yöntemle sınırlı kalmamak farklı durumlarda esnek davranabilmeni sağlayabilir. Kendi önceliklerini netleştirmek seçimlerini kolaylaştırabilir.","Duruma göre yaklaşım değiştirme ve esneklik."]
+ ],
+ strengths:[
+ "Ayrıntıları fark ederek acele etmeden değerlendirme yapabilirsin.",
+ "İnsanların ve fikirlerin farklı yönlerini birlikte görebilirsin.",
+ "Yeni olasılıkları fark edip farklı yollar deneyebilirsin.",
+ "Birden fazla yaklaşım arasında geçiş yapabilirsin."
+ ],
+ balances:[
+ "Bazen büyük resme dönmek ve karar vermek işini kolaylaştırabilir.",
+ "Başkalarını anlamaya çalışırken kendi düşüncelerini de ifade et.",
+ "Fikirlerini küçük adımlarla uygulamaya geçirmek onları geliştirebilir.",
+ "Önceliklerini netleştirmek seçeneklerini sadeleştirebilir."
+ ]
+},
+social:{
+ title:"Sosyal Kimlik",eyebrow:"02 / SOCIAL",
+ description:"İnsanlarla kurduğun ilişkilerde hangi yaklaşımların öne çıktığını keşfet.",
+ categories:["İletişim kurucu","Dikkatli dinleyici","Fikir paylaşımcısı","Esnek katılımcı"],
+ questions:[
+ ["Bir grup çalışmasında kendiliğinden hangi rolü üstlenirsin?",["Fikirleri düzenlerim.","Herkesin katılımını sağlarım.","Yeni öneriler getiririm.","Verilen işi tamamlarım."]],
+ ["Bir arkadaş grubunda sessizlik oluştuğunda ne yaparsın?",["Yeni bir konu açarım.","Birinin konuşmasını beklerim.","Eğlenceli bir fikir bulurum.","Sessizliği rahatsız edici bulmam."]],
+ ["Bir arkadaşın seninle aynı fikirde olmadığında?",["Neden farklı düşündüğünü anlamaya çalışırım.","Kendi fikrimi açıklarım.","Farklı düşünceleri doğal karşılarım.","Konuyu uzatmadan zaman tanırım."]],
+ ["Yeni tanıştığın biriyle iletişim kurarken neye dikkat edersin?",["Söylediklerinin tutarlı olmasına.","Kendisini rahat hissedip hissetmediğine.","Ortak ilgi alanlarımıza.","Konuşmanın doğal akışına."]],
+ ["Bir ekipte seni en çok ne motive eder?",["Ortak bir hedefe ilerlemek.","Fikirlerimin dikkate alınması.","Birlikte yeni bir şey üretmek.","Sorumlulukların açık olması."]],
+ ["Bir arkadaşın zor bir gün geçiriyor. İlk yaklaşımın?",["Onu dikkatle dinlemek.","Çözüm düşünmek.","Moralini yükseltmek.","Yanında olduğumu hissettirmek."]],
+ ["Kalabalık bir ortamdan ayrıldığında genellikle?",["Yeni insanları düşünürüm.","Konuşmaların bende bıraktığı izleri düşünürüm.","Güzel bir enerjiyle ayrılırım.","Biraz kendi başıma kalmak isterim."]],
+ ["İyi bir iletişimin en önemli parçası nedir?",["Açık ve dürüst olmak.","Karşılıklı anlayış.","Birbirine alan tanımak.","Dikkatle dinlemek."]]
+ ],
+ outcomes:[
+ ["İletişim Kurucu","İnsanlar arasında bağ oluşturmak ve ortak noktaları keşfetmek sosyal yaklaşımında öne çıkıyor.","Farklı kişileri bir araya getirebilirsin. Ancak her ilişkiyi tek başına sürdürmek zorunda değilsin; karşılıklılık da önemlidir.","Bağ kurma ve ortak bir iletişim alanı oluşturma."],
+ ["Dikkatli Dinleyici","Karşındaki kişiyi anlamaya ve iletişimin ayrıntılarını fark etmeye önem veriyorsun.","Dinlemek güçlü ilişkilerin temel parçalarından biridir. Kendi düşüncelerini de açıkça ifade etmek iletişimi daha dengeli kılabilir.","Karşındakini anlamaya ve dikkatle dinlemeye odaklanma."],
+ ["Fikir Paylaşımcısı","Sosyal ortamlarda yeni fikirler sunmak sana yakın görünüyor.","Farklı görüşler ortaya koyman sohbetleri zenginleştirebilir. Başkalarının fikirlerine yer açmak da bu alışverişi güçlendirir.","Fikir üretme ve düşüncelerini paylaşma."],
+ ["Esnek Katılımcı","Ortamın dinamiğine göre yaklaşımını değiştirebilen bir tutumun var.","Her ortamda aynı şekilde davranmak zorunda değilsin. Kendi sınırlarını fark etmek sosyal ilişkilerinde denge kurmana yardımcı olabilir.","Ortamın ihtiyaçlarına göre esnek davranma."]
+ ],
+ strengths:[
+ "İnsanlar arasında iletişim kurulmasına katkıda bulunabilirsin.",
+ "Karşındaki kişinin söylediklerini dikkatle değerlendirebilirsin.",
+ "Yeni fikirler ortaya koyarak sohbetleri zenginleştirebilirsin.",
+ "Farklı sosyal ortamlara uyum sağlayabilirsin."
+ ],
+ balances:[
+ "İletişimin karşılıklı ilerlemesine ve kendi ihtiyaçlarına da yer aç.",
+ "Kendi düşüncelerini açıkça söylemekten çekinme.",
+ "Fikir paylaşırken başkalarının görüşlerine de alan bırak.",
+ "Kendi sınırlarını ve rahat ettiğin iletişim biçimini fark et."
+ ]
+},
+decision:{
+ title:"Karar Mekanizması",eyebrow:"03 / DECISION",
+ description:"Seçenekler, belirsizlik ve günlük kararlar karşısındaki yaklaşımını incele.",
+ categories:["Analitik","Sezgisel","Keşifçi","Dengeli"],
+ questions:[
+ ["İki seçenek de sana cazip geliyor. İlk ne yaparsın?",["Artılarını ve eksilerini karşılaştırırım.","Hangisinin beni heyecanlandırdığına bakarım.","Birinin fikrini alırım.","Biraz bekleyip düşünürüm."]],
+ ["Bir planın son anda değişti. Nasıl ilerlersin?",["Yeni koşullara göre planı düzenlerim.","Alternatifleri hızlıca değerlendiririm.","Değişikliğin nedenini anlamaya çalışırım.","Biraz zaman isteyip yeniden düşünürüm."]],
+ ["Önemli bir seçim yaparken hangi bilgi yardımcı olur?",["Somut veriler ve karşılaştırmalar.","Geçmiş deneyimlerim.","Farklı kişilerin bakış açıları.","Gelecekteki ihtimaller."]],
+ ["Bir kararın sonucundan emin değilsin. Ne yaparsın?",["Eksik bilgileri tamamlarım.","Makul bir risk alabilirim.","Daha fazla seçenek araştırırım.","Küçük bir denemeyle başlarım."]],
+ ["Bir işi tamamlamak için iki yöntem var. Hangisini seçersin?",["Daha önce işe yarayanı.","Daha kısa ve pratik olanı.","Yeni bir yöntem deneyerek ilerlemeyi.","İkisinin güçlü yanlarını birleştirmeyi."]],
+ ["Bir karar verdikten sonra yeni bilgi öğrendin.",["Kararımı güncellerim.","İlk kararımın nedenlerini kontrol ederim.","Yeni ihtimalleri araştırırım.","Duruma göre değişiklik yaparım."]],
+ ["Zamanın kısıtlı olduğunda nasıl karar verirsin?",["En önemli ölçütü belirleyerek.","İlk güçlü seçeneğe yönelerek.","Güvendiğim birine danışarak.","Seçenekleri hızlıca eleyerek."]],
+ ["İyi bir kararın en önemli özelliği nedir?",["Mantıklı gerekçelere dayanması.","Değerlerimle uyuşması.","Yeni fırsatlara alan açması.","Sonuçlarını üstlenebileceğim bir seçim olması."]]
+ ],
+ outcomes:[
+ ["Analitik Yaklaşım","Karar verirken bilgileri düzenlemek ve seçenekleri karşılaştırmak senin için önemli görünüyor.","Bu yaklaşım ayrıntıları görmene yardımcı olabilir. Her karar için kusursuz bilgi beklemek yerine yeterli bilgiyle ilerlemek de bazen yararlıdır.","Bilgileri karşılaştırma ve gerekçeleri değerlendirme."],
+ ["Sezgisel Yaklaşım","İç değerlendirmelerin ve deneyimlerinden gelen hisler kararlarında etkili olabilir.","Sezgilerin hızlı bir yön bulmana yardımcı olabilir. Önemli seçimlerde onları somut bilgilerle birlikte değerlendirmek daha geniş bir bakış sunar.","Deneyimlerden gelen hisleri ve kişisel değerleri dikkate alma."],
+ ["Keşifçi Yaklaşım","Seçenekleri çoğaltmak ve farklı ihtimalleri değerlendirmek sana yakın görünüyor.","Alternatif üretmek yeni yollar bulmanı sağlayabilir. Bir noktada seçenekleri azaltıp denemeye başlamak düşüncelerini eyleme dönüştürebilir.","Alternatifler üretme ve yeni ihtimalleri araştırma."],
+ ["Dengeli Yaklaşım","Kararlarında farklı ölçütleri bir arada değerlendirmeye eğilimlisin.","Tek bir yönteme bağlı kalmamak koşullara uyum sağlamana yardımcı olabilir. Önceliklerini belirlemek karar sürecini sadeleştirebilir.","Farklı ölçütleri birlikte değerlendirme."]
+ ],
+ strengths:[
+ "Karar vermeden önce bilgileri düzenleyip karşılaştırabilirsin.",
+ "Kişisel deneyimlerinden ve sezgilerinden yararlanabilirsin.",
+ "Tek bir seçenekle sınırlı kalmadan alternatifler geliştirebilirsin.",
+ "Farklı ölçütleri aynı karar içinde değerlendirebilirsin."
+ ],
+ balances:[
+ "Her kararın kusursuz bilgi gerektirmediğini hatırla.",
+ "Önemli seçimlerde sezgilerini somut bilgilerle birlikte değerlendir.",
+ "Bir noktada seçenekleri azaltıp küçük bir adım atmayı deneyebilirsin.",
+ "Önceliklerini belirlemek karar sürecini kolaylaştırabilir."
+ ]
+},
+creative:{
+ title:"Yaratıcılık Profili",eyebrow:"04 / CREATIVE",
+ description:"Fikirleri nasıl geliştirdiğini ve farklı bağlantılar kurma biçimini keşfet.",
+ categories:["Fikir mimarı","Hikâye anlatıcısı","Görsel düşünür","Deneysel üretici"],
+ questions:[
+ ["Sana tamamen boş bir defter verildi. İlk sayfaya ne koyarsın?",["Fikirlerimin küçük bir haritasını.","Bir hikâyenin ilk cümlesini.","Çizimler ve şekiller.","Proje listesi."]],
+ ["Bir nesneye alışılmadık bir işlev bulman istendi. Nasıl başlarsın?",["Özelliklerini incelerim.","Onu başka bir bağlamda düşünürüm.","Başka nesnelerle birleştiririm.","İlk fikrimi deneyerek geliştiririm."]],
+ ["Bir fikir üretirken seni en çok ne harekete geçirir?",["Bir soru veya problem.","Gördüğüm bir görüntü.","Bir hikâye veya konuşma.","Bir şeyin nasıl çalıştığını merak etmek."]],
+ ["Bir projenin ilk taslağı istediğin gibi olmadı.",["Nerede aksadığını analiz ederim.","Baştan farklı bir yön denerim.","Geri bildirim alırım.","Bir süre uzaklaşıp yeniden bakarım."]],
+ ["Yeni bir şey öğrenirken hangi yöntem sana yakın?",["Kendim deneyerek öğrenmek.","Görseller ve örneklerle anlamak.","Okuyup araştırmak.","Birine anlatıp tartışmak."]],
+ ["Birbirinden uzak iki fikri birleştirmen gerekiyor.",["Ortak bir özellik ararım.","Aralarında bir hikâye kurarım.","Görsel bağlantı düşünürüm.","Özgürce fikir üretirim."]],
+ ["Sana ilham veren bir şey bulduğunda ne yaparsın?",["Neden etkilediğini anlamaya çalışırım.","Ondan yola çıkarak üretirim.","Not alıp sonra geri dönerim.","Bir başkasıyla paylaşırım."]],
+ ["Yaratıcı bir çalışmanın sonunda seni ne mutlu eder?",["Özgün bir fikir çıkması.","Bir problemi farklı yoldan çözmek.","Hayal ettiğimi somutlaştırmak.","Sürecin bana bir şey öğretmesi."]]
+ ],
+ outcomes:[
+ ["Fikir Mimarisi","Fikirleri düzenlemek, parçaları bir araya getirmek ve bir yapı oluşturmak yaklaşımında öne çıkıyor.","Düşüncelerini planlı biçimde geliştirebilirsin. Bazen ilk taslağın kusurlu olmasına izin vermek yeni fikirlerin ortaya çıkmasını kolaylaştırır.","Fikirleri düzenleme ve aralarında yapı kurma."],
+ ["Hikâye Anlatıcısı","Deneyimleri, imgeleri ve fikirleri bir anlatıya dönüştürmek sana yakın görünüyor.","Bir konuyu farklı açılardan anlatmak yaratıcı üretiminin güçlü bir parçası olabilir. Fikirlerini paylaşmak yeni bağlantılar kurmanı sağlayabilir.","Deneyimleri ve imgeleri anlatıya dönüştürme."],
+ ["Görsel Düşünür","Görseller, şekiller ve somut örnekler üzerinden düşünmek yaratıcı yaklaşımında belirgin.","Görsel bağlantılar karmaşık fikirleri anlamlandırmana yardımcı olabilir. Farklı ifade biçimlerini denemek üretimini çeşitlendirebilir.","Görseller ve somut örnekler üzerinden düşünme."],
+ ["Deneysel Üretici","Denemek, değiştirmek ve süreç içinde yeni yollar keşfetmek sana yakın görünüyor.","İlk denemeyi yapmak fikirlerini geliştirmek için iyi bir başlangıç olabilir. Süreçte öğrendiklerini sonraki denemeye taşıyabilirsin.","Deneme, geliştirme ve farklı yollar keşfetme."]
+ ],
+ strengths:[
+ "Fikirleri düzenleyip bir taslak haline getirebilirsin.",
+ "Deneyimleri anlatılara ve özgün fikirlere dönüştürebilirsin.",
+ "Görsel bağlantılarla düşüncelerini somutlaştırabilirsin.",
+ "Deneyerek öğrenebilir ve süreç içinde yeni yollar bulabilirsin."
+ ],
+ balances:[
+ "İlk taslağın kusurlu olmasına izin vermek yeni fikirler doğurabilir.",
+ "Fikirlerini başkalarıyla paylaşmak yeni bağlantılar kurmanı sağlayabilir.",
+ "Görsel düşüncelerini farklı anlatım biçimleriyle destekleyebilirsin.",
+ "Her denemeden öğrendiğini bir sonraki çalışmana taşıyabilirsin."
+ ]
+}
+};
+
+let currentTest=null,currentIndex=0,answers=[];
+
+function showMain(){
+ testScreen.classList.remove("active");
+ $("mainPage").style.display="block";
+ $("questionLayout").style.display="grid";
+ $("resultPanel").classList.remove("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startTest(type){
+ if(!tests[type])return;
+ currentTest=type;
+ currentIndex=0;
+ answers=[];
+ $("mainPage").style.display="none";
+ testScreen.classList.add("active");
+ $("questionLayout").style.display="grid";
+ $("resultPanel").classList.remove("active");
+ $("reflectionText").value="";
+ $("saveStatus").textContent="";
+ $("testEyebrow").textContent=tests[type].eyebrow;
+ $("testHeading").textContent=tests[type].title;
+ $("testDescription").textContent=tests[type].description;
+ renderQuestion();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderQuestion(){
+ const test=tests[currentTest];
+ const q=test.questions[currentIndex];
+ $("questionCount").textContent="SORU "+String(currentIndex+1).padStart(2,"0")+" / "+String(test.questions.length).padStart(2,"0");
+ $("questionTitle").textContent=q[0];
+ $("progress").style.width=(currentIndex/test.questions.length*100)+"%";
+ $("answerList").innerHTML="";
+
+ q[1].forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="answer-option"+(answers[currentIndex]===index?" selected":"");
+  const letter=document.createElement("span");
+  letter.className="answer-letter";
+  letter.textContent=String.fromCharCode(65+index);
+  const answerText=document.createElement("span");
+  answerText.textContent=answer;
+  button.append(letter,answerText);
+  button.addEventListener("click",()=>{
+   answers[currentIndex]=index;
+   renderQuestion();
+  });
+  $("answerList").appendChild(button);
+ });
+
+ $("previousQuestion").disabled=currentIndex===0;
+ $("previousQuestion").style.opacity=currentIndex===0?".35":"1";
+ $("nextQuestion").disabled=answers[currentIndex]===undefined;
+ $("nextQuestion").textContent=currentIndex===test.questions.length-1?"SONUCU GÖR ↗":"DEVAM ET →";
+}
+
+function nextQuestion(){
+ if(answers[currentIndex]===undefined)return;
+ if(currentIndex<tests[currentTest].questions.length-1){
+  currentIndex++;
+  renderQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function previousQuestion(){
+ if(currentIndex>0){currentIndex--;renderQuestion()}
+}
+
+/* SONUÇLARI CEVAPLARA GÖRE HESAPLA */
+function showResult(){
+ const test=tests[currentTest];
+ const counts=[0,0,0,0];
+ answers.forEach(value=>counts[value]++);
+
+ const sorted=counts.map((count,index)=>({count,index}))
+  .sort((a,b)=>b.count-a.count);
+
+ const highest=sorted[0];
+ const second=sorted[1];
+ const result=test.outcomes[highest.index];
+ const total=answers.length;
+
+ $("questionLayout").style.display="none";
+ $("resultPanel").classList.add("active");
+ $("progress").style.width="100%";
+
+ $("resultTitle").textContent=result[0];
+ $("resultDescription").textContent=result[1];
+ $("resultDetail").textContent=result[2];
+
+ $("statTotal").textContent=total;
+ $("statDominant").textContent=Math.round(highest.count/total*100)+"%";
+ $("statSecond").textContent=Math.round(second.count/total*100)+"%";
+
+ const distribution=$("distribution");
+ distribution.innerHTML="";
+
+ test.categories.forEach((category,index)=>{
+  const percent=Math.round(counts[index]/total*100);
+  const row=document.createElement("div");
+  row.className="distribution-row";
+
+  const name=document.createElement("div");
+  name.className="distribution-name";
+  name.textContent=category;
+
+  const track=document.createElement("div");
+  track.className="distribution-track";
+
+  const fill=document.createElement("div");
+  fill.className="distribution-fill";
+  track.appendChild(fill);
+
+  const value=document.createElement("div");
+  value.className="distribution-percent";
+  value.textContent=percent+"%";
+
+  row.append(name,track,value);
+  distribution.appendChild(row);
+
+  requestAnimationFrame(()=>{fill.style.width=percent+"%"});
+ });
+
+ $("strengthTitle").textContent=test.categories[highest.index];
+ $("strengthText").textContent=test.strengths[highest.index];
+ $("balanceTitle").textContent=test.categories[second.index];
+ $("balanceText").textContent=test.balances[second.index];
+
+ $("reflectionText").value="";
+ $("saveStatus").textContent="";
+
+ /* Önceden kaydedilmiş not varsa göster */
+ try{
+  const saved=localStorage.getItem("noema_note_"+currentTest);
+  if(saved){
+   $("reflectionText").value=saved;
+   $("saveStatus").textContent="Bu deney için daha önce kaydettiğin not yüklendi.";
+  }
+ }catch(error){}
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* TEST BUTONLARI */
+document.querySelectorAll(".open-test").forEach(button=>{
+ button.addEventListener("click",function(){
+  startTest(this.dataset.test);
+ });
+});
+$("backToTests").addEventListener("click",showMain);
+$("resultBack").addEventListener("click",showMain);
+$("nextQuestion").addEventListener("click",nextQuestion);
+$("previousQuestion").addEventListener("click",previousQuestion);
+$("restartTest").addEventListener("click",()=>startTest(currentTest));
+
+/* KİŞİSEL NOTU KAYDET */
+$("saveReflection").addEventListener("click",function(){
+ const note=$("reflectionText").value.trim();
+
+ if(!note){
+  $("saveStatus").textContent="Kaydetmeden önce düşünceni yaz.";
+  return;
+ }
+
+ try{
+  localStorage.setItem("noema_note_"+currentTest,note);
+  $("saveStatus").textContent="Notun bu cihazda başarıyla kaydedildi.";
+ }catch(error){
+  $("saveStatus").textContent="Tarayıcı kaydetmeye izin vermedi. Depolama ayarlarını kontrol et.";
+ }
+});
+
+/* PERSONAL MAP */
+$("createMap").addEventListener("click",function(){
+ const prompts=[
+  ["mapAnswer1","Heyecan"],
+  ["mapAnswer2","Güç"],
+  ["mapAnswer3","Özellik"],
+  ["mapAnswer4","İstek"]
+ ];
+ const entries=prompts.map(([id,label])=>({
+  value:$(id).value.trim(),label
+ })).filter(item=>item.value);
+
+ if(entries.length===0){
+  $("mapDescription").textContent="Haritanı oluşturmak için en az bir soruyu cevapla.";
+  return;
+ }
+
+ const stage=$("mapStage");
+ stage.querySelectorAll(".map-node").forEach(node=>node.remove());
+ const svg=$("mapLines");
+ svg.innerHTML="";
+ $("mapEmpty").style.display="none";
+
+ const width=stage.clientWidth;
+ const height=stage.clientHeight;
+ const cx=width/2,cy=height/2;
+ const rx=Math.min(width*.34,145);
+ const ry=Math.min(height*.34,130);
+
+ entries.forEach((entry,index)=>{
+  const angle=(-Math.PI/2)+(Math.PI*2*index/entries.length);
+  const x=cx+Math.cos(angle)*rx;
+  const y=cy+Math.sin(angle)*ry;
+
+  const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1",cx);
+  line.setAttribute("y1",cy);
+  line.setAttribute("x2",x);
+  line.setAttribute("y2",y);
+  line.setAttribute("stroke","rgba(177,198,219,.65)");
+  line.setAttribute("stroke-width","1.2");
+  line.setAttribute("stroke-dasharray","4 5");
+  svg.appendChild(line);
+
+  const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  dot.setAttribute("cx",x);
+  dot.setAttribute("cy",y);
+  dot.setAttribute("r","3");
+  dot.setAttribute("fill","#dce8f3");
+  svg.appendChild(dot);
+
+  const node=document.createElement("button");
+  node.type="button";
+  node.className="map-node";
+  node.textContent=entry.value.length>19?entry.value.slice(0,18)+"…":entry.value;
+  node.title=entry.value;
+  node.style.left=(x/width*100)+"%";
+  node.style.top=(y/height*100)+"%";
+  node.addEventListener("click",()=>{
+   stage.querySelectorAll(".map-node").forEach(n=>n.classList.remove("active"));
+   node.classList.add("active");
+   $("mapDescription").textContent=entry.label+": "+entry.value;
+  });
+  stage.appendChild(node);
+ });
+
+ $("mapDescription").textContent="Haritan oluştu. Çevrendeki noktalara dokunarak cevaplarını yeniden inceleyebilirsin.";
+});
+
+$("resetMap").addEventListener("click",function(){
+ ["mapAnswer1","mapAnswer2","mapAnswer3","mapAnswer4"].forEach(id=>$(id).value="");
+ $("mapStage").querySelectorAll(".map-node").forEach(node=>node.remove());
+ $("mapLines").innerHTML="";
+ $("mapEmpty").style.display="grid";
+ $("mapDescription").textContent="";
+});
+
+/* SUPABASE GERİ BİLDİRİM SİSTEMİ */
+
+let rating=0;
+
+document.querySelectorAll(".star").forEach(button=>{
+ button.addEventListener("click",()=>{
+  rating=Number(button.dataset.rating);
+
+  document.querySelectorAll(".star").forEach(star=>{
+   star.classList.toggle(
+    "active",
+    Number(star.dataset.rating)<=rating
+   );
+  });
+ });
+});
+
+$("sendFeedback").addEventListener("click",async function(){
+
+ const favoriteTest=$("favoriteTest").value;
+ const message=$("feedbackText").value.trim();
+ const feedbackMessage=$("feedbackMessage");
+ const sendButton=$("sendFeedback");
+
+ if(!rating){
+  feedbackMessage.textContent="Önce deneyimini yıldızlarla puanla.";
+  return;
+ }
+
+ if(!favoriteTest){
+  feedbackMessage.textContent="En sevdiğin deneyimi seç.";
+  return;
+ }
+
+ if(message.length<3){
+  feedbackMessage.textContent="Lütfen düşünceni en az 3 karakterle paylaş.";
+  return;
+ }
+
+ if(message.length>2000){
+  feedbackMessage.textContent="Yorumun en fazla 2000 karakter olabilir.";
+  return;
+ }
+
+ sendButton.disabled=true;
+ sendButton.textContent="GÖNDERİLİYOR...";
+ feedbackMessage.textContent="Görüşün güvenli bağlantıyla gönderiliyor...";
+
+ try{
+
+  const {error}=await supabaseClient
+   .from("noema_feedback")
+   .insert([{
+    rating:rating,
+    favorite_test:favoriteTest,
+    message:message
+   }]);
+
+  if(error){
+   throw error;
+  }
+
+  feedbackMessage.textContent=
+   "Görüşün başarıyla kaydedildi. NOEMA'ya katkın için teşekkür ederiz.";
+
+  rating=0;
+
+  document.querySelectorAll(".star").forEach(star=>{
+   star.classList.remove("active");
+  });
+
+  $("favoriteTest").value="";
+  $("feedbackText").value="";
+
+ }catch(error){
+
+  console.error("NOEMA feedback error:",error);
+
+  feedbackMessage.textContent=
+   "Görüşün gönderilemedi. İnternet bağlantını veya Supabase ayarlarını kontrol et.";
+
+ }finally{
+
+  sendButton.disabled=false;
+  sendButton.textContent="GÖRÜŞÜMÜ GÖNDER ↗";
+
+ }
+
+});
+
+/* SAYFA GENELİNDE KAYDIRDIKÇA YUMUŞAK GÖRÜNME */
+if("IntersectionObserver" in window){
+ document.body.classList.add("reveal-ready");
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("is-visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.08});
+
+ document.querySelectorAll(".reveal-item").forEach(item=>observer.observe(item));
+}else{
+ document.querySelectorAll(".reveal-item").forEach(item=>item.classList.add("is-visible"));
+}
+
+});
+</script>
+</body>
+</html>

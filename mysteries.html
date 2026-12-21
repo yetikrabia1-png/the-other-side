@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizemler Arşivi | THE OTHER SIDE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #11110f;
+  color: #eee9df;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ma-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.ma-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+
+.ma-header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #35332d;
+}
+
+.ma-logo {
+  color: #d5b77d;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+.ma-back {
+  color: #c5bba9;
+  font-size: 13px;
+}
+
+/* HERO */
+
+.ma-hero {
+  min-height: 365px;
+  padding: 85px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(17,17,15,.30),
+      rgba(17,17,15,.95)
+    ),
+    url("images/mysteries.jpg") center/cover no-repeat;
+}
+
+.ma-hero-content {
+  max-width: 750px;
+}
+
+.ma-eyebrow {
+  color: #d1b477;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+.ma-hero h1 {
+  color: #f1eadf;
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(42px, 7vw, 75px);
+  margin: 22px 0;
+}
+
+.ma-hero p {
+  color: #d0c9bd;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* INTRO */
+
+.ma-intro {
+  max-width: 1150px;
+  margin: 55px auto 30px;
+  padding: 0 22px;
+}
+
+.ma-intro span {
+  color: #c6a66c;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.ma-intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.ma-intro p {
+  color: #aaa397;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* SEARCH */
+
+.ma-tools {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 22px;
+}
+
+.ma-search {
+  width: 100%;
+  padding: 16px 20px;
+  background: #1c1b18;
+  border: 1px solid #494338;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.ma-search:focus {
+  border-color: #c6a66c;
+}
+
+.ma-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ma-filter {
+  padding: 10px 17px;
+  background: transparent;
+  border: 1px solid #494338;
+  color: #c5bba9;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.ma-filter:hover,
+.ma-filter.ma-active {
+  background: #c6a66c;
+  color: #171510;
+  border-color: #c6a66c;
+}
+
+/* CARDS */
+
+.ma-grid {
+  max-width: 1150px;
+  margin: 35px auto 90px;
+  padding: 0 22px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ma-card {
+  position: relative;
+  display: block;
+  height: 370px;
+  overflow: hidden;
+  background: #24221d;
+  border: 1px solid #3c382e;
+  transition: .35s;
+}
+
+.ma-card:hover {
+  transform: translateY(-5px);
+  border-color: #c6a66c;
+}
+
+.ma-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.ma-card:hover img {
+  transform: scale(1.07);
+}
+
+/* Görsel üzerindeki koyu geçiş */
+
+.ma-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.03) 10%,
+    rgba(0,0,0,.15) 40%,
+    rgba(0,0,0,.92) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+}
+
+.ma-tag {
+  color: #dfc18a;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.ma-overlay h3 {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.ma-overlay p {
+  color: #e0ddd5;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.ma-read {
+  color: #dfc18a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.ma-card:hover .ma-read {
+  color: white;
+}
+
+.ma-empty {
+  display: none;
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #aaa397;
+  padding: 40px;
+}
+
+/* FOOTER */
+
+.ma-footer {
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 1px solid #35332d;
+  color: #817b70;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* TABLET */
+
+@media(max-width: 850px) {
+  .ma-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* TELEFON */
+
+@media(max-width: 550px) {
+  .ma-header {
+    height: 72px;
+    padding: 0 20px;
+  }
+
+  .ma-logo {
+    font-size: 18px;
+  }
+
+  .ma-hero {
+    min-height: 320px;
+    padding: 65px 22px;
+  }
+
+  .ma-intro {
+    margin-top: 40px;
+  }
+
+  .ma-intro h2 {
+    font-size: 28px;
+  }
+
+  .ma-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ma-card {
+    height: 360px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ma-page">
+
+  <header class="ma-header">
+    <a href="index.html" class="ma-logo">THE OTHER SIDE</a>
+    <a href="index.html" class="ma-back">← Ana Sayfa</a>
+  </header>
+
+  <section class="ma-hero">
+    <div class="ma-hero-content">
+      <div class="ma-eyebrow">BEYOND WHAT WE KNOW</div>
+      <h1>Gizemler Arşivi</h1>
+      <p>
+        Tarihin karanlıkta kalmış sayfalarına,
+        çözülemeyen şifrelere ve kayıp uygarlıklara
+        doğru bir yolculuk.
+      </p>
+    </div>
+  </section>
+
+  <section class="ma-intro">
+    <span>THE UNKNOWN COLLECTION</span>
+    <h2>Bilinmeyene Açılan Kapılar</h2>
+    <p>
+      Her gizemin ardında bir hikâye, her hikâyenin
+      ardında keşfedilmeyi bekleyen yeni sorular var.
+    </p>
+  </section>
+
+  <section class="ma-tools">
+
+    <input
+      type="search"
+      id="maSearch"
+      class="ma-search"
+      placeholder="Gizemler arasında ara..."
+    >
+
+    <div class="ma-filters">
+      <button class="ma-filter ma-active" data-filter="all">Tümü</button>
+      <button class="ma-filter" data-filter="history">Tarih</button>
+      <button class="ma-filter" data-filter="place">Yerler</button>
+      <button class="ma-filter" data-filter="artifact">Eserler</button>
+      <button class="ma-filter" data-filter="event">Olaylar</button>
+    </div>
+
+  </section>
+
+  <main class="ma-grid" id="maGrid">
+
+    <!-- 1 VOYNICH -->
+
+    <a href="discoveries/voynich.html" class="ma-card" data-category="artifact">
+      <img src="images/voynich.jpg" alt="Voynich El Yazması">
+      <div class="ma-overlay">
+        <span class="ma-tag">ŞİFRELİ ESER</span>
+        <h3>Voynich El Yazması</h3>
+        <p>Yüzyıllardır çözülemeyen yazıları, bitki çizimleri ve gizemli sembolleriyle dikkat çeken tarihi el yazması.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 2 ATLANTIS -->
+
+    <a href="mysteries/atlantis.html" class="ma-card" data-category="place">
+      <img src="images/atlantis.jpg" alt="Atlantis">
+      <div class="ma-overlay">
+        <span class="ma-tag">KAYIP UYGARLIK EFSANESİ</span>
+        <h3>Atlantis</h3>
+        <p>Platon'un eserlerinde anlatılan, varlığı tarihsel olarak kanıtlanmamış efsanevi ada uygarlığı.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 3 NAZCA -->
+
+    <a href="mysteries/nazca.html" class="ma-card" data-category="place">
+      <img src="images/nazca.jpg" alt="Nazca Çizgileri">
+      <div class="ma-overlay">
+        <span class="ma-tag">ARKEOLOJİK ALAN</span>
+        <h3>Nazca Çizgileri</h3>
+        <p>Peru çöllerine işlenmiş devasa figürler. Bu çizgilerin neden ve nasıl yapıldığına dair araştırmalar sürüyor.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 4 BERMUDA -->
+
+    <a href="mysteries/bermuda.html" class="ma-card" data-category="place">
+      <img src="images/bermuda.jpg" alt="Bermuda">
+      <div class="ma-overlay">
+        <span class="ma-tag">DENİZ GİZEMİ</span>
+        <h3>Bermuda Şeytan Üçgeni</h3>
+        <p>Atlantik Okyanusu'ndaki bu bölge hakkında yıllardır anlatılan kayboluş hikâyeleri ve bilimsel açıklamalar.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 5 ANTIKYTHERA -->
+
+    <a href="mysteries/antikythera.html" class="ma-card" data-category="artifact">
+      <img src="images/antikythera.jpg" alt="Antikythera Mekanizması">
+      <div class="ma-overlay">
+        <span class="ma-tag">ANTİK TEKNOLOJİ</span>
+        <h3>Antikythera Mekanizması</h3>
+        <p>Antik Yunan'dan kalan ve gök cisimlerinin hareketlerini hesaplayabilen olağanüstü mekanik düzenek.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 6 PASKALYA ADASI -->
+
+    <a href="mysteries/easter-island.html" class="ma-card" data-category="history">
+      <img src="images/easter-island.jpg" alt="Paskalya Adası">
+      <div class="ma-overlay">
+        <span class="ma-tag">ANTİK KÜLTÜR</span>
+        <h3>Paskalya Adası</h3>
+        <p>Rapa Nui halkının yaptığı devasa Moai heykelleri ve ada kültürünün tarihsel mirası.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 7 DYATLOV -->
+
+    <a href="mysteries/dyatlov.html" class="ma-card" data-category="event">
+      <img src="images/dyatlov.jpg" alt="Dyatlov Geçidi">
+      <div class="ma-overlay">
+        <span class="ma-tag">TARİHÎ OLAY</span>
+        <h3>Dyatlov Geçidi</h3>
+        <p>Ural Dağları'nda yaşanan ve uzun yıllar tartışılan olay. Yeni araştırmalar doğal koşulların etkisini inceliyor.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 8 FRANKLIN -->
+
+    <a href="mysteries/franklin.html" class="ma-card" data-category="history">
+      <img src="images/franklin.jpg" alt="Franklin Seferi">
+      <div class="ma-overlay">
+        <span class="ma-tag">KAYIP SEFER</span>
+        <h3>Franklin Seferi</h3>
+        <p>Arktik bölgesinde kaybolan İngiliz keşif seferi ve yıllar sonra bulunan gemilerin hikâyesi.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 9 KAYIP ŞEHİRLER -->
+
+    <a href="mysteries/lost-cities.html" class="ma-card" data-category="place">
+      <img src="images/lost-cities.jpg" alt="Kayıp şehirler">
+      <div class="ma-overlay">
+        <span class="ma-tag">KAYIP ŞEHİRLER</span>
+        <h3>Zamanın Unuttuğu Şehirler</h3>
+        <p>Yüzyıllarca unutulan, doğanın altında kalan ve arkeolojik keşiflerle yeniden ortaya çıkarılan yerleşimler.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 10 ŞİFRELER -->
+
+    <a href="mysteries/ciphers.html" class="ma-card" data-category="artifact">
+      <img src="images/ciphers.jpg" alt="Tarihî şifreler">
+      <div class="ma-overlay">
+        <span class="ma-tag">GİZLİ MESAJLAR</span>
+        <h3>Tarihin Şifreleri</h3>
+        <p>Geçmişte kullanılan gizli alfabeler, kodlar ve yüzyıllardır araştırılan şifreli metinler.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 11 ARKEOLOJİ -->
+
+    <a href="mysteries/archaeology.html" class="ma-card" data-category="history">
+      <img src="images/archaeology.jpg" alt="Arkeolojik kazılar">
+      <div class="ma-overlay">
+        <span class="ma-tag">ARKEOLOJİ</span>
+        <h3>Toprağın Altındaki Tarih</h3>
+        <p>Arkeolojik kazılarla ortaya çıkan buluntular, geçmişe dair bildiklerimizi nasıl değiştirebilir?</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <!-- 12 KAYBOLUŞLAR -->
+
+    <a href="mysteries/disappearances.html" class="ma-card" data-category="event">
+      <img src="images/disappearances.jpg" alt="Tarihî kayboluşlar">
+      <div class="ma-overlay">
+        <span class="ma-tag">TARİHÎ KAYBOLUŞLAR</span>
+        <h3>Tarihin Kayıp İzleri</h3>
+        <p>Geçmişte iz bırakan seferler, keşifler ve tarihsel kayboluşların arkasındaki gerçekler.</p>
+        <span class="ma-read">DOSYAYI KEŞFET →</span>
+      </div>
+    </a>
+
+    <div class="ma-empty" id="maEmpty">
+      Aradığın gizem bulunamadı. Başka bir kelime dene.
+    </div>
+
+  </main>
+
+  <footer class="ma-footer">
+    THE OTHER SIDE · BEYOND WHAT WE KNOW
+  </footer>
+
+</div>
+
+<script>
+const maSearch = document.getElementById("maSearch");
+const maCards = document.querySelectorAll(".ma-card");
+const maButtons = document.querySelectorAll(".ma-filter");
+const maEmpty = document.getElementById("maEmpty");
+
+let maSelected = "all";
+
+function maFilterCards() {
+  const query = maSearch.value.toLocaleLowerCase("tr").trim();
+  let count = 0;
+
+  maCards.forEach(card => {
+    const text = card.innerText.toLocaleLowerCase("tr");
+    const category = card.dataset.category;
+
+    const searchMatch = text.includes(query);
+    const categoryMatch =
+      maSelected === "all" || category === maSelected;
+
+    if (searchMatch && categoryMatch) {
+      card.style.display = "block";
+      count++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  maEmpty.style.display = count === 0 ? "block" : "none";
+}
+
+maSearch.addEventListener("input", maFilterCards);
+
+maButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    maButtons.forEach(item => item.classList.remove("ma-active"));
+
+    button.classList.add("ma-active");
+    maSelected = button.dataset.filter;
+
+    maFilterCards();
+  });
+});
+</script>
+
+</body>
+</html>

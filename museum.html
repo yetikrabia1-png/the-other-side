@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijital Müze | THE OTHER SIDE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#090b14;
+    --surface:#151421;
+    --surface2:#211927;
+    --plum:#352238;
+    --mauve:#80617a;
+    --gold:#c5a16a;
+    --silver:#b7b0b4;
+    --text:#eee8e3;
+    --muted:#aaa1a9;
+    --border:rgba(197,161,106,.23);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+    background:
+    radial-gradient(ellipse at 15% 15%,rgba(73,48,68,.23),transparent 36%),
+    radial-gradient(ellipse at 85% 45%,rgba(53,34,56,.2),transparent 38%),
+    var(--bg);
+    color:var(--text);
+    font-family:'Montserrat',sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    opacity:.4;
+    background-image:
+    radial-gradient(1px 1px at 10% 20%,#fff,transparent),
+    radial-gradient(1px 1px at 75% 30%,#c5a16a,transparent),
+    radial-gradient(1px 1px at 45% 80%,#fff,transparent),
+    radial-gradient(1px 1px at 90% 75%,#fff,transparent),
+    radial-gradient(1px 1px at 25% 65%,#b7b0b4,transparent);
+    background-size:190px 190px;
+}
+
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+header{
+    width:100%;
+    padding:25px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(197,161,106,.12);
+    position:relative;
+    z-index:5;
+    background:rgba(9,11,20,.65);
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    font-family:'Cinzel',serif;
+    font-size:19px;
+    letter-spacing:4px;
+    color:var(--gold);
+}
+
+nav{display:flex;gap:27px;align-items:center}
+nav a{
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:var(--silver);
+    transition:.3s;
+}
+nav a:hover{color:var(--gold)}
+
+.hero{
+    min-height:570px;
+    padding:100px 8% 90px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:550px;
+    height:550px;
+    border-radius:50%;
+    right:-100px;
+    top:-100px;
+    background:radial-gradient(circle,rgba(128,97,122,.2),rgba(53,34,56,.08) 45%,transparent 70%);
+    filter:blur(12px);
+}
+
+.hero-content{position:relative;z-index:1;max-width:780px}
+
+.kicker{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:10px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:'Cinzel',serif;
+    font-size:clamp(43px,7vw,82px);
+    font-weight:400;
+    letter-spacing:5px;
+    line-height:1.12;
+    margin-bottom:25px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+    color:var(--silver);
+    font-family:'Cormorant Garamond',serif;
+    font-size:23px;
+    line-height:1.6;
+    max-width:620px;
+}
+
+.hero-line{
+    width:100px;
+    height:1px;
+    background:var(--gold);
+    margin-top:35px;
+}
+
+.intro{
+    padding:55px 10% 85px;
+    text-align:center;
+}
+
+.intro h2{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:clamp(23px,3vw,34px);
+    margin-bottom:20px;
+}
+
+.intro p{
+    color:var(--muted);
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    line-height:1.7;
+    max-width:760px;
+    margin:auto;
+}
+
+.section{padding:90px 8%}
+
+.section-heading{margin-bottom:45px}
+.section-heading .kicker{margin-bottom:15px}
+
+.section-heading h2{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:clamp(27px,4vw,42px);
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;
+    margin-top:12px;
+}
+
+.map-layout{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:45px;
+    align-items:center;
+}
+
+.orbit-map{
+    min-height:470px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border:1px solid rgba(197,161,106,.16);
+    border-radius:4px;
+    background:
+    radial-gradient(circle at center,rgba(128,97,122,.2),transparent 45%),
+    linear-gradient(145deg,rgba(53,34,56,.22),rgba(9,11,20,.65));
+}
+
+.orbit-map::before,.orbit-map::after{
+    content:"";
+    position:absolute;
+    width:340px;
+    height:340px;
+    border:1px solid rgba(197,161,106,.19);
+    border-radius:50%;
+}
+
+.orbit-map::after{
+    width:245px;
+    height:245px;
+    border-color:rgba(183,176,180,.16);
+}
+
+.orbit-ring{
+    position:absolute;
+    width:430px;
+    height:220px;
+    border:1px solid rgba(128,97,122,.3);
+    border-radius:50%;
+    transform:rotate(-35deg);
+}
+
+.orbit-ring.second{transform:rotate(35deg)}
+
+.map-center{
+    width:115px;
+    height:115px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:radial-gradient(circle,#493044,#171421 75%);
+    box-shadow:0 0 35px rgba(197,161,106,.18);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:2;
+    text-align:center;
+}
+
+.map-center span{
+    font-family:'Cinzel',serif;
+    color:var(--gold);
+    font-size:22px;
+}
+
+.map-center small{
+    color:var(--silver);
+    font-size:8px;
+    letter-spacing:2px;
+    margin-top:5px;
+}
+
+.map-node{
+    position:absolute;
+    z-index:3;
+    width:145px;
+    min-height:65px;
+    border:1px solid rgba(197,161,106,.32);
+    background:rgba(15,14,25,.94);
+    color:var(--text);
+    cursor:pointer;
+    padding:12px;
+    text-align:left;
+    transition:.35s;
+}
+
+.map-node:hover,.map-node.active{
+    border-color:var(--gold);
+    background:rgba(53,34,56,.95);
+    box-shadow:0 0 25px rgba(197,161,106,.15);
+    transform:translateY(-3px);
+}
+
+.map-node::before{
+    content:"";
+    width:6px;
+    height:6px;
+    background:var(--gold);
+    border-radius:50%;
+    display:inline-block;
+    margin-right:7px;
+    box-shadow:0 0 10px var(--gold);
+}
+
+.map-node strong{
+    font-family:'Cinzel',serif;
+    font-size:10px;
+    font-weight:400;
+    letter-spacing:1px;
+}
+
+.map-node small{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    margin:7px 0 0 14px;
+    letter-spacing:1px;
+}
+
+.node-history{top:12%;left:8%}
+.node-cosmos{top:12%;right:8%}
+.node-mystery{bottom:12%;left:8%}
+.node-mind{bottom:12%;right:8%}
+
+.map-detail{
+    padding:35px;
+    min-height:270px;
+    border-left:1px solid var(--gold);
+    background:linear-gradient(120deg,rgba(53,34,56,.25),transparent);
+}
+
+.map-detail .number{
+    color:var(--gold);
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+.map-detail h3{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:27px;
+    margin:18px 0;
+}
+
+.map-detail p{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--silver);
+    font-size:20px;
+    line-height:1.6;
+}
+
+.map-detail button{
+    margin-top:25px;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:12px 19px;
+    letter-spacing:1px;
+    font-size:9px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.map-detail button:hover{background:var(--gold);color:var(--bg)}
+
+/* DİJİTAL SERGİLER */
+
+.exhibitions{
+    padding:100px 8%;
+    background:linear-gradient(180deg,rgba(53,34,56,.13),transparent);
+}
+
+.exhibition-intro{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:30px;
+    margin-bottom:55px;
+}
+
+.exhibition-intro h2{
+    font-family:'Cinzel',serif;
+    font-size:clamp(27px,4vw,42px);
+    font-weight:400;
+}
+
+.exhibition-intro p{
+    color:var(--muted);
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    max-width:390px;
+    line-height:1.5;
+}
+
+.exhibition-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:30px;
+}
+
+.exhibition{
+    position:relative;
+    padding:20px;
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,rgba(53,34,56,.25),rgba(15,14,25,.75));
+    transition:.4s;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.exhibition:hover{
+    border-color:var(--gold);
+    transform:translateY(-5px);
+    background:rgba(53,34,56,.35);
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.exhibition-visual{
+    width:100%;
+    height:280px;
+    overflow:hidden;
+    position:relative;
+    background:var(--surface2);
+    margin-bottom:22px;
+}
+
+.exhibition-visual img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .7s;
+}
+
+.exhibition:hover .exhibition-visual img{transform:scale(1.055)}
+
+.exhibition-visual::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg,rgba(9,11,20,.3),transparent 50%);
+    pointer-events:none;
+}
+
+.exhibition-heading{
+    display:flex;
+    align-items:center;
+    gap:17px;
+    margin-bottom:15px;
+}
+
+.exhibition-number{
+    color:var(--gold);
+    font-family:'Cinzel',serif;
+    font-size:22px;
+}
+
+.exhibition-title small{
+    display:block;
+    color:var(--mauve);
+    letter-spacing:2px;
+    font-size:9px;
+    margin-bottom:8px;
+}
+
+.exhibition-title h3{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:21px;
+}
+
+.exhibition-description{
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    color:var(--silver);
+    line-height:1.5;
+    margin-bottom:20px;
+}
+
+.exhibition-arrow{
+    text-align:right;
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:2px;
+    padding-top:15px;
+    border-top:1px solid rgba(197,161,106,.12);
+}
+
+/* MÜZE ARŞİVİ */
+
+.archive-section{
+    padding:90px 8% 100px;
+    background:
+    radial-gradient(ellipse at 50% 50%,rgba(73,48,68,.17),transparent 65%);
+}
+
+.archive-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.archive-heading h2{
+    font-family:'Cinzel',serif;
+    font-size:clamp(25px,4vw,38px);
+    font-weight:400;
+}
+
+.archive-heading p{
+    max-width:370px;
+    color:var(--muted);
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    line-height:1.5;
+}
+
+.archive-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+}
+
+.archive-item{
+    position:relative;
+    height:260px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    background:var(--surface);
+}
+
+.archive-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .7s;
+}
+
+.archive-item:hover img{transform:scale(1.07)}
+
+.archive-item::after{
+    content:"";
+    position:absolute;
+    inset:45% 0 0;
+    background:linear-gradient(transparent,rgba(9,11,20,.8));
+    pointer-events:none;
+}
+
+.archive-caption{
+    position:absolute;
+    z-index:2;
+    bottom:16px;
+    left:16px;
+    color:var(--text);
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+/* ÖZEL DOSYA */
+
+.special-file{
+    margin:80px 8%;
+    padding:45px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(197,161,106,.3);
+    background:
+    radial-gradient(ellipse at 90% 10%,rgba(128,97,122,.23),transparent 40%),
+    linear-gradient(120deg,#211927,#10111c 70%);
+    display:grid;
+    grid-template-columns:1fr 310px;
+    gap:35px;
+    align-items:center;
+}
+
+.special-file::after{
+    content:"01";
+    position:absolute;
+    right:30px;
+    bottom:-60px;
+    font-family:'Cinzel',serif;
+    font-size:220px;
+    color:rgba(197,161,106,.045);
+    pointer-events:none;
+}
+
+.file-info{position:relative;z-index:1}
+
+.file-label{
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+.special-file h2{
+    font-family:'Cinzel',serif;
+    font-size:clamp(27px,4vw,39px);
+    font-weight:400;
+    line-height:1.3;
+}
+
+.special-file p{
+    color:var(--silver);
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    line-height:1.6;
+    margin:20px 0 30px;
+}
+
+.file-meta{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.file-meta span{
+    font-size:9px;
+    color:var(--muted);
+    letter-spacing:1.5px;
+}
+
+.file-meta strong{color:var(--gold);font-weight:400}
+
+.special-image{
+    width:100%;
+    height:340px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    position:relative;
+    z-index:1;
+}
+
+.special-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.6s;
+}
+
+.special-image:hover img{transform:scale(1.04)}
+
+.gold-button{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:15px 25px;
+    font-size:10px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
+    position:relative;
+    z-index:1;
+}
+
+.gold-button:hover{background:var(--gold);color:var(--bg)}
+
+/* TEST */
+
+.quiz-section{
+    padding:100px 8%;
+    background:linear-gradient(180deg,transparent,rgba(53,34,56,.2),transparent);
+}
+
+.quiz-container{
+    max-width:850px;
+    margin:auto;
+    border:1px solid rgba(197,161,106,.25);
+    background:rgba(17,16,27,.85);
+    padding:45px;
+    position:relative;
+}
+
+.quiz-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.quiz-top span{
+    font-size:9px;
+    color:var(--gold);
+    letter-spacing:2px;
+}
+
+.quiz-progress{
+    width:100%;
+    height:2px;
+    background:rgba(197,161,106,.15);
+    margin-bottom:35px;
+}
+
+.quiz-progress div{
+    height:100%;
+    width:0%;
+    background:var(--gold);
+    transition:.4s;
+}
+
+.quiz-question{
+    font-family:'Cormorant Garamond',serif;
+    font-size:30px;
+    line-height:1.35;
+    margin-bottom:30px;
+}
+
+.quiz-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+.quiz-option{
+    border:1px solid rgba(197,161,106,.2);
+    background:rgba(53,34,56,.15);
+    color:var(--silver);
+    text-align:left;
+    padding:18px;
+    font-size:12px;
+    line-height:1.5;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.quiz-option:hover:not(:disabled){
+    border-color:var(--gold);
+    color:var(--text);
+}
+
+.quiz-option.correct{
+    border-color:#8aab8b;
+    background:rgba(80,125,84,.16);
+    color:#c6dfc7;
+}
+
+.quiz-option.wrong{
+    border-color:#a36e75;
+    background:rgba(130,60,70,.16);
+    color:#e1b8bd;
+}
+
+.quiz-feedback{
+    min-height:50px;
+    margin-top:22px;
+    color:var(--silver);
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    line-height:1.5;
+}
+
+.quiz-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:25px;
+}
+
+.quiz-actions button{
+    background:transparent;
+    border:1px solid var(--gold);
+    padding:13px 22px;
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:1.5px;
+    cursor:pointer;
+}
+
+.quiz-actions button:disabled{opacity:.3;cursor:not-allowed}
+
+.quiz-result{text-align:center;padding:35px 10px}
+
+.quiz-result .score{
+    font-family:'Cinzel',serif;
+    font-size:65px;
+    color:var(--gold);
+    margin:15px 0;
+}
+
+.quiz-result h3{
+    font-family:'Cinzel',serif;
+    font-size:25px;
+    font-weight:400;
+}
+
+.quiz-result p{
+    color:var(--silver);
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    line-height:1.5;
+    max-width:520px;
+    margin:18px auto 28px;
+}
+
+.quiz-result button{
+    background:transparent;
+    border:1px solid var(--gold);
+    padding:14px 24px;
+    color:var(--gold);
+    cursor:pointer;
+    letter-spacing:1px;
+}
+
+/* MODALLAR */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:30;
+    background:rgba(4,5,10,.88);
+    backdrop-filter:blur(12px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{display:flex}
+
+.modal-content{
+    width:min(850px,100%);
+    max-height:88vh;
+    overflow-y:auto;
+    background:
+    radial-gradient(ellipse at 100% 0%,rgba(128,97,122,.2),transparent 45%),
+    #151421;
+    border:1px solid rgba(197,161,106,.35);
+    padding:45px;
+    position:relative;
+    animation:appear .35s ease;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.modal-close{
+    position:absolute;
+    right:22px;
+    top:17px;
+    color:var(--gold);
+    background:none;
+    border:none;
+    font-size:27px;
+    cursor:pointer;
+}
+
+.modal-kicker{
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.modal-content h2{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:clamp(26px,4vw,39px);
+    line-height:1.3;
+    margin-bottom:18px;
+}
+
+.modal-lead{
+    color:var(--silver);
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    line-height:1.6;
+    padding-bottom:25px;
+    border-bottom:1px solid var(--border);
+}
+
+.modal-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-top:28px;
+}
+
+.modal-block{
+    padding:20px;
+    background:rgba(53,34,56,.18);
+    border-left:1px solid var(--gold);
+}
+
+.modal-block h3{
+    font-family:'Cinzel',serif;
+    color:var(--gold);
+    font-size:13px;
+    font-weight:400;
+    margin-bottom:12px;
+}
+
+.modal-block p{
+    color:var(--silver);
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;
+    line-height:1.55;
+}
+
+.modal-note{
+    margin-top:25px;
+    padding:18px 20px;
+    border:1px solid rgba(197,161,106,.18);
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+}
+
+.dossier-meta{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:25px 0;
+}
+
+.dossier-meta div{
+    padding:15px;
+    border:1px solid rgba(197,161,106,.18);
+}
+
+.dossier-meta small{
+    display:block;
+    color:var(--mauve);
+    font-size:8px;
+    letter-spacing:1.5px;
+    margin-bottom:8px;
+}
+
+.dossier-meta strong{
+    color:var(--text);
+    font-size:11px;
+    font-weight:400;
+}
+
+.dossier-section{margin-top:28px}
+
+.dossier-section h3{
+    font-family:'Cinzel',serif;
+    font-size:17px;
+    font-weight:400;
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+.dossier-section p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;
+    line-height:1.65;
+    color:var(--silver);
+    margin-bottom:12px;
+}
+
+.dossier-highlight{
+    padding:22px;
+    margin-top:25px;
+    background:rgba(73,48,68,.25);
+    border-left:2px solid var(--gold);
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    line-height:1.5;
+}
+
+/* KAPANIŞ */
+
+.closing{
+    text-align:center;
+    padding:110px 20px;
+    border-top:1px solid var(--border);
+    background:radial-gradient(ellipse at center,rgba(73,48,68,.2),transparent 65%);
+}
+
+.closing .kicker{margin-bottom:20px}
+
+.closing h2{
+    font-family:'Cinzel',serif;
+    font-weight:400;
+    font-size:clamp(30px,5vw,48px);
+    margin-bottom:18px;
+}
+
+.closing p{
+    color:var(--silver);
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    margin-bottom:35px;
+}
+
+.closing a{
+    display:inline-block;
+    border:1px solid var(--gold);
+    padding:15px 27px;
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.closing a:hover{background:var(--gold);color:var(--bg)}
+
+footer{
+    padding:25px;
+    text-align:center;
+    border-top:1px solid rgba(197,161,106,.1);
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+/* TABLET VE TELEFON */
+
+@media(max-width:850px){
+    header{flex-direction:column;gap:20px}
+    nav{flex-wrap:wrap;justify-content:center;gap:15px}
+    .map-layout{grid-template-columns:1fr}
+    .map-detail{min-height:auto}
+    .exhibition-intro,.archive-heading{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .special-file{grid-template-columns:1fr}
+    .special-image{height:300px}
+    .archive-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:560px){
+    .hero{padding:80px 7%;min-height:480px}
+    .section,.exhibitions,.quiz-section{padding:70px 6%}
+    .orbit-map{min-height:390px}
+    .orbit-map::before{width:260px;height:260px}
+    .orbit-map::after{width:190px;height:190px}
+    .orbit-ring{width:310px;height:170px}
+    .map-node{width:125px;min-height:58px;padding:9px}
+    .map-node strong{font-size:8px}
+    .map-node small{font-size:7px}
+    .node-history{left:3%;top:9%}
+    .node-cosmos{right:3%;top:9%}
+    .node-mystery{left:3%;bottom:9%}
+    .node-mind{right:3%;bottom:9%}
+    .map-center{width:85px;height:85px}
+    .map-center span{font-size:17px}
+    .map-center small{font-size:6px}
+    .exhibition-list{grid-template-columns:1fr}
+    .exhibition-visual{height:240px}
+    .archive-section{padding:70px 6%}
+    .archive-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .archive-item{height:180px}
+    .archive-caption{font-size:9px;left:10px;bottom:10px}
+    .special-file{padding:30px 22px;margin:55px 6%}
+    .special-image{height:240px}
+    .quiz-container{padding:25px 18px}
+    .quiz-options{grid-template-columns:1fr}
+    .quiz-question{font-size:25px}
+    .modal-content{padding:38px 22px 25px}
+    .modal-grid{grid-template-columns:1fr}
+    .dossier-meta{grid-template-columns:1fr}
+    .closing{padding:85px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">THE OTHER SIDE</a>
+    <nav>
+        <a href="index.html">ANA SAYFA</a>
+        <a href="ancient-world.html">ANTİK DÜNYA</a>
+        <a href="mysteries.html">GİZEMLER</a>
+        <a href="astrology.html">ASTROLOJİ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="kicker">THE OTHER SIDE • DİJİTAL KOLEKSİYON</div>
+        <h1>THE <span>MUSEUM</span></h1>
+        <p>
+            Zamanın, evrenin ve insan zihninin ardında saklı kalan
+            hikâyelere açılan dijital bir keşif alanı.
+        </p>
+        <div class="hero-line"></div>
+    </div>
+</section>
+
+<section class="intro">
+    <div class="kicker">BİLİNMEYENİN EŞİĞİNDE</div>
+    <h2>Her şey bir soruyla başlar.</h2>
+    <p>
+        Geçmişten günümüze ulaşan izler, gökyüzünde saklı düzen,
+        henüz açıklanamayan olaylar ve insan zihninin derinlikleri...
+        Bu müzede yalnızca bilgi toplamazsın; soruların peşinden gidersin.
+    </p>
+</section>
+
+<!-- MÜZE HARİTASI -->
+
+<section class="section" id="museum-map">
+    <div class="section-heading">
+        <div class="kicker">KEŞİF ROTASI • 01</div>
+        <h2>Müzenin Haritası</h2>
+        <p>Bir merkez, dört yön ve keşfedilmeyi bekleyen farklı dünyalar.</p>
+    </div>
+
+    <div class="map-layout">
+        <div class="orbit-map">
+            <div class="orbit-ring"></div>
+            <div class="orbit-ring second"></div>
+
+            <div class="map-center">
+                <span>∞</span>
+                <small>MERKEZ</small>
+            </div>
+
+            <button class="map-node node-history active"
+                data-title="Zamanın İzleri"
+                data-number="01 / GEÇMİŞ"
+                data-description="Eski uygarlıkların bıraktığı izleri, arkeolojik keşifleri ve insanlık tarihinin dönüm noktalarını incele. Her kalıntı, geçmişten günümüze ulaşan bir anlatının parçasıdır.">
+                <strong>ZAMANIN İZLERİ</strong>
+                <small>TARİH • UYGARLIKLAR</small>
+            </button>
+
+            <button class="map-node node-cosmos"
+                data-title="Göksel Sırlar"
+                data-number="02 / EVREN"
+                data-description="Yıldızların doğumundan galaksilerin yapısına kadar evrenin işleyişini keşfet. İnsanlığın gökyüzüne bakarak sorduğu soruların bilimsel izlerini takip et.">
+                <strong>GÖKSEL SIRLAR</strong>
+                <small>UZAY • ASTRONOMİ</small>
+            </button>
+
+            <button class="map-node node-mystery"
+                data-title="Çözülemeyenler"
+                data-number="03 / BİLİNMEYEN"
+                data-description="Tarihte açıklama bekleyen olayları ve tartışmalı keşifleri incele. Kanıtlarla varsayımları birbirinden ayırarak bilinmeyenin sınırlarını sorgula.">
+                <strong>ÇÖZÜLEMEYENLER</strong>
+                <small>GİZEM • ARAŞTIRMA</small>
+            </button>
+
+            <button class="map-node node-mind"
+                data-title="Zihnin Labirenti"
+                data-number="04 / İNSAN"
+                data-description="Algı, hafıza, düşünce ve bilinç üzerine araştırmalara yaklaş. İnsan zihninin dünyayı nasıl yorumladığını keşfet.">
+                <strong>ZİHNİN LABİRENTİ</strong>
+                <small>PSİKOLOJİ • ALGILAMA</small>
+            </button>
+        </div>
+
+        <div class="map-detail">
+            <div class="number" id="mapNumber">01 / GEÇMİŞ</div>
+            <h3 id="mapTitle">Zamanın İzleri</h3>
+            <p id="mapDescription">
+                Eski uygarlıkların bıraktığı izleri, arkeolojik keşifleri
+                ve insanlık tarihinin dönüm noktalarını incele.
+            </p>
+            <button id="mapExplore">BU ALANI KEŞFET →</button>
+        </div>
+    </div>
+</section>
+
+<!-- DİJİTAL SERGİLER -->
+
+<section class="exhibitions" id="exhibitions">
+    <div class="exhibition-intro">
+        <div>
+            <div class="kicker">DİJİTAL SERGİLER • 02</div>
+            <h2>Her Eser Bir Başka Dünyanın Kapısı</h2>
+        </div>
+        <p>
+            Altı farklı koleksiyon. Altı farklı bakış açısı.
+            Her birinin ardında araştırılmayı bekleyen bir hikâye var.
+        </p>
+    </div>
+
+    <div class="exhibition-list">
+
+        <article class="exhibition" data-exhibit="0">
+            <div class="exhibition-visual">
+                <img src="images/zaman-izleri-1.jpg" alt="Antik uygarlıklardan arkeolojik eserler">
+            </div>
+            <div class="exhibition-heading">
+                <div class="exhibition-number">01</div>
+                <div class="exhibition-title">
+                    <small>KOLEKSİYON I • TARİH</small>
+                    <h3>Zamanın İzleri</h3>
+                </div>
+            </div>
+            <p class="exhibition-description">
+                Taşlara, yazıtlara ve kayıp şehirlerin izlerine kazınmış insanlık hikâyeleri.
+            </p>
+            <div class="exhibition-arrow">KOLEKSİYONU İNCELE ↗</div>
+        </article>
+
+        <article class="exhibition" data-exhibit="1">
+            <div class="exhibition-visual">
+                <img src="images/goksel-sirlar-2.jpg" alt="Galaksiler ve yıldızlar">
+            </div>
+            <div class="exhibition-heading">
+                <div class="exhibition-number">02</div>
+                <div class="exhibition-title">
+                    <small>KOLEKSİYON II • EVREN</small>
+                    <h3>Göksel Sırlar</h3>
+                </div>
+            </div>
+            <p class="exhibition-description">
+                Yıldızların, gezegenlerin ve evrenin ardındaki bilimsel gerçekler.
+            </p>
+            <div class="exhibition-arrow">KOLEKSİYONU İNCELE ↗</div>
+        </article>
+
+        <article class="exhibition" data-exhibit="2">
+            <div class="exhibition-visual">
+                <img src="images/cozulemeyenler.jpg" alt="Gizemli tarihî yapılar">
+            </div>
+            <div class="exhibition-heading">
+                <div class="exhibition-number">03</div>
+                <div class="exhibition-title">
+                    <small>KOLEKSİYON III • GİZEM</small>
+                    <h3>Çözülemeyenler</h3>
+                </div>
+            </div>
+            <p class="exhibition-description">
+                Cevapları kesinleşmemiş olaylar ve araştırılmayı bekleyen sorular.
+            </p>
+            <div class="exhibition-arrow">KOLEKSİYONU İNCELE ↗</div>
+        </article>
+
+        <article class="exhibition" data-exhibit="3">
+            <div class="exhibition-visual">
+                <img src="images/isaretlerin-dili.jpg" alt="Antik semboller ve yazıtlar">
+            </div>
+            <div class="exhibition-heading">
+                <div class="exhibition-number">04</div>
+                <div class="exhibition-title">
+                    <small>KOLEKSİYON IV • SEMBOLLER</small>
+                    <h3>İşaretlerin Dili</h3>
+                </div>
+            </div>
+            <p class="exhibition-description">
+                Mitlerde, yazıtlarda ve kültürlerde anlam kazanan semboller.
+            </p>
+            <div class="exhibition-arrow">KOLEKSİYONU İNCELE ↗</div>
+        </article>
+
+        <article class="exhibition" data-exhibit="4">
+            <div class="exhibition-visual">
+                <img src="images/zihnin-labirenti.jpg" alt="İnsan beyni ve sinir ağları">
+            </div>
+            <div class="exhibition-heading">
+                <div class="exhibition-number">05</div>
+                <div class="exhibition-title">
+                    <small>KOLEKSİYON V • PSİKOLOJİ</small>
+                    <h3>Zihnin Labirenti</h3>
+                </div>
+            </div>
+            <p class="exhibition-description">
+                Hafızanın, algının ve düşüncenin insan deneyimini nasıl şekillendirdiği.
+            </p>
+            <div class="exhibition-arrow">KOLEKSİYONU İNCELE ↗</div>
+        </article>
+
+        <article class="exhibition" data-exhibit="5">
+            <div class="exhibition-visual">
+                <img src="images/olasi-dunyalar-1.jpg" alt="Alternatif evren ve kozmik manzara">
+            </div>
+            <div class="exhibition-heading">
+                <div class="exhibition-number">06</div>
+                <div class="exhibition-title">
+                    <small>KOLEKSİYON VI • OLASILIKLAR</small>
+                    <h3>Olası Dünyalar</h3>
+                </div>
+            </div>
+            <p class="exhibition-description">
+                Bilimsel ihtimaller, gelecek senaryoları ve hayal gücünün sınırlarında dolaş.
+            </p>
+            <div class="exhibition-arrow">KOLEKSİYONU İNCELE ↗</div>
+        </article>
+
+    </div>
+</section>
+
+<!-- MÜZE ARŞİVİ: KALAN DÖRT FOTOĞRAF -->
+
+<section class="archive-section">
+    <div class="archive-heading">
+        <div>
+            <div class="kicker">GÖRSEL ARŞİV • 03</div>
+            <h2>Koleksiyonlardan İzler</h2>
+        </div>
+        <p>
+            Müzenin farklı bölümlerinden seçilmiş dört ayrı görsel.
+            Her biri keşif yolculuğunun başka bir parçasını temsil ediyor.
+        </p>
+    </div>
+
+    <div class="archive-grid">
+        <div class="archive-item">
+            <img src="images/zaman-izleri-2.jpg" alt="Antik mimari ve tarihî kalıntılar">
+            <div class="archive-caption">GEÇMİŞİN İZLERİ</div>
+        </div>
+
+        <div class="archive-item">
+            <img src="images/goksel-sirlar-2.jpg" alt="Uzayın derinlikleri">
+            <div class="archive-caption">EVRENİN DERİNLİĞİ</div>
+        </div>
+
+        <div class="archive-item">
+            <img src="images/cozulemeyenler-2.jpg" alt="Araştırılmayı bekleyen tarihî keşif">
+            <div class="archive-caption">GİZEMLİ KEŞİFLER</div>
+        </div>
+
+        <div class="archive-item">
+            <img src="images/olasi-dunyalar-2.jpg" alt="Hayalî gezegen ve alternatif dünya">
+            <div class="archive-caption">OLASI DÜNYALAR</div>
+        </div>
+    </div>
+</section>
+
+<!-- ÖZEL DOSYA -->
+
+<section class="special-file">
+    <div class="file-info">
+        <div class="file-label">GİZLİ KOLEKSİYON • ÖZEL DOSYA 001</div>
+        <h2>Antikythera Mekanizması: Zamanı Hesaplayan Antik Bilgisayar</h2>
+        <p>
+            Denizin derinliklerinden çıkarılan, dişlilerle çalışan
+            olağanüstü bir düzenek. Binlerce yıl önce insanlar gökyüzünün
+            hareketlerini nasıl hesaplıyordu?
+        </p>
+        <div class="file-meta">
+            <span>DÖNEM: <strong>Antik Yunan</strong></span>
+            <span>KEŞİF: <strong>20. yüzyıl başı</strong></span>
+            <span>ALAN: <strong>Bilim tarihi</strong></span>
+        </div>
+        <button class="gold-button" id="openDossier">ÖZEL DOSYAYI AÇ →</button>
+    </div>
+
+    <div class="special-image">
+        <img src="images/ozel-dosya.jpg" alt="Antikythera mekanizması">
+    </div>
+</section>
+
+<!-- ZİYARETÇİ TESTİ -->
+
+<section class="quiz-section">
+    <div class="section-heading">
+        <div class="kicker">ZİYARETÇİ DENEMESİ • 04</div>
+        <h2>Ne Kadarını Keşfettin?</h2>
+        <p>
+            Bilgini sınamak için koleksiyonların içinden seçilmiş
+            beş soruluk kısa bir keşif yolculuğuna katıl.
+        </p>
+    </div>
+
+    <div class="quiz-container" id="quizContainer">
+        <div class="quiz-top">
+            <span id="quizStep">SORU 01 / 05</span>
+            <span id="quizScore">PUAN: 0</span>
+        </div>
+
+        <div class="quiz-progress">
+            <div id="quizProgress"></div>
+        </div>
+
+        <div id="quizContent">
+            <h3 class="quiz-question" id="quizQuestion"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+
+            <div class="quiz-actions">
+                <span style="font-size:9px;color:var(--muted);letter-spacing:1px;">CEVABINI SEÇ</span>
+                <button id="nextQuestion" disabled>SONRAKİ →</button>
+            </div>
+        </div>
+
+        <div id="quizResult" style="display:none;"></div>
+    </div>
+</section>
+
+<!-- SERGİ DETAY MODALI -->
+
+<div class="modal" id="exhibitModal">
+    <div class="modal-content">
+        <button class="modal-close" data-close="exhibitModal">×</button>
+        <div class="modal-kicker" id="exhibitKicker"></div>
+        <h2 id="exhibitTitle"></h2>
+        <p class="modal-lead" id="exhibitLead"></p>
+
+        <div class="modal-grid">
+            <div class="modal-block">
+                <h3>BU KOLEKSİYONDA NE VAR?</h3>
+                <p id="exhibitContext"></p>
+            </div>
+            <div class="modal-block">
+                <h3>NEDEN ÖNEMLİ?</h3>
+                <p id="exhibitImportance"></p>
+            </div>
+            <div class="modal-block">
+                <h3>NELERE DİKKAT ETMELİSİN?</h3>
+                <p id="exhibitObserve"></p>
+            </div>
+            <div class="modal-block">
+                <h3>AKLINDA KALSIN</h3>
+                <p id="exhibitInsight"></p>
+            </div>
+        </div>
+        <div class="modal-note" id="exhibitNote"></div>
+    </div>
+</div>
+
+<!-- ANTİKYTHERA DOSYASI -->
+
+<div class="modal" id="dossierModal">
+    <div class="modal-content">
+        <button class="modal-close" data-close="dossierModal">×</button>
+
+        <div class="modal-kicker">THE OTHER SIDE • ARŞİV DOSYASI 001</div>
+        <h2>Antikythera Mekanizması</h2>
+
+        <p class="modal-lead">
+            Yaklaşık iki bin yıl önce yapılmış, karmaşık dişli sistemleriyle
+            gök cisimlerinin döngülerini modelleyebilen sıra dışı bir
+            antik Yunan düzeneği.
+        </p>
+
+        <div class="dossier-meta">
+            <div><small>TAHMİNİ TARİH</small><strong>MÖ 2. – 1. yüzyıl</strong></div>
+            <div><small>BULUNDUĞU YER</small><strong>Antikythera açıkları</strong></div>
+            <div><small>ARAŞTIRMA ALANI</small><strong>Antik astronomi</strong></div>
+        </div>
+
+        <div class="dossier-section">
+            <h3>01 — DENİZİN ALTINDAKİ KEŞİF</h3>
+            <p>
+                1900 yılında sünger avcıları, Yunanistan ile Girit arasındaki
+                Antikythera adası yakınlarında batık bir gemi keşfetti.
+                Batıktan çıkarılan bronz heykeller, seramikler ve başka
+                eserlerin arasında ilk bakışta sıradan görünen, korozyona
+                uğramış bir metal parça da bulunuyordu.
+            </p>
+            <p>
+                Bu parça zamanla incelendiğinde, içinde birbirine bağlı
+                dişliler barındıran karmaşık bir mekanizmanın kalıntısı
+                olduğu anlaşıldı.
+            </p>
+        </div>
+
+        <div class="dossier-section">
+            <h3>02 — NASIL ÇALIŞIYORDU?</h3>
+            <p>
+                Mekanizmanın parçaları, dönen göstergeler ve dişli
+                sistemleri aracılığıyla astronomik döngüleri temsil
+                ediyordu. Araştırmalar, Güneş ve Ay'ın hareketlerini
+                modellemek ve tutulmalarla ilişkili döngüleri hesaplamak
+                için kullanılmış olabileceğini gösteriyor.
+            </p>
+            <p>
+                Ön yüzündeki göstergeler göksel hareketlerle ilişkiliyken,
+                arka bölümdeki kadranlar farklı takvim ve döngüleri
+                takip etmeye yardımcı oluyordu.
+            </p>
+        </div>
+
+        <div class="dossier-section">
+            <h3>03 — ONU OLAĞANÜSTÜ KILAN NE?</h3>
+            <p>
+                Mekanizmanın en dikkat çekici özelliği, çok sayıda
+                hassas dişlinin tek bir sistem içinde birlikte
+                çalışmasıdır. Bu, antik dünyadaki mekanik bilgi ve
+                zanaatkârlığın düşündüğümüzden daha gelişmiş olabileceğini
+                gösteren önemli bir kanıttır.
+            </p>
+            <p>
+                Günümüze ulaşan parçalar, antik dönemde astronomik
+                bilgilerin yalnızca gözlem ve yazılı hesaplamalarla
+                değil, mekanik modellerle de temsil edilebildiğini
+                ortaya koyuyor.
+            </p>
+        </div>
+
+        <div class="dossier-section">
+            <h3>04 — HÂLÂ ARAŞTIRILAN SORULAR</h3>
+            <p>
+                Mekanizmanın bütün işlevleri, kullanım biçimi ve
+                üretim sürecinin ayrıntıları araştırılmaya devam ediyor.
+                Günümüze yalnızca parçaları ulaştığı için bazı
+                göstergelerin tam olarak nasıl kullanıldığı konusunda
+                bilimsel tartışmalar sürüyor.
+            </p>
+            <p>
+                Bu nedenle mekanizmayı açıklarken kanıtlanmış
+                özelliklerle araştırmacıların geliştirdiği yorumları
+                birbirinden ayırmak önemlidir.
+            </p>
+        </div>
+
+        <div class="dossier-highlight">
+            “Bazen geçmişin en büyük sürprizi, geleceğe ait olduğunu
+            düşündüğümüz bir fikrin çok daha önce denenmiş olmasıdır.”
+        </div>
+
+        <div class="modal-note">
+            DOSYA NOTU: Antikythera Mekanizması hakkında bilgiler,
+            arkeolojik buluntuların ve bilimsel incelemelerin
+            yorumlanmasına dayanır. Mekanizmanın tüm işlevleri
+            kesin olarak çözümlenmiş değildir.
+        </div>
+    </div>
+</div>
+
+<!-- KAPANIŞ -->
+
+<section class="closing">
+    <div class="kicker">KEŞİF BURADA BİTMİYOR</div>
+    <h2>Merakını Kaybetme.</h2>
+    <p>
+        Bilinmeyenin ardında her zaman yeni bir hikâye vardır.
+    </p>
+    <a href="index.html">ANA SAYFAYA DÖN →</a>
+</section>
+
+<footer>
+    THE OTHER SIDE • SEE BEYOND THE KNOWN
+</footer>
+
+<script>
+
+/* HARİTA */
+
+const mapNodes=document.querySelectorAll(".map-node");
+const mapTitle=document.getElementById("mapTitle");
+const mapNumber=document.getElementById("mapNumber");
+const mapDescription=document.getElementById("mapDescription");
+
+mapNodes.forEach(node=>{
+    node.addEventListener("click",()=>{
+        mapNodes.forEach(item=>item.classList.remove("active"));
+        node.classList.add("active");
+
+        mapTitle.textContent=node.dataset.title;
+        mapNumber.textContent=node.dataset.number;
+        mapDescription.textContent=node.dataset.description;
+    });
+});
+
+document.getElementById("mapExplore").addEventListener("click",()=>{
+    document.getElementById("exhibitions").scrollIntoView({behavior:"smooth"});
+});
+
+
+/* SERGİ İÇERİKLERİ */
+
+const exhibitions=[
+
+{
+kicker:"KOLEKSİYON I • TARİH",
+title:"Zamanın İzleri",
+lead:"İnsanlık tarihi, geride bırakılan nesneler ve mekânlar aracılığıyla yeniden okunabilir. Her arkeolojik buluntu, geçmişin yaşam biçimlerine açılan bir penceredir.",
+context:"Bu koleksiyon; antik şehirleri, yazılı tabletleri, mimari kalıntıları, gündelik yaşam eşyalarını ve farklı uygarlıkların kültürel mirasını bir araya getirir. Mezopotamya, Mısır, Anadolu ve Akdeniz dünyası gibi farklı coğrafyalar tarihsel karşılaştırmalar için önemli örnekler sunar.",
+importance:"Arkeolojik eserler, yazılı kaynakların eksik kaldığı dönemleri anlamamıza yardımcı olur. Bir yapı, araç ya da küçük bir kişisel eşya; üretim teknikleri, ticaret, inançlar ve toplumsal ilişkiler hakkında bilgi verebilir.",
+observe:"Bir eserin hangi malzemeden yapıldığına, nerede bulunduğuna, hangi katmanla ilişkilendirildiğine ve üzerindeki izlere dikkat et. Tek bir nesnenin anlamı, bulunduğu bağlamla birlikte değerlendirilir.",
+insight:"Geçmiş, yalnızca büyük hükümdarların ve savaşların hikâyesi değildir. Sıradan insanların gündelik yaşamı da tarihin önemli bir parçasıdır.",
+note:"Araştırma yaklaşımı: Arkeolojik buluntular, bulundukları bağlam ve tarihlendirme yöntemleri birlikte değerlendirilerek yorumlanır."
+},
+
+{
+kicker:"KOLEKSİYON II • EVREN",
+title:"Göksel Sırlar",
+lead:"Gökyüzü, insanlığın en eski gözlem alanlarından biridir. Bugün teleskoplarla incelediğimiz evren, geçmişte çıplak gözle yapılan dikkatli gözlemlerle anlaşılmaya başlanmıştır.",
+context:"Bu koleksiyon yıldızların yaşam döngülerini, gezegenleri, galaksileri, kara delikleri, kozmik ışınımı ve evrenin genişlemesini ele alır. Astronomi, gözlem ve fiziksel modeller aracılığıyla gök cisimlerinin yapısını araştırır.",
+importance:"Gökyüzünü incelemek, yalnızca uzak cisimleri tanımamızı sağlamaz. Dünya'nın konumunu, Güneş Sistemi'nin yapısını ve evrenin geçmişine ilişkin bilimsel modelleri anlamamıza da yardımcı olur.",
+observe:"Bir astronomi görseline bakarken ölçek, uzaklık ve ışığın bize taşıdığı bilgiyi düşün. Uzak yıldızlardan gelen ışık, onların geçmişteki hâlleri hakkında bilgi verebilir.",
+insight:"Gökyüzüne baktığımızda yalnızca uzayı değil, zamanın izlerini de gözlemleriz.",
+note:"Bilimsel not: Astronomik açıklamalar gözlemler, matematiksel modeller ve fizik yasalarıyla sınanır."
+},
+
+{
+kicker:"KOLEKSİYON III • GİZEM",
+title:"Çözülemeyenler",
+lead:"Bazı soruların yanıtı henüz kesin değildir. Ancak bilinmeyen her şey, doğaüstü bir açıklama gerektirmez; bazen yalnızca daha fazla kanıta ihtiyaç vardır.",
+context:"Bu koleksiyon tarihsel tartışmaları, kayıp yerleşimleri, açıklaması araştırılan arkeolojik buluntuları ve bilimsel açıdan hâlâ incelenen olayları ele alır.",
+importance:"Gizemleri incelemek, kanıt değerlendirme ve eleştirel düşünme becerisini geliştirir. Bir iddianın ilgi çekici olması, onun doğru olduğu anlamına gelmez.",
+observe:"Bir olayla ilgili kaynakların tarihine, güvenilirliğine ve birbirleriyle tutarlılığına bak. Doğrudan kanıtları, sonradan ortaya atılan yorumlardan ayır.",
+insight:"Bir sorunun henüz yanıtlanmamış olması, her açıklamanın eşit derecede geçerli olduğu anlamına gelmez.",
+note:"Araştırma ilkesi: Kesin bilgi, güçlü kanıtlarla desteklenmelidir. Belirsizlik varsa bu açıkça belirtilmelidir."
+},
+
+{
+kicker:"KOLEKSİYON IV • SEMBOLLER",
+title:"İşaretlerin Dili",
+lead:"İnsanlar düşüncelerini, inançlarını ve deneyimlerini binlerce yıldır semboller aracılığıyla ifade ediyor. Bir işaret, onu kullanan toplumun dünyasını anlamak için ipucu taşıyabilir.",
+context:"Bu koleksiyon eski yazı sistemlerini, mitolojik imgeleri, geometrik motifleri, takvim işaretlerini ve kültürler arasında farklı anlamlar kazanmış sembolleri inceler.",
+importance:"Semboller, iletişim ve kültürel hafızanın önemli parçalarıdır. Bir işaretin anlamı dönemine, coğrafyasına ve kullanım amacına göre değişebilir.",
+observe:"Sembolün nerede bulunduğunu, hangi nesne üzerinde yer aldığını ve aynı kültürde başka örneklerinin olup olmadığını araştır. Günümüzdeki anlamını geçmişe doğrudan taşımamaya dikkat et.",
+insight:"Aynı şekil, farklı toplumlarda birbirinden oldukça farklı anlamlar taşıyabilir.",
+note:"Kültürel not: Sembollerin yorumlanmasında tarihsel bağlam ve arkeolojik kanıtlar önemlidir."
+},
+
+{
+kicker:"KOLEKSİYON V • PSİKOLOJİ",
+title:"Zihnin Labirenti",
+lead:"İnsan zihni dünyayı yalnızca kaydetmez; onu seçer, yorumlar ve yeniden anlamlandırır. Algı ve hafıza üzerine yapılan araştırmalar bu süreci anlamamıza yardımcı olur.",
+context:"Bu koleksiyon dikkat, algı, hafıza, öğrenme, karar verme ve bilişsel yanılgılar gibi konuları ele alır. Psikoloji ve bilişsel bilimler, insan davranışını ve zihinsel süreçleri farklı yöntemlerle araştırır.",
+importance:"Zihinsel süreçleri anlamak, gündelik kararlarımızın nasıl oluştuğunu ve aynı olayı yaşayan insanların neden farklı yorumlara ulaşabildiğini açıklamaya yardımcı olur.",
+observe:"Bir görüntü ya da anlatıyla karşılaştığında ilk yorumunun tek olasılık olup olmadığını düşün. Dikkatin hangi ayrıntıları seçtiğini ve hangilerini gözden kaçırdığını fark et.",
+insight:"Algıladığımız şey ile dış dünyada gerçekleşen şey her zaman birebir aynı olmayabilir.",
+note:"Bilimsel not: Psikolojik araştırmalar, kontrollü çalışmalar ve tekrarlanabilir bulgularla değerlendirilir."
+},
+
+{
+kicker:"KOLEKSİYON VI • OLASILIKLAR",
+title:"Olası Dünyalar",
+lead:"Geleceği kesin olarak bilmek mümkün değildir. Ancak bilimsel modeller, olasılıklar ve yaratıcı düşünce sayesinde farklı senaryoları inceleyebiliriz.",
+context:"Bu koleksiyon uzay araştırmalarını, geleceğin teknolojilerini, alternatif tarih düşünce deneylerini, yaşanabilir gezegen araştırmalarını ve bilim kurgunun bilimle kesiştiği noktaları bir araya getirir.",
+importance:"Olası senaryoları değerlendirmek, bugün aldığımız kararların gelecekte doğurabileceği sonuçları düşünmemize yardımcı olur. Bilimsel öngörüler ise mevcut veriler ve modellerle sınırlıdır.",
+observe:"Bir gelecek senaryosunda hangi bölümün bilimsel veriye, hangi bölümün varsayıma dayandığını ayırt et. Bir ihtimalin mümkün olması, mutlaka gerçekleşeceği anlamına gelmez.",
+insight:"Hayal gücü yeni sorular üretir; bilim ise bu soruların hangilerinin sınanabileceğini araştırır.",
+note:"Düşünce notu: Bilimsel olasılıklar, kesin gelecek tahminleri değildir."
+}
+
+];
+
+const exhibitModal=document.getElementById("exhibitModal");
+
+document.querySelectorAll(".exhibition").forEach(item=>{
+    item.addEventListener("click",()=>{
+        const data=exhibitions[Number(item.dataset.exhibit)];
+
+        document.getElementById("exhibitKicker").textContent=data.kicker;
+        document.getElementById("exhibitTitle").textContent=data.title;
+        document.getElementById("exhibitLead").textContent=data.lead;
+        document.getElementById("exhibitContext").textContent=data.context;
+        document.getElementById("exhibitImportance").textContent=data.importance;
+        document.getElementById("exhibitObserve").textContent=data.observe;
+        document.getElementById("exhibitInsight").textContent=data.insight;
+        document.getElementById("exhibitNote").textContent=data.note;
+
+        exhibitModal.classList.add("show");
+        document.body.style.overflow="hidden";
+    });
+});
+
+
+/* ÖZEL DOSYA */
+
+const dossierModal=document.getElementById("dossierModal");
+
+document.getElementById("openDossier").addEventListener("click",()=>{
+    dossierModal.classList.add("show");
+    document.body.style.overflow="hidden";
+});
+
+
+/* MODAL KAPATMA */
+
+document.querySelectorAll(".modal-close").forEach(button=>{
+    button.addEventListener("click",()=>{
+        document.getElementById(button.dataset.close).classList.remove("show");
+        document.body.style.overflow="";
+    });
+});
+
+document.querySelectorAll(".modal").forEach(modal=>{
+    modal.addEventListener("click",event=>{
+        if(event.target===modal){
+            modal.classList.remove("show");
+            document.body.style.overflow="";
+        }
+    });
+});
+
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+        document.querySelectorAll(".modal").forEach(modal=>{
+            modal.classList.remove("show");
+        });
+        document.body.style.overflow="";
+    }
+});
+
+
+/* ZİYARETÇİ TESTİ */
+
+const questions=[
+{
+question:"Antik çağda gökyüzünün düzenli gözlemlenmesi hangi alanda önemli gelişmelere katkı sağlamıştır?",
+options:["Astronomi ve takvim hesaplamaları","Elektrik üretimi","Modern fotoğrafçılık","Bilgisayar programlama"],
+answer:0,
+explanation:"Gökyüzü gözlemleri; mevsimlerin, zamanın ve gök cisimlerinin döngülerinin takip edilmesinde önemli rol oynamıştır."
+},
+{
+question:"Antikythera Mekanizması hangi amaçla kullanılan bir düzenekti?",
+options:["Deniz suyunu arıtmak","Astronomik döngüleri modellemek","Büyük taşları taşımak","Müzik kaydetmek"],
+answer:1,
+explanation:"Mekanizma, dişli sistemiyle göksel döngüleri modelleyebilen antik bir hesaplama düzeneğiydi."
+},
+{
+question:"Bir sembolün tarihsel anlamını araştırırken en önemli unsurlardan biri nedir?",
+options:["Günümüzdeki popülerliği","Renginin güzelliği","Kullanıldığı tarihsel ve kültürel bağlam","İnsanlarda uyandırdığı ilk his"],
+answer:2,
+explanation:"Bir sembolün anlamı, kullanıldığı toplum ve dönem dikkate alınarak yorumlanmalıdır."
+},
+{
+question:"İnsan zihninin bir görüntüyü yorumlama biçimini inceleyen alan hangisidir?",
+options:["Jeoloji","Bilişsel psikoloji","Botanik","Astrofizik"],
+answer:1,
+explanation:"Bilişsel psikoloji; algı, dikkat, hafıza ve düşünme gibi zihinsel süreçleri araştırır."
+},
+{
+question:"Henüz açıklanamayan bir tarihsel olayla karşılaştığımızda en doğru yaklaşım hangisidir?",
+options:["İlk duyduğumuz açıklamayı kabul etmek","Kanıtları ve kaynakları karşılaştırmak","Bütün iddiaları eşit derecede doğru saymak","Araştırmayı bırakmak"],
+answer:1,
+explanation:"Eleştirel düşünme, iddiaları güvenilir kanıtlarla değerlendirmeyi ve belirsizlikleri açıkça belirtmeyi gerektirir."
+}
+];
+
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+const quizQuestion=document.getElementById("quizQuestion");
+const quizOptions=document.getElementById("quizOptions");
+const quizFeedback=document.getElementById("quizFeedback");
+const quizStep=document.getElementById("quizStep");
+const quizScore=document.getElementById("quizScore");
+const quizProgress=document.getElementById("quizProgress");
+const nextQuestion=document.getElementById("nextQuestion");
+const quizContent=document.getElementById("quizContent");
+const quizResult=document.getElementById("quizResult");
+
+function loadQuestion(){
+    answered=false;
+
+    const question=questions[currentQuestion];
+
+    quizStep.textContent=
+        "SORU "+String(currentQuestion+1).padStart(2,"0")+
+        " / "+String(questions.length).padStart(2,"0");
+
+    quizScore.textContent="PUAN: "+score;
+    quizProgress.style.width=(currentQuestion/questions.length*100)+"%";
+    quizQuestion.textContent=question.question;
+    quizFeedback.textContent="";
+    quizOptions.innerHTML="";
+    nextQuestion.disabled=true;
+    nextQuestion.textContent="SONRAKİ →";
+
+    question.options.forEach((option,index)=>{
+        const button=document.createElement("button");
+        button.className="quiz-option";
+        button.textContent=option;
+
+        button.addEventListener("click",()=>{
+            selectAnswer(index);
+        });
+
+        quizOptions.appendChild(button);
+    });
+}
+
+function selectAnswer(index){
+    if(answered)return;
+
+    answered=true;
+
+    const question=questions[currentQuestion];
+    const buttons=quizOptions.querySelectorAll(".quiz-option");
+
+    buttons.forEach((button,i)=>{
+        button.disabled=true;
+
+        if(i===question.answer)button.classList.add("correct");
+        if(i===index && index!==question.answer)button.classList.add("wrong");
+    });
+
+    if(index===question.answer){
+        score++;
+        quizFeedback.textContent="Doğru cevap! "+question.explanation;
+    }else{
+        quizFeedback.textContent="Bu kez olmadı. "+question.explanation;
+    }
+
+    quizScore.textContent="PUAN: "+score;
+    nextQuestion.disabled=false;
+
+    if(currentQuestion===questions.length-1){
+        nextQuestion.textContent="SONUÇLARI GÖR →";
+    }
+}
+
+function showResult(){
+    quizContent.style.display="none";
+    quizResult.style.display="block";
+    quizProgress.style.width="100%";
+    quizStep.textContent="KEŞİF TAMAMLANDI";
+
+    let title="";
+    let description="";
+
+    if(score===5){
+        title="Mükemmel Bir Keşif!";
+        description="Koleksiyonların içindeki ayrıntıları dikkatle takip ettin. Merakın ve bilgin bir araya geldi.";
+    }else if(score>=3){
+        title="İyi Bir Araştırmacı!";
+        description="Birçok sorunun yanıtını buldun. Biraz daha keşifle yeni ayrıntılar da öğrenebilirsin.";
+    }else{
+        title="Keşif Yeni Başlıyor.";
+        description="Müzenin farklı koleksiyonlarını gezerek bilgini geliştirebilirsin. Her yeni soru başka bir kapı açar.";
+    }
+
+    quizResult.innerHTML=`
+        <div class="quiz-result">
+            <div class="kicker">ZİYARETÇİ RAPORU</div>
+            <h3>${title}</h3>
+            <div class="score">${score} / ${questions.length}</div>
+            <p>${description}</p>
+            <button id="restartQuiz">YENİDEN DENE →</button>
+        </div>
+    `;
+
+    document.getElementById("restartQuiz").addEventListener("click",restartQuiz);
+}
+
+function restartQuiz(){
+    currentQuestion=0;
+    score=0;
+    quizContent.style.display="block";
+    quizResult.style.display="none";
+    loadQuestion();
+}
+
+nextQuestion.addEventListener("click",()=>{
+    if(!answered)return;
+
+    if(currentQuestion<questions.length-1){
+        currentQuestion++;
+        loadQuestion();
+    }else{
+        showResult();
+    }
+});
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

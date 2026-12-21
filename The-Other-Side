@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Other Side - Bilinmeyene doğru bir keşif yolculuğu.">
+    <title>THE OTHER SIDE | Beyond What We Know</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            THE OTHER SIDE
+            <span>BEYOND WHAT WE KNOW</span>
+        </a>
+
+        <nav class="navbar">
+            <a href="#home">Ana Sayfa</a>
+            <a href="#categories">Kategoriler</a>
+            <a href="#discover">Keşfet</a>
+            <a href="#laboratory">Testler</a>
+        </nav>
+
+        <button id="languageBtn" class="language-btn">TR / EN</button>
+    </header>
+
+    <main>
+
+        <!-- KARŞILAMA ALANI -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">THE WORLD IS FULL OF SECRETS</p>
+
+                <h1>
+                    Her şey<br>
+                    göründüğü gibi<br>
+                    <span>değildir.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Tarihin saklı sayfalarından insan zihninin
+                    derinliklerine kadar bilinmeyeni keşfet.
+                </p>
+
+                <a href="#categories" class="main-button">
+                    KEŞFE BAŞLA →
+                </a>
+            </div>
+
+            <div class="hero-side">
+                <p>01 — UNKNOWN</p>
+                <p>02 — DISCOVERY</p>
+                <p>03 — KNOWLEDGE</p>
+            </div>
+        </section>
+
+        <!-- KATEGORİLER -->
+        <section class="categories section" id="categories">
+            <div class="section-heading">
+                <p class="eyebrow">EXPLORE THE UNKNOWN</p>
+                <h2>Keşif Alanları</h2>
+                <p>Merak ettiğin dünyanın kapısını arala.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="ancient-world.html" class="category-card">
+                    <span class="card-number">01</span>
+                    <h3>Antik Dünya</h3>
+                    <p>Kaybolmuş uygarlıklar, mitler ve eski medeniyetler.</p>
+                    <span class="card-link">KEŞFET →</span>
+                </a>
+
+                <a href="mysteries.html" class="category-card">
+                    <span class="card-number">02</span>
+                    <h3>Gizemler</h3>
+                    <p>Tarihin cevapsız soruları ve bilinmeyen olaylar.</p>
+                    <span class="card-link">KEŞFET →</span>
+                </a>
+
+                <a href="psychology.html" class="category-card">
+                    <span class="card-number">03</span>
+                    <h3>Psikoloji</h3>
+                    <p>İnsan zihni, hafıza ve algının sırları.</p>
+                    <span class="card-link">KEŞFET →</span>
+                </a>
+
+                <a href="astrology.html" class="category-card">
+                    <span class="card-number">04</span>
+                    <h3>Astroloji</h3>
+                    <p>Burçlar, gezegenler ve sembollerin dünyası.</p>
+                    <span class="card-link">KEŞFET →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ÖNE ÇIKAN KEŞİF -->
+        <section class="featured section" id="discover">
+            <div class="featured-text">
+                <p class="eyebrow">TODAY'S DISCOVERY</p>
+                <h2>Gerçekliğin<br>ötesinde ne var?</h2>
+                <p>
+                    Bazen en büyük keşifler, sormaya cesaret
+                    ettiğimiz sorularla başlar.
+                </p>
+                <a href="mysteries.html" class="text-link">
+                    DOSYAYI İNCELE →
+                </a>
+            </div>
+
+            <div class="featured-visual">
+                <span>THE UNKNOWN</span>
+                <div class="visual-circle"></div>
+                <p>FILE NO. 001</p>
+            </div>
+        </section>
+
+        <!-- ÖZEL KEŞİF ALANLARI -->
+        <section class="extras section">
+            <div class="section-heading">
+                <p class="eyebrow">GO BEYOND</p>
+                <h2>Bir adım daha ileri</h2>
+            </div>
+
+            <div class="extra-grid">
+
+                <a href="timeline.html" class="extra-card">
+                    <span>01 / TIME</span>
+                    <h3>Zaman Tüneli</h3>
+                    <p>Geçmişten günümüze uzanan bir yolculuk.</p>
+                    <b>İNCELE →</b>
+                </a>
+
+                <a href="files.html" class="extra-card">
+                    <span>02 / SECRET</span>
+                    <h3>Gizemli Dosyalar</h3>
+                    <p>Gerçekler, teoriler ve çözülemeyen olaylar.</p>
+                    <b>DOSYALARI AÇ →</b>
+                </a>
+
+                <a href="museum.html" class="extra-card">
+                    <span>03 / HISTORY</span>
+                    <h3>Dijital Müze</h3>
+                    <p>Tarihten izler ve unutulmuş eserler.</p>
+                    <b>MÜZEYE GİR →</b>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- TEST LABORATUVARI -->
+        <section class="laboratory section" id="laboratory">
+            <div class="section-heading">
+                <p class="eyebrow">DISCOVER YOUR MIND</p>
+                <h2>Keşif Laboratuvarı</h2>
+                <p>Kendini ve zihnini farklı deneylerle keşfet.</p>
+            </div>
+
+            <div class="test-grid">
+
+                <a href="memory.html" class="test-card">
+                    <span>01</span>
+                    <h3>Hafıza Testi</h3>
+                    <p>Hafızanı eğlenceli bir deneyle dene.</p>
+                </a>
+
+                <a href="illusions.html" class="test-card">
+                    <span>02</span>
+                    <h3>Optik İllüzyonlar</h3>
+                    <p>Gözlerin gördüğüne ne kadar güvenebilirsin?</p>
+                </a>
+
+                <a href="personality.html" class="test-card">
+                    <span>03</span>
+                    <h3>Kişilik Testi</h3>
+                    <p>Kendin hakkında yeni şeyler keşfet.</p>
+                </a>
+
+                <a href="quiz.html" class="test-card">
+                    <span>04</span>
+                    <h3>Bilgi Yarışması</h3>
+                    <p>Bilgini farklı kategorilerde dene.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- RASTGELE KEŞFET -->
+        <section class="random-section">
+            <p class="eyebrow">LET CURIOSITY LEAD YOU</p>
+            <h2>Sıradaki keşfin ne olacak?</h2>
+            <p>Bir sonraki durağını tesadüfe bırak.</p>
+
+            <button id="randomBtn" class="main-button">
+                BENİ ŞAŞIRT →
+            </button>
+
+            <p id="randomResult"></p>
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+    <footer class="footer">
+        <a href="#home" class="logo">THE OTHER SIDE</a>
+        <p>BEYOND WHAT WE KNOW</p>
+        <p>© 2026 THE OTHER SIDE — ALL RIGHTS RESERVED</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

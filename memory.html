@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MNEMOSYNE | Hafızanın Gizli Katmanları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#101315;--panel:#191e20;--panel2:#202729;--panel3:#293234;
+ --line:#394345;--line2:#566164;--text:#e8ece9;--muted:#aab4b1;
+ --soft:#c3ccca;--accent:#aebbb7;--accent2:#d1d9d4;
+ --green:#8cae9b;--gold:#c5a77b;
+ --mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;
+ --serif:"Playfair Display",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:var(--sans);line-height:1.65;
+ background-image:
+ radial-gradient(ellipse at 80% 5%,rgba(151,170,160,.08),transparent 35%),
+ linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+ background-size:auto,42px 42px,42px 42px;
+}
+button{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,90%);margin:auto}
+.eyebrow{font:10px var(--mono);letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+.site-header{
+ height:74px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);background:rgba(16,19,21,.9);
+ backdrop-filter:blur(14px);position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:30px;height:30px;border:1px solid var(--line2);transform:rotate(45deg);display:grid;place-items:center}
+.brand-mark:after{content:"";width:11px;height:11px;border:1px solid var(--accent)}
+.brand-name{font:13px var(--mono);letter-spacing:3px}
+.home-link{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line2);padding-bottom:4px}
+
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:55px;align-items:center;padding:76px 0 85px;min-height:580px}
+.hero h1{font:clamp(42px,5.5vw,72px)/1.12 var(--serif);font-weight:500;letter-spacing:-1.5px;margin:22px 0}
+.hero h1 span{color:var(--accent)}
+.hero-copy p{max-width:500px;color:var(--muted);font-size:16px;line-height:1.9}
+.hero-meta{display:flex;gap:30px;margin-top:35px;flex-wrap:wrap}
+.meta strong{display:block;font:22px var(--mono);font-weight:400}
+.meta span{font:9px var(--mono);color:var(--muted);letter-spacing:1px}
+.hero-visual{
+ min-height:440px;position:relative;overflow:hidden;display:grid;place-items:center;
+ background:#171d1f;border:1px solid var(--line);
+}
+.hero-visual:before{content:"";position:absolute;inset:20px;border:1px solid rgba(174,187,183,.15);pointer-events:none;z-index:4}
+.visual-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,215,207,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(200,215,207,.045) 1px,transparent 1px);background-size:30px 30px;z-index:1}
+.orbit{position:absolute;width:300px;height:300px;border:1px solid rgba(174,187,183,.24);border-radius:50%;animation:orbit 30s linear infinite;z-index:2}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(174,187,183,.2);border-radius:50%}
+.orbit:before{inset:30px}.orbit:after{inset:68px}
+.core{width:110px;height:110px;border:1px solid var(--accent);transform:rotate(45deg);position:relative;z-index:2;animation:pulse 4s ease-in-out infinite}
+.core:before,.core:after{content:"";position:absolute;border:1px solid var(--accent)}
+.core:before{inset:15px}.core:after{inset:34px;background:rgba(174,187,183,.1)}
+.scan{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);box-shadow:0 0 12px var(--accent);animation:scan 7s linear infinite;z-index:3}
+.hero-image-slot{position:absolute;inset:52px;z-index:3;overflow:hidden;border:1px solid rgba(174,187,183,.3);display:grid;place-items:center;background:#171d1f}
+.hero-image-slot img{width:100%;height:100%;object-fit:cover;display:block;opacity:.78}
+.visual-tag{position:absolute;z-index:5;left:32px;bottom:25px;right:32px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:1px;color:var(--muted);text-shadow:0 1px 5px #000}
+
+.section{padding:75px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+.section-head h2{font:clamp(30px,4vw,44px) var(--serif);font-weight:500;margin:10px 0 0}
+.section-head p{max-width:430px;color:var(--muted);font-size:14px;margin:0}
+
+/* DENEY ODALARI */
+.rooms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.room-card{
+ --room-color:#aebbb7;min-height:465px;position:relative;overflow:hidden;
+ isolation:isolate;padding:25px;border:1px solid rgba(174,187,183,.24);
+ background:#171d1f;transition:border-color .35s,box-shadow .35s;
+}
+.room-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.055);pointer-events:none;z-index:-1}
+.room-card:after{
+ content:"";position:absolute;width:250px;height:250px;right:-150px;top:-150px;border-radius:50%;
+ border:1px solid color-mix(in srgb,var(--room-color),transparent 55%);
+ box-shadow:0 0 0 22px color-mix(in srgb,var(--room-color),transparent 94%),0 0 0 48px color-mix(in srgb,var(--room-color),transparent 96%);
+ z-index:-1;
+}
+.room-card:hover{border-color:var(--room-color);box-shadow:0 22px 55px rgba(0,0,0,.3)}
+.room-record{--room-color:#b5c7bd;background:linear-gradient(145deg,#202a29,#151b1d 70%)}
+.room-vault{--room-color:#c5a77b;background:linear-gradient(145deg,#2b2822,#171b1c 70%)}
+.room-witness{--room-color:#b6b1a0;background:linear-gradient(145deg,#282827,#171b1d 70%)}
+.room-spatial{--room-color:#9eafa8;background:linear-gradient(145deg,#1c2929,#151b1d 70%)}
+.room-recognition{--room-color:#c5b69a;background:linear-gradient(145deg,#292722,#171b1d 70%)}
+.room-connection{--room-color:#a9bbb1;background:linear-gradient(145deg,#202b29,#151b1d 70%)}
+.room-top,.room-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:2}
+.room-number{font:10px var(--mono);color:var(--room-color);letter-spacing:2px;display:flex;align-items:center;gap:10px}
+.room-number:before{content:"";width:22px;height:1px;background:var(--room-color)}
+.room-type{font:9px var(--mono);letter-spacing:1px;color:var(--soft)}
+.room-art{
+ height:205px;margin:20px 0 22px;position:relative;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--room-color),transparent 65%);
+ background:rgba(8,12,13,.48);
+}
+.room-art:before{display:none}
+.room-photo{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ display:block;opacity:1;z-index:0;
+}
+.room-card:hover .room-photo{opacity:1}
+.room-info{position:relative;z-index:2}
+.room-index{font:9px var(--mono);letter-spacing:1.5px;color:var(--room-color);opacity:.85}
+.room-card h3{font:30px var(--serif);font-weight:500;margin:7px 0}
+.room-card p{color:var(--muted);font-size:13px;line-height:1.85;max-width:490px;min-height:48px}
+.room-bottom{padding-top:17px;margin-top:17px;border-top:1px solid rgba(174,187,183,.13)}
+.open-room{border:1px solid color-mix(in srgb,var(--room-color),transparent 35%);background:color-mix(in srgb,var(--room-color),transparent 94%);color:var(--soft);padding:11px 16px;font-size:11px;cursor:pointer;transition:.25s;white-space:nowrap}
+.open-room:hover{background:var(--room-color);color:#111718;border-color:var(--room-color)}
+
+/* PROTOKOL VE KAPANIŞ */
+.protocol{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;padding:34px;border:1px solid var(--line);background:var(--panel)}
+.protocol h3{font:30px var(--serif);font-weight:500;margin:12px 0}
+.protocol p{font-size:14px;color:var(--muted);line-height:1.9}
+.protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.protocol-item{padding:17px;border:1px solid var(--line);background:var(--panel2)}
+.protocol-item b{display:block;font:10px var(--mono);color:var(--accent);margin-bottom:7px}
+.protocol-item span{font-size:13px;color:var(--soft)}
+.closing{padding:75px 0 90px;border-top:1px solid var(--line)}
+.closing h2{font:clamp(30px,4vw,43px) var(--serif);font-weight:500;margin:12px 0}
+.closing-intro{max-width:720px;color:var(--muted);font-size:14px;line-height:1.9}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.benefit{padding:22px;border:1px solid var(--line);background:var(--panel)}
+.benefit small{font:9px var(--mono);color:var(--accent);letter-spacing:1px}
+.benefit h3{font:21px var(--serif);font-weight:500;margin:10px 0}
+.benefit p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+.disclaimer{margin-top:24px;color:#899491;font-size:11px;line-height:1.8}
+footer{padding:23px 5%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:9px var(--mono);letter-spacing:1px}
+
+/* DENEY PENCERESİ */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(4,7,8,.94);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(12px)}
+.modal.show{display:flex;animation:modalIn .25s ease}
+.experiment{width:min(960px,100%);max-height:94vh;overflow:auto;background:#151b1d;border:1px solid #596662;box-shadow:0 25px 100px rgba(0,0,0,.55);position:relative}
+.experiment:before{content:"";position:absolute;inset:7px;border:1px solid rgba(174,187,183,.07);pointer-events:none;z-index:1}
+.exp-head{padding:18px 25px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(21,27,29,.96);backdrop-filter:blur(12px);z-index:5}
+.exp-label{font:10px var(--mono);letter-spacing:1.5px;color:var(--accent)}
+.exp-stage{font-size:12px;color:var(--soft);margin-top:5px}
+.close-btn{width:38px;height:38px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:21px;transition:.2s}
+.close-btn:hover{background:var(--accent2);color:#111}
+.progress{height:3px;background:#30393a}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.exp-content{padding:clamp(20px,4vw,40px);position:relative;z-index:2}
+.exp-content h2{font:clamp(27px,4vw,37px) var(--serif);font-weight:500;margin:8px 0}
+.exp-desc{font-size:14px;line-height:1.85;color:var(--muted);margin:0 0 24px;max-width:720px}
+.task-panel{padding:clamp(18px,3vw,30px);border:1px solid var(--line);background:linear-gradient(145deg,#222b2c,#1b2224);min-height:240px;position:relative;overflow:hidden}
+.task-panel:before{content:"";position:absolute;top:0;left:0;width:70px;height:1px;background:var(--accent)}
+.task-kicker{font:9px var(--mono);letter-spacing:1.7px;color:var(--accent);margin-bottom:15px}
+.task-text{font-size:14px;line-height:1.85;color:var(--soft);margin:0 0 18px}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.action{padding:12px 19px;background:var(--accent2);color:#121718;border:1px solid var(--accent2);font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.action:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+.action.alt{background:transparent;color:var(--soft);border-color:var(--line2)}
+.action.alt:hover{background:var(--panel3);color:white}
+.action:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.feedback{margin-top:17px;padding:15px 17px;border-left:2px solid var(--green);background:rgba(140,174,155,.08);font-size:13px;color:var(--soft);line-height:1.8;animation:pop .3s ease}
+.feedback.bad{border-color:var(--gold);background:rgba(197,167,123,.08)}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.choice{min-height:55px;padding:13px;text-align:left;background:#171d1f;border:1px solid var(--line2);font-size:13px;cursor:pointer;transition:.2s}
+.choice:hover,.choice.selected{border-color:var(--accent);background:#303a3b}
+.choice.good{border-color:var(--green);background:rgba(140,174,155,.14)}
+.choice.bad{border-color:var(--gold);background:rgba(197,167,123,.08)}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.scene-detail{padding:17px 12px;min-height:100px;border:1px solid var(--line2);background:#171d1f;text-align:center;display:grid;place-items:center;position:relative}
+.scene-detail:after{content:"";position:absolute;inset:5px;border:1px solid rgba(174,187,183,.05);pointer-events:none}
+.scene-detail small{font:9px var(--mono);letter-spacing:1px;color:var(--accent);display:block;margin-bottom:7px}
+.scene-detail strong{font-size:12px;font-weight:600;color:var(--soft)}
+.story-box{padding:22px;border:1px solid var(--line2);background:#171d1f;margin:15px 0;position:relative}
+.story-title{font:22px var(--serif);margin:0 0 13px}
+.story-text{font-size:14px;line-height:1.95;color:var(--soft);margin:0}
+.story-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:17px;padding-top:13px;border-top:1px solid var(--line);font:9px var(--mono);color:var(--muted)}
+.sequence{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.sequence span{width:53px;height:57px;display:grid;place-items:center;border:1px solid var(--line2);background:#171d1f;font:20px var(--mono);animation:pop .3s ease both;box-shadow:inset 0 0 15px rgba(174,187,183,.035)}
+.number-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:310px;margin:20px auto}
+.number-pad button{height:55px;background:#171d1f;border:1px solid var(--line2);font:18px var(--mono);cursor:pointer;transition:.2s}
+.number-pad button:hover{background:#35413e;border-color:var(--accent)}
+.answer-line{text-align:center;color:var(--muted);font:11px var(--mono);min-height:25px;margin:10px}
+.spatial-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:410px;margin:22px auto}
+.spatial-cell{aspect-ratio:1;background:#151b1d;border:1px solid #566164;cursor:pointer;transition:background .15s,border .15s;position:relative;overflow:hidden}
+.spatial-cell:after{content:"";position:absolute;inset:25%;border:1px solid rgba(174,187,183,.12);transform:rotate(45deg)}
+.spatial-cell.lit{background:#c6d1ca;border-color:#e4eee7;box-shadow:0 0 22px rgba(209,217,212,.4)}
+.spatial-cell.lit:after{border-color:#3c4944}
+.spatial-cell.picked{background:#65776f;border-color:#cbd7d0}
+.shape-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.shape-card{min-height:105px;display:grid;place-items:center;border:1px solid var(--line2);background:#171d1f;cursor:pointer;position:relative;transition:.2s}
+.shape-card svg{width:55px;height:55px}
+.shape-card.selected{border-color:var(--accent);background:#303a3b}
+.shape-card.correct{border-color:var(--green);background:rgba(140,174,155,.12)}
+.shape-card.wrong{border-color:var(--gold)}
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.compare-panel{padding:14px;border:1px solid var(--line);background:#171d1f}
+.compare-panel small{font:9px var(--mono);color:var(--accent);letter-spacing:1px}
+.compare-panel .shape-grid{margin-bottom:0}
+.pair-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.pair-card{padding:16px;border:1px solid var(--line2);background:#171d1f;text-align:left;position:relative}
+.pair-card small{display:block;font:9px var(--mono);color:var(--accent);letter-spacing:1px;margin-bottom:7px}
+.pair-card strong{font-size:12px;font-weight:600;color:var(--soft)}
+.pair-card:after{content:"";position:absolute;right:13px;top:50%;width:5px;height:5px;border:1px solid var(--line2);transform:rotate(45deg)}
+.result-score{font:clamp(45px,8vw,70px) var(--mono);color:var(--accent2);margin:15px 0}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.result-stat{padding:16px;border:1px solid var(--line);background:#202729}
+.result-stat strong{display:block;font:22px var(--mono)}
+.result-stat span{font:9px var(--mono);color:var(--muted)}
+.result-report{padding:20px;border:1px solid var(--line);background:#1b2424;margin-top:20px}
+.result-report h3{font:20px var(--serif);font-weight:500;margin:0 0 8px}
+.result-report p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+.exp-decoration{display:flex;gap:7px;align-items:center;margin-bottom:18px}
+.exp-decoration i{width:5px;height:5px;background:var(--accent);opacity:.6}
+
+@keyframes scan{to{transform:translateY(440px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 45px rgba(174,187,183,.2),inset 0 0 30px rgba(174,187,183,.12)}}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;gap:30px;padding:55px 0}
+ .rooms-grid{grid-template-columns:1fr}
+ .protocol{grid-template-columns:1fr}
+ .benefit-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+ .site-header{height:64px}
+ .brand-name{font-size:11px}
+ .hero h1{font-size:44px}
+ .hero-visual{min-height:310px}
+ .orbit{width:220px;height:220px}
+ .core{width:85px;height:85px}
+ .section{padding:55px 0}
+ .section-head{display:block}
+ .section-head p{margin-top:12px}
+ .protocol-grid{grid-template-columns:1fr}
+ .scene-grid{grid-template-columns:repeat(2,1fr)}
+ .choices{grid-template-columns:1fr}
+ .result-grid{grid-template-columns:1fr}
+ .compare-row{grid-template-columns:1fr}
+ .shape-grid{grid-template-columns:repeat(2,1fr)}
+ .pair-list{grid-template-columns:1fr 1fr}
+ footer{flex-direction:column}
+ .room-card{padding:19px}
+ .room-art{height:185px}
+ .room-bottom{align-items:flex-start;flex-direction:column}
+ .open-room{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+ <a class="brand" href="index.html"><span class="brand-mark"></span><span class="brand-name">MNEMOSYNE</span></a>
+ <a class="home-link" href="index.html">Ana sayfa</a>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow">THE OTHER SIDE / MEMORY DIVISION</div>
+  <h1>Hafızanın<br><span>Gizli Katmanları</span></h1>
+  <p>Hatırlamak, yalnızca geçmişi saklamak değildir. Zihin gördüklerini seçer, bilgileri düzenler, bağlantılar kurar ve ihtiyaç duyduğunda yeniden çağırır. Bu tesiste hafızanın farklı işleyiş biçimlerini deneyimle.</p>
+  <div class="hero-meta">
+   <div class="meta"><strong>06</strong><span>DENEY ODASI</span></div>
+   <div class="meta"><strong>03</strong><span>GÖREV AŞAMASI</span></div>
+   <div class="meta"><strong>18</strong><span>ETKİLEŞİMLİ GÖREV</span></div>
+  </div>
+ </div>
+ <div class="hero-visual">
+  <div class="visual-grid"></div><div class="orbit"></div><div class="core"></div><div class="scan"></div>
+  <div class="hero-image-slot">
+   <img src="images/mnemosyne-hero.jpg" alt="Hafızanın gizli katmanlarını temsil eden atmosferik arşiv görseli">
+  </div>
+  <div class="visual-tag"><span>NEURAL ARCHIVE</span><span>MEMORY SYSTEM / 01</span></div>
+ </div>
+</section>
+
+<section class="section" id="rooms">
+ <div class="section-head">
+  <div><div class="eyebrow">FACILITY MAP / 06 UNITS</div><h2>Deney Odaları</h2></div>
+  <p>Her oda hafızanın farklı bir yönünü inceler. Görevleri tamamladıkça farklı hatırlama biçimlerini keşfedersin.</p>
+ </div>
+
+ <div class="rooms-grid">
+
+  <article class="room-card room-record">
+   <div class="room-top"><span class="room-number">UNIT / 01</span><span class="room-type">VISUAL ARCHIVE</span></div>
+   <div class="room-art record-art">
+    <img class="room-photo" src="images/kayit-odasi.jpg" alt="Kayıt Odası arşiv görseli">
+   </div>
+   <div class="room-info">
+    <div class="room-index">01 — ENCODING UNIT</div>
+    <h3>Kayıt Odası</h3>
+    <p>Bir araştırma alanındaki nesneleri, konumları ve ayrıntıları incele. Görsel bilgilerin zihinde nasıl kaydedildiğini keşfet.</p>
+   </div>
+   <div class="room-bottom"><span class="room-type">GÖRSEL / AYRINTI BELLEĞİ</span><button class="open-room" data-room="0">Laboratuvara gir ↗</button></div>
+  </article>
+
+  <article class="room-card room-vault">
+   <div class="room-top"><span class="room-number">UNIT / 02</span><span class="room-type">CAPACITY CONTROL</span></div>
+   <div class="room-art vault-art">
+    <img class="room-photo" src="images/zihin-kasasi.jpg" alt="Zihin Kasası arşiv görseli">
+   </div>
+   <div class="room-info">
+    <div class="room-index">02 — WORKING MEMORY</div>
+    <h3>Zihin Kasası</h3>
+    <p>Bilgileri kısa süreli olarak zihninde tut. Değişen sayı dizilerini takip ederek çalışma belleğinin işleyişini deneyimle.</p>
+   </div>
+   <div class="room-bottom"><span class="room-type">ÇALIŞAN BELLEK / DİZİ</span><button class="open-room" data-room="1">Laboratuvara gir ↗</button></div>
+  </article>
+
+  <article class="room-card room-witness">
+   <div class="room-top"><span class="room-number">UNIT / 03</span><span class="room-type">CASE INVESTIGATION</span></div>
+   <div class="room-art witness-art">
+    <img class="room-photo" src="images/tanik-odasi.jpg" alt="Tanık Odası arşiv görseli">
+   </div>
+   <div class="room-info">
+    <div class="room-index">03 — EPISODIC MEMORY</div>
+    <h3>Tanık Odası</h3>
+    <p>Bir olay dosyasını incele. Hatırladığın ayrıntıları, doğrudan gözlemleri ve yalnızca çıkarım olan bilgileri birbirinden ayır.</p>
+   </div>
+   <div class="room-bottom"><span class="room-type">OLAY / KAYNAK BELLEĞİ</span><button class="open-room" data-room="2">Laboratuvara gir ↗</button></div>
+  </article>
+
+  <article class="room-card room-spatial">
+   <div class="room-top"><span class="room-number">UNIT / 04</span><span class="room-type">SPATIAL NAVIGATION</span></div>
+   <div class="room-art spatial-art">
+    <img class="room-photo" src="images/mekansal-birim.jpg" alt="Mekânsal Birim harita görseli">
+   </div>
+   <div class="room-info">
+    <div class="room-index">04 — SPATIAL MEMORY</div>
+    <h3>Mekânsal Birim</h3>
+    <p>Bir harita üzerindeki ışık rotalarını takip et. Konumları ve sıraları hatırlayarak rotayı yeniden oluştur.</p>
+   </div>
+   <div class="room-bottom"><span class="room-type">MEKÂNSAL / ROTA BELLEĞİ</span><button class="open-room" data-room="3">Laboratuvara gir ↗</button></div>
+  </article>
+
+  <article class="room-card room-recognition">
+   <div class="room-top"><span class="room-number">UNIT / 05</span><span class="room-type">PATTERN ANALYSIS</span></div>
+   <div class="room-art recognition-art">
+    <img class="room-photo" src="images/tanima-laboratuvari.jpg" alt="Tanıma Laboratuvarı görseli">
+   </div>
+   <div class="room-info">
+    <div class="room-index">05 — VISUAL RECOGNITION</div>
+    <h3>Tanıma Laboratuvarı</h3>
+    <p>Görsel biçimleri ve dizilimleri incele. Şekil, yön ve konum değişikliklerini karşılaştırarak farkları yakala.</p>
+   </div>
+   <div class="room-bottom"><span class="room-type">GÖRSEL / DEĞİŞİMİ FARK ETME</span><button class="open-room" data-room="4">Laboratuvara gir ↗</button></div>
+  </article>
+
+  <article class="room-card room-connection">
+   <div class="room-top"><span class="room-number">UNIT / 06</span><span class="room-type">ASSOCIATION NETWORK</span></div>
+   <div class="room-art connection-art">
+    <img class="room-photo" src="images/baglanti-birimi.jpg" alt="Bağlantı Birimi ağ görseli">
+   </div>
+   <div class="room-info">
+    <div class="room-index">06 — ASSOCIATIVE MEMORY</div>
+    <h3>Bağlantı Birimi</h3>
+    <p>Bir nesnenin hangi konumda bulunduğunu hatırla. Önce eşleşmeleri incele, ardından nesneleri doğru yerleriyle yeniden eşleştir.</p>
+   </div>
+   <div class="room-bottom"><span class="room-type">İLİŞKİSEL / BAĞLANTI BELLEĞİ</span><button class="open-room" data-room="5">Laboratuvara gir ↗</button></div>
+  </article>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="protocol">
+  <div>
+   <div class="eyebrow">FACILITY PROTOCOL</div>
+   <h3>Deney sistemi nasıl işler?</h3>
+   <p>Her odada farklı bir görev türü bulunur. Önce bilgileri incelersin, ardından hatırlama veya karar aşamasına geçersin. Her görevin sonunda yanıtının açıklamasını görebilirsin.</p>
+  </div>
+  <div class="protocol-grid">
+   <div class="protocol-item"><b>01 / GÖZLEM</b><span>Bilgi veya görsel dikkatlice incelenir.</span></div>
+   <div class="protocol-item"><b>02 / KAYIT</b><span>İlk gösterimdeki bilgiler akılda tutulur.</span></div>
+   <div class="protocol-item"><b>03 / GERİ ÇAĞIRMA</b><span>Hatırlanan bilgiler yeniden oluşturulur.</span></div>
+   <div class="protocol-item"><b>04 / AÇIKLAMA</b><span>Görevin amacı ve doğru yanıt açıklanır.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="closing">
+ <div class="eyebrow">BEYİN VE HAFIZA / KISA NOTLAR</div>
+ <h2>Bu deneyler neden önemli?</h2>
+ <p class="closing-intro">Hafıza tek bir beceriden oluşmaz. Bir yeri hatırlamak, bir olayın sırasını korumak veya daha önce gördüğün bir ayrıntıyı tanımak farklı zihinsel süreçleri kullanır. Bu deneyler, bu süreçleri küçük görevler üzerinden keşfetmeni sağlar.</p>
+ <div class="benefit-grid">
+  <article class="benefit"><small>01 / DİKKAT</small><h3>Ayrıntıları fark etmek</h3><p>Bir sahnedeki ayrıntılara yönelmek ve önemli bilgiyi seçmek arasındaki ilişkiyi deneyimlersin.</p></article>
+  <article class="benefit"><small>02 / HATIRLAMA</small><h3>Bilgiyi geri çağırmak</h3><p>Bir bilgiyi ilk gördüğün andan sonra yeniden hatırlamanın nasıl bir süreç olduğunu keşfedersin.</p></article>
+  <article class="benefit"><small>03 / İLİŞKİ KURMA</small><h3>Parçaları birleştirmek</h3><p>Konumlar, olaylar ve nesneler arasında kurulan bağlantıların hatırlamaya nasıl yardımcı olabileceğini görürsün.</p></article>
+ </div>
+ <p class="disclaimer">Bilgilendirme: Bu görevler eğitim ve keşif amacıyla hazırlanmıştır. Klinik veya psikolojik değerlendirme aracı değildir. Tek bir oturumdaki sonuçlar kişinin genel hafıza kapasitesini belirlemez.</p>
+</section>
+
+</div>
+</main>
+
+<footer><span>MNEMOSYNE — MEMORY DIVISION</span><span>THE OTHER SIDE / SEE BEYOND THE KNOWN</span></footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+ <div class="experiment">
+  <div class="exp-head">
+   <div><div class="exp-label" id="roomLabel"></div><div class="exp-stage" id="stageLabel"></div></div>
+   <button class="close-btn" id="closeModal" aria-label="Deneyi kapat">×</button>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="exp-content" id="expContent"></div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const modal=$("modal"),content=$("expContent");
+const roomNames=["Kayıt Odası","Zihin Kasası","Tanık Odası","Mekânsal Birim","Tanıma Laboratuvarı","Bağlantı Birimi"];
+let state=null;
+let timers=[];
+
+function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id;}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function shuffle(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function sample(arr,n){return shuffle(arr).slice(0,n);}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function uniqueNumbers(n){return shuffle(["1","2","3","4","5","6","7","8","9","0"]).slice(0,n);}
+
+const sceneBank=[
+ {name:"Kayıp Harita Arşivi",intro:"Eski bir harita arşivinin çalışma masası. Kayıt tamamlanmadan önce ayrıntıları incele.",items:[["BELGE","Kuzey geçidi haritası"],["MÜHÜR","Çift halkalı damga"],["ARAÇ","Pirinç ölçüm pergeli"],["KONUM","Sol çekmecenin önü"],["İŞARET","Kırık pusula simgesi"],["DOSYA","Kenarları yanık katalog"]],questions:[
+ {q:"Hangi belge çalışma masasındaydı?",o:["Kuzey geçidi haritası","Kıyı çizimi","Yıldız atlası","Eski günlük"],a:0,e:"Masada kuzey geçidi haritası bulunuyordu."},
+ {q:"Mühür hangi görünüme sahipti?",o:["Tek halkalı","Çift halkalı","Üç çizgili","Dört köşeli"],a:1,e:"Kayıtta çift halkalı damga vardı."},
+ {q:"Hangi nesnenin kenarları yanmıştı?",o:["Haritanın","Kataloğun","Günlüğün","Zarfın"],a:1,e:"Kenarları yanık olan nesne katalogdu."}
+ ]},
+ {name:"Gözlem İstasyonu",intro:"Bir gözlem istasyonunun son vardiyasından kalan nesneler. Ayrıntıları dikkatle kaydet.",items:[["CİHAZ","Bakır gövdeli kronometre"],["KAYIT","17 numaralı gözlem fişi"],["CAM","Mor filtreli mercek"],["KONUM","Rafın en alt bölümü"],["İŞARET","İç içe geçmiş üçgen"],["NESNE","Mühürlü cam tüp"]],questions:[
+ {q:"Gözlem fişinin üzerinde hangi numara yazıyordu?",o:["12","17","21","27"],a:1,e:"Fişin numarası 17 idi."},
+ {q:"Merceğin filtresi hangi renkti?",o:["Kırmızı","Mavi","Mor","Yeşil"],a:2,e:"Mercek mor filtreye sahipti."},
+ {q:"Hangi nesne mühürlüydü?",o:["Cam tüp","Kronometre","Kayıt fişi","Mercek"],a:0,e:"Mühürlü nesne cam tüptü."}
+ ]},
+ {name:"Sessiz Koleksiyon",intro:"Koleksiyon odasında sergilenen parçaları incele. Her ayrıntı sonraki sorularda işe yarayabilir.",items:[["ESER","Çatlak obsidyen levha"],["KUTU","Kırmızı kadife kutu"],["YAZI","Ters basılmış envanter"],["KONUM","Pencerenin karşısı"],["SİMGE","Yedi kollu yıldız"],["ARAÇ","İnce uçlu gravür kalemi"]],questions:[
+ {q:"Koleksiyonun levhası hangi malzemeden yapılmıştı?",o:["Mermer","Obsidyen","Bronz","Cam"],a:1,e:"Levha obsidyenden yapılmıştı."},
+ {q:"Kutu hangi renkti?",o:["Siyah","Kırmızı","Gri","Krem"],a:1,e:"Kutu kırmızı kadife kaplıydı."},
+ {q:"Envanter yazısının özelliği neydi?",o:["Ters basılmıştı","Altın yaldızlıydı","Yırtılmıştı","Numarasızdı"],a:0,e:"Envanter yazısı ters basılmıştı."}
+ ]}
+];
+
+const stories=[
+ {
+  title:"Müze Vitrinindeki Boşluk",
+  place:"Tarih Müzesi / Dosya 041",
+  text:"Salı günü müze görevlisi Nermin, açılıştan önce Eski Uygarlıklar Salonu'nu kontrol etti. Salonun ortasındaki cam vitrinde sergilenen küçük bronz kuş figürünün yerinde olduğunu gördü. Figürün yanında, üzerinde 08 numarası bulunan beyaz bir bilgi kartı vardı. Saat 10.30'da salona gelen ziyaretçilerden biri, vitrinin önünde uzun süre durdu. Öğle kontrolünde görevli, bronz figürün yerinde olmadığını fark etti. Vitrinin camında çatlak yoktu. Bilgi kartı ise hâlâ aynı yerde duruyordu. Güvenlik görevlisi, sabah saatlerinde salona bir temizlik arabasının girdiğini hatırladığını söyledi. Ancak arabayı kullanan kişinin vitrinin yanına yaklaşıp yaklaşmadığını görmemişti.",
+  questions:[
+   {
+    q:"Vitrindeki bronz figürün yanında hangi numara yazılı kart vardı?",
+    o:["03","08","12","18"],
+    a:1,
+    e:"Bilgi kartının üzerinde 08 numarası bulunuyordu. Bu ayrıntı olayın başında açıkça verilmişti."
+   },
+   {
+    q:"Öğle kontrolünde vitrinde hangi değişiklik fark edildi?",
+    o:["Camı çatlamıştı","Bilgi kartı kaybolmuştu","Bronz figür yerinde değildi","Vitrin tamamen boştu"],
+    a:2,
+    e:"Kaybolan nesne bronz kuş figürüydü. Bilgi kartı yerinde duruyor, vitrinin camında da çatlak bulunmuyordu."
+   },
+   {
+    q:"Güvenlik görevlisinin ifadesiyle ilgili hangisi doğrudur?",
+    o:["Figürün alındığını gördü","Temizlik arabasını kullanan kişiyi tanıyordu","Temizlik arabasını hatırladı ama vitrinin yanına yaklaşıldığını görmedi","Vitrinin açıldığını doğruladı"],
+    a:2,
+    e:"Görevli yalnızca temizlik arabasını hatırlıyordu. Arabayı kullanan kişinin vitrinin yanına yaklaştığını gördüğünü söylemedi. Hatırlanan bir ayrıntı, görülmeyen bir olayı kanıtlamaz."
+   }
+  ]
+ },
+ {
+  title:"Yağmurdan Sonraki İstasyon",
+  place:"Eski Tren İstasyonu / Dosya 056",
+  text:"Saat 16.15'te istasyonun bekleme salonunda görevli olan Cem, peron girişinin yanındaki duvar saatinin durmuş olduğunu fark etti. Saatin altında mavi kapaklı bir not defteri duruyordu. Defterin son sayfasında iki satırlık bir not vardı. Cem, defteri alıp danışma masasının çekmecesine koydu. Bir süre sonra istasyona gelen yolcu Elif, danışmaya bir şemsiye bıraktığını söyledi. Şemsiyenin sapında sarı bir kurdele bağlıydı. Akşam vardiyasını devralan görevli, çekmecede not defterini bulamadı. Cem, defteri çekmeceye koyduğunu hatırlıyordu; fakat çekmeceyi daha sonra kontrol edip etmediğinden emin değildi. İstasyonun temizlik çizelgesinde, bekleme salonunun saat 17.00'de temizlendiği yazıyordu.",
+  questions:[
+   {
+    q:"Duvar saatinin altında bulunan defterin kapağı ne renkti?",
+    o:["Siyah","Yeşil","Mavi","Kahverengi"],
+    a:2,
+    e:"Defter mavi kapaklıydı. Bu, olayın ilk bölümünde verilen görsel bir ayrıntıydı."
+   },
+   {
+    q:"Yolcunun danışmaya bıraktığını söylediği eşyanın ayırt edici özelliği neydi?",
+    o:["Sapında sarı kurdele vardı","Üzerinde mavi etiket vardı","Kırmızı bir kılıfı vardı","Sapı ahşaptı"],
+    a:0,
+    e:"Şemsiyenin sapına sarı bir kurdele bağlanmıştı."
+   },
+   {
+    q:"Defterin kaybolmasıyla ilgili hangi bilgi kesin olarak bilinmiyor?",
+    o:["Defterin mavi kapaklı olduğu","Cem'in defteri çekmeceye koyduğunu hatırladığı","Çekmecenin daha sonra kontrol edilip edilmediği","Salonun saat 17.00'de temizlendiği"],
+    a:2,
+    e:"Cem defteri çekmeceye koyduğunu hatırlıyordu ancak çekmeceyi daha sonra kontrol edip etmediğinden emin değildi. Bu nedenle sonraki süreç kesin olarak bilinmiyor."
+   }
+  ]
+ },
+ {
+  title:"Fotoğrafın Arka Yüzü",
+  place:"Kent Arşivi / Dosya 063",
+  text:"Arşiv çalışanı Derya, eski kent fotoğraflarını dijital ortama aktarmak için çalışma odasına geldi. Masada üç fotoğraf bulunuyordu. İlk fotoğrafta taş bir köprü, ikincisinde kalabalık bir pazar yeri, üçüncüsünde ise boş bir meydan görünüyordu. Fotoğrafların arkasında tarih bilgileri yazılıydı. Derya, köprü fotoğrafının arkasında 1952, pazar fotoğrafının arkasında 1961, meydan fotoğrafının arkasında ise 1948 yazdığını kaydetti. Tarama işlemi bittikten sonra fotoğrafları yeniden zarflarına yerleştirdi. Ertesi gün bir araştırmacı, pazar fotoğrafının zarfında farklı bir görüntü bulunduğunu bildirdi. Derya, önceki gün zarfları kapattığını hatırlıyordu. Ancak fotoğrafları zarflara hangi sırayla yerleştirdiğini hatırlamıyordu.",
+  questions:[
+   {
+    q:"Boş meydanın göründüğü fotoğrafın arkasında hangi yıl yazıyordu?",
+    o:["1948","1952","1961","1974"],
+    a:0,
+    e:"Boş meydan fotoğrafının arkasındaki tarih 1948 idi. Diğer iki fotoğrafın tarihleri farklıydı."
+   },
+   {
+    q:"Fotoğraflar arasında hangisi kalabalık bir pazar yerini gösteriyordu?",
+    o:["Birinci fotoğraf","İkinci fotoğraf","Üçüncü fotoğraf","Hiçbiri"],
+    a:1,
+    e:"Kalabalık pazar yeri ikinci fotoğrafta bulunuyordu."
+   },
+   {
+    q:"Derya'nın hatırlamadığı ayrıntı hangisiydi?",
+    o:["Fotoğrafların sayısı","Tarama işlemini yaptığı gün","Fotoğrafları zarflara hangi sırayla koyduğu","Fotoğrafların arkasında tarih yazması"],
+    a:2,
+    e:"Derya tarama işlemini ve zarfları kapattığını hatırlıyordu. Ancak fotoğrafları zarflara hangi sırayla yerleştirdiğini hatırlamıyordu."
+   }
+  ]
+ },
+ {
+  title:"Seranın Gece Kaydı",
+  place:"Botanik Araştırma Merkezi / Dosya 078",
+  text:"Botanik merkezinde çalışan Arda, akşam kontrolünde seranın girişindeki kayıt panosunu inceledi. Panoda o gün sulanan bitkilerin listesi vardı. Listenin üst köşesine yeşil bir ataş takılmıştı. Masanın üzerinde iki saksı duruyordu: biri beyaz, diğeri koyu kahverengiydi. Beyaz saksının içindeki bitkinin yanında küçük bir etiket bulunuyordu. Etikette 'Numune 24' yazıyordu. Arda, kontrolünü tamamladıktan sonra seranın ışıklarını kapattı. Ertesi sabah panodaki liste yerindeydi ancak yeşil ataş yoktu. Kahverengi saksının altındaki zeminde biraz toprak görülüyordu. Sabah görevine gelen Sibel, gece boyunca seradan herhangi bir ses duymadığını söyledi. Sibel'in odası seranın diğer tarafındaydı ve giriş kapısını doğrudan göremiyordu.",
+  questions:[
+   {
+    q:"Kayıt panosundaki listenin köşesine hangi renkte ataş takılmıştı?",
+    o:["Sarı","Kırmızı","Yeşil","Mavi"],
+    a:2,
+    e:"Listenin üst köşesinde yeşil bir ataş bulunuyordu."
+   },
+   {
+    q:"'Numune 24' etiketi hangi saksının yanındaydı?",
+    o:["Beyaz saksı","Kahverengi saksı","Her iki saksı","Etiket saksıların yanında değildi"],
+    a:0,
+    e:"Numune 24 etiketi beyaz saksının içindeki bitkinin yanındaydı."
+   },
+   {
+    q:"Sibel'in ifadesi neden seraya giriş yapılmadığını kanıtlamaz?",
+    o:["Gece görevde olmadığı için","Giriş kapısını doğrudan göremediği için","Kayıt panosunu incelemediği için","Seranın ışıkları kapalı olduğu için"],
+    a:1,
+    e:"Sibel yalnızca ses duymadığını söyledi. Üstelik giriş kapısını doğrudan göremiyordu. Bir şeyi fark etmemiş olmak, o şeyin gerçekleşmediğini kanıtlamaz."
+   }
+  ]
+ }
+];
+
+const shapeSVG={
+ circle:'<circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="5"/>',
+ triangle:'<polygon points="50,13 87,82 13,82" fill="none" stroke="currentColor" stroke-width="5"/>',
+ square:'<rect x="20" y="20" width="60" height="60" fill="none" stroke="currentColor" stroke-width="5"/>',
+ diamond:'<polygon points="50,10 90,50 50,90 10,50" fill="none" stroke="currentColor" stroke-width="5"/>',
+ hex:'<polygon points="30,14 70,14 91,50 70,86 30,86 9,50" fill="none" stroke="currentColor" stroke-width="5"/>',
+ cross:'<path d="M40 12H60V40H88V60H60V88H40V60H12V40H40Z" fill="none" stroke="currentColor" stroke-width="5"/>',
+ star:'<polygon points="50,8 61,37 92,37 67,56 77,87 50,68 23,87 33,56 8,37 39,37" fill="none" stroke="currentColor" stroke-width="5"/>',
+ wave:'<path d="M8 55 Q28 15 50 50 T92 45" fill="none" stroke="currentColor" stroke-width="6"/>'
+};
+function svgShape(name,rotate=0){return `<svg viewBox="0 0 100 100" style="transform:rotate(${rotate}deg)">${shapeSVG[name]}</svg>`;}
+const shapeNames=Object.keys(shapeSVG);
+
+const objectPool=["Pirinç pusula","Eski cep saati","Cam mürekkep şişesi","Deri kaplı defter","Küçük bronz heykel","Gümüş anahtar","Kristal kâse","Ahşap müzik kutusu","Seramik vazo","Metal dürbün","Kırmızı dosya","Porselen fincan"];
+const placePool=["Girişteki ahşap raf","Pencere önündeki masa","Kuzey duvarındaki dolap","Merdiven altındaki çekmece","Uzun koridorun sonundaki sehpa","Harita odasındaki vitrin","Arşiv masasının sağ tarafı","Küçük okuma odasındaki kitaplık","Gözlem odasının köşesindeki masa","Merkez salondaki cam vitrin","Alt kattaki metal raf","Kapının yanındaki konsol"];
+
+function makeRoomData(room){
+ if(room===0){const scene=pick(sceneBank);return {kind:"scene",scene,questions:shuffle(scene.questions)};}
+ if(room===1){return {kind:"numbers",sequences:[uniqueNumbers(3),uniqueNumbers(4),uniqueNumbers(5)]};}
+ if(room===2){const story=pick(stories);return {kind:"story",story,questions:story.questions};}
+ if(room===3){return {kind:"spatial",paths:[sample([0,1,2,3,4,5,6,7,8],3),sample([0,1,2,3,4,5,6,7,8],4),sample([0,1,2,3,4,5,6,7,8],5)]};}
+ if(room===4){return {kind:"recognition",rounds:[{mode:"shape"},{mode:"rotation"},{mode:"position"}]};}
+ if(room===5){const objects=sample(objectPool,3);const places=sample(placePool,3);return {kind:"links",pairs:objects.map((o,i)=>({object:o,place:places[i]}))};}
+}
+
+function openRoom(index){
+ clearTimers();
+ state={room:index,stage:0,correct:0,total:0,locked:false,data:makeRoomData(index),selected:[]};
+ modal.classList.add("show");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ renderTask();
+}
+function closeRoom(){
+ clearTimers();modal.classList.remove("show");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";
+}
+document.querySelectorAll(".open-room").forEach(b=>b.addEventListener("click",()=>openRoom(Number(b.dataset.room))));
+$("closeModal").addEventListener("click",closeRoom);
+modal.addEventListener("click",e=>{if(e.target===modal)closeRoom();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))closeRoom();});
+
+function renderTask(){
+ clearTimers();state.locked=false;state.selected=[];
+ const r=state.room,s=state.stage;
+ $("roomLabel").textContent="UNIT / 0"+(r+1)+" — "+roomNames[r].toLocaleUpperCase("tr-TR");
+ $("stageLabel").textContent="AŞAMA 0"+(s+1)+" / 03";
+ $("progressBar").style.width=(s/3*100)+"%";
+ content.innerHTML=`<div class="exp-decoration"><i></i><i></i><i></i><span>MNEMOSYNE / EXPERIMENT SESSION</span></div><div class="eyebrow">${roomNames[r]} / AŞAMA 0${s+1}</div><h2>${taskTitle(r,s)}</h2><p class="exp-desc">${taskIntro(r,s)}</p><div class="task-panel" id="taskPanel"></div><div id="feedback"></div>`;
+ const p=$("taskPanel");
+ if(r===0)renderScene(s,p);
+ if(r===1)renderNumbers(s,p);
+ if(r===2)renderStory(s,p);
+ if(r===3)renderSpatial(s,p);
+ if(r===4)renderRecognition(s,p);
+ if(r===5)renderLinks(s,p);
+}
+function taskTitle(r,s){
+ const t=[
+ ["Arşiv sahnesi","Gözlem ayrıntıları","Son kayıt"],
+ ["İlk dizi","Dizi güncelleme","Genişletilmiş dizi"],
+ ["Olay dosyası","Olay ayrıntıları","Dosya incelemesi"],
+ ["İlk rota","Karmaşık rota","Son geçiş"],
+ ["Biçim değişimi","Yön değişimi","Yer değişimi"],
+ ["Nesne ve konumlar","İlk hatırlama","Son eşleştirme"]
+ ];
+ return t[r][s];
+}
+function taskIntro(r,s){
+ const a=[
+ ["Sahneyi incele. Nesnelerin yalnızca adlarını değil, özelliklerini ve konumlarını da aklında tut.","Bu kez farklı bir arşiv alanı göreceksin. Ayrıntılara dikkat et.","Son kayıt alanını incele ve ardından soruları yanıtla."],
+ ["Sayıları aynı sırayla hatırlaman gerekiyor.","Yeni bir sayı dizisi geliyor. Önceki diziden farklı olacak.","Son aşamada daha uzun bir diziyle karşılaşacaksın."],
+ ["Önce olay dosyasının tamamını oku. Hazır olduğunda dosyayı kapatıp sorulara geçeceksin.","Şimdi aynı dosyadan farklı bir ayrıntıyı hatırlamaya çalış.","Son soruda dosyadaki bilgileri dikkatlice değerlendir."],
+ ["Işıkların izlediği yolu aklında tut.","Daha uzun bir rota gösterilecek.","Son rotayı dikkatle takip et."],
+ ["Bir görsel diziyi incele. Sonra değişen parçayı bul.","Bu kez şekillerin yönlerine dikkat et.","Son aşamada dizilimdeki konum değişikliğini yakala."],
+ ["Üç nesnenin hangi konumlarda bulunduğunu incele. Birazdan eşleşmeler gizlenecek.","Şimdi ikinci nesnenin yerini hatırlamaya çalış.","Son eşleştirmeyi de doğru konumla tamamla."]
+ ];
+ return a[r][s];
+}
+function feedback(correct,text){
+ if(state.locked)return;
+ state.locked=true;state.total++;if(correct)state.correct++;
+ $("feedback").innerHTML=`<div class="feedback ${correct?"":"bad"}"><strong>${correct?"Doğru yanıt.":"Bu kez olmadı."}</strong><br>${text}</div><div class="action-row"><button class="action" id="nextTask">${state.stage===2?"Sonuçları gör":"Sonraki aşama →"}</button></div>`;
+ $("nextTask").addEventListener("click",()=>{if(state.stage<2){state.stage++;renderTask();}else renderResult();});
+}
+function choiceQuestion(panel,q){
+ panel.innerHTML=`<div class="task-kicker">GERİ ÇAĞIRMA / SORU</div><p class="task-text">${q.q}</p><div class="choices">${q.o.map((v,i)=>`<button class="choice" data-answer="${i}">${v}</button>`).join("")}</div>`;
+ panel.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{
+  if(state.locked)return;
+  const n=Number(b.dataset.answer);
+  panel.querySelectorAll(".choice").forEach(x=>x.disabled=true);
+  b.classList.add(n===q.a?"good":"bad");
+  feedback(n===q.a,q.e);
+ }));
+}
+
+/* 01 — KAYIT ODASI */
+function renderScene(stage,p){
+ const scene=state.data.scene;
+ if(stage===0){
+  p.innerHTML=`<div class="task-kicker">GÖRSEL KAYIT / ${scene.name.toLocaleUpperCase("tr-TR")}</div><p class="task-text">${scene.intro}</p><div class="scene-grid">${scene.items.map(x=>`<div class="scene-detail"><div><small>${x[0]}</small><strong>${x[1]}</strong></div></div>`).join("")}</div><div class="action-row"><button class="action" id="finishObserve">Gözlemi tamamla</button></div>`;
+  $("finishObserve").addEventListener("click",()=>askSceneQuestion(0));
+ }else{askSceneQuestion(stage);}
+}
+function askSceneQuestion(stage){choiceQuestion($("taskPanel"),state.data.questions[stage]);}
+
+/* 02 — ZİHİN KASASI */
+function renderNumbers(stage,p){
+ const seq=state.data.sequences[stage];
+ p.innerHTML=`<div class="task-kicker">SAYI DİZİSİ / KAYIT</div><p class="task-text">Sayıları sırayla incele. Hazır olduğunda diziyi gizle ve aynı sırayla yeniden gir.</p><div class="sequence">${seq.map((n,i)=>`<span style="animation-delay:${i*.1}s">${n}</span>`).join("")}</div><div class="action-row" style="justify-content:center"><button class="action" id="hideSequence">Diziyi gizle</button></div>`;
+ $("hideSequence").addEventListener("click",()=>{
+  p.innerHTML=`<div class="task-kicker">GERİ ÇAĞIRMA / SAYI GİRİŞİ</div><p class="task-text">Sayıları gösterildikleri sırayla seç. Hatalı seçim yaparsan temizleyip yeniden başlayabilirsin.</p><div class="answer-line" id="numberAnswer">Henüz sayı seçilmedi</div><div class="number-pad">${["1","2","3","4","5","6","7","8","9","Sil","0","Onayla"].map(n=>`<button data-num="${n}">${n}</button>`).join("")}</div>`;
+  const line=$("numberAnswer");
+  function update(){line.textContent=state.selected.length?state.selected.join(" · "):"Henüz sayı seçilmedi";}
+  p.querySelectorAll("[data-num]").forEach(b=>b.addEventListener("click",()=>{
+   if(state.locked)return;
+   const n=b.dataset.num;
+   if(n==="Sil"){state.selected.pop();update();return;}
+   if(n==="Onayla"){
+    if(state.selected.length!==seq.length){line.textContent="Önce "+seq.length+" sayı girmen gerekiyor.";return;}
+    const ok=state.selected.join("")===seq.join("");
+    feedback(ok,"Bu aşamanın sayı dizisi: "+seq.join(" – ")+". Bu görev kısa süreli sıralı bilgiyi akılda tutup geri çağırmayı çalıştırır.");
+    return;
+   }
+   if(state.selected.length<seq.length){state.selected.push(n);update();}
+  }));
+ });
+}
+
+/* 03 — TANIK ODASI */
+function renderStory(stage,p){
+ const story=state.data.story;
+ if(stage===0){
+  p.innerHTML=`<div class="task-kicker">ARŞİV DOSYASI / ${story.place}</div><div class="story-box"><h3 class="story-title">${story.title}</h3><p class="story-text">${story.text}</p><div class="story-meta"><span>OLAY KAYDI</span><span>${story.place}</span></div></div><p class="task-text">Dosyayı dikkatlice incele. Hazır olduğunda dosya kapanacak ve sorular başlayacak. Sorular sırasında hikâyeyi tekrar göremeyeceksin. Özellikle doğrudan verilen bilgilerle yalnızca tahmin edilebilecek ayrıntıları birbirinden ayır.</p><div class="action-row"><button class="action" id="readStory">Dosyayı inceledim</button></div>`;
+  $("readStory").addEventListener("click",()=>askStoryQuestion(0));
+ }else{askStoryQuestion(stage);}
+}
+function askStoryQuestion(index){
+ const story=state.data.story;
+ const q=story.questions[index];
+ choiceQuestion($("taskPanel"),q);
+}
+
+/* 04 — MEKÂNSAL BİRİM */
+function renderSpatial(stage,p){
+ const path=state.data.paths[stage];
+ p.innerHTML=`<div class="task-kicker">KONUM DİZİSİ / ROTA HAFIZASI</div><p class="task-text">Dokuz bölmeden bazıları sırayla ışıklanacak. Rotayı izle. Daha sonra aynı bölmelere aynı sırayla dokun.</p><div class="spatial-board">${Array.from({length:9},(_,i)=>`<button class="spatial-cell" data-cell="${i}" aria-label="Bölme ${i+1}"></button>`).join("")}</div><div class="answer-line" id="spatialStatus">Rota henüz gösterilmedi</div><div class="action-row" style="justify-content:center"><button class="action" id="showRoute">Rotayı göster</button></div>`;
+ const cells=[...p.querySelectorAll("[data-cell]")];
+ let active=false,chosen=[];
+ $("showRoute").addEventListener("click",()=>{
+  $("showRoute").disabled=true;
+  $("spatialStatus").textContent="Rotayı dikkatle izle...";
+  let i=0;
+  function flash(){
+   cells.forEach(c=>c.classList.remove("lit"));
+   if(i>=path.length){active=true;$("spatialStatus").textContent="Şimdi aynı sırayla seç.";return;}
+   cells[path[i]].classList.add("lit");i++;
+   later(flash,650);
+  }
+  flash();
+ });
+ cells.forEach((cell,i)=>cell.addEventListener("click",()=>{
+  if(!active||state.locked||chosen.length>=path.length)return;
+  chosen.push(i);cell.classList.add("picked");
+  $("spatialStatus").textContent=chosen.length+" / "+path.length+" konum seçildi";
+  if(chosen.length===path.length){
+   active=false;
+   const ok=chosen.every((v,j)=>v===path[j]);
+   feedback(ok,"Gösterilen rota "+path.map(n=>n+1).join(" → ")+" sırasındaydı. Bu görev görsel-mekânsal sırayı hatırlamayı gerektirir.");
+  }
+ }));
+}
+
+/* 05 — TANIMA LABORATUVARI */
+function renderRecognition(stage,p){
+ const mode=state.data.rounds[stage].mode;
+ const original=sample(shapeNames,4);
+ const changedIndex=Math.floor(Math.random()*4);
+ let altered=[...original];
+ const beforeRot=[0,0,0,0],afterRot=[0,0,0,0];
+ let answerIndex=changedIndex;
+ if(mode==="shape"){
+  const replacement=pick(shapeNames.filter(x=>!original.includes(x)));
+  altered[changedIndex]=replacement;
+ }else if(mode==="rotation"){
+  afterRot[changedIndex]=90;
+ }else{
+  const moved=altered.splice(changedIndex,1)[0];
+  const newIndex=(changedIndex+2)%4;
+  altered.splice(newIndex,0,moved);
+  answerIndex=newIndex;
+ }
+ const label=mode==="shape"?"ŞEKİL DEĞİŞİMİ":mode==="rotation"?"YÖN DEĞİŞİMİ":"DİZİLİM DEĞİŞİMİ";
+ p.innerHTML=`<div class="task-kicker">GÖRSEL KARŞILAŞTIRMA / ${label}</div><p class="task-text">Önce ilk diziyi incele. Ardından karşılaştırma ekranında değişen konumu bul. Bu aşamada şeklin kendisine, yönüne veya yerleşimine dikkat et.</p><div class="compare-panel"><small>İLK KAYIT</small><div class="shape-grid">${original.map((s,i)=>`<div class="shape-card">${svgShape(s,beforeRot[i])}</div>`).join("")}</div></div><div class="action-row"><button class="action" id="showCompare">Karşılaştırma ekranını aç</button></div>`;
+ $("showCompare").addEventListener("click",()=>{
+  p.innerHTML=`<div class="task-kicker">GÖRSEL KARŞILAŞTIRMA / FARKI BUL</div><p class="task-text">İlk kayıtla karşılaştır. Hangi konumda değişiklik var?</p><div class="compare-panel"><small>YENİ KAYIT</small><div class="shape-grid">${altered.map((s,i)=>`<button class="shape-card" data-pos="${i}">${svgShape(s,afterRot[i])}</button>`).join("")}</div></div>`;
+  p.querySelectorAll("[data-pos]").forEach(b=>b.addEventListener("click",()=>{
+   if(state.locked)return;
+   const n=Number(b.dataset.pos);
+   b.classList.add(n===answerIndex?"correct":"wrong");
+   feedback(n===answerIndex,mode==="shape"?"Bu konumdaki şekil değiştirildi.":mode==="rotation"?"Bu konumdaki şeklin yönü değiştirildi.":"Bir şeklin dizilimdeki konumu değiştirildi. Görsel değişim görevleri önceki ve sonraki görüntüleri karşılaştırmayı gerektirir.");
+  }));
+ });
+}
+
+/* 06 — BAĞLANTI BİRİMİ */
+function renderLinks(stage,p){
+ if(stage===0){
+  p.innerHTML=`<div class="task-kicker">NESNE YERLEŞİMİ / İLK KAYIT</div><p class="task-text">Aşağıdaki üç nesnenin hangi konumda bulunduğunu incele. Birazdan bu liste gizlenecek ve her nesnenin yerini ayrı ayrı soracağız.</p><div class="pair-list">${state.data.pairs.map(x=>`<div class="pair-card"><small>NESNE</small><strong>${x.object}</strong></div><div class="pair-card"><small>BULUNDUĞU YER</small><strong>${x.place}</strong></div>`).join("")}</div><div class="action-row"><button class="action" id="hideLinks">Eşleşmeleri gizle</button></div>`;
+  $("hideLinks").addEventListener("click",()=>renderLinkQuestion(0,p));
+ }else{renderLinkQuestion(stage,p);}
+}
+function renderLinkQuestion(stage,p){
+ const pair=state.data.pairs[stage];
+ const options=shuffle(state.data.pairs.map(x=>x.place));
+ p.innerHTML=`<div class="task-kicker">YERLEŞİMİ HATIRLA / SORU 0${stage+1}</div><p class="task-text">İlk kayıtta gördüğün <strong>${pair.object}</strong> hangi konumda bulunuyordu?</p><div class="choices">${options.map((x,i)=>`<button class="choice" data-link="${i}">${x}</button>`).join("")}</div>`;
+ p.querySelectorAll("[data-link]").forEach(b=>b.addEventListener("click",()=>{
+  if(state.locked)return;
+  const val=options[Number(b.dataset.link)];
+  p.querySelectorAll(".choice").forEach(x=>x.disabled=true);
+  b.classList.add(val===pair.place?"good":"bad");
+  feedback(val===pair.place,"Doğru eşleşme: "+pair.object+" → "+pair.place+". Nesne ile bulunduğu yeri birlikte hatırlamak, bilgiler arasında bağlantı kurmayı gerektirir.");
+ }));
+}
+
+/* SONUÇ EKRANI */
+function renderResult(){
+ clearTimers();
+ $("progressBar").style.width="100%";
+ $("roomLabel").textContent="UNIT / 0"+(state.room+1)+" — TAMAMLANDI";
+ $("stageLabel").textContent="OTURUM SONUCU";
+ const pct=Math.round(state.correct/state.total*100)||0;
+ const descriptions=[
+ "Görsel ayrıntıları kaydetme ve daha sonra geri çağırma görevlerini tamamladın.",
+ "Sayı dizilerini kısa süreli olarak akılda tutma ve doğru sırayla yeniden oluşturma görevlerini tamamladın.",
+ "Bir olayın ayrıntılarını hatırlama ve doğrudan bilgiyle çıkarımı ayırt etme görevlerini tamamladın. Tanık anlatımları her zaman eksiksiz değildir; hatırlanan bilgi ile yorum arasındaki farkı gözetmek önemlidir.",
+ "Konumları ve sıraları zihninde tutarak rotayı yeniden oluşturma görevlerini tamamladın.",
+ "Görsel biçimlerdeki değişiklikleri fark etme ve karşılaştırma görevlerini tamamladın.",
+ "Nesnelerle konumları arasında bağlantı kurma ve bu eşleşmeleri hatırlama görevlerini tamamladın."
+ ];
+ content.innerHTML=`<div class="exp-decoration"><i></i><i></i><i></i><span>SESSION COMPLETE / MEMORY REPORT</span></div><div class="eyebrow">OTURUM RAPORU</div><h2>${roomNames[state.room]} tamamlandı</h2><p class="exp-desc">Bu oturumdaki yanıtlarının özeti aşağıda. Sonuç yalnızca bu görevlerdeki performansını gösterir.</p><div class="result-score">%${pct}</div><div class="result-grid"><div class="result-stat"><strong>${state.correct}</strong><span>DOĞRU YANIT</span></div><div class="result-stat"><strong>${state.total-state.correct}</strong><span>YANLIŞ YANIT</span></div><div class="result-stat"><strong>${state.total}</strong><span>TOPLAM GÖREV</span></div></div><div class="result-report"><h3>Bu odada neler deneyimledin?</h3><p>${descriptions[state.room]}</p></div><div class="feedback"><strong>Bu sonuç ne anlatıyor?</strong><br>Bu oran yalnızca bu odadaki görevlerde verdiğin yanıtların sayısal özetidir. Genel hafıza kapasiteni veya sağlık durumunu belirlemez.</div><div class="action-row"><button class="action" id="retryRoom">Bu odayı yeniden dene</button><button class="action alt" id="backRooms">Odalar listesine dön</button></div>`;
+ $("retryRoom").addEventListener("click",()=>openRoom(state.room));
+ $("backRooms").addEventListener("click",closeRoom);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hakkımızda | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080e1b;
+    --bg2: #0c1525;
+    --gold: #c6a873;
+    --silver: #d5d9e0;
+    --muted: #929cab;
+    --line: rgba(198,168,115,.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: #e9e7e2;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--gold);
+    color: #080e1b;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 50% 15%, rgba(48,72,108,.20), transparent 48%),
+        radial-gradient(ellipse at 85% 75%, rgba(67,77,102,.10), transparent 42%);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .38;
+    background-image:
+        radial-gradient(1px 1px at 15% 20%, #d9d4c8 50%, transparent 100%),
+        radial-gradient(1px 1px at 80% 25%, #d9d4c8 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 70%, #d9d4c8 50%, transparent 100%),
+        radial-gradient(1px 1px at 90% 80%, #d9d4c8 50%, transparent 100%),
+        radial-gradient(1px 1px at 65% 55%, #d9d4c8 50%, transparent 100%);
+    background-size: 280px 280px;
+    animation: starDrift 35s linear infinite;
+}
+
+@keyframes starDrift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-80px); }
+}
+
+/* HEADER */
+
+header {
+    height: 88px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    position: relative;
+    z-index: 10;
+    background: rgba(8,14,27,.76);
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    letter-spacing: 3px;
+    color: #eee8dd;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: #aeb5c1;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold);
+}
+
+.menu-button {
+    display: none;
+    color: var(--gold);
+    font-size: 25px;
+    background: none;
+    border: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    height: calc(100vh - 88px);
+    max-height: 850px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(75,100,139,.15), transparent 68%);
+    animation: breathe 7s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(.85); opacity: .5; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+.hero-content {
+    position: relative;
+    max-width: 950px;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: rise .9s ease forwards .2s;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 7vw, 88px);
+    letter-spacing: clamp(4px, 1.2vw, 13px);
+    line-height: 1.3;
+    color: #eeeae2;
+    opacity: 0;
+    animation: titleReveal 1.5s ease forwards .5s;
+    text-shadow: 0 0 45px rgba(190,170,132,.13);
+}
+
+.hero-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 30px auto;
+    animation: lineReveal 1.5s ease forwards 1.4s;
+}
+
+.hero-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 31px);
+    font-style: italic;
+    color: #c7cbd2;
+    line-height: 1.5;
+    opacity: 0;
+    animation: rise 1.2s ease forwards 1.5s;
+}
+
+.hero-small {
+    margin-top: 27px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #8c98a8;
+    opacity: 0;
+    animation: rise 1s ease forwards 2s;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    animation: scrollFloat 2s ease-in-out infinite;
+}
+
+.scroll span {
+    font-size: 20px;
+}
+
+@keyframes scrollFloat {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 9px); }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes titleReveal {
+    from { opacity: 0; transform: translateY(25px); letter-spacing: 20px; }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineReveal {
+    to { width: 180px; }
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section {
+    padding: 120px 10%;
+    position: relative;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #eee9df;
+    line-height: 1.4;
+}
+
+.section-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.8;
+    color: #b9c0ca;
+    max-width: 760px;
+    margin-top: 25px;
+}
+
+.story {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.story .section-text {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.story .highlight {
+    color: var(--gold);
+    font-style: italic;
+}
+
+/* MEANING */
+
+.meaning {
+    background: linear-gradient(180deg, transparent, rgba(19,30,48,.65), transparent);
+    text-align: center;
+}
+
+.meaning-inner {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.meaning-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 54px);
+    font-style: italic;
+    line-height: 1.4;
+    color: #e1d9cb;
+    margin: 35px auto;
+}
+
+.meaning-description {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+/* FOUNDER */
+
+.founder {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 90px;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.founder-side {
+    border-left: 1px solid var(--line);
+    padding: 35px;
+}
+
+.founder-side small {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.founder-side h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-top: 18px;
+}
+
+.founder-side p {
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.founder-info .section-text {
+    font-size: 21px;
+}
+
+/* PURPOSE */
+
+.purpose {
+    text-align: center;
+    background: rgba(14,23,38,.55);
+}
+
+.purpose-inner {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* DISCOVERY AREAS */
+
+.discovery {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.discovery-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.discovery-item {
+    min-height: 165px;
+    padding: 35px 28px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: .4s;
+}
+
+.discovery-item:hover {
+    background: rgba(198,168,115,.055);
+}
+
+.discovery-item span {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.discovery-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: #e5e0d7;
+}
+
+.discovery-item p {
+    color: #8792a2;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 9px;
+}
+
+/* FUTURE */
+
+.future {
+    text-align: center;
+    padding: 130px 10%;
+    background:
+        radial-gradient(ellipse at center, rgba(43,62,91,.35), transparent 65%);
+}
+
+.future-inner {
+    max-width: 800px;
+    margin: auto;
+}
+
+.future .section-text {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    padding: 110px 20px 120px;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.email-link {
+    display: inline-block;
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    transition: .3s;
+}
+
+.email-link:hover {
+    color: #f0dfbd;
+    border-color: var(--gold);
+}
+
+.contact-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 8%;
+    border-top: 1px solid rgba(255,255,255,.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+footer .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #d7d0c5;
+}
+
+footer p {
+    color: #778394;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #9da6b2;
+    font-size: 10px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    header {
+        height: 75px;
+        padding: 0 6%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    section.content-section {
+        padding: 85px 7%;
+    }
+
+    .founder {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .discovery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(max-width: 560px) {
+    header {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 75px;
+        padding: 18px 5%;
+        gap: 16px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 8px;
+    }
+
+    .hero {
+        min-height: 650px;
+        height: calc(100svh - 110px);
+    }
+
+    .hero h1 {
+        letter-spacing: 3px;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+    }
+
+    .discovery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .discovery-item {
+        min-height: 130px;
+    }
+
+    .email-link {
+        font-size: 22px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>
+    <a href="index.html" class="logo">THE OTHER SIDE.</a>
+
+    <nav>
+        <a href="index.html">ANA SAYFA</a>
+        <a href="index.html#categories">KATEGORİLER</a>
+        <a href="index.html#laboratory">KEŞİF LABORATUVARI</a>
+        <a href="museum.html">DİJİTAL MÜZE</a>
+        <a href="about.html" class="active">HAKKIMIZDA</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <p class="eyebrow">AN UNKNOWN WORLD AWAITS</p>
+
+        <h1>THE OTHER SIDE.</h1>
+
+        <div class="hero-line"></div>
+
+        <p class="hero-description">
+            Bilinenin ötesinde, keşfedilmeyi bekleyen<br>
+            başka dünyalar var.
+        </p>
+
+        <p class="hero-small">SEE BEYOND THE KNOWN</p>
+
+    </div>
+
+    <a href="#story" class="scroll">
+        <span>⌄</span>
+        KEŞFETMEYE BAŞLA
+    </a>
+</section>
+
+<!-- STORY -->
+
+<section class="content-section" id="story">
+    <div class="story reveal">
+
+        <p class="section-label">01 — HİKÂYEMİZ</p>
+
+        <h2 class="section-title">Her şey bir merakla başladı.</h2>
+
+        <p class="section-text">
+            Tarihin saklı kalmış sayfaları, insan zihninin bilinmeyen
+            yönleri, evrenin sonsuzluğu ve açıklanamayan gizemler...
+            THE OTHER SIDE, farklı dünyaları tek bir yerde buluşturma
+            fikrinden doğdu.
+        </p>
+
+        <p class="section-text">
+            Üniversite eğitimim sırasında bir web tasarım projesi olarak
+            başlayan bu fikir, zamanla yalnızca bir ödevden çok daha
+            fazlasına dönüştü. Amacım, sıradan bir bilgi sayfası değil;
+            ziyaret eden herkesin yeni bir şey keşfedebileceği,
+            merak duygusunu canlı tutan bir platform oluşturmaktı.
+        </p>
+
+        <p class="section-text highlight">
+            Çünkü bazen en ilginç keşifler, bildiğimiz dünyanın
+            hemen ötesinde saklıdır.
+        </p>
+
+    </div>
+</section>
+
+<!-- MEANING -->
+
+<section class="content-section meaning">
+    <div class="meaning-inner reveal">
+
+        <p class="section-label">02 — İSMİN ANLAMI</p>
+
+        <h2 class="section-title">THE OTHER SIDE</h2>
+
+        <p class="meaning-quote">
+            Görünenin ardında, henüz keşfedilmemiş
+            bir dünya olabilir.
+        </p>
+
+        <p class="meaning-description">
+            THE OTHER SIDE, alışılmışın dışına bakmayı ve
+            sorular sormaktan vazgeçmemeyi temsil eder.
+            Burada her konu yeni bir kapı, her bilgi
+            başka bir keşfin başlangıcıdır.
+        </p>
+
+    </div>
+</section>
+
+<!-- FOUNDER -->
+
+<section class="content-section">
+    <div class="founder reveal">
+
+        <div class="founder-side">
+            <small>FOUNDER & CREATOR</small>
+            <h3>Rabia Yetik</h3>
+            <p>THE OTHER SIDE'ın kurucusu ve yaratıcısı.</p>
+        </div>
+
+        <div class="founder-info">
+            <p class="section-label">03 — KURUCUSU</p>
+
+            <h2 class="section-title">Bir fikirden daha fazlası.</h2>
+
+            <p class="section-text">
+                Sinop Üniversitesi İnternet ve Ağ Teknolojileri
+                öğrencisiyim. Teknolojiye olan ilgimi yaratıcılık
+                ve araştırma merakımla bir araya getirerek
+                THE OTHER SIDE'ı oluşturdum.
+            </p>
+
+            <p class="section-text">
+                Bu proje, öğrendiklerimi uygulayabildiğim ve
+                kendi fikirlerimi özgürce geliştirebildiğim
+                bir alan. Benim için aynı zamanda büyümeye,
+                yenilenmeye ve yeni şeyler öğrenmeye açık
+                bir yolculuk.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PURPOSE -->
+
+<section class="content-section purpose">
+    <div class="purpose-inner reveal">
+
+        <p class="section-label">04 — AMACIMIZ</p>
+
+        <h2 class="section-title">Merakı bir keşfe dönüştürmek.</h2>
+
+        <p class="section-text">
+            Bilgiyi yalnızca sunmak değil, onu keşfedilmeye
+            değer bir deneyime dönüştürmek istiyoruz.
+            Tarih, psikoloji, mitoloji, astronomi ve daha
+            birçok konuyu estetik, anlaşılır ve merak uyandıran
+            bir anlatımla bir araya getiriyoruz.
+        </p>
+
+    </div>
+</section>
+
+<!-- DISCOVERY AREAS -->
+
+<section class="content-section">
+    <div class="discovery">
+
+        <div class="discovery-heading reveal">
+            <p class="section-label">05 — KEŞİF ALANLARI</p>
+            <h2 class="section-title">Farklı dünyalara açılan kapılar.</h2>
+        </div>
+
+        <div class="discovery-grid reveal">
+
+            <a href="ancient-world.html" class="discovery-item">
+                <span>01 / HISTORY</span>
+                <h3>Antik Dünya</h3>
+                <p>Geçmiş uygarlıklar, kültürler ve zamanın izleri.</p>
+            </a>
+
+            <a href="mysteries.html" class="discovery-item">
+                <span>02 / MYSTERIES</span>
+                <h3>Gizemler</h3>
+                <p>Henüz yanıtlanmamış sorular ve bilinmeyenler.</p>
+            </a>
+
+            <a href="psychology.html" class="discovery-item">
+                <span>03 / MIND</span>
+                <h3>Psikoloji</h3>
+                <p>İnsan zihni, davranışlar ve düşüncenin derinliği.</p>
+            </a>
+
+            <a href="astrology.html" class="discovery-item">
+                <span>04 / COSMOS</span>
+                <h3>Astronomi & Astroloji</h3>
+                <p>Evren, gökyüzü ve yıldızların dünyası.</p>
+            </a>
+
+            <a href="museum.html" class="discovery-item">
+                <span>05 / ARCHIVE</span>
+                <h3>Dijital Müze</h3>
+                <p>Geçmişten günümüze uzanan dijital koleksiyonlar.</p>
+            </a>
+
+            <a href="index.html#laboratory" class="discovery-item">
+                <span>06 / EXPLORE</span>
+                <h3>Keşif Laboratuvarı</h3>
+                <p>Testler, sorular ve yeni deneyimler.</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FUTURE -->
+
+<section class="content-section future">
+    <div class="future-inner reveal">
+
+        <p class="section-label">06 — GELECEĞE</p>
+
+        <h2 class="section-title">Bu daha başlangıç.</h2>
+
+        <p class="section-text">
+            THE OTHER SIDE'ın zamanla yeni içerikler,
+            özel koleksiyonlar ve farklı dillerle gelişen
+            gerçek bir keşif platformuna dönüşmesini
+            hedefliyorum.
+        </p>
+
+        <p class="section-text">
+            Her yeni fikirle genişleyen, her ziyaretle
+            başka bir dünyanın kapısını aralayan
+            bir yolculuk...
+        </p>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal">
+
+    <p class="section-label">07 — İLETİŞİM</p>
+
+    <h2 class="section-title">Birlikte keşfedelim.</h2>
+
+    <p class="section-text" style="margin:20px auto 0;">
+        Görüşlerin, önerilerin veya iş birliği fikirlerin için
+        benimle iletişime geçebilirsin.
+    </p>
+
+    <a class="email-link"
+   href="mailto:yetikrabia1@gmail.com"
+   target="_blank">
+   yetikrabia1@gmail.com
+</a>
+    <p class="contact-note">
+        
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <a href="index.html" class="footer-logo">THE OTHER SIDE.</a>
+
+    <p>© 2026 THE OTHER SIDE. SEE BEYOND THE KNOWN.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="museum.html">Dijital Müze</a>
+        <a href="about.html">Hakkımızda</a>
+    </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>

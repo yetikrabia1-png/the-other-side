@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astroloji | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#101116;
+ --bg2:#171720;
+ --cream:#eee8dc;
+ --muted:#aaa3a0;
+ --gold:#c7a875;
+ --gold2:#92764f;
+ --line:rgba(199,168,117,.23);
+ --plum:#55445a;
+}
+
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+#starCanvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
+ opacity:.62;
+}
+
+header,main,footer{position:relative;z-index:1}
+
+/* HEADER */
+header{
+ height:76px;
+ padding:0 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid rgba(238,232,220,.12);
+ background:rgba(16,17,22,.94);
+ backdrop-filter:blur(12px);
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+
+.logo{
+ font-family:'Cormorant Garamond',serif;
+ font-size:27px;
+ font-weight:700;
+ letter-spacing:2px;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ gap:32px;
+ font-family:'Cormorant Garamond',serif;
+ font-size:17px;
+ font-weight:600;
+}
+nav a{transition:.3s}
+nav a:hover,nav a.current{color:var(--gold)}
+
+.menu{
+ display:none;
+ background:none;
+ color:var(--cream);
+ border:0;
+ font-size:25px;
+ cursor:pointer;
+}
+
+/* HERO */
+.hero{
+ height:600px;
+ min-height:600px;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ background:
+ radial-gradient(ellipse at 18% 50%,#292735 0%,transparent 48%),
+ #111116;
+ isolation:isolate;
+}
+
+.hero-image{
+ position:absolute;
+ z-index:-2;
+ top:0;
+ right:0;
+ width:70%;
+ height:100%;
+ overflow:hidden;
+}
+
+.hero-image img{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ object-position:center 38%;
+ filter:brightness(.88) saturate(.72);
+ animation:heroReveal 1.8s ease both;
+}
+
+.hero-image:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ linear-gradient(90deg,#111116 0%,rgba(17,17,22,.85) 9%,rgba(17,17,22,.22) 46%,transparent 75%),
+ linear-gradient(0deg,rgba(17,17,22,.4),transparent 35%);
+}
+
+.hero-content{
+ width:55%;
+ padding-left:9%;
+ position:relative;
+ z-index:2;
+ animation:contentReveal 1.2s ease both;
+}
+
+.hero-kicker{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ font-weight:600;
+ margin-bottom:24px;
+}
+
+.hero-title{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(70px,8vw,112px);
+ font-weight:600;
+ line-height:.83;
+ letter-spacing:-2px;
+ position:relative;
+ width:max-content;
+ max-width:100%;
+}
+
+.hero-title span{
+ display:block;
+ color:#d0b58b;
+ font-style:italic;
+ font-weight:400;
+ margin-top:14px;
+}
+
+.star{
+ position:absolute;
+ color:#e5d1a9;
+ font-style:normal;
+ animation:twinkle 3s ease-in-out infinite;
+}
+.star.one{right:-48px;top:0;font-size:24px}
+.star.two{right:-85px;top:58px;font-size:13px;animation-delay:1s}
+.star.three{left:4px;top:-38px;font-size:13px;animation-delay:1.5s}
+.star.four{right:-35px;bottom:-39px;font-size:12px;animation-delay:.5s}
+.star.five{left:-38px;bottom:16px;font-size:10px;animation-delay:2s}
+
+.hero-description{
+ max-width:440px;
+ color:#d2cbc2;
+ font-family:'Cormorant Garamond',serif;
+ font-size:21px;
+ line-height:1.5;
+ margin:31px 0;
+}
+
+.hero-button{
+ display:inline-flex;
+ align-items:center;
+ gap:20px;
+ padding:14px 20px;
+ border:1px solid var(--gold2);
+ font-size:10px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+.hero-button:hover{
+ background:var(--gold);
+ color:#15151a;
+}
+
+.hero-bottom{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:17px 6%;
+ text-align:center;
+ color:#c5b49a;
+ letter-spacing:4px;
+ font-size:9px;
+ border-top:1px solid rgba(238,232,220,.12);
+ background:rgba(13,13,18,.5);
+}
+
+@keyframes twinkle{
+ 0%,100%{opacity:.3;transform:scale(.8)}
+ 50%{opacity:1;transform:scale(1.25)}
+}
+@keyframes heroReveal{
+ from{transform:scale(1.06);opacity:.5}
+ to{transform:scale(1);opacity:1}
+}
+@keyframes contentReveal{
+ from{opacity:0;transform:translateY(22px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.shooting-star{
+ position:fixed;
+ z-index:2;
+ width:100px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#e8d2a7,transparent);
+ transform:rotate(-35deg);
+ pointer-events:none;
+ opacity:0;
+ animation:shoot 1.5s ease-out forwards;
+}
+@keyframes shoot{
+ 0%{opacity:0;transform:translate(0,0) rotate(-35deg)}
+ 10%{opacity:1}
+ 100%{opacity:0;transform:translate(-180px,130px) rotate(-35deg)}
+}
+
+/* GENEL BÖLÜMLER */
+.section{
+ padding:82px 8%;
+ position:relative;
+}
+.kicker{
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:3px;
+ margin-bottom:13px;
+}
+.heading{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(38px,5vw,55px);
+ line-height:1;
+ font-weight:500;
+}
+.intro{
+ max-width:440px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+.section-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:30px;
+ margin-bottom:38px;
+}
+.gold-line{
+ width:48px;
+ height:1px;
+ background:var(--gold);
+ margin:21px 0;
+}
+
+.reveal{
+ opacity:0;
+ transform:translateY(28px);
+ transition:opacity .85s ease,transform .85s ease;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* GÖKYÜZÜ ARŞİVİ */
+.archive-shortcut{
+ padding:54px 8% 58px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(108,81,111,.2),transparent 65%),
+ linear-gradient(180deg,#1b1923,#15141c);
+ border-top:1px solid rgba(199,168,117,.25);
+ border-bottom:1px solid rgba(199,168,117,.25);
+}
+
+.archive-shortcut:before{
+ content:"✧";
+ position:absolute;
+ top:28px;
+ right:9%;
+ color:rgba(199,168,117,.2);
+ font-size:100px;
+ pointer-events:none;
+}
+
+.archive-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ margin-bottom:29px;
+ position:relative;
+}
+
+.archive-heading span{
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:3px;
+}
+.archive-heading p{
+ font-family:'Cormorant Garamond',serif;
+ font-size:34px;
+ color:#eee5d8;
+ margin-top:7px;
+}
+.archive-decoration{
+ color:var(--gold);
+ font-family:'Cormorant Garamond',serif;
+ font-size:34px;
+ letter-spacing:12px;
+ opacity:.8;
+}
+
+.archive-items{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ border-top:1px solid rgba(199,168,117,.35);
+ border-bottom:1px solid rgba(199,168,117,.35);
+ position:relative;
+}
+
+.archive-items a{
+ min-height:145px;
+ padding:20px 17px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ gap:14px;
+ border-right:1px solid rgba(199,168,117,.18);
+ position:relative;
+ overflow:hidden;
+ transition:.35s;
+}
+
+.archive-items a:last-child{border-right:0}
+
+.archive-items a:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(145deg,rgba(199,168,117,.13),transparent 65%);
+ opacity:0;
+ transition:.35s;
+}
+
+.archive-items a:hover{
+ background:rgba(199,168,117,.06);
+}
+.archive-items a:hover:before{opacity:1}
+.archive-items a:hover .archive-symbol{
+ transform:translateY(-4px) scale(1.12);
+ color:#f1d9ad;
+ text-shadow:0 0 20px rgba(199,168,117,.5);
+}
+.archive-items a:hover .archive-arrow{
+ transform:translate(4px,-4px);
+ color:#f1d9ad;
+}
+
+.archive-symbol{
+ color:var(--gold);
+ font-family:'Cormorant Garamond',serif;
+ font-size:36px;
+ line-height:1;
+ transition:.35s;
+ position:relative;
+}
+
+.archive-text{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ position:relative;
+}
+.archive-text small{
+ color:#a99b8b;
+ font-size:8px;
+ letter-spacing:1.5px;
+}
+.archive-text strong{
+ color:#e8dfd3;
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+ font-weight:500;
+ line-height:1.1;
+}
+.archive-arrow{
+ position:absolute;
+ right:16px;
+ top:19px;
+ color:#927c5c;
+ font-size:17px;
+ transition:.3s;
+}
+
+/* ZODYAK */
+.zodiac{
+ background:
+ radial-gradient(ellipse at 24% 50%,rgba(77,59,82,.24),transparent 43%),
+ rgba(17,17,22,.96);
+}
+
+.zodiac-layout{
+ display:grid;
+ grid-template-columns:340px 1fr;
+ align-items:center;
+ gap:65px;
+}
+
+.wheel-wrap{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+.wheel{
+ width:310px;
+ height:310px;
+ position:relative;
+ border-radius:50%;
+ border:1px solid rgba(199,168,117,.65);
+ background:
+ radial-gradient(circle,transparent 0 25%,rgba(199,168,117,.08) 25.5% 26%,transparent 26.5%),
+ radial-gradient(circle,transparent 0 42%,rgba(199,168,117,.4) 42.3% 42.7%,transparent 43%),
+ radial-gradient(circle,#24202b,#15141d 70%);
+ box-shadow:0 0 35px rgba(199,168,117,.08),inset 0 0 30px rgba(199,168,117,.06);
+ animation:wheelGlow 6s ease-in-out infinite;
+}
+@keyframes wheelGlow{
+ 0%,100%{box-shadow:0 0 25px rgba(199,168,117,.05),inset 0 0 25px rgba(199,168,117,.04)}
+ 50%{box-shadow:0 0 42px rgba(199,168,117,.14),inset 0 0 35px rgba(199,168,117,.08)}
+}
+.wheel:before,.wheel:after{
+ content:"";
+ position:absolute;
+ inset:8%;
+ border:1px solid rgba(199,168,117,.27);
+ border-radius:50%;
+ pointer-events:none;
+}
+.wheel:after{
+ inset:18%;
+ border-color:rgba(199,168,117,.2);
+}
+.wheel-center{
+ position:absolute;
+ width:76px;
+ height:76px;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ border-radius:50%;
+ border:1px solid var(--gold2);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:#17151e;
+ z-index:3;
+}
+.wheel-center span:first-child{
+ font-family:'Cormorant Garamond',serif;
+ color:var(--gold);
+ font-size:28px;
+}
+.wheel-center span:last-child{
+ color:#c8b99f;
+ font-size:7px;
+ letter-spacing:2px;
+}
+.sign{
+ position:absolute;
+ width:35px;
+ height:35px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ transform:translate(-50%,-50%);
+ background:transparent;
+ color:#d0b98f;
+ border:1px solid transparent;
+ font-family:'Cormorant Garamond',serif;
+ font-size:23px;
+ cursor:pointer;
+ z-index:4;
+ transition:.25s;
+}
+.sign:hover,.sign.active{
+ color:#17151b;
+ background:var(--gold);
+ border-color:#e7d0a7;
+ box-shadow:0 0 15px rgba(199,168,117,.35);
+}
+.zodiac-info{
+ border-left:1px solid var(--line);
+ padding:12px 0 12px 35px;
+}
+.zodiac-info h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:43px;
+ font-weight:500;
+ margin-bottom:6px;
+}
+.sign-date{
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:2px;
+ margin-bottom:20px;
+}
+.zodiac-info p{
+ color:#c3bdb6;
+ font-size:13px;
+ line-height:1.9;
+ max-width:550px;
+}
+.sign-details{
+ display:flex;
+ gap:35px;
+ margin-top:25px;
+ flex-wrap:wrap;
+}
+.sign-details small{
+ display:block;
+ color:#938b86;
+ font-size:8px;
+ letter-spacing:1.5px;
+ margin-bottom:6px;
+}
+.sign-details strong{
+ color:var(--gold);
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ font-weight:500;
+}
+.hint{
+ color:#827c7b;
+ font-size:9px;
+ margin-top:22px;
+}
+
+/* DOĞUM HARİTASI */
+.birth{background:rgba(25,24,32,.97)}
+.birth-layout{
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ gap:55px;
+ align-items:center;
+}
+.birth-art{
+ height:390px;
+ position:relative;
+ overflow:hidden;
+ background:#24202b;
+}
+.birth-art img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ filter:brightness(.78) saturate(.7);
+ transition:transform .8s ease;
+}
+.birth-art:hover img{transform:scale(1.045)}
+.birth-art:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,rgba(13,13,18,.7),transparent 55%);
+}
+.birth-art-label{
+ position:absolute;
+ bottom:22px;
+ left:24px;
+ z-index:2;
+ color:#eee3d2;
+ font-family:'Cormorant Garamond',serif;
+ font-size:25px;
+}
+.birth-copy .intro{
+ margin-top:20px;
+ max-width:500px;
+}
+.birth-points{
+ margin-top:30px;
+ border-top:1px solid var(--line);
+}
+.birth-point{
+ display:grid;
+ grid-template-columns:42px 1fr;
+ gap:15px;
+ padding:17px 0;
+ border-bottom:1px solid rgba(199,168,117,.16);
+}
+.birth-point .symbol{
+ color:var(--gold);
+ font-family:'Cormorant Garamond',serif;
+ font-size:29px;
+}
+.birth-point h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:22px;
+ font-weight:500;
+ margin-bottom:4px;
+}
+.birth-point p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
+}
+
+/* GEZEGENLER */
+.planets{background:rgba(17,17,22,.97)}
+.planet-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:10px;
+ margin-top:30px;
+}
+.planet{
+ min-height:145px;
+ padding:20px 14px;
+ text-align:center;
+ border:1px solid rgba(199,168,117,.17);
+ background:linear-gradient(145deg,rgba(69,55,72,.28),rgba(25,24,32,.3));
+ transition:.3s;
+ position:relative;
+ overflow:hidden;
+}
+.planet:before{
+ content:"";
+ position:absolute;
+ width:80px;
+ height:80px;
+ border:1px solid rgba(199,168,117,.1);
+ border-radius:50%;
+ left:50%;
+ top:32px;
+ transform:translateX(-50%);
+}
+.planet:hover{
+ border-color:rgba(199,168,117,.55);
+ transform:translateY(-5px);
+ background:linear-gradient(145deg,rgba(82,64,83,.45),rgba(25,24,32,.5));
+}
+.planet-symbol{
+ display:block;
+ position:relative;
+ color:var(--gold);
+ font-family:'Cormorant Garamond',serif;
+ font-size:33px;
+ margin-bottom:8px;
+}
+.planet strong{
+ display:block;
+ position:relative;
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+ font-weight:500;
+ margin-bottom:5px;
+}
+.planet small{color:#a59b94;font-size:9px}
+
+/* TANRILARIN GÖKYÜZÜ */
+.mythology{
+ background:
+ radial-gradient(ellipse at 75% 50%,rgba(82,59,75,.22),transparent 45%),
+ rgba(27,25,33,.98);
+}
+.myth-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:60px;
+ align-items:center;
+}
+.myth-visual{
+ height:430px;
+ position:relative;
+ overflow:hidden;
+ background:#25212a;
+}
+.myth-visual img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ filter:brightness(.78) saturate(.68);
+ transition:transform .8s ease;
+}
+.myth-visual:hover img{transform:scale(1.045)}
+.myth-visual:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,rgba(12,12,18,.5),transparent 50%);
+}
+.myth-caption{
+ position:absolute;
+ z-index:2;
+ left:24px;
+ bottom:23px;
+ font-family:'Cormorant Garamond',serif;
+ font-size:24px;
+ color:#f0e4d2;
+}
+.myth-copy p{
+ color:#c3bdb6;
+ font-size:12px;
+ line-height:1.95;
+ margin-top:17px;
+}
+.gods{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:0 18px;
+ margin-top:24px;
+ border-top:1px solid var(--line);
+}
+.god{
+ padding:12px 0;
+ border-bottom:1px solid rgba(199,168,117,.16);
+}
+.god strong{
+ display:block;
+ color:#d6bd96;
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ font-weight:500;
+}
+.god small{color:#918982;font-size:9px}
+
+/* GÖKYÜZÜNÜN DİĞER YÜZÜ */
+.sky{background:rgba(17,17,22,.98)}
+.sky-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+ margin-top:32px;
+}
+.sky-card{
+ position:relative;
+ overflow:hidden;
+ min-height:365px;
+ background:#211e29;
+ border:1px solid rgba(199,168,117,.17);
+ transition:.35s;
+}
+.sky-card:hover{
+ transform:translateY(-6px);
+ border-color:rgba(199,168,117,.55);
+}
+.sky-image{
+ height:205px;
+ overflow:hidden;
+ position:relative;
+}
+.sky-image img{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ filter:brightness(.78) saturate(.72);
+ transition:transform .7s ease,filter .7s ease;
+}
+.sky-card:hover .sky-image img{
+ transform:scale(1.07);
+ filter:brightness(.95) saturate(.85);
+}
+.sky-image:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,rgba(20,18,26,.6),transparent 65%);
+}
+.sky-content{padding:21px 22px 25px}
+.sky-content small{
+ color:var(--gold);
+ letter-spacing:2px;
+ font-size:8px;
+}
+.sky-content h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:27px;
+ font-weight:500;
+ margin:10px 0 7px;
+}
+.sky-content p{
+ color:var(--muted);
+ font-size:10px;
+ line-height:1.8;
+}
+.sky-arrow{
+ position:absolute;
+ right:21px;
+ bottom:22px;
+ color:var(--gold);
+ font-size:18px;
+}
+
+/* KAPANIŞ */
+.quote{
+ padding:100px 8%;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at center,rgba(77,59,82,.34),transparent 65%),
+ #101116;
+ border-top:1px solid rgba(199,168,117,.15);
+}
+.quote:before,.quote:after{
+ content:"✧";
+ position:absolute;
+ color:rgba(199,168,117,.5);
+ font-size:25px;
+ animation:twinkle 4s infinite;
+}
+.quote:before{left:17%;top:32%}
+.quote:after{right:17%;bottom:30%;animation-delay:1.5s}
+.quote-mark{
+ color:var(--gold);
+ font-family:'Cormorant Garamond',serif;
+ font-size:50px;
+ line-height:.8;
+}
+.quote blockquote{
+ max-width:800px;
+ margin:20px auto 25px;
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(30px,4.5vw,47px);
+ line-height:1.25;
+ font-style:italic;
+ color:#e8dfd2;
+}
+.quote small{
+ color:var(--gold);
+ font-size:8px;
+ letter-spacing:4px;
+}
+
+footer{
+ padding:22px 6%;
+ border-top:1px solid rgba(238,232,220,.1);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#89817d;
+ font-size:9px;
+ letter-spacing:1px;
+ background:#101116;
+}
+footer strong{
+ color:var(--cream);
+ font-family:'Cormorant Garamond',serif;
+ font-size:17px;
+ letter-spacing:2px;
+}
+
+/* TABLET */
+@media(max-width:900px){
+ .hero-content{padding-left:7%;width:60%}
+ .hero-image{width:75%}
+ .archive-items{grid-template-columns:repeat(3,1fr)}
+ .archive-items a:nth-child(3){border-right:0}
+ .archive-items a:nth-child(n+4){border-top:1px solid rgba(199,168,117,.14)}
+ .zodiac-layout{grid-template-columns:300px 1fr;gap:30px}
+ .wheel{width:280px;height:280px}
+ .birth-layout{gap:30px}
+ .sky-grid{gap:10px}
+ .sky-content{padding:17px}
+}
+
+/* TELEFON */
+@media(max-width:650px){
+ header{height:66px;padding:0 5%}
+ .logo{font-size:22px}
+ .menu{display:block}
+ nav{
+  display:none;
+  position:absolute;
+  top:66px;
+  left:0;
+  right:0;
+  background:#171720;
+  padding:22px 7%;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:18px;
+  border-bottom:1px solid var(--line);
+ }
+ nav.open{display:flex}
+
+ .hero{
+  height:570px;
+  min-height:570px;
+  align-items:flex-start;
+ }
+ .hero-image{
+  width:100%;
+  height:100%;
+  opacity:.78;
+ }
+ .hero-image:after{
+  background:linear-gradient(90deg,rgba(17,17,22,.92),rgba(17,17,22,.35)),
+             linear-gradient(0deg,rgba(17,17,22,.45),transparent 60%);
+ }
+ .hero-content{
+  width:100%;
+  padding:100px 8% 0;
+ }
+ .hero-title{font-size:76px}
+ .hero-description{font-size:18px;max-width:350px}
+ .hero-bottom{font-size:7px;letter-spacing:2px}
+
+ .section{padding:62px 7%}
+ .section-top{display:block}
+ .section-top .intro{margin-top:16px}
+
+ .archive-shortcut{padding:38px 7% 40px}
+ .archive-heading{align-items:flex-start}
+ .archive-heading p{font-size:29px}
+ .archive-decoration{font-size:23px;letter-spacing:5px}
+ .archive-items{grid-template-columns:repeat(2,1fr)}
+ .archive-items a{
+  min-height:125px;
+  padding:17px 13px;
+ }
+ .archive-items a:nth-child(2),
+ .archive-items a:nth-child(4){border-right:0}
+ .archive-items a:nth-child(3){border-right:1px solid rgba(199,168,117,.18)}
+ .archive-items a:nth-child(n+3){border-top:1px solid rgba(199,168,117,.18)}
+ .archive-text strong{font-size:18px}
+ .archive-symbol{font-size:32px}
+
+ .zodiac-layout{grid-template-columns:1fr;gap:30px}
+ .wheel{width:290px;height:290px}
+ .zodiac-info{
+  border-left:0;
+  border-top:1px solid var(--line);
+  padding:25px 0 0;
+ }
+ .zodiac-info h3{font-size:37px}
+
+ .birth-layout{grid-template-columns:1fr;gap:30px}
+ .birth-art{height:280px}
+ .birth-copy .intro{max-width:100%}
+
+ .planet-grid{grid-template-columns:repeat(2,1fr)}
+ .planet{min-height:130px}
+
+ .myth-layout{grid-template-columns:1fr;gap:30px}
+ .myth-visual{height:300px}
+
+ .sky-grid{grid-template-columns:1fr;gap:17px}
+ .sky-card{min-height:0}
+ .sky-image{height:220px}
+ .sky-content{padding:20px 22px 25px}
+
+ .quote{padding:75px 7%}
+ .quote:before{left:7%;top:15%}
+ .quote:after{right:7%;bottom:15%}
+
+ footer{flex-direction:column;gap:10px;text-align:center}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="starCanvas"></canvas>
+
+<header>
+ <a href="index.html" class="logo">THE OTHER SIDE.</a>
+
+ <nav id="nav">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="astrology.html" class="current">Astroloji</a>
+ </nav>
+
+ <button class="menu" id="menuButton" aria-label="Menüyü aç">☰</button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-image">
+  <img src="images/astrology-hero.jpg" alt="Astroloji ve mitoloji temalı heykel">
+ </div>
+
+ <div class="hero-content">
+  <div class="hero-kicker">THE LANGUAGE OF THE COSMOS</div>
+
+  <h1 class="hero-title">
+   Astroloji.
+   <span>Gökyüzünün<br>Hikâyesi.</span>
+   <i class="star one">✦</i>
+   <i class="star two">✧</i>
+   <i class="star three">✧</i>
+   <i class="star four">✦</i>
+   <i class="star five">·</i>
+  </h1>
+
+  <p class="hero-description">
+   İnsanlığın yıldızlara bakarak anlattığı hikâyeler…
+   Kadim sembollerin, gezegenlerin ve göksel geleneklerin izini sür.
+  </p>
+
+  <a href="#archive" class="hero-button">ARŞİVİ KEŞFET <span>↗</span></a>
+ </div>
+
+ <div class="hero-bottom">BEYOND THE STARS · BEYOND THE KNOWN</div>
+</section>
+
+
+<!-- GÖKYÜZÜ ARŞİVİ -->
+<section class="archive-shortcut" id="archive">
+
+ <div class="archive-heading">
+  <div>
+   <span>✧ THE CELESTIAL COLLECTION ✧</span>
+   <p>Gökyüzünün Gizli Kapıları</p>
+  </div>
+  <div class="archive-decoration">☾ ✦ ☼</div>
+ </div>
+
+ <div class="archive-items">
+
+  <a href="astrology/history.html">
+   <span class="archive-symbol">✧</span>
+   <span class="archive-text">
+    <small>GEÇMİŞİN İZLERİ</small>
+    <strong>Astrolojinin Tarihi</strong>
+   </span>
+   <span class="archive-arrow">↗</span>
+  </a>
+
+  <a href="astrology/zodiac.html">
+   <span class="archive-symbol">♈</span>
+   <span class="archive-text">
+    <small>ON İKİ SEMBOL</small>
+    <strong>Zodyakın Dünyası</strong>
+   </span>
+   <span class="archive-arrow">↗</span>
+  </a>
+
+  <a href="astrology/birth-chart.html">
+   <span class="archive-symbol">☉</span>
+   <span class="archive-text">
+    <small>KİŞİSEL GÖKYÜZÜ</small>
+    <strong>Doğum Haritası</strong>
+   </span>
+   <span class="archive-arrow">↗</span>
+  </a>
+
+  <a href="astrology/planets.html">
+   <span class="archive-symbol">♄</span>
+   <span class="archive-text">
+    <small>GÖKSEL HAREKETLER</small>
+    <strong>Gezegenlerin Dili</strong>
+   </span>
+   <span class="archive-arrow">↗</span>
+  </a>
+
+  <a href="astrology/mythology.html">
+   <span class="archive-symbol">♆</span>
+   <span class="archive-text">
+    <small>ESKİ UYGARLIKLAR</small>
+    <strong>Mitoloji ve Tanrılar</strong>
+   </span>
+   <span class="archive-arrow">↗</span>
+  </a>
+
+ </div>
+</section>
+
+
+<!-- ZODYAK -->
+<section class="section zodiac reveal" id="zodiac">
+ <div class="section-top">
+  <div>
+   <div class="kicker">01 — THE TWELVE SIGNS</div>
+   <h2 class="heading">Zodyak Çemberi</h2>
+  </div>
+  <p class="intro">
+   On iki burç, astrolojik geleneğin en bilinen sembolleridir.
+   Çemberden birini seç ve onun sembolik dünyasına göz at.
+  </p>
+ </div>
+
+ <div class="zodiac-layout">
+  <div class="wheel-wrap">
+   <div class="wheel" id="wheel">
+    <div class="wheel-center">
+     <span>☼</span>
+     <span>ZODIAK</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="zodiac-info">
+   <div class="kicker">BURÇ DOSYASI</div>
+   <h3 id="signName">Koç</h3>
+   <div class="sign-date" id="signDate">21 MART — 19 NİSAN</div>
+   <p id="signDescription">
+    Koç, astrolojik yorumlarda başlangıç, hareket ve girişim temalarıyla
+    ilişkilendirilir. Ateş elementiyle anılır; cesaret ve yeni adımlar
+    sembolik anlamlarının merkezindedir.
+   </p>
+
+   <div class="sign-details">
+    <div><small>ELEMENT</small><strong id="element">Ateş</strong></div>
+    <div><small>NİTELİK</small><strong id="quality">Öncü</strong></div>
+    <div><small>YÖNETİCİ</small><strong id="ruler">Mars</strong></div>
+   </div>
+
+   <div class="hint">✦ Diğer burçları görmek için sembollere dokun.</div>
+  </div>
+ </div>
+</section>
+
+
+<!-- DOĞUM HARİTASI -->
+<section class="section birth reveal" id="birth">
+ <div class="birth-layout">
+
+  <div class="birth-art">
+   <img src="images/birth-chart.jpg" alt="Astrolojik doğum haritası çemberi">
+   <div class="birth-art-label">A map of the moment</div>
+  </div>
+
+  <div class="birth-copy">
+   <div class="kicker">02 — YOUR CELESTIAL MAP</div>
+   <h2 class="heading">Doğum Haritasının<br>Katmanları</h2>
+
+   <p class="intro">
+    Doğum haritası, doğum anındaki gökyüzünün astrolojik sembollerle
+    yorumlanan bir tasviridir. Her yerleşim farklı bir temayı temsil eder.
+   </p>
+
+   <div class="birth-points">
+    <div class="birth-point">
+     <div class="symbol">☉</div>
+     <div>
+      <h3>Güneş Burcu</h3>
+      <p>Kimlik, irade ve kendini ifade etme biçimiyle ilişkilendirilir.</p>
+     </div>
+    </div>
+
+    <div class="birth-point">
+     <div class="symbol">☽</div>
+     <div>
+      <h3>Ay Burcu</h3>
+      <p>Duygular, alışkanlıklar ve iç dünyayla bağlantılı sembolik bir göstergedir.</p>
+     </div>
+    </div>
+
+    <div class="birth-point">
+     <div class="symbol">ASC</div>
+     <div>
+      <h3>Yükselen Burç</h3>
+      <p>Doğum anında doğu ufkunda yükselen burçtur; haritanın başlangıç noktasını belirler.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- GEZEGENLER -->
+<section class="section planets reveal" id="planets">
+ <div class="section-top">
+  <div>
+   <div class="kicker">03 — PLANETARY SYMBOLS</div>
+   <h2 class="heading">Gezegenlerin Dili</h2>
+  </div>
+  <p class="intro">
+   Astrolojide gezegenler farklı temaların sembolü olarak yorumlanır.
+   Her biri kendi mitolojik ve kültürel hikâyesini taşır.
+  </p>
+ </div>
+
+ <div class="planet-grid">
+  <div class="planet"><span class="planet-symbol">☉</span><strong>Güneş</strong><small>Kimlik · Yaşam</small></div>
+  <div class="planet"><span class="planet-symbol">☽</span><strong>Ay</strong><small>Duygular · İç dünya</small></div>
+  <div class="planet"><span class="planet-symbol">☿</span><strong>Merkür</strong><small>İletişim · Zihin</small></div>
+  <div class="planet"><span class="planet-symbol">♀</span><strong>Venüs</strong><small>Estetik · İlişkiler</small></div>
+  <div class="planet"><span class="planet-symbol">♂</span><strong>Mars</strong><small>Enerji · Mücadele</small></div>
+  <div class="planet"><span class="planet-symbol">♃</span><strong>Jüpiter</strong><small>Genişleme · Keşif</small></div>
+  <div class="planet"><span class="planet-symbol">♄</span><strong>Satürn</strong><small>Zaman · Sorumluluk</small></div>
+  <div class="planet"><span class="planet-symbol">♅</span><strong>Uranüs</strong><small>Yenilik · Değişim</small></div>
+  <div class="planet"><span class="planet-symbol">♆</span><strong>Neptün</strong><small>Hayal · Sezgi</small></div>
+  <div class="planet"><span class="planet-symbol">♇</span><strong>Plüton</strong><small>Dönüşüm · Güç</small></div>
+ </div>
+</section>
+
+
+<!-- TANRILARIN GÖKYÜZÜ -->
+<section class="section mythology reveal" id="mythology">
+ <div class="myth-layout">
+
+  <div class="myth-visual">
+   <img src="images/mythology.jpg" alt="Antik mitolojiyi temsil eden heykel">
+   <div class="myth-caption">Gods of the ancient sky</div>
+  </div>
+
+  <div class="myth-copy">
+   <div class="kicker">04 — MYTHS OF THE SKY</div>
+   <h2 class="heading">Tanrıların<br>Gökyüzü</h2>
+   <div class="gold-line"></div>
+
+   <p>
+    Gezegenlerin çoğu Roma mitolojisindeki tanrıların adlarını taşır.
+    Bu isimler, antik insanların gökyüzüyle mitoloji arasında kurduğu
+    kültürel bağın izlerini günümüze taşır.
+   </p>
+
+   <p>
+    Savaş, aşk, haberleşme ve denizler… Her tanrı kendi hikâyesini
+    gökyüzündeki bir gezegenin adıyla yaşatır.
+   </p>
+
+   <div class="gods">
+    <div class="god"><strong>Ares · Mars</strong><small>Savaş ve mücadele</small></div>
+    <div class="god"><strong>Afrodit · Venüs</strong><small>Aşk ve güzellik</small></div>
+    <div class="god"><strong>Hermes · Merkür</strong><small>Haberci ve yolculuk</small></div>
+    <div class="god"><strong>Zeus · Jüpiter</strong><small>Tanrıların hükümdarı</small></div>
+    <div class="god"><strong>Poseidon · Neptün</strong><small>Denizlerin tanrısı</small></div>
+    <div class="god"><strong>Hades · Plüton</strong><small>Yeraltı dünyası</small></div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- GÖKYÜZÜNÜN DİĞER YÜZÜ -->
+<section class="section sky reveal" id="sky">
+ <div class="section-top">
+  <div>
+   <div class="kicker">05 — BEYOND THE ZODIAC</div>
+   <h2 class="heading">Gökyüzünün<br>Diğer Yüzü</h2>
+  </div>
+  <p class="intro">
+   Burçların ötesinde yıldızlar, takımyıldızlar ve göksel olaylarla
+   dolu çok daha geniş bir evren var.
+  </p>
+ </div>
+
+ <div class="sky-grid">
+
+  <a href="astrology/constellations.html" class="sky-card">
+   <div class="sky-image">
+    <img src="images/constellations.jpg" alt="Gece gökyüzünde takımyıldızlar">
+   </div>
+   <div class="sky-content">
+    <small>STAR MAPS</small>
+    <h3>Takımyıldızlar</h3>
+    <p>Yıldız gruplarının tarihini, isimlerini ve mitolojik hikâyelerini keşfet.</p>
+   </div>
+   <span class="sky-arrow">↗</span>
+  </a>
+
+  <a href="astrology/moon-eclipses.html" class="sky-card">
+   <div class="sky-image">
+    <img src="images/moon-eclipse.jpg" alt="Ay ve tutulma görüntüsü">
+   </div>
+   <div class="sky-content">
+    <small>LUNAR CYCLES</small>
+    <h3>Ay ve Tutulmalar</h3>
+    <p>Ay'ın evreleri ve tutulmaların arkasındaki göksel hareketler.</p>
+   </div>
+   <span class="sky-arrow">↗</span>
+  </a>
+
+  <a href="astrology/astronomy.html" class="sky-card">
+   <div class="sky-image">
+    <img src="images/astronomy.jpg" alt="Derin uzay ve galaksiler">
+   </div>
+   <div class="sky-content">
+    <small>SCIENCE & SKY</small>
+    <h3>Astronomi ve Astroloji</h3>
+    <p>Gökyüzünü bilimsel olarak incelemek ile sembolik yorumlamak arasındaki fark.</p>
+   </div>
+   <span class="sky-arrow">↗</span>
+  </a>
+
+ </div>
+</section>
+
+
+<!-- KAPANIŞ -->
+<section class="quote reveal">
+ <div class="quote-mark">✧</div>
+ <blockquote>
+  “Yıldızlara baktığımızda, yalnızca evrenin geçmişini değil,
+  insanlığın sonsuz merakını da görürüz.”
+ </blockquote>
+ <small>THE OTHER SIDE — BEYOND WHAT WE KNOW</small>
+</section>
+
+</main>
+
+<footer>
+ <strong>THE OTHER SIDE.</strong>
+ <span>ASTROLOJİ DOSYASI</span>
+ <span>BEYOND THE SURFACE.</span>
+</footer>
+
+
+<script>
+/* MOBİL MENÜ */
+const menuButton=document.getElementById("menuButton");
+const nav=document.getElementById("nav");
+
+menuButton.addEventListener("click",()=>{
+ nav.classList.toggle("open");
+});
+
+
+/* HAREKETLİ YILDIZLAR */
+const canvas=document.getElementById("starCanvas");
+const ctx=canvas.getContext("2d");
+
+let stars=[];
+let canvasWidth=0;
+let canvasHeight=0;
+
+function resizeCanvas(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvasWidth=window.innerWidth;
+ canvasHeight=window.innerHeight;
+
+ canvas.width=canvasWidth*dpr;
+ canvas.height=canvasHeight*dpr;
+ canvas.style.width=canvasWidth+"px";
+ canvas.style.height=canvasHeight+"px";
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ const count=Math.min(150,Math.floor(canvasWidth/7));
+ stars=Array.from({length:count},()=>({
+  x:Math.random()*canvasWidth,
+  y:Math.random()*canvasHeight,
+  radius:Math.random()*1.3+.25,
+  alpha:Math.random()*.65+.15,
+  speed:Math.random()*.008+.002,
+  phase:Math.random()*Math.PI*2
+ }));
+}
+
+function drawStars(time){
+ ctx.clearRect(0,0,canvasWidth,canvasHeight);
+
+ stars.forEach(star=>{
+  const glow=(Math.sin(time*star.speed+star.phase)+1)/2;
+
+  ctx.beginPath();
+  ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);
+  ctx.fillStyle=`rgba(225,207,171,${star.alpha*(.35+glow*.65)})`;
+  ctx.fill();
+ });
+
+ requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+requestAnimationFrame(drawStars);
+
+
+/* ARA SIRA KAYAN YILDIZ */
+function createShootingStar(){
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+
+ const star=document.createElement("div");
+ star.className="shooting-star";
+ star.style.left=(Math.random()*75+15)+"vw";
+ star.style.top=(Math.random()*40+5)+"vh";
+
+ document.body.appendChild(star);
+ setTimeout(()=>star.remove(),1600);
+}
+
+setInterval(createShootingStar,6500);
+
+
+/* SAYFA BÖLÜMLERİNİN YUMUŞAK GİRİŞİ */
+const observer=new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(section=>{
+ observer.observe(section);
+});
+
+
+/* ZODYAK BİLGİLERİ */
+const signs=[
+ {
+  name:"Koç",symbol:"♈",date:"21 MART — 19 NİSAN",
+  element:"Ateş",quality:"Öncü",ruler:"Mars",
+  description:"Koç, astrolojik yorumlarda başlangıç, hareket ve girişim temalarıyla ilişkilendirilir. Ateş elementiyle anılır; cesaret, doğrudanlık ve yeni adımlar sembolik anlamlarının merkezindedir."
+ },
+ {
+  name:"Boğa",symbol:"♉",date:"20 NİSAN — 20 MAYIS",
+  element:"Toprak",quality:"Sabit",ruler:"Venüs",
+  description:"Boğa; istikrar, güven, sabır ve somut değerlerle ilişkilendirilir. Venüs yönetiminde kabul edildiği için estetik, konfor ve sahip olunan kaynaklar da sembolik temaları arasındadır."
+ },
+ {
+  name:"İkizler",symbol:"♊",date:"21 MAYIS — 20 HAZİRAN",
+  element:"Hava",quality:"Değişken",ruler:"Merkür",
+  description:"İkizler; iletişim, merak, öğrenme ve bilgi alışverişiyle ilişkilendirilir. Merkür yönetimi nedeniyle konuşma, yazma, düşünme ve bağlantı kurma temalarını temsil eder."
+ },
+ {
+  name:"Yengeç",symbol:"♋",date:"21 HAZİRAN — 22 TEMMUZ",
+  element:"Su",quality:"Öncü",ruler:"Ay",
+  description:"Yengeç; aile, aidiyet, korunma ve duygusal bağlarla anılır. Ay ile ilişkilendirilmesi, döngüler ve değişen duygusal süreçler temasını öne çıkarır."
+ },
+ {
+  name:"Aslan",symbol:"♌",date:"23 TEMMUZ — 22 AĞUSTOS",
+  element:"Ateş",quality:"Sabit",ruler:"Güneş",
+  description:"Aslan; yaratıcılık, kendini ifade etme ve yaşam enerjisiyle ilişkilendirilir. Güneş tarafından yönetildiği kabul edilir; üretim ve görünür olma temalarını taşır."
+ },
+ {
+  name:"Başak",symbol:"♍",date:"23 AĞUSTOS — 22 EYLÜL",
+  element:"Toprak",quality:"Değişken",ruler:"Merkür",
+  description:"Başak; düzen, analiz, ayrıntılar ve fayda üretme temalarıyla ilişkilendirilir. Merkür yönetimi gözlem, sınıflandırma ve çözümleme sembolizmini öne çıkarır."
+ },
+ {
+  name:"Terazi",symbol:"♎",date:"23 EYLÜL — 22 EKİM",
+  element:"Hava",quality:"Öncü",ruler:"Venüs",
+  description:"Terazi; denge, ilişkiler, estetik ve uyum temalarıyla anılır. Venüs yönetimi güzellik ve değer kavramlarını, hava elementi ise fikir alışverişini temsil eder."
+ },
+ {
+  name:"Akrep",symbol:"♏",date:"23 EKİM — 21 KASIM",
+  element:"Su",quality:"Sabit",ruler:"Plüton / Mars",
+  description:"Akrep; derinlik, dönüşüm, mahremiyet ve araştırma isteğiyle ilişkilendirilir. Geleneksel yönetici Mars, modern astrolojide Plüton olarak kabul edilir."
+ },
+ {
+  name:"Yay",symbol:"♐",date:"22 KASIM — 21 ARALIK",
+  element:"Ateş",quality:"Değişken",ruler:"Jüpiter",
+  description:"Yay; keşif, özgürlük, yolculuklar, felsefe ve anlam arayışıyla ilişkilendirilir. Jüpiter yönetimi öğrenme ve genişleme temalarını öne çıkarır."
+ },
+ {
+  name:"Oğlak",symbol:"♑",date:"22 ARALIK — 19 OCAK",
+  element:"Toprak",quality:"Öncü",ruler:"Satürn",
+  description:"Oğlak; sorumluluk, hedefler, yapı kurma ve uzun vadeli emekle ilişkilendirilir. Satürn yönetimi zaman, sınırlar ve disiplin kavramlarını öne çıkarır."
+ },
+ {
+  name:"Kova",symbol:"♒",date:"20 OCAK — 18 ŞUBAT",
+  element:"Hava",quality:"Sabit",ruler:"Uranüs / Satürn",
+  description:"Kova; bağımsızlık, toplumsal fikirler, yenilik ve farklı bakış açılarıyla ilişkilendirilir. Geleneksel yönetici Satürn, modern astrolojide Uranüs'tür."
+ },
+ {
+  name:"Balık",symbol:"♓",date:"19 ŞUBAT — 20 MART",
+  element:"Su",quality:"Değişken",ruler:"Neptün / Jüpiter",
+  description:"Balık; hayal gücü, sezgi, merhamet ve iç dünyayla ilişkilendirilir. Geleneksel yönetici Jüpiter, modern astrolojide Neptün olarak kabul edilir."
+ }
+];
+
+
+/* ÇEMBERİ OLUŞTUR */
+const wheel=document.getElementById("wheel");
+
+for(let i=0;i<60;i++){
+ const tick=document.createElement("span");
+ tick.style.cssText=`
+  position:absolute;
+  width:1px;
+  height:${i%5===0?"11px":"6px"};
+  background:rgba(199,168,117,${i%5===0?".8":".35"});
+  top:0;
+  left:50%;
+  transform:translateX(-50%) rotate(${i*6}deg);
+  transform-origin:50% 155px;
+ `;
+ wheel.appendChild(tick);
+}
+
+signs.forEach((sign,index)=>{
+ const angle=(index*30-90)*Math.PI/180;
+ const radius=43;
+ const x=50+Math.cos(angle)*radius;
+ const y=50+Math.sin(angle)*radius;
+
+ const button=document.createElement("button");
+ button.type="button";
+ button.className="sign";
+ button.textContent=sign.symbol;
+ button.style.left=x+"%";
+ button.style.top=y+"%";
+ button.setAttribute("aria-label",sign.name);
+
+ button.addEventListener("click",()=>showSign(index));
+ wheel.appendChild(button);
+});
+
+function showSign(index){
+ const sign=signs[index];
+
+ document.getElementById("signName").textContent=sign.name;
+ document.getElementById("signDate").textContent=sign.date;
+ document.getElementById("signDescription").textContent=sign.description;
+ document.getElementById("element").textContent=sign.element;
+ document.getElementById("quality").textContent=sign.quality;
+ document.getElementById("ruler").textContent=sign.ruler;
+
+ document.querySelectorAll(".sign").forEach((button,i)=>{
+  button.classList.toggle("active",i===index);
+ });
+}
+
+showSign(0);
+</script>
+
+</body>
+</html>

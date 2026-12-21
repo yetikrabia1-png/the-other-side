@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Antik dünyanın büyük medeniyetlerini, tarihlerini, kültürlerini ve keşiflerini keşfedin.">
+  <meta name="theme-color" content="#171512">
+  <title>Antik Dünya | THE OTHER SIDE</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #171512;
+      color: #eee8dc;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .aw-header {
+      min-height: 76px;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #39332a;
+      gap: 20px;
+    }
+
+    .aw-logo {
+      color: #d2ad70;
+      font-size: 21px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .aw-back {
+      color: #d9cbb4;
+      font-size: 14px;
+      border-bottom: 1px solid #9b8055;
+      padding-bottom: 4px;
+    }
+
+    .aw-hero {
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      padding: 70px 9%;
+      background:
+        linear-gradient(90deg, rgba(15,13,11,.94), rgba(15,13,11,.38)),
+        url("images/ancient.jpg") center/cover;
+    }
+
+    .aw-hero-content {
+      max-width: 680px;
+    }
+
+    .aw-eyebrow {
+      color: #d1a968;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 17px;
+    }
+
+    .aw-hero h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.12;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+
+    .aw-hero p {
+      color: #d5cabb;
+      max-width: 570px;
+      font-size: 16px;
+    }
+
+    .aw-intro {
+      max-width: 1100px;
+      margin: 65px auto 35px;
+      padding: 0 25px;
+      text-align: center;
+    }
+
+    .aw-intro h2 {
+      font-size: 31px;
+      font-weight: normal;
+      margin-bottom: 14px;
+    }
+
+    .aw-intro p {
+      color: #b9ad9c;
+      max-width: 780px;
+      margin: auto;
+      font-size: 15px;
+    }
+
+    .aw-line {
+      width: 65px;
+      height: 2px;
+      background: #b9955d;
+      margin: 22px auto;
+    }
+
+    .aw-tools {
+      max-width: 1150px;
+      margin: 35px auto 30px;
+      padding: 0 25px;
+    }
+
+    .aw-search {
+      width: 100%;
+      padding: 16px 19px;
+      border: 1px solid #514536;
+      background: #211e19;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      border-radius: 3px;
+      font-family: Arial, sans-serif;
+    }
+
+    .aw-search:focus {
+      border-color: #c5a16a;
+    }
+
+    .aw-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .aw-filter {
+      padding: 9px 17px;
+      border: 1px solid #514536;
+      background: transparent;
+      color: #cfc2af;
+      cursor: pointer;
+      border-radius: 2px;
+      font-size: 13px;
+    }
+
+    .aw-filter:hover,
+    .aw-filter.active {
+      background: #b18d58;
+      color: #171512;
+      border-color: #b18d58;
+    }
+
+    .aw-section-title {
+      max-width: 1100px;
+      margin: 55px auto 25px;
+      padding: 0 25px;
+    }
+
+    .aw-section-title h2 {
+      font-size: 29px;
+      font-weight: normal;
+    }
+
+    .aw-section-title p {
+      color: #a99d8c;
+      font-size: 14px;
+      margin-top: 7px;
+    }
+
+    .aw-grid {
+      max-width: 1150px;
+      padding: 0 25px;
+      margin: 0 auto 85px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 23px;
+    }
+
+    .aw-card {
+      height: 340px;
+      position: relative;
+      overflow: hidden;
+      background: #29241d;
+      border: 1px solid #393127;
+      display: block;
+      isolation: isolate;
+    }
+
+    .aw-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transition: transform .6s ease;
+    }
+
+    .aw-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .aw-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(
+        to top,
+        rgba(12,10,8,.97) 0%,
+        rgba(12,10,8,.65) 45%,
+        rgba(12,10,8,.05) 100%
+      );
+      z-index: -1;
+    }
+
+    .aw-number {
+      color: #d3ad70;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    .aw-overlay h3 {
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .aw-overlay p {
+      color: #d3c9ba;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .aw-discover {
+      color: #d6b77f;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-top: 15px;
+    }
+
+    .aw-empty {
+      display: none;
+      text-align: center;
+      color: #c6b9a6;
+      padding: 45px 20px;
+      grid-column: 1 / -1;
+    }
+
+    .aw-footer {
+      border-top: 1px solid #39332a;
+      padding: 35px 20px;
+      text-align: center;
+      color: #938777;
+      font-size: 13px;
+    }
+
+    .aw-footer strong {
+      display: block;
+      color: #c5a16a;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 850px) {
+      .aw-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .aw-header {
+        padding: 17px 5%;
+      }
+
+      .aw-logo {
+        font-size: 16px;
+      }
+
+      .aw-hero {
+        min-height: 340px;
+        padding: 55px 7%;
+      }
+
+      .aw-grid {
+        grid-template-columns: 1fr;
+        padding: 0 18px;
+      }
+
+      .aw-card {
+        height: 320px;
+      }
+
+      .aw-intro {
+        margin-top: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="aw-header">
+    <a class="aw-logo" href="index.html">THE OTHER SIDE</a>
+    <a class="aw-back" href="index.html">← Ana Sayfa</a>
+  </header>
+
+  <main>
+    <section class="aw-hero">
+      <div class="aw-hero-content">
+        <div class="aw-eyebrow">THE HISTORY COLLECTION</div>
+        <h1>Antik Dünyanın<br>İzinde</h1>
+        <p>
+          İnsanlık tarihinin en eski uygarlıklarına yolculuk.
+          Krallıkların yükselişini, unutulmuş şehirleri,
+          büyük keşifleri ve geçmişten günümüze ulaşan
+          mirasları keşfet.
+        </p>
+      </div>
+    </section>
+
+    <section class="aw-intro">
+      <h2>Geçmişin Kapılarını Arala</h2>
+      <div class="aw-line"></div>
+      <p>
+        Binlerce yıl önce insanlar şehirler kurdu, yazıyı geliştirdi,
+        gökyüzünü gözlemledi, anıtsal yapılar inşa etti ve
+        bugün hâlâ hayranlık uyandıran uygarlıklar meydana getirdi.
+        Bu bölümde farklı kıtalarda doğan medeniyetleri;
+        yönetim biçimleri, inançları, bilimsel gelişmeleri,
+        mimarileri ve günlük yaşamlarıyla tanıyacaksın.
+      </p>
+    </section>
+
+    <section class="aw-tools">
+      <input
+        class="aw-search"
+        type="search"
+        id="awSearch"
+        placeholder="Bir uygarlık ara... Örn: Mısır, Roma, Maya"
+        aria-label="Uygarlık ara"
+      >
+
+      <div class="aw-filters" aria-label="Uygarlık kategorileri">
+        <button class="aw-filter active" data-filter="all">Tümü</button>
+        <button class="aw-filter" data-filter="near-east">Mezopotamya ve Anadolu</button>
+        <button class="aw-filter" data-filter="mediterranean">Akdeniz Dünyası</button>
+        <button class="aw-filter" data-filter="americas">Amerika Uygarlıkları</button>
+        <button class="aw-filter" data-filter="asia">Asya ve Diğerleri</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="aw-section-title">
+        <h2>Uygarlıklar Atlası</h2>
+        <p>Her medeniyet, insanlık tarihinin farklı bir hikâyesini anlatır.</p>
+      </div>
+
+      <div class="aw-grid" id="awGrid">
+
+        <a class="aw-card" data-category="near-east"
+           href="ancient-world/egypt.html">
+          <img src="images/egypt.jpg" alt="Antik Mısır ve piramitler" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">01 / KUZEY AFRİKA</span>
+            <h3>Antik Mısır</h3>
+            <p>Firavunlar, piramitler, hiyeroglifler ve Nil Nehri çevresinde gelişen binlerce yıllık uygarlık.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="near-east"
+           href="ancient-world/mesopotamia.html">
+          <img src="images/mesopotamia.jpg" alt="Mezopotamya uygarlıkları" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">02 / VERİMLİ HİLAL</span>
+            <h3>Mezopotamya</h3>
+            <p>Sümerler, Akadlar, Babiller ve Asurluların yazı, hukuk ve şehir yaşamına katkıları.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="mediterranean"
+           href="ancient-world/greece.html">
+          <img src="images/greece.jpg" alt="Antik Yunan tapınakları" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">03 / EGE HAVZASI</span>
+            <h3>Antik Yunan</h3>
+            <p>Felsefe, demokrasi, tiyatro, mitoloji ve şehir devletlerinin dünyası.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="mediterranean"
+           href="ancient-world/rome.html">
+          <img src="images/rome.jpg" alt="Antik Roma mimarisi" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">04 / İTALYA</span>
+            <h3>Roma İmparatorluğu</h3>
+            <p>Hukuk, yollar, mühendislik, lejyonlar ve Akdeniz'e yayılan büyük bir imparatorluk.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="americas"
+           href="ancient-world/maya.html">
+          <img src="images/maya.jpg" alt="Maya uygarlığı tapınağı" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">05 / ORTA AMERİKA</span>
+            <h3>Maya Uygarlığı</h3>
+            <p>Gelişmiş takvimler, matematik, astronomi ve görkemli şehirleriyle Maya dünyası.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="americas"
+           href="ancient-world/aztec.html">
+          <img src="images/aztec.jpg" alt="Aztek uygarlığı ve tapınakları" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">06 / MEKSİKA</span>
+            <h3>Aztek Uygarlığı</h3>
+            <p>Tenochtitlan şehri, güçlü yönetim düzeni, pazarları ve zengin kültürel yaşamı.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="americas"
+           href="ancient-world/inca.html">
+          <img src="images/inca.jpg" alt="İnka uygarlığı ve And Dağları" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">07 / AND DAĞLARI</span>
+            <h3>İnka İmparatorluğu</h3>
+            <p>And Dağları'nda yollar, teraslı tarım alanları ve taş işçiliğiyle kurulan büyük düzen.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="near-east"
+           href="ancient-world/persia.html">
+          <img src="images/persia.jpg" alt="Antik Pers uygarlığı" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">08 / İRAN PLATOSU</span>
+            <h3>Pers İmparatorluğu</h3>
+            <p>Geniş yollar, satraplık sistemi, çok kültürlü yönetim ve görkemli saraylar.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="near-east"
+           href="ancient-world/gobeklitepe.html">
+          <img src="images/gobeklitepe.jpg" alt="Göbeklitepe taş sütunları" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">09 / ANADOLU</span>
+            <h3>Göbeklitepe</h3>
+            <p>Avcı-toplayıcı toplulukların dünyasına ışık tutan, Neolitik dönemin dikkat çekici alanı.</p>
+            <span class="aw-discover">ALANI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="near-east"
+           href="ancient-world/hittites.html">
+          <img src="images/hittites.jpg" alt="Hitit uygarlığı ve Anadolu kalıntıları" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">10 / ANADOLU</span>
+            <h3>Hititler</h3>
+            <p>Hattuşa başkentinden diplomasiye, antlaşmalardan Anadolu'nun siyasi tarihine.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="asia"
+           href="ancient-world/ancient-china.html">
+          <img src="images/ancient-china.jpg" alt="Antik Çin mimarisi" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">11 / DOĞU ASYA</span>
+            <h3>Antik Çin</h3>
+            <p>Hanedanlıklar, felsefe, yazı, ipek üretimi ve bilimsel buluşlarla şekillenen tarih.</p>
+            <span class="aw-discover">UYGARLIĞI KEŞFET →</span>
+          </div>
+        </a>
+
+        <a class="aw-card" data-category="asia"
+           href="ancient-world/vikings.html">
+          <img src="images/vikings.jpg" alt="Viking gemisi ve İskandinav tarihi" loading="lazy" width="600" height="400">
+          <div class="aw-overlay">
+            <span class="aw-number">12 / KUZEY AVRUPA</span>
+            <h3>Vikingler</h3>
+            <p>Denizcilik, keşifler, ticaret ağları ve İskandinav toplumlarının yaşamı.</p>
+            <span class="aw-discover">TOPLUMU KEŞFET →</span>
+          </div>
+        </a>
+
+        <div class="aw-empty" id="awEmpty">
+          Aradığın uygarlık bulunamadı. Başka bir kelime deneyebilirsin.
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="aw-footer">
+    <strong>THE OTHER SIDE</strong>
+    <p>Beyond What We Know</p>
+    <p>© 2026 THE OTHER SIDE — Geçmişin izinde keşfetmeye devam et.</p>
+  </footer>
+
+  <script>
+    const search = document.getElementById("awSearch");
+    const cards = document.querySelectorAll(".aw-card");
+    const filters = document.querySelectorAll(".aw-filter");
+    const empty = document.getElementById("awEmpty");
+
+    let selectedCategory = "all";
+
+    function filterCards() {
+      const term = search.value.toLocaleLowerCase("tr").trim();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLocaleLowerCase("tr");
+        const category = card.dataset.category;
+
+        const matchesText = text.includes(term);
+        const matchesCategory =
+          selectedCategory === "all" || category === selectedCategory;
+
+        const show = matchesText && matchesCategory;
+
+        card.style.display = show ? "block" : "none";
+
+        if (show) visibleCount++;
+      });
+
+      empty.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    search.addEventListener("input", filterCards);
+
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        filters.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.filter;
+        filterCards();
+      });
+    });
+  </script>
+
+</body>
+</html>

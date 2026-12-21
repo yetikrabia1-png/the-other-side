@@ -1,0 +1,1658 @@
+:root {
+    --bg: #090911;
+    --surface: #17131f;
+    --surface-light: #211927;
+    --plum: #352238;
+    --wine: #492d40;
+    --mauve: #80617a;
+    --gold: #c5a16a;
+    --gold-light: #dfbd87;
+    --text: #e5d9d9;
+    --muted: #aaa0aa;
+    --border: rgba(197,161,106,.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+    color: var(--text);
+    font-family: Georgia, serif;
+
+    background:
+        radial-gradient(
+            ellipse at 8% 8%,
+            rgba(103,57,101,.25),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 92% 18%,
+            rgba(57,76,112,.22),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 78% 48%,
+            rgba(104,49,78,.19),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 18% 68%,
+            rgba(70,49,91,.20),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 88%,
+            rgba(125,91,112,.13),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 48% 100%,
+            rgba(48,67,103,.17),
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            #080a13 0%,
+            #100d19 32%,
+            #100e1b 62%,
+            #090b15 100%
+        );
+}
+
+/* ATMOSFER VE YILDIZLAR */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    z-index: 0;
+    opacity: .48;
+
+    background-image:
+        radial-gradient(1px 1px at 4% 12%, #ffffff, transparent),
+        radial-gradient(2px 2px at 13% 38%, #dfbd87, transparent),
+        radial-gradient(1px 1px at 22% 81%, #d9d5e8, transparent),
+        radial-gradient(1px 1px at 31% 19%, #d9b6d4, transparent),
+        radial-gradient(2px 2px at 43% 57%, #dfbd87, transparent),
+        radial-gradient(1px 1px at 54% 9%, #ffffff, transparent),
+        radial-gradient(2px 2px at 63% 74%, #c5a16a, transparent),
+        radial-gradient(1px 1px at 72% 29%, #d9d5e8, transparent),
+        radial-gradient(2px 2px at 83% 51%, #dfbd87, transparent),
+        radial-gradient(1px 1px at 94% 15%, #ffffff, transparent),
+        radial-gradient(1px 1px at 89% 88%, #d9b6d4, transparent),
+        radial-gradient(1px 1px at 35% 92%, #d9d5e8, transparent);
+
+    background-size: 390px 390px;
+}
+
+body::after {
+    z-index: 0;
+    opacity: .85;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 35%,
+            rgba(112,58,102,.16),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 100% 42%,
+            rgba(76,94,139,.14),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(197,161,106,.055),
+            transparent 28%
+        ),
+        radial-gradient(
+            ellipse at 30% 100%,
+            rgba(103,54,91,.13),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 90% 100%,
+            rgba(75,88,130,.12),
+            transparent 36%
+        );
+}
+
+.header,
+main,
+.footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+
+.header {
+    min-height: 72px;
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: rgba(10,9,17,.94);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 19px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.navbar a,
+.footer-links a {
+    color: #c0b5bd;
+    text-decoration: none;
+    font-size: 12px;
+    transition: color .25s;
+}
+
+.navbar a:hover,
+.footer-links a:hover {
+    color: var(--gold-light);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-actions input {
+    width: 125px;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: rgba(255,255,255,.035);
+    color: white;
+    outline: none;
+}
+
+.header-actions input:focus {
+    border-color: var(--gold);
+}
+
+.header-actions input::placeholder {
+    color: #aaa0aa;
+}
+
+.header-actions button {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: rgba(255,255,255,.025);
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.header-actions button:hover {
+    background: rgba(197,161,106,.14);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(90deg,
+            rgba(9,8,16,.94) 0%,
+            rgba(15,10,20,.78) 43%,
+            rgba(17,10,20,.22) 100%),
+        url("images/hero.jpg") center 48% / cover no-repeat;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(0deg, #0b0912 0%, transparent 24%),
+        linear-gradient(180deg, rgba(9,8,16,.35), transparent 35%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 370px;
+    height: 370px;
+    right: 5%;
+    top: 10%;
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        rgba(157,94,133,.17),
+        rgba(197,161,106,.05) 42%,
+        transparent 70%
+    );
+}
+
+.hero-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 2;
+    animation: heroEnter .8s ease both;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6.5vw, 82px);
+    line-height: 1.12;
+    font-weight: 400;
+    margin-bottom: 20px;
+    text-shadow: 0 5px 35px rgba(0,0,0,.4);
+}
+
+.hero h1 span {
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 510px;
+    color: #d0c4cc;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 26px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 14px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+    background: rgba(8,7,14,.35);
+}
+
+.main-button:hover {
+    background: var(--gold);
+    color: #100c12;
+    box-shadow: 0 0 22px rgba(197,161,106,.2);
+}
+
+/* GENEL BÖLÜMLER */
+
+.section {
+    padding: 48px 6%;
+    position: relative;
+}
+
+.section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(197,161,106,.32),
+        rgba(128,97,122,.28),
+        transparent
+    );
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.section-title-row h2,
+.lab-intro h2 {
+    font-size: 31px;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.section-title-row a,
+.text-link {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* KATEGORİLER / KEŞFET */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.category-card {
+    height: 325px;
+    min-width: 0;
+    display: block;
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: white;
+    text-decoration: none;
+
+    background: linear-gradient(145deg, #291d30, #13111b);
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        180deg,
+        rgba(9,7,15,.02) 10%,
+        rgba(9,7,15,.08) 38%,
+        rgba(9,7,15,.88) 100%
+    );
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 9px;
+    border: 1px solid transparent;
+    transition: border-color .3s;
+    pointer-events: none;
+}
+
+.category-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .65s ease;
+}
+
+.category-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+.category-card:hover img {
+    transform: scale(1.045);
+}
+
+.category-card:hover::after {
+    border-color: rgba(223,189,135,.35);
+}
+
+.card-content {
+    position: absolute;
+    z-index: 3;
+    bottom: 21px;
+    left: 20px;
+    right: 15px;
+}
+
+.card-content span {
+    color: var(--gold-light);
+    font-size: 19px;
+}
+
+.card-content h3 {
+    margin: 9px 0;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.card-content p {
+    color: #d0c4cc;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+/* GÜNÜN KEŞFİ */
+
+.featured {
+    display: grid;
+    grid-template-columns: .88fr 1.12fr;
+    gap: 34px;
+    align-items: center;
+
+    padding: 55px 6%;
+
+    background:
+        radial-gradient(
+            ellipse at 78% 48%,
+            rgba(105,61,91,.23),
+            transparent 52%
+        ),
+        linear-gradient(
+            110deg,
+            rgba(29,20,35,.96),
+            rgba(15,12,23,.94)
+        );
+
+    border-top: 1px solid rgba(197,161,106,.23);
+    border-bottom: 1px solid rgba(197,161,106,.23);
+}
+
+.featured-text {
+    position: relative;
+    padding: 5px 0;
+}
+
+.featured-text h2 {
+    font-size: clamp(32px, 4vw, 49px);
+    line-height: 1.15;
+    font-weight: 400;
+    margin-bottom: 18px;
+    color: var(--text);
+}
+
+.featured-text > p:not(.eyebrow):not(.featured-number) {
+    color: #c3b6c0;
+    line-height: 1.85;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.featured-number {
+    color: var(--gold-light);
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+.featured-image {
+    height: 405px;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+
+    border: 1px solid rgba(197,161,106,.38);
+    background: var(--surface);
+
+    box-shadow: 0 16px 45px rgba(0,0,0,.35);
+}
+
+.featured-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 7px solid rgba(9,8,16,.10);
+}
+
+.featured-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .6s ease;
+}
+
+.featured-image:hover img {
+    transform: scale(1.025);
+}
+
+.discovery-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.discovery-controls button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    color: var(--gold-light);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+    transition: .25s;
+}
+
+.discovery-controls button:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+/* KEŞİF LABORATUVARI */
+
+.laboratory {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.lab-intro {
+    grid-column: span 4;
+    margin-bottom: 5px;
+    padding: 5px 0 10px;
+}
+
+.lab-intro h2 {
+    font-size: 39px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.lab-intro > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.test-card {
+    min-height: 245px;
+    min-width: 0;
+    display: block;
+
+    border: 1px solid var(--border);
+
+    background:
+        linear-gradient(155deg, rgba(65,42,65,.58), transparent 65%),
+        linear-gradient(160deg, #211927, #100f18);
+
+    color: var(--text);
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color .3s, transform .3s;
+}
+
+.test-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+
+.test-card img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.test-card:hover img {
+    transform: scale(1.035);
+}
+
+.test-card div {
+    padding: 14px;
+}
+
+.test-card h3 {
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.test-card p {
+    font-size: 12px;
+    color: var(--gold-light);
+}
+
+/* ABONELİK */
+
+.newsletter {
+    margin: 18px 5% 25px;
+    padding: 30px 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 50%,
+            rgba(133,78,111,.18),
+            transparent 48%
+        ),
+        linear-gradient(110deg, #281d30, #15111e);
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.newsletter h2 {
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 9px;
+}
+
+.newsletter p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.newsletter form {
+    display: flex;
+    gap: 9px;
+}
+
+.newsletter input {
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 12px 15px;
+    color: white;
+    min-width: 190px;
+    outline: none;
+}
+
+.newsletter input:focus {
+    border-color: var(--gold);
+}
+
+.newsletter button {
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: #100c12;
+    border-radius: 25px;
+    padding: 12px 19px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.newsletter button:hover {
+    background: var(--gold-light);
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 25px 5%;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    background: rgba(8,7,14,.82);
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a,
+.footer p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* FAVORİ */
+
+#favoriteBtn.active {
+    color: #d78eaa;
+    border-color: #d78eaa;
+}
+
+/* SEÇİM VE ODAK */
+
+::selection {
+    background: rgba(128,97,122,.45);
+    color: white;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .category-card {
+        height: 320px;
+    }
+
+    .featured {
+        grid-template-columns: .9fr 1.1fr;
+        gap: 22px;
+        padding: 42px 5%;
+    }
+
+    .featured-image {
+        height: 330px;
+    }
+
+    .laboratory {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lab-intro {
+        grid-column: span 2;
+    }
+
+    .hero {
+        min-height: 510px;
+    }
+
+    .section {
+        padding: 42px 5%;
+    }
+}
+
+/* TELEFON */
+
+@media (max-width: 550px) {
+    .header {
+        padding: 14px 5%;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .header-actions input {
+        flex: 1;
+    }
+
+    .navbar {
+        gap: 13px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 455px;
+        padding: 60px 7%;
+        background-position: 58% center;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 36px 5%;
+    }
+
+    .section-title-row {
+        margin-bottom: 18px;
+    }
+
+    .section-title-row h2 {
+        font-size: 25px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .category-card {
+        height: 225px;
+    }
+
+    .card-content {
+        left: 12px;
+        bottom: 13px;
+    }
+
+    .card-content h3 {
+        font-size: 17px;
+    }
+
+    .card-content p {
+        font-size: 10px;
+    }
+
+    .featured {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 38px 5%;
+    }
+
+    .featured-text h2 {
+        font-size: 34px;
+    }
+
+    .featured-image {
+        height: 280px;
+        width: 100%;
+    }
+
+    .laboratory {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .lab-intro {
+        grid-column: span 2;
+    }
+
+    .lab-intro h2 {
+        font-size: 31px;
+    }
+
+    .test-card {
+        min-height: 210px;
+    }
+
+    .test-card img {
+        height: 125px;
+    }
+
+    .test-card div {
+        padding: 11px;
+    }
+
+    .test-card h3 {
+        font-size: 15px;
+    }
+
+    .newsletter {
+        margin: 12px 4% 20px;
+        padding: 23px 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+    }
+
+    .newsletter form {
+        flex-wrap: wrap;
+    }
+
+    .newsletter input {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* HAREKET AZALTMA */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+/* =========================================
+   ANA SAYFA SON DOKUNUŞLAR
+========================================= */
+
+/* ARAMA ALANI */
+
+.search-wrap {
+    position: relative;
+    width: 155px;
+    z-index: 20;
+}
+
+.search-wrap input {
+    width: 100%;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 310px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 8px;
+
+    background: rgba(19, 15, 26, .98);
+    border: 1px solid rgba(197,161,106,.35);
+    border-radius: 5px;
+    box-shadow: 0 18px 45px rgba(0,0,0,.48);
+    backdrop-filter: blur(14px);
+
+    display: none;
+}
+
+.search-results.show {
+    display: block;
+    animation: searchAppear .18s ease both;
+}
+
+@keyframes searchAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-result-item {
+    display: block;
+    padding: 12px 13px;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(197,161,106,.10);
+    transition: background .2s, padding .2s;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background: rgba(197,161,106,.09);
+    padding-left: 17px;
+}
+
+.search-result-item strong {
+    display: block;
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.search-result-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.search-empty {
+    padding: 17px 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ABONELİK MESAJI */
+
+.newsletter {
+    position: relative;
+}
+
+.newsletter-message {
+    flex-basis: 100%;
+    width: 100%;
+    min-height: 16px;
+    color: var(--gold-light);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.newsletter-message.error {
+    color: #d99b9b;
+}
+
+.newsletter-message.success {
+    color: #b9d4b0;
+}
+
+.newsletter button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+/* ARAMA ODAĞI */
+
+.search-wrap input:focus {
+    box-shadow: 0 0 0 3px rgba(197,161,106,.07);
+}
+
+/* TELEFON */
+
+@media (max-width: 550px) {
+    .search-wrap {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .search-results {
+        width: min(310px, 88vw);
+        right: 0;
+    }
+
+    .newsletter-message {
+        text-align: center;
+    }
+}
+/* NEWSLETTER - YENİ TASARIM */
+
+.newsletter-section {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 22px;
+    margin-top: 70px;
+    background:
+        radial-gradient(ellipse at 50% 110%, rgba(128, 97, 122, .22), transparent 60%),
+        linear-gradient(135deg, #17121d, #211725 55%, #17121d);
+    border-top: 1px solid rgba(197, 161, 106, .18);
+    border-bottom: 1px solid rgba(197, 161, 106, .18);
+    text-align: center;
+}
+
+.newsletter-section::before,
+.newsletter-section::after {
+    content: "✦";
+    position: absolute;
+    color: rgba(197, 161, 106, .35);
+    font-size: 28px;
+}
+
+.newsletter-section::before {
+    top: 30px;
+    left: 12%;
+}
+
+.newsletter-section::after {
+    bottom: 30px;
+    right: 12%;
+}
+
+.newsletter-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.newsletter-eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.newsletter-inner h2 {
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 17px;
+}
+
+.newsletter-inner h2 em {
+    color: var(--gold-light);
+    font-weight: 400;
+}
+
+.newsletter-inner > p {
+    max-width: 470px;
+    margin: 0 auto 30px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.newsletter-form {
+    max-width: 490px;
+    margin: 0 auto;
+}
+
+.newsletter-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px;
+    background: rgba(8, 8, 15, .65);
+    border: 1px solid rgba(197, 161, 106, .35);
+    border-radius: 5px;
+    transition: border-color .25s ease;
+}
+
+.newsletter-input-wrap:focus-within {
+    border-color: var(--gold);
+}
+
+.newsletter-input-wrap input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 14px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.newsletter-input-wrap input::placeholder {
+    color: #827783;
+}
+
+.newsletter-input-wrap button {
+    padding: 13px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    background: var(--gold);
+    color: #17121a;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
+    white-space: nowrap;
+}
+
+.newsletter-input-wrap button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.newsletter-input-wrap button span {
+    margin-left: 7px;
+}
+
+.newsletter-note {
+    margin-top: 23px;
+    color: #9b8d9b;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+.newsletter-note span {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+.newsletter-message {
+    min-height: 18px;
+    margin: 10px 0 0;
+    color: var(--gold-light);
+    font-size: 12px;
+}
+
+@media (max-width: 520px) {
+    .newsletter-section {
+        padding: 65px 18px;
+        margin-top: 45px;
+    }
+
+    .newsletter-input-wrap {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .newsletter-input-wrap input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .newsletter-input-wrap button {
+        width: 100%;
+    }
+}
+/* NEWSLETTER - KOMPAKT ÖLÇÜLER */
+
+.newsletter-section {
+    padding: 55px 20px;
+    margin-top: 45px;
+}
+
+.newsletter-eyebrow {
+    font-size: 9px;
+    margin-bottom: 13px;
+    letter-spacing: 3px;
+}
+
+.newsletter-inner h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 12px;
+}
+
+.newsletter-inner > p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.newsletter-form {
+    max-width: 430px;
+}
+
+.newsletter-input-wrap {
+    padding: 5px;
+    gap: 6px;
+}
+
+.newsletter-input-wrap input {
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.newsletter-input-wrap button {
+    padding: 11px 16px;
+    font-size: 11px;
+}
+
+.newsletter-note {
+    margin-top: 16px;
+    font-size: 10px;
+}
+
+.newsletter-section::before,
+.newsletter-section::after {
+    font-size: 21px;
+}
+
+@media (max-width: 520px) {
+    .newsletter-section {
+        padding: 45px 17px;
+        margin-top: 35px;
+    }
+}
+/* KEŞFET BÖLÜMÜ ARKA PLAN GÖRSELİ */
+#categories {
+    position: relative;
+    background-image:
+        linear-gradient(
+            rgba(24, 15, 30, 0.45),
+            rgba(24, 15, 30, 0.65)
+        ),
+        url("images/kesfet-arka-plan.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
+}
+/* KEŞİF LABORATUVARI ARKA PLAN */
+#laboratory {
+    background-image:
+        linear-gradient(
+            rgba(35, 20, 42, 0.42),
+            rgba(35, 20, 42, 0.62)
+        ),
+        url("images/kesif-laboratuvari.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* MOBİL UYUMLULUK */
+@media (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 70px 6%;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 48px);
+        line-height: 1.15;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    button, a {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+/* MASAÜSTÜNDE MOBİL MENÜYÜ GİZLE */
+.menu-toggle {
+    display: none;
+}
+
+/* SADECE TELEFONDA GÖSTER */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+}
+@media (max-width: 768px) {
+
+    .navbar {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        right: 6%;
+        width: 220px;
+        padding: 12px;
+        background: #11101a;
+        border: 1px solid rgba(201,169,110,.35);
+        border-radius: 12px;
+        z-index: 1000;
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .navbar a {
+        padding: 13px;
+        text-align: left;
+    }
+
+    .menu-toggle {
+        cursor: pointer;
+        color: #ead4a6;
+        background: transparent;
+        border: 1px solid #c9a96e;
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 23px;
+    }
+}
+/* MOBİL KATEGORİ KARTLARI */
+@media (max-width: 550px) {
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        min-width: 0;
+        height: 230px;
+    }
+
+    .category-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .card-content {
+        padding: 12px;
+    }
+
+    .card-content h3 {
+        font-size: 16px;
+    }
+
+    .card-content p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .section-title-row {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .section-title-row h2 {
+        font-size: 25px;
+    }
+
+    .section-title-row a {
+        font-size: 12px;
+    }
+}
+/* MOBİL KEŞİF LABORATUVARI */
+@media (max-width: 550px) {
+
+    .laboratory {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .lab-intro {
+        grid-column: 1 / -1;
+        margin-bottom: 10px;
+    }
+
+    .lab-intro h2 {
+        font-size: clamp(28px, 8vw, 38px);
+        line-height: 1.15;
+    }
+
+    .lab-intro > p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .test-card {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .test-card img {
+        width: 100%;
+        height: 145px;
+        object-fit: cover;
+    }
+
+    .test-card h3 {
+        font-size: 15px;
+    }
+
+    .test-card p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+/* MOBİL GÜNÜN KEŞFİ */
+@media (max-width: 550px) {
+
+    .featured {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+
+    .featured-text {
+        width: 100%;
+        order: 1;
+    }
+
+    .featured-text h2 {
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.2;
+    }
+
+    .featured-text > p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .featured-image {
+        width: 100%;
+        order: 2;
+    }
+
+    .featured-image img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .discovery-controls {
+        display: flex;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .discovery-controls button {
+        min-width: 42px;
+        min-height: 42px;
+    }
+}
+/* MOBİL BÜLTEN */
+@media (max-width: 550px) {
+
+    .newsletter-section {
+        padding: 45px 6%;
+    }
+
+    .newsletter-inner {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .newsletter-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .newsletter-inner h2 {
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 1.2;
+    }
+
+    .newsletter-inner > p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .newsletter-form {
+        width: 100%;
+    }
+
+    .newsletter-input-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .newsletter-input-wrap input,
+    .newsletter-input-wrap button {
+        width: 100%;
+        min-height: 46px;
+        box-sizing: border-box;
+    }
+
+    .newsletter-message {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .newsletter-note {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}

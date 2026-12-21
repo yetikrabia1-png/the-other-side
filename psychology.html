@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psikoloji | THE OTHER SIDE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#171816;
+ --panel:#20211e;
+ --panel2:#252620;
+ --cream:#eee8dc;
+ --muted:#aaa496;
+ --gold:#c9a96e;
+ --line:rgba(220,198,155,.18);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Georgia,serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+img{width:100%;display:block;object-fit:cover}
+button{font-family:inherit}
+
+header{
+ min-height:78px;padding:18px 7%;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);
+ background:#171816;
+}
+.logo{font-size:21px;letter-spacing:3px;font-weight:bold}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:23px;font-size:13px;color:#c9c2b6}
+nav a:hover,.home:hover{color:var(--gold)}
+.home{border:1px solid var(--line);padding:8px 15px;font-size:11px;letter-spacing:1px}
+
+.hero{
+ min-height:590px;display:flex;align-items:center;padding:80px 9%;
+ background:linear-gradient(90deg,rgba(17,18,16,.97),rgba(17,18,16,.82) 43%,rgba(17,18,16,.12)),url("images/psychology-hero.jpg") center/cover;
+}
+.hero-content{max-width:620px}
+.eyebrow,.small-title{color:var(--gold);letter-spacing:4px;font-size:10px}
+.hero h1{font-size:clamp(58px,8vw,100px);font-weight:normal;line-height:1.05;margin:20px 0}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{max-width:520px;color:#d0c9bd;font-size:16px}
+.hero-button{display:inline-block;margin-top:30px;padding:12px 23px;border:1px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:2px;transition:.3s}
+.hero-button:hover{background:var(--gold);color:#171816}
+
+.intro{padding:75px 9% 65px;text-align:center}
+.intro h2{font-size:clamp(30px,4vw,47px);font-weight:normal;margin:15px 0}
+.intro p{max-width:700px;margin:auto;color:var(--muted);font-size:15px}
+
+.section{padding:65px 7% 85px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:35px}
+.section-heading h2{font-size:clamp(28px,4vw,41px);font-weight:normal}
+.section-heading p{max-width:350px;text-align:right;color:var(--muted);font-size:13px}
+
+/* ZİHNİN DERİNLİKLERİ */
+
+.depth-section{
+ padding:75px 7%;
+ background:#1d1e1a;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+.depth-intro{max-width:760px;margin-bottom:35px}
+.depth-intro h2{font-size:clamp(34px,5vw,55px);font-weight:normal;line-height:1.2;margin:13px 0}
+.depth-intro p{color:var(--muted);font-size:14px;max-width:680px}
+
+.depth-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+.depth-item{
+ display:flex;
+ gap:18px;
+ align-items:flex-start;
+ padding:22px;
+ background:#22231f;
+ border:1px solid var(--line);
+ min-height:135px;
+ transition:.3s;
+}
+.depth-item:hover{
+ border-color:rgba(201,169,110,.5);
+ background:#252620;
+}
+.depth-number{
+ font-size:27px;
+ color:var(--gold);
+ font-style:italic;
+ line-height:1.3;
+}
+.depth-item h3{
+ font-size:21px;
+ font-weight:normal;
+ margin-bottom:7px;
+}
+.depth-item p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.7;
+}
+.depth-button{
+ display:inline-block;
+ margin-top:30px;
+ padding:13px 22px;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+.depth-button:hover{
+ background:var(--gold);
+ color:#171816;
+}
+
+/* PAREIDOLIA */
+
+.discover{padding:75px 7%}
+.discover-panel{display:grid;grid-template-columns:1.08fr 1fr;background:#22231f;border:1px solid var(--line);min-height:420px;overflow:hidden}
+.discover-image{min-height:420px}
+.discover-image img{height:100%;min-height:420px;filter:brightness(.84)}
+.discover-text{padding:50px;display:flex;flex-direction:column;justify-content:center}
+.discover-text h2{font-size:clamp(30px,4vw,46px);line-height:1.2;font-weight:normal;margin:15px 0}
+.discover-text p{font-size:14px;color:var(--muted)}
+.discover-note{margin-top:20px;padding-left:17px;border-left:2px solid var(--gold);color:#d8cbb6;font-size:13px;font-style:italic}
+.text-link{color:var(--gold);font-size:10px;letter-spacing:2px;margin-top:25px}
+
+/* LABORATUVAR */
+
+.lab{padding:80px 7%;background:#20211e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lab-heading{max-width:760px;margin-bottom:40px}
+.lab-heading h2{font-size:clamp(35px,5vw,56px);font-weight:normal;margin:12px 0}
+.lab-heading p{color:var(--muted);font-size:14px}
+.lab-tabs{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:25px}
+.lab-tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:12px 17px;cursor:pointer;font-size:12px;transition:.25s}
+.lab-tab:hover,.lab-tab.active{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.07)}
+.lab-panel{display:none;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:start;padding:35px;background:#191a17;border:1px solid var(--line)}
+.lab-panel.active{display:grid}
+.experiment-label{color:var(--gold);font-size:10px;letter-spacing:2px}
+.lab-panel h3{font-size:29px;font-weight:normal;margin:10px 0}
+.lab-panel .description{color:var(--muted);font-size:13px}
+.science-note{margin-top:22px;padding:17px;background:#24251f;border-left:2px solid var(--gold)}
+.science-note strong{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:7px}
+.science-note p{font-size:12px;color:#c5bdaf}
+
+.question-area{background:#22231f;border:1px solid var(--line);padding:25px}
+.question-top{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px;margin-bottom:18px}
+.question-area h4{font-size:16px;font-weight:normal;margin-bottom:18px}
+.word{font-family:Arial,sans-serif;font-size:clamp(35px,6vw,49px);font-weight:bold;text-align:center;padding:25px 10px;letter-spacing:4px;background:#292a24;margin-bottom:18px}
+.answer-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.answer-buttons button,.control-button{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:10px 15px;cursor:pointer;font-size:12px;transition:.2s}
+.answer-buttons button:hover,.control-button:hover{background:var(--gold);color:#171816}
+.answer-buttons button:disabled{opacity:.35;cursor:not-allowed}
+.result{min-height:50px;margin-top:17px;color:var(--gold);font-size:13px}
+.progress-track{height:3px;background:#3a3a31;margin:12px 0 18px}
+.progress-bar{height:3px;width:0;background:var(--gold);transition:.3s}
+.score-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:15px}
+.result-screen{display:none;padding:22px;background:#292a24;margin-top:15px}
+.result-screen h4{font-size:23px;color:var(--gold);margin-bottom:8px}
+.result-screen p{font-size:13px;color:var(--muted)}
+.result-screen .control-button{margin-top:15px}
+
+/* OPTİK İLLÜZYONLAR */
+
+.illusion-stage{background:#292a24;padding:20px;margin:15px 0;text-align:center}
+.illusion-stage svg{width:100%;max-width:440px;display:block;margin:auto}
+.illusion-stage line,.illusion-stage circle{stroke:#e8ddc8;stroke-width:3;fill:none}
+.illusion-stage text{fill:var(--gold);font-size:13px;font-family:Georgia,serif}
+.illusion-stage .filled{fill:#c9a96e;stroke:none}
+.illusion-stage .target{stroke:#c9a96e;stroke-width:2}
+
+/* DİKKAT */
+
+.attention-sequence{background:#292a24;padding:20px 10px;margin:15px 0;text-align:center;font-family:Arial,sans-serif;font-size:clamp(22px,4vw,30px);letter-spacing:7px;line-height:2.1;color:#e8ddc8;overflow-wrap:anywhere}
+.attention-instruction{color:#d8cbb6;font-size:12px;margin-bottom:12px}
+
+/* ARŞİV */
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:#20211e;border:1px solid var(--line);overflow:hidden;transition:.3s;cursor:pointer}
+.feature:hover{transform:translateY(-5px);border-color:var(--gold)}
+.feature img{height:220px;filter:brightness(.84);transition:.4s}
+.feature:hover img{filter:brightness(1)}
+.feature-content{padding:23px}
+.feature-content span{color:var(--gold);font-size:10px;letter-spacing:2px}
+.feature-content h3{font-size:21px;font-weight:normal;margin:9px 0}
+.feature-content p{color:var(--muted);font-size:13px}
+.file-link{display:inline-block;margin-top:16px}
+
+.quote{padding:75px 10%;text-align:center}
+.quote p{max-width:750px;margin:auto;font-size:clamp(21px,3vw,30px);font-style:italic;color:#ded4c2}
+.quote span{display:block;color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:18px}
+footer{padding:28px 7%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;letter-spacing:1px}
+footer strong{color:var(--cream);letter-spacing:3px}
+
+@media(max-width:950px){
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ .depth-list{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ header{padding:17px 5%;flex-wrap:wrap}
+ nav{width:100%;flex-wrap:wrap;gap:13px}
+ .hero{min-height:500px;padding:60px 7%}
+ .intro{padding:55px 7%}
+ .depth-section,.lab{padding:55px 5%}
+ .depth-item{padding:19px}
+ .depth-item h3{font-size:19px}
+ .depth-item p{font-size:12px}
+ .discover{padding:45px 5%}
+ .discover-panel{grid-template-columns:1fr}
+ .discover-image,.discover-image img{height:250px;min-height:250px}
+ .discover-text{padding:28px}
+ .lab-panel,.lab-panel.active{grid-template-columns:1fr;padding:18px}
+ .lab-tabs{gap:7px}
+ .lab-tab{padding:10px;font-size:11px}
+ .question-area{padding:18px}
+ .feature-grid{grid-template-columns:1fr}
+ .feature img{height:230px}
+ footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">THE <span>OTHER</span> SIDE.</a>
+ <nav>
+  <a href="index.html">Ana Sayfa</a>
+  <a href="#kesfet">Psikoloji</a>
+  <a href="#laboratuvar">Zihin Laboratuvarı</a>
+  <a href="#arsiv">Keşif Arşivi</a>
+ </nav>
+ <a href="index.html" class="home">← ANA SAYFA</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">THE SCIENCE OF THE HUMAN MIND</div>
+  <h1>Psikoloji<span>.</span></h1>
+  <p>
+   Bir düşünce nasıl oluşur? Hafızamız neden yanılır?
+   Aynı olayı yaşayan iki insan neden bambaşka şeyler görür?
+   İnsan zihninin görünmeyen dünyasını keşfet.
+  </p>
+  <a href="#kesfet" class="hero-button">ZİHNİN DERİNLİKLERİNE İN ↓</a>
+ </div>
+</section>
+
+<section class="intro" id="kesfet">
+ <div class="small-title">BEYOND THE SURFACE</div>
+ <h2>Bir zihnin içinde kaç farklı dünya var?</h2>
+ <p>
+  Psikoloji; düşünme, algılama, öğrenme, hatırlama, duygu ve
+  davranışlarımızı bilimsel yöntemlerle araştırır. Zihnin
+  yalnızca ne yaptığını değil, bunu nasıl yaptığını da inceleyelim.
+ </p>
+</section>
+
+<!-- ZİHNİN DERİNLİKLERİ: KISA ÖN İZLEME -->
+
+<section class="depth-section" id="derinlikler">
+ <div class="depth-intro">
+  <div class="small-title">A GUIDE TO THE MIND ARCHIVE</div>
+  <h2>Zihnin Derinlikleri</h2>
+  <p>
+   Hafıza, kararlar, kimlik ve rüyalar...
+   Zihnin merak uyandıran dört farklı yönüne kısa bir bakış.
+  </p>
+ </div>
+
+ <div class="depth-list">
+
+  <div class="depth-item">
+   <div class="depth-number">01</div>
+   <div>
+    <h3>Hafızanın Görünmeyen Yüzü</h3>
+    <p>Anılarımız geçmişin birebir kopyası mı, yoksa zihnimiz onları her hatırladığında yeniden mi kuruyor?</p>
+   </div>
+  </div>
+
+  <div class="depth-item">
+   <div class="depth-number">02</div>
+   <div>
+    <h3>Kararlarımızı Kim Veriyor?</h3>
+    <p>Seçimlerimizi bilinçli düşüncelerimiz mi, yoksa fark etmediğimiz zihinsel etkiler mi yönlendiriyor?</p>
+   </div>
+  </div>
+
+  <div class="depth-item">
+   <div class="depth-number">03</div>
+   <div>
+    <h3>Kendimizi Nasıl Tanırız?</h3>
+    <p>Kişiliğimiz, benlik algımız ve başkalarının gözündeki hâlimiz aynı hikâyeyi mi anlatıyor?</p>
+   </div>
+  </div>
+
+  <div class="depth-item">
+   <div class="depth-number">04</div>
+   <div>
+    <h3>Rüyaların Bilimsel Dünyası</h3>
+    <p>Uyku sırasında beynimizde neler oluyor? Rüyalar hafıza ve duygularla nasıl ilişki kuruyor?</p>
+   </div>
+  </div>
+
+ </div>
+
+ <a href="#arsiv" class="depth-button">TÜM KEŞİF DOSYALARINI GÖR →</a>
+</section>
+
+<!-- GÜNÜN KEŞFİ -->
+
+<section class="discover" id="algi">
+ <div class="discover-panel">
+  <div class="discover-image">
+   <img src="images/pareidolia.jpg" alt="Pareidolia ve yüz algısı">
+  </div>
+  <div class="discover-text">
+   <div class="small-title">TODAY'S MIND DISCOVERY · 001</div>
+   <h2>Olmayan yüzleri neden görürüz?</h2>
+   <p>
+    Bulutlarda, duvar lekelerinde veya bir ağacın gövdesinde
+    yüzler fark ettiğin oldu mu? Bu algısal eğilime
+    <strong>pareidolia</strong> denir.
+    Beynimiz belirsiz şekillerin içinde tanıdık örüntüler
+    bulmaya yatkındır. Özellikle yüzleri tanımak konusunda
+    oldukça hassas bir algı sistemine sahibiz.
+   </p>
+   <div class="discover-note">
+    Bazen birkaç rastgele çizgi, zihnimiz için bir yüze dönüşebilir.
+   </div>
+   <a class="text-link" href="psychology-discoveries/pareidolia.html">
+    KEŞİF DOSYASINI AÇ →
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- ZİHİN LABORATUVARI -->
+
+<section class="lab" id="laboratuvar">
+ <div class="lab-heading">
+  <div class="small-title">THE MIND LABORATORY</div>
+  <h2>Zihnini test et.</h2>
+  <p>
+   Bilgiyi yalnızca okumakla kalma. Algı, dikkat ve zihinsel
+   işlemleme üzerine hazırlanmış etkileşimli deneyleri tamamla.
+   Her deneyin sonunda performansını ve bilimsel açıklamasını gör.
+  </p>
+ </div>
+
+ <div class="lab-tabs">
+  <button class="lab-tab active" onclick="openExperiment('stroop',this)">01 · Renk ve Kelime</button>
+  <button class="lab-tab" onclick="openExperiment('illusion',this)">02 · Görsel Algı</button>
+  <button class="lab-tab" onclick="openExperiment('attention',this)">03 · Seçici Dikkat</button>
+ </div>
+
+ <div class="lab-panel active" id="stroop">
+  <div>
+   <div class="experiment-label">EXPERIMENT 001 · STROOP EFFECT</div>
+   <h3>Renk mi, kelime mi?</h3>
+   <p class="description">
+    Bir kelimeyi okurken beynimiz yazılı anlamı otomatik olarak
+    işlemeye eğilimlidir. Kelimenin anlamı ile yazı rengi
+    çatıştığında iki farklı bilgi arasında rekabet oluşabilir.
+    Buna Stroop etkisi denir.
+   </p>
+   <div class="science-note">
+    <strong>BİLİMSEL NOT</strong>
+    <p>
+     Stroop etkisi, otomatik okuma süreci ile göreve odaklanma
+     ihtiyacı arasındaki etkileşimi incelemek için kullanılır.
+     Bu mini oyun klinik bir dikkat testi değildir.
+    </p>
+   </div>
+  </div>
+
+  <div class="question-area">
+   <div class="question-top">
+    <span id="stroop-round">SORU 1 / 12</span>
+    <span id="stroop-timer">SÜRE: 00:00</span>
+   </div>
+   <div class="progress-track"><div class="progress-bar" id="stroop-progress"></div></div>
+   <h4>Kelimenin yazı rengi hangisi?</h4>
+   <div class="word" id="stroop-word">MAVİ</div>
+   <div class="answer-buttons" id="stroop-options"></div>
+   <div class="result" id="stroop-feedback" aria-live="polite">Rengi seçerek deneye başla.</div>
+   <div class="score-line">
+    <span>DOĞRU: <b id="stroop-score">0</b></span>
+    <span>TOPLAM: <b id="stroop-answered">0</b></span>
+   </div>
+   <div class="result-screen" id="stroop-finish">
+    <h4>Deney tamamlandı.</h4>
+    <p id="stroop-summary"></p>
+    <button class="control-button" onclick="startStroop()">Yeniden dene ↻</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="lab-panel" id="illusion">
+  <div>
+   <div class="experiment-label">EXPERIMENT 002 · VISUAL PERCEPTION</div>
+   <h3>Gözlerine hemen inanma.</h3>
+   <p class="description">
+    Görsel sistemimiz çevremizdeki şekilleri tek tek kaydetmez.
+    Çizgilerin yönü, çevresindeki nesneler ve görsel bağlam,
+    bir şeklin nasıl algılandığını etkileyebilir.
+    Üç farklı soruyu cevapla ve algı mekanizmasını keşfet.
+   </p>
+   <div class="science-note">
+    <strong>BİLİMSEL NOT</strong>
+    <p>
+     Görsel yanılsamalar, fiziksel olarak aynı olan uyaranların
+     neden farklı algılanabildiğini araştırmak için kullanılır.
+     Algı, gözden gelen bilginin beyin tarafından yorumlanmasıdır.
+    </p>
+   </div>
+  </div>
+
+  <div class="question-area">
+   <div class="question-top">
+    <span id="illusion-round">SORU 1 / 3</span>
+    <span id="illusion-score">DOĞRU: 0</span>
+   </div>
+   <div class="progress-track"><div class="progress-bar" id="illusion-progress"></div></div>
+   <h4 id="illusion-question">A ve B çizgilerinden hangisi daha uzun?</h4>
+   <div class="illusion-stage" id="illusion-picture">
+    <svg viewBox="0 0 360 190" aria-label="Müller-Lyer çizgi yanılsaması">
+     <line x1="85" y1="45" x2="275" y2="45"/>
+     <line x1="85" y1="45" x2="115" y2="20"/>
+     <line x1="85" y1="45" x2="115" y2="70"/>
+     <line x1="275" y1="45" x2="245" y2="20"/>
+     <line x1="275" y1="45" x2="245" y2="70"/>
+     <line x1="85" y1="135" x2="275" y2="135"/>
+     <line x1="85" y1="135" x2="55" y2="110"/>
+     <line x1="85" y1="135" x2="55" y2="160"/>
+     <line x1="275" y1="135" x2="305" y2="110"/>
+     <line x1="275" y1="135" x2="305" y2="160"/>
+     <text x="180" y="15" text-anchor="middle">A</text>
+     <text x="180" y="180" text-anchor="middle">B</text>
+    </svg>
+   </div>
+   <div class="answer-buttons" id="illusion-options">
+    <button onclick="answerIllusion('A')">A daha uzun</button>
+    <button onclick="answerIllusion('B')">B daha uzun</button>
+    <button onclick="answerIllusion('equal')">İkisi eşit</button>
+   </div>
+   <div class="result" id="illusion-feedback" aria-live="polite">İlk izlenimine göre cevap ver.</div>
+   <div class="result-screen" id="illusion-next">
+    <p id="illusion-explanation"></p>
+    <button class="control-button" onclick="nextIllusion()">Sonraki soru →</button>
+   </div>
+   <div class="result-screen" id="illusion-finish">
+    <h4>Görsel algı deneyi tamamlandı.</h4>
+    <p id="illusion-summary"></p>
+    <button class="control-button" onclick="startIllusion()">Yeniden dene ↻</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="lab-panel" id="attention">
+  <div>
+   <div class="experiment-label">EXPERIMENT 003 · SELECTIVE ATTENTION</div>
+   <h3>Odak noktan ne?</h3>
+   <p class="description">
+    Dikkat, çevremizdeki tüm bilgileri aynı anda eşit şekilde
+    işlememizi sağlamaz. Bir hedefe odaklandığımızda bazı
+    ayrıntıları daha kolay fark ederken diğerlerini gözden
+    kaçırabiliriz. Her turda verilen hedefi bul.
+   </p>
+   <div class="science-note">
+    <strong>BİLİMSEL NOT</strong>
+    <p>
+     Seçici dikkat, belirli bir uyaranı ön plana çıkarırken
+     ilgisiz bilgilerin işlenmesini sınırlandıran bilişsel
+     süreçlerden biridir.
+    </p>
+   </div>
+  </div>
+
+  <div class="question-area">
+   <div class="question-top">
+    <span id="attention-round">TUR 1 / 3</span>
+    <span id="attention-score">DOĞRU: 0</span>
+   </div>
+   <div class="progress-track"><div class="progress-bar" id="attention-progress"></div></div>
+   <h4 id="attention-question">Aşağıdaki dizide kaç tane A harfi var?</h4>
+   <p class="attention-instruction" id="attention-instruction">Yalnızca A harflerini say.</p>
+   <div class="attention-sequence" id="attention-sequence">A O A B C<br>A D O A E</div>
+   <div class="answer-buttons" id="attention-options">
+    <button onclick="answerAttention(3)">3 tane</button>
+    <button onclick="answerAttention(4)">4 tane</button>
+    <button onclick="answerAttention(5)">5 tane</button>
+   </div>
+   <div class="result" id="attention-feedback" aria-live="polite">Diziyi dikkatlice incele.</div>
+   <div class="result-screen" id="attention-next">
+    <p id="attention-explanation"></p>
+    <button class="control-button" onclick="nextAttention()">Sonraki tur →</button>
+   </div>
+   <div class="result-screen" id="attention-finish">
+    <h4>Dikkat deneyi tamamlandı.</h4>
+    <p id="attention-summary"></p>
+    <button class="control-button" onclick="startAttention()">Yeniden dene ↻</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- KEŞİF DOSYALARI -->
+
+<section class="section" id="arsiv">
+ <div class="section-heading">
+  <div>
+   <div class="small-title">THE PSYCHOLOGY ARCHIVE</div>
+   <h2>Keşif Dosyaları</h2>
+  </div>
+  <p>
+   İnsan zihninin farklı yönlerini bilimsel bilgiler,
+   araştırmalar ve ilginç örneklerle incele.
+  </p>
+ </div>
+
+ <div class="feature-grid">
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/memory.html'">
+   <img src="images/mind-consciousness.jpg" alt="Hafıza ve bilinç">
+   <div class="feature-content">
+    <span>FILE 001 · MEMORY</span>
+    <h3>Hafızanın Görünmeyen Yüzü</h3>
+    <p>Hafızamız bir kamera gibi çalışmaz. Anılarımızı hatırlarken onları yeniden oluşturabiliriz.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/decisions.html'">
+   <img src="images/human-behavior.jpg" alt="İnsan davranışı">
+   <div class="feature-content">
+    <span>FILE 002 · BEHAVIOUR</span>
+    <h3>Kararlarımızı Kim Veriyor?</h3>
+    <p>Seçimlerimizi etkileyen alışkanlıkları, beklentileri ve bilişsel yanlılıkları keşfet.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/identity.html'">
+   <img src="images/identity.jpg" alt="Benlik ve kimlik">
+   <div class="feature-content">
+    <span>FILE 003 · IDENTITY</span>
+    <h3>Kendimizi Nasıl Tanırız?</h3>
+    <p>Benlik algısı, kişilik ve başkalarının bizi nasıl gördüğü üzerine bir keşif.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/dreams.html'">
+   <img src="images/dreams.jpg" alt="Rüyalar">
+   <div class="feature-content">
+    <span>FILE 004 · SLEEP</span>
+    <h3>Rüyaların Bilimsel Dünyası</h3>
+    <p>Uyku evreleri, REM uykusu ve rüyalar hakkında bilimsel olarak neler biliyoruz?</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/experiments.html'">
+   <img src="images/dark-archive.jpg" alt="Psikoloji arşivi">
+   <div class="feature-content">
+    <span>FILE 005 · ARCHIVE</span>
+    <h3>Psikolojinin Tartışmalı Deneyleri</h3>
+    <p>Geçmiş araştırmaların sonuçlarını, yöntemlerini ve etik tartışmalarını incele.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/history.html'">
+   <img src="images/psychology-history.jpg" alt="Psikoloji tarihi">
+   <div class="feature-content">
+    <span>FILE 006 · HISTORY</span>
+    <h3>Bir Bilim Dalının Doğuşu</h3>
+    <p>Psikolojinin felsefeden deneysel bilime uzanan tarihsel yolculuğu.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/perspectives.html'">
+   <img src="images/two-minds.jpg" alt="İki farklı zihin">
+   <div class="feature-content">
+    <span>FILE 007 · PERSPECTIVE</span>
+    <h3>Aynı Olay, İki Farklı Yorum</h3>
+    <p>İnsanların aynı durumu neden farklı şekillerde değerlendirdiğini keşfet.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/pareidolia.html'">
+   <img src="images/pareidolia.jpg" alt="Pareidolia ve algı">
+   <div class="feature-content">
+    <span>FILE 008 · PERCEPTION</span>
+    <h3>Beynin Tamamladığı Boşluklar</h3>
+    <p>Algı, beklenti ve örüntü tanıma arasındaki şaşırtıcı ilişkiyi incele.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+  <article class="feature" onclick="window.location.href='psychology-discoveries/mind-dictionary.html'">
+   <img src="images/perception.jpg" alt="Psikoloji kavramları">
+   <div class="feature-content">
+    <span>FILE 009 · MIND DICTIONARY</span>
+    <h3>Zihnin Küçük Sözlüğü</h3>
+    <p>Déjà vu, bilişsel çelişki, seçici dikkat ve daha birçok kavramı öğren.</p>
+    <span class="file-link">DOSYAYI İNCELE →</span>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section class="quote">
+ <p>“Zihnin en ilginç yanı, bazen kendi çalışma biçimini bile fark etmemesidir.”</p>
+ <span>THE OTHER SIDE · PSYCHOLOGY ARCHIVE</span>
+</section>
+
+<footer>
+ <strong>THE OTHER SIDE.</strong>
+ <span>BEYOND WHAT WE KNOW.</span>
+ <span>PSYCHOLOGY / MIND ARCHIVE</span>
+</footer>
+
+<script>
+/* ORTAK YARDIMCILAR */
+
+function openExperiment(id,button){
+ document.querySelectorAll(".lab-panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".lab-tab").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
+}
+
+/* STROOP: 12 SORULUK RENK DENEYİ */
+
+const colorSet=[
+ {name:"Kırmızı",hex:"#ed7770"},
+ {name:"Mavi",hex:"#75a9df"},
+ {name:"Yeşil",hex:"#8cba91"},
+ {name:"Sarı",hex:"#e6ca70"},
+ {name:"Mor",hex:"#b69ad9"},
+ {name:"Turuncu",hex:"#e69b68"}
+];
+
+let stroopQuestions=[];
+let stroopIndex=0;
+let stroopScore=0;
+let stroopStarted=false;
+let stroopStartTime=0;
+let stroopClock=null;
+
+function shuffle(array){
+ return [...array].sort(()=>Math.random()-.5);
+}
+
+function startStroop(){
+ clearInterval(stroopClock);
+ stroopQuestions=[];
+
+ for(let i=0;i<12;i++){
+  const ink=colorSet[i%colorSet.length];
+  let word=colorSet[(i+2+(i%3))%colorSet.length];
+  if(word.name===ink.name)word=colorSet[(i+1)%colorSet.length];
+  stroopQuestions.push({word:word.name,ink:ink});
+ }
+
+ stroopQuestions=shuffle(stroopQuestions);
+ stroopIndex=0;
+ stroopScore=0;
+ stroopStarted=true;
+ stroopStartTime=Date.now();
+
+ document.getElementById("stroop-finish").style.display="none";
+ document.getElementById("stroop-options").style.display="flex";
+ document.getElementById("stroop-feedback").textContent="Yalnızca yazı rengini seç.";
+ document.getElementById("stroop-score").textContent="0";
+ document.getElementById("stroop-answered").textContent="0";
+
+ clearInterval(stroopClock);
+ stroopClock=setInterval(()=>{
+  const seconds=Math.floor((Date.now()-stroopStartTime)/1000);
+  document.getElementById("stroop-timer").textContent=
+   "SÜRE: "+String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ },500);
+
+ showStroopQuestion();
+}
+
+function showStroopQuestion(){
+ const q=stroopQuestions[stroopIndex];
+ document.getElementById("stroop-round").textContent="SORU "+(stroopIndex+1)+" / 12";
+ document.getElementById("stroop-progress").style.width=(stroopIndex/12*100)+"%";
+ const word=document.getElementById("stroop-word");
+ word.textContent=q.word.toLocaleUpperCase("tr-TR");
+ word.style.color=q.ink.hex;
+
+ const options=shuffle(colorSet);
+ const holder=document.getElementById("stroop-options");
+ holder.innerHTML="";
+
+ options.forEach(color=>{
+  const btn=document.createElement("button");
+  btn.textContent=color.name;
+  btn.onclick=()=>answerStroop(color.name);
+  holder.appendChild(btn);
+ });
+}
+
+function answerStroop(answer){
+ if(!stroopStarted)return;
+ const q=stroopQuestions[stroopIndex];
+ const correct=answer===q.ink.name;
+ if(correct)stroopScore++;
+
+ document.getElementById("stroop-score").textContent=stroopScore;
+ document.getElementById("stroop-answered").textContent=stroopIndex+1;
+ document.getElementById("stroop-feedback").textContent=
+  correct?"Doğru! Yazının rengini belirledin.":"Doğru cevap: "+q.ink.name+". Kelimenin anlamı dikkati dağıtmış olabilir.";
+
+ document.querySelectorAll("#stroop-options button").forEach(b=>b.disabled=true);
+
+ setTimeout(()=>{
+  stroopIndex++;
+  if(stroopIndex>=stroopQuestions.length)finishStroop();
+  else showStroopQuestion();
+ },850);
+}
+
+function finishStroop(){
+ stroopStarted=false;
+ clearInterval(stroopClock);
+ document.getElementById("stroop-progress").style.width="100%";
+ document.getElementById("stroop-options").style.display="none";
+ document.getElementById("stroop-finish").style.display="block";
+ document.getElementById("stroop-word").textContent="TAMAMLANDI";
+ document.getElementById("stroop-summary").textContent=
+  "12 soruda "+stroopScore+" doğru cevap verdin. Stroop etkisi, otomatik okuma ile dikkat kontrolünün aynı görevde nasıl etkileşebildiğini gösterir. Bu sonuç genel zekânı veya dikkat kapasiteni ölçmez.";
+}
+
+/* GÖRSEL ALGI: 3 FARKLI SORU */
+
+const illusionQuestions=[
+ {
+  question:"A ve B çizgilerinden hangisi daha uzun?",
+  answer:"equal",
+  explanation:"İki yatay çizgi aynı uzunluktadır. Müller-Lyer yanılsamasında uçlardaki ok benzeri şekiller, çizgilerin uzunluğunu farklı algılamamıza neden olabilir.",
+  draw:`
+  <svg viewBox="0 0 360 190">
+   <line x1="85" y1="45" x2="275" y2="45"/>
+   <line x1="85" y1="45" x2="115" y2="20"/><line x1="85" y1="45" x2="115" y2="70"/>
+   <line x1="275" y1="45" x2="245" y2="20"/><line x1="275" y1="45" x2="245" y2="70"/>
+   <line x1="85" y1="135" x2="275" y2="135"/>
+   <line x1="85" y1="135" x2="55" y2="110"/><line x1="85" y1="135" x2="55" y2="160"/>
+   <line x1="275" y1="135" x2="305" y2="110"/><line x1="275" y1="135" x2="305" y2="160"/>
+   <text x="180" y="15" text-anchor="middle">A</text><text x="180" y="180" text-anchor="middle">B</text>
+  </svg>`,
+  options:[["A","A daha uzun"],["B","B daha uzun"],["equal","İkisi eşit"]]
+ },
+ {
+  question:"Ortadaki dairelerden hangisi daha büyük görünüyor?",
+  answer:"equal",
+  explanation:"Ortadaki iki daire aynı büyüklüktedir. Çevrelerindeki dairelerin boyutu karşılaştırmayı etkiler. Bu örnek Ebbinghaus yanılsaması olarak bilinir.",
+  draw:`
+  <svg viewBox="0 0 360 190">
+   <g stroke="#e8ddc8" fill="none" stroke-width="2">
+    <circle cx="95" cy="95" r="39"/><circle cx="95" cy="95" r="17" class="filled"/>
+    <circle cx="265" cy="95" r="12"/><circle cx="265" cy="95" r="17" class="filled"/>
+    <circle cx="45" cy="45" r="12"/><circle cx="145" cy="45" r="12"/>
+    <circle cx="45" cy="145" r="12"/><circle cx="145" cy="145" r="12"/>
+    <circle cx="225" cy="55" r="27"/><circle cx="305" cy="55" r="27"/>
+    <circle cx="225" cy="135" r="27"/><circle cx="305" cy="135" r="27"/>
+   </g>
+   <text x="95" y="180" text-anchor="middle">A</text><text x="265" y="180" text-anchor="middle">B</text>
+  </svg>`,
+  options:[["A","A daha büyük"],["B","B daha büyük"],["equal","İkisi eşit"]]
+ },
+ {
+  question:"Ortadaki yatay çizgilerden hangisi daha uzun?",
+  answer:"equal",
+  explanation:"Ortadaki çizgilerin uzunluğu aynıdır. Çevresindeki perspektif çizgileri ve yön ipuçları, derinlik algımızı etkileyebilir. Bu tür örnekler görsel bağlamın önemini gösterir.",
+  draw:`
+  <svg viewBox="0 0 360 190">
+   <g stroke="#77786c" stroke-width="1.5" fill="none">
+    <path d="M35 25 L180 85 L325 25 M35 165 L180 105 L325 165"/>
+    <path d="M35 25 L325 165 M35 165 L325 25"/>
+   </g>
+   <line x1="105" y1="65" x2="255" y2="65" class="target"/>
+   <line x1="105" y1="125" x2="255" y2="125" class="target"/>
+   <text x="180" y="48" text-anchor="middle">A</text><text x="180" y="150" text-anchor="middle">B</text>
+  </svg>`,
+  options:[["A","A daha uzun"],["B","B daha uzun"],["equal","İkisi eşit"]]
+ }
+];
+
+let illusionIndex=0;
+let illusionScore=0;
+
+function startIllusion(){
+ illusionIndex=0;
+ illusionScore=0;
+ document.getElementById("illusion-next").style.display="none";
+ document.getElementById("illusion-finish").style.display="none";
+ document.getElementById("illusion-options").style.display="flex";
+ showIllusion();
+}
+
+function showIllusion(){
+ const q=illusionQuestions[illusionIndex];
+ document.getElementById("illusion-round").textContent="SORU "+(illusionIndex+1)+" / 3";
+ document.getElementById("illusion-score").textContent="DOĞRU: "+illusionScore;
+ document.getElementById("illusion-progress").style.width=(illusionIndex/3*100)+"%";
+ document.getElementById("illusion-question").textContent=q.question;
+ document.getElementById("illusion-picture").innerHTML=q.draw;
+ document.getElementById("illusion-feedback").textContent="İlk izlenimine göre cevap ver.";
+ document.getElementById("illusion-next").style.display="none";
+
+ const holder=document.getElementById("illusion-options");
+ holder.innerHTML="";
+ q.options.forEach(([value,label])=>{
+  const b=document.createElement("button");
+  b.textContent=label;
+  b.onclick=()=>answerIllusion(value);
+  holder.appendChild(b);
+ });
+}
+
+function answerIllusion(answer){
+ const q=illusionQuestions[illusionIndex];
+ if(answer===q.answer)illusionScore++;
+ document.getElementById("illusion-score").textContent="DOĞRU: "+illusionScore;
+ document.getElementById("illusion-feedback").textContent=
+  answer===q.answer?"Doğru cevap!":"Bu soruda doğru cevap: İkisi eşit.";
+
+ document.getElementById("illusion-options").style.display="none";
+ document.getElementById("illusion-explanation").textContent=q.explanation;
+ document.getElementById("illusion-next").style.display="block";
+}
+
+function nextIllusion(){
+ illusionIndex++;
+ if(illusionIndex>=illusionQuestions.length){
+  document.getElementById("illusion-next").style.display="none";
+  document.getElementById("illusion-finish").style.display="block";
+  document.getElementById("illusion-progress").style.width="100%";
+  document.getElementById("illusion-summary").textContent=
+   "3 soruda "+illusionScore+" doğru cevap verdin. Görsel algı, yalnızca gözlerimize ulaşan bilgiden değil, çevredeki bağlamdan da etkilenir.";
+ }else{
+  document.getElementById("illusion-options").style.display="flex";
+  showIllusion();
+ }
+}
+
+/* SEÇİCİ DİKKAT: 3 TUR */
+
+const attentionRounds=[
+ {target:"A",items:["A","O","A","B","C","A","D","O","A","E","F","A","G","H","O","A"],answer:6},
+ {target:"◆",items:["◆","○","△","◆","□","○","◆","◇","△","◆","○","□","◇","◆","△","○","◆","□"],answer:6},
+ {target:"M",items:["N","M","W","M","V","N","M","W","V","M","N","M","W","V","N","M","W","M","V","N"],answer:7}
+];
+
+let attentionIndex=0;
+let attentionScore=0;
+
+function startAttention(){
+ attentionIndex=0;
+ attentionScore=0;
+ document.getElementById("attention-next").style.display="none";
+ document.getElementById("attention-finish").style.display="none";
+ document.getElementById("attention-options").style.display="flex";
+ showAttention();
+}
+
+function showAttention(){
+ const q=attentionRounds[attentionIndex];
+ document.getElementById("attention-round").textContent="TUR "+(attentionIndex+1)+" / 3";
+ document.getElementById("attention-score").textContent="DOĞRU: "+attentionScore;
+ document.getElementById("attention-progress").style.width=(attentionIndex/3*100)+"%";
+ document.getElementById("attention-question").textContent=
+  "Dizide kaç tane "+q.target+" var?";
+ document.getElementById("attention-instruction").textContent=
+  "Yalnızca "+q.target+" sembolünü say. Diğerlerine dikkat etme.";
+ document.getElementById("attention-sequence").textContent=q.items.join("   ");
+ document.getElementById("attention-feedback").textContent="Diziyi dikkatlice incele.";
+
+ const holder=document.getElementById("attention-options");
+ holder.innerHTML="";
+ [q.answer-1,q.answer,q.answer+1].sort(()=>Math.random()-.5).forEach(n=>{
+  const b=document.createElement("button");
+  b.textContent=n+" tane";
+  b.onclick=()=>answerAttention(n);
+  holder.appendChild(b);
+ });
+}
+
+function answerAttention(answer){
+ const q=attentionRounds[attentionIndex];
+ if(answer===q.answer)attentionScore++;
+ document.getElementById("attention-score").textContent="DOĞRU: "+attentionScore;
+ document.getElementById("attention-feedback").textContent=
+  answer===q.answer?"Doğru! Hedef sembolleri buldun.":"Doğru cevap: "+q.answer+". Bir sonraki turda hedefe odaklan.";
+
+ document.getElementById("attention-options").style.display="none";
+ document.getElementById("attention-explanation").textContent=
+  "Bu turda hedefimiz "+q.target+" sembolüydü ve dizide "+q.answer+" tane bulunuyordu. Seçici dikkat, belirli bir hedefe odaklanmamıza yardımcı olur.";
+ document.getElementById("attention-next").style.display="block";
+}
+
+function nextAttention(){
+ attentionIndex++;
+ if(attentionIndex>=attentionRounds.length){
+  document.getElementById("attention-next").style.display="none";
+  document.getElementById("attention-finish").style.display="block";
+  document.getElementById("attention-progress").style.width="100%";
+  document.getElementById("attention-summary").textContent=
+   "3 turda "+attentionScore+" doğru cevap verdin. Bu küçük etkinlik seçici dikkati deneyimletir; tek başına dikkat kapasiten hakkında bilimsel bir değerlendirme sunmaz.";
+ }else{
+  document.getElementById("attention-options").style.display="flex";
+  showAttention();
+ }
+}
+
+/* İLK AÇILIŞ */
+
+startStroop();
+startIllusion();
+startAttention();
+</script>
+
+</body>
+</html>

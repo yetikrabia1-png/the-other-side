@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <link
+  rel="preload"
+  as="image"
+  href="images/hero.jpg"
+  fetchpriority="high"
+>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Other Side - Bilinmeyene açılan keşif platformu.">
+    <meta name="theme-color" content="#090911">
+    <title>THE OTHER SIDE</title>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">✳ THE OTHER SIDE.</a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Menüyü aç"
+        aria-expanded="false"
+        aria-controls="mainNavbar">
+    ☰
+</button>
+
+<nav class="navbar" id="mainNavbar">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="#categories">Kategoriler</a>
+    <a href="#laboratory">Keşif Laboratuvarı</a>
+    <a href="museum.html">Dijital Müze</a>
+    <a href="about.html">Hakkımızda</a>
+</nav>
+    <div class="header-actions">
+        <div class="search-wrap">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Sitede ara..."
+                autocomplete="off"
+                aria-label="Sitede ara"
+                aria-controls="searchResults"
+                
+            >
+            <div id="searchResults" class="search-results" aria-live="polite"></div>
+        </div>
+
+        <button id="favoriteBtn" aria-label="Favorilere ekle">♡</button>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">BEYOND WHAT WE KNOW</p>
+
+            <h1>
+                Dünyaya başka<br>
+                bir açıdan <span>bak.</span>
+            </h1>
+
+            <p class="hero-description">
+                Tarihin saklı kalmış hikâyeleri, insan zihninin
+                bilinmeyenleri ve keşfedilmeyi bekleyen dünyalar.
+            </p>
+
+            <a href="#categories" class="main-button">
+                Keşfetmeye Başla →
+            </a>
+        </div>
+    </section>
+
+    <section class="section" id="categories">
+        <div class="section-title-row">
+            <h2>KEŞFET</h2>
+            <a href="#categories">Tüm Kategoriler →</a>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="ancient-world.html" class="category-card">
+                <img src="images/ancient.jpg" alt="Antik Mısır piramitleri">
+                <div class="card-content">
+                    <span>Ⅰ</span>
+                    <h3>Antik Dünya</h3>
+                    <p>Uygarlıklar ve geçmiş</p>
+                </div>
+            </a>
+
+            <a href="mysteries.html" class="category-card">
+                <img src="images/mysteries.jpg" alt="Eski harita ve pusula">
+                <div class="card-content">
+                    <span>✳</span>
+                    <h3>Gizemler</h3>
+                    <p>Tarihin bilinmeyenleri</p>
+                </div>
+            </a>
+
+            <a href="psychology.html" class="category-card">
+                <img src="images/psychology.jpg" alt="İnsan beyni heykeli">
+                <div class="card-content">
+                    <span>Ψ</span>
+                    <h3>Psikoloji</h3>
+                    <p>Zihin ve algı</p>
+                </div>
+            </a>
+
+            <a href="astrology.html" class="category-card">
+                <img src="images/astrology.jpg" alt="Yıldızlı gece gökyüzü">
+                <div class="card-content">
+                    <span>☼</span>
+                    <h3>Astroloji</h3>
+                    <p>Gökyüzü ve semboller</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="featured section" id="discovery">
+
+        <div class="featured-text">
+            <p class="eyebrow">✳ GÜNÜN KEŞFİ</p>
+
+            <h2 id="discovery-title">Piramitlerin Ardındaki Sır</h2>
+
+            <p id="discovery-description">
+                Binlerce yıldır insanlığı büyüleyen Mısır piramitlerinin
+                mimarisini, sırlarını ve ardındaki tarihi keşfet.
+            </p>
+
+            <a
+                href="discoveries/pyramids.html"
+                class="main-button"
+                id="discovery-link"
+            >
+                Detayları Keşfet →
+            </a>
+
+            <p class="featured-number" id="discovery-number">
+                01 / 05
+            </p>
+
+            <div class="discovery-controls">
+                <button type="button" onclick="changeDiscovery(-1)" aria-label="Önceki keşif">←</button>
+                <button type="button" onclick="changeDiscovery(1)" aria-label="Sonraki keşif">→</button>
+            </div>
+        </div>
+
+        <div class="featured-image">
+            <img
+                id="discovery-image"
+                src="images/egypt.jpg"
+                alt="Mısır piramitleri"
+            >
+        </div>
+
+    </section>
+
+    <section class="laboratory section" id="laboratory">
+
+        <div class="lab-intro">
+            <p class="eyebrow">DISCOVER YOURSELF</p>
+            <h2>KEŞİF<br>LABORATUVARI</h2>
+            <p>Bilgini test et, zihnini keşfet!</p>
+            <a href="quiz.html" class="text-link">Tüm Testler →</a>
+        </div>
+
+        <a href="memory.html" class="test-card">
+            <img src="images/memory.jpg" alt="Beyin görseli">
+            <div>
+                <h3>Hafıza Testi</h3>
+                <p>Zihnini zorla →</p>
+            </div>
+        </a>
+
+        <a href="illusions.html" class="test-card">
+            <img src="images/illusion.jpg" alt="Optik illüzyon">
+            <div>
+                <h3>Optik İllüzyonlar</h3>
+                <p>Gözlerine güveniyor musun? →</p>
+            </div>
+        </a>
+
+        <a href="personality.html" class="test-card">
+            <img src="images/personality.jpg" alt="Düşünen insan silüeti">
+            <div>
+                <h3>Kişilik Testi</h3>
+                <p>Kendini keşfet →</p>
+            </div>
+        </a>
+
+        <a href="quiz.html" class="test-card">
+            <img src="images/quiz.jpg" alt="Ödül kupası">
+            <div>
+                <h3>Bilgi Yarışması</h3>
+                <p>Ne kadar biliyorsun? →</p>
+            </div>
+        </a>
+
+    </section>
+
+    <section class="newsletter-section" id="newsletter">
+    <div class="newsletter-inner">
+        <span class="newsletter-eyebrow">THE OTHER SIDE · BÜLTEN</span>
+
+        <h2>Merakın <em>peşinden</em> git.</h2>
+
+        <p>
+            Yeni keşifler, dikkat çekici bilgiler ve henüz
+            keşfedilmemiş hikâyelerden haberdar ol.
+        </p>
+
+        <form id="newsletterForm" class="newsletter-form">
+            <div class="newsletter-input-wrap">
+                <input
+                    type="email"
+                    id="newsletterEmail"
+                    name="email"
+                    placeholder="E-posta adresin"
+                    required
+                >
+                <button type="submit" id="newsletterButton">
+    Abone ol <span>↗</span>
+</button>
+            </div>
+            <p id="newsletterMessage" class="newsletter-message" aria-live="polite"></p>
+        </form>
+
+        <div class="newsletter-note">
+            <span>✦</span> Yalnızca keşfedilmeye değer şeyler.
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer" id="footer">
+
+    <a href="index.html" class="logo">✳ THE OTHER SIDE.</a>
+
+    <div class="footer-links">
+        <a href="#home">Ana Sayfa</a>
+        <a href="#categories">Kategoriler</a>
+        <a href="#laboratory">Testler</a>
+        <a href="about.html">Hakkımızda</a>
+    </div>
+
+    <p>© 2026 THE OTHER SIDE. Tüm hakları saklıdır.</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
