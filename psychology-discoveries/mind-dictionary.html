@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zihnin Küçük Sözlüğü | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#171816;
+ --deep:#111310;
+ --panel:#20211e;
+ --panel2:#272923;
+ --cream:#eee8dc;
+ --muted:#aaa496;
+ --gold:#c9a96e;
+ --sage:#a4ad91;
+ --rust:#bd8067;
+ --line:rgba(220,198,155,.17);
+ --serif:'Playfair Display',serif;
+ --sans:'DM Sans',sans-serif;
+ --mono:'DM Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:var(--sans);
+ line-height:1.7;
+ overflow-x:hidden;
+}
+::selection{background:var(--gold);color:#171816}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+.noise{
+ position:fixed;inset:0;pointer-events:none;z-index:20;
+ opacity:.035;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+.progress{
+ position:fixed;top:0;left:0;width:0;height:2px;
+ background:var(--gold);z-index:100;
+}
+header{
+ height:78px;padding:0 7%;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:rgba(23,24,22,.94);
+ position:relative;z-index:5;
+}
+.logo{
+ font-family:var(--serif);font-size:20px;letter-spacing:2px;
+}
+.logo span{color:var(--gold)}
+.back{
+ color:var(--muted);font-family:var(--mono);
+ font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+ transition:.3s;
+}
+.back:hover{color:var(--gold)}
+
+.hero{
+ padding:92px 9% 70px;position:relative;overflow:hidden;
+ border-bottom:1px solid var(--line);
+}
+.hero:after{
+ content:"A—Z";position:absolute;right:7%;top:20px;
+ font-family:var(--serif);
+ font-size:clamp(120px,22vw,290px);
+ color:rgba(201,169,110,.045);line-height:1;
+ pointer-events:none;
+}
+.eyebrow,.section-kicker{
+ font-family:var(--mono);color:var(--gold);
+ font-size:10px;letter-spacing:3px;text-transform:uppercase;
+}
+.eyebrow{margin-bottom:23px}
+.hero h1{
+ font-family:var(--serif);font-weight:500;
+ font-size:clamp(48px,7vw,88px);
+ line-height:1.08;max-width:850px;position:relative;z-index:1;
+}
+.hero h1 em{color:var(--gold);font-weight:500}
+.hero-bottom{
+ display:flex;justify-content:space-between;
+ align-items:flex-end;gap:40px;margin-top:35px;
+}
+.hero-description{
+ color:var(--muted);max-width:510px;
+ font-size:14px;line-height:1.9;
+}
+.hero-stamp{
+ border-left:1px solid var(--gold);padding-left:17px;
+ color:var(--muted);font-family:var(--mono);
+ font-size:10px;line-height:1.9;letter-spacing:1px;
+ white-space:nowrap;
+}
+.intro-strip{
+ display:grid;grid-template-columns:1fr 1fr 1fr;
+ border-bottom:1px solid var(--line);
+ padding:25px 9%;gap:25px;
+}
+.intro-item{
+ display:flex;gap:13px;align-items:center;
+ color:var(--muted);font-size:12px;
+}
+.intro-item b{
+ color:var(--gold);font-family:var(--mono);
+ font-size:11px;font-weight:400;
+}
+
+.featured{padding:75px 9%}
+.section-kicker{margin-bottom:25px}
+.feature-card{
+ display:grid;grid-template-columns:1.05fr .95fr;
+ background:var(--panel);border:1px solid var(--line);
+ min-height:300px;overflow:hidden;
+}
+.feature-left{
+ padding:43px 45px;display:flex;
+ flex-direction:column;justify-content:space-between;
+}
+.feature-number{
+ font-family:var(--mono);font-size:10px;
+ color:var(--muted);letter-spacing:2px;
+}
+.feature-word{margin-top:32px}
+.feature-word small{
+ color:var(--sage);font-family:var(--mono);
+ font-size:10px;letter-spacing:2px;
+}
+.feature-word h2{
+ font-family:var(--serif);
+ font-size:clamp(36px,5vw,59px);
+ font-weight:500;line-height:1.1;margin:12px 0 17px;
+}
+.feature-word p{
+ color:var(--muted);max-width:440px;
+ font-size:13px;line-height:1.9;
+}
+.feature-right{
+ background:
+ radial-gradient(circle at 50% 50%,rgba(201,169,110,.13),transparent 55%),
+ linear-gradient(145deg,#2a2c24,#1b1d19);
+ display:flex;justify-content:center;align-items:center;
+ position:relative;min-height:260px;
+}
+.feature-right:before,.feature-right:after{
+ content:"";position:absolute;border:1px solid rgba(201,169,110,.22);
+ border-radius:50%;width:210px;height:210px;
+}
+.feature-right:after{
+ width:280px;height:280px;border-style:dashed;opacity:.55;
+}
+.feature-symbol{
+ font-family:var(--serif);font-size:100px;
+ color:var(--gold);position:relative;z-index:1;font-style:italic;
+}
+.feature-caption{
+ position:absolute;bottom:23px;right:25px;
+ font-family:var(--mono);font-size:9px;
+ letter-spacing:1.5px;color:var(--muted);
+}
+
+.dictionary{
+ padding:65px 9% 100px;border-top:1px solid var(--line);
+}
+.dictionary-heading{
+ display:flex;justify-content:space-between;
+ align-items:flex-end;gap:20px;margin-bottom:35px;
+}
+.dictionary-heading h2{
+ font-family:var(--serif);
+ font-size:clamp(32px,4vw,48px);font-weight:500;
+}
+.dictionary-heading p{
+ color:var(--muted);font-size:12px;max-width:320px;
+}
+.search-area{
+ display:grid;grid-template-columns:1fr auto;
+ gap:12px;margin-bottom:25px;
+}
+.search-box{
+ display:flex;align-items:center;background:var(--panel);
+ border:1px solid var(--line);padding:0 18px;
+ min-height:57px;transition:.3s;
+}
+.search-box:focus-within{border-color:var(--gold)}
+.search-icon{color:var(--gold);font-size:20px;margin-right:13px}
+.search-box input{
+ background:none;border:0;outline:0;color:var(--cream);
+ width:100%;font-size:13px;
+}
+.search-box input::placeholder{color:#77766e}
+.result-count{
+ display:flex;align-items:center;padding:0 20px;
+ border:1px solid var(--line);color:var(--muted);
+ font-family:var(--mono);font-size:10px;white-space:nowrap;
+}
+.category-row{
+ display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;
+}
+.category-btn{
+ border:1px solid var(--line);background:transparent;
+ color:var(--muted);padding:9px 15px;
+ font-family:var(--mono);font-size:9px;
+ letter-spacing:.5px;cursor:pointer;transition:.25s;
+}
+.category-btn:hover,.category-btn.active{
+ background:var(--gold);border-color:var(--gold);
+ color:var(--deep);
+}
+.alphabet{
+ display:flex;flex-wrap:wrap;gap:5px;
+ padding:17px 0 25px;border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);margin-bottom:35px;
+}
+.letter{
+ width:31px;height:31px;display:flex;
+ align-items:center;justify-content:center;
+ color:var(--muted);background:transparent;
+ border:1px solid transparent;cursor:pointer;
+ font-family:var(--mono);font-size:11px;transition:.2s;
+}
+.letter:hover,.letter.active{border-color:var(--gold);color:var(--gold)}
+.letter:disabled{opacity:.2;cursor:default}
+
+.dictionary-layout{
+ display:grid;grid-template-columns:1fr 340px;
+ gap:30px;align-items:start;
+}
+.word-list{border-top:1px solid var(--line)}
+.word-entry{
+ display:grid;grid-template-columns:55px 1fr auto;
+ align-items:center;gap:15px;padding:21px 13px;
+ border-bottom:1px solid var(--line);
+ cursor:pointer;transition:.25s;
+}
+.word-entry:hover{
+ background:rgba(201,169,110,.055);padding-left:20px;
+}
+.word-entry.selected{
+ background:rgba(201,169,110,.08);
+ border-left:2px solid var(--gold);
+}
+.word-letter{
+ font-family:var(--serif);color:var(--gold);
+ font-size:29px;opacity:.8;
+}
+.word-info h3{
+ font-family:var(--serif);font-size:21px;
+ font-weight:500;margin-bottom:3px;
+}
+.word-info p{
+ color:var(--muted);font-size:11px;
+ line-height:1.6;max-width:500px;
+}
+.word-category{
+ font-family:var(--mono);font-size:8px;
+ letter-spacing:.8px;color:var(--sage);
+ text-align:right;text-transform:uppercase;
+}
+.word-arrow{color:var(--gold);font-size:17px;margin-left:10px}
+
+.detail-panel{
+ background:var(--panel);border:1px solid var(--line);
+ position:sticky;top:22px;overflow:hidden;
+}
+.detail-top{
+ padding:25px 25px 20px;border-bottom:1px solid var(--line);
+ background:linear-gradient(135deg,rgba(201,169,110,.09),transparent);
+}
+.detail-label{
+ color:var(--gold);font-family:var(--mono);
+ font-size:9px;letter-spacing:2px;text-transform:uppercase;
+}
+.detail-top h3{
+ font-family:var(--serif);font-size:31px;
+ font-weight:500;margin:13px 0 5px;line-height:1.2;
+}
+.detail-pronunciation{
+ color:var(--muted);font-family:var(--mono);font-size:10px;
+}
+.detail-content{padding:24px 25px}
+.detail-content h4{
+ color:var(--gold);font-family:var(--mono);
+ font-size:9px;letter-spacing:1.5px;
+ text-transform:uppercase;margin:23px 0 9px;
+}
+.detail-content h4:first-child{margin-top:0}
+.detail-content p{
+ color:#c4bfb3;font-size:12px;line-height:1.9;
+}
+.example-box{
+ background:var(--panel2);border-left:2px solid var(--sage);
+ padding:15px 16px;color:#c4bfb3;
+ font-size:11px;line-height:1.8;
+}
+.related{display:flex;flex-wrap:wrap;gap:7px}
+.related span{
+ border:1px solid var(--line);padding:6px 9px;
+ color:var(--sage);font-size:9px;font-family:var(--mono);
+}
+.detail-index{
+ display:flex;justify-content:space-between;
+ padding:15px 25px;border-top:1px solid var(--line);
+ color:var(--muted);font-family:var(--mono);
+ font-size:9px;letter-spacing:1px;
+}
+.note-section{
+ margin:0 9% 90px;padding:34px 40px;
+ border:1px solid var(--line);
+ display:grid;grid-template-columns:65px 1fr;
+ gap:20px;background:linear-gradient(110deg,rgba(164,173,145,.08),transparent);
+}
+.note-icon{font-family:var(--serif);font-size:43px;color:var(--sage)}
+.note-section h3{
+ font-family:var(--serif);font-size:22px;
+ font-weight:500;margin-bottom:8px;
+}
+.note-section p{
+ color:var(--muted);font-size:12px;
+ line-height:1.9;max-width:800px;
+}
+footer{
+ border-top:1px solid var(--line);padding:30px 9%;
+ display:flex;justify-content:space-between;gap:20px;
+ color:var(--muted);font-family:var(--mono);
+ font-size:9px;letter-spacing:1px;
+}
+.empty{
+ display:none;text-align:center;padding:55px 20px;
+ color:var(--muted);border-bottom:1px solid var(--line);
+}
+.empty strong{
+ display:block;font-family:var(--serif);
+ font-size:25px;color:var(--cream);
+ font-weight:500;margin-bottom:8px;
+}
+
+@media(max-width:900px){
+ .dictionary-layout{grid-template-columns:1fr}
+ .detail-panel{position:relative;top:auto}
+ .feature-card{grid-template-columns:1fr}
+ .feature-right{min-height:230px}
+}
+@media(max-width:600px){
+ header{height:68px;padding:0 6%}
+ .logo{font-size:17px}
+ .back{font-size:8px}
+ .hero{padding:70px 7% 48px}
+ .hero-bottom{display:block}
+ .hero-stamp{display:inline-block;margin-top:25px}
+ .intro-strip{grid-template-columns:1fr;padding:20px 7%;gap:13px}
+ .featured{padding:55px 7%}
+ .feature-left{padding:30px 25px}
+ .feature-right{min-height:210px}
+ .dictionary{padding:55px 7% 70px}
+ .dictionary-heading{display:block}
+ .dictionary-heading p{margin-top:12px}
+ .search-area{grid-template-columns:1fr}
+ .result-count{min-height:38px}
+ .word-entry{grid-template-columns:37px 1fr auto;padding:17px 7px;gap:10px}
+ .word-letter{font-size:24px}
+ .word-info h3{font-size:18px}
+ .word-info p{font-size:10px}
+ .word-category{display:none}
+ .word-arrow{margin-left:0}
+ .note-section{margin:0 7% 65px;padding:25px 20px;grid-template-columns:40px 1fr;gap:12px}
+ .note-icon{font-size:31px}
+ footer{padding:25px 7%;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+<div class="progress" id="progress"></div>
+
+<header>
+ <a class="logo" href="../psychology.html">THE OTHER <span>SIDE</span></a>
+ <a class="back" href="../psychology.html">← Psikoloji arşivine dön</a>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">THE MIND ARCHIVE · REFERENCE 006</div>
+ <h1>Zihnin Küçük <em>Sözlüğü</em></h1>
+ <div class="hero-bottom">
+  <p class="hero-description">
+   Zihnimiz, dünyayı yalnızca algılamaz; onu yorumlar, düzenler ve
+   bazen yeniden inşa eder. Bu sözlük, düşüncelerimizin arkasındaki
+   kavramları keşfetmek için hazırlanmış küçük bir rehber.
+  </p>
+  <div class="hero-stamp">
+   PSİKOLOJİK KAVRAMLAR<br>
+   A — Z / AÇIKLAMALI ARŞİV<br>
+   SONSUZ BİR KEŞİF
+  </div>
+ </div>
+</section>
+
+<div class="intro-strip">
+ <div class="intro-item"><b>01 /</b> Bilimsel temelli açıklamalar</div>
+ <div class="intro-item"><b>02 /</b> Günlük hayattan örnekler</div>
+ <div class="intro-item"><b>03 /</b> Birbirine bağlı kavramlar</div>
+</div>
+
+<section class="featured">
+ <div class="section-kicker">✳ SÖZLÜKTEN BİR KAVRAM · EDITOR'S PICK</div>
+ <div class="feature-card">
+  <div class="feature-left">
+   <div class="feature-number">KAVRAM NO. 001 / ÖNE ÇIKAN</div>
+   <div class="feature-word">
+    <small>ALGILAMA · BİLİŞSEL PSİKOLOJİ</small>
+    <h2>Pareidolia</h2>
+    <p>
+     Belirsiz veya rastgele görsel uyaranlarda tanıdık şekiller,
+     özellikle yüzler görme eğilimi. Bir bulutta yüz, bir duvar
+     lekesinde ifade fark etmemiz bunun günlük hayattaki örnekleridir.
+    </p>
+   </div>
+  </div>
+  <div class="feature-right">
+   <div class="feature-symbol">P.</div>
+   <div class="feature-caption">THE BRAIN FINDS PATTERNS</div>
+  </div>
+ </div>
+</section>
+
+<section class="dictionary" id="dictionary">
+ <div class="dictionary-heading">
+  <div>
+   <div class="section-kicker">THE INDEX / KAVRAMLAR</div>
+   <h2>Aradığın kelimeyi bul.</h2>
+  </div>
+  <p>
+   Bir kavram seç, anlamının ötesine geç.
+   Her kelimenin arkasında zihnin çalışma biçimine dair başka bir ipucu var.
+  </p>
+ </div>
+
+ <div class="search-area">
+  <div class="search-box">
+   <span class="search-icon">⌕</span>
+   <input id="searchInput" type="text" placeholder="Bir kavram ara... (ör. hafıza, algı, önyargı)">
+  </div>
+  <div class="result-count" id="resultCount">52 KAVRAM</div>
+ </div>
+
+ <div class="category-row" id="categories">
+  <button class="category-btn active" data-category="all">TÜMÜ</button>
+  <button class="category-btn" data-category="Algı">ALGILAMA</button>
+  <button class="category-btn" data-category="Bellek">BELLEK</button>
+  <button class="category-btn" data-category="Biliş">BİLİŞ</button>
+  <button class="category-btn" data-category="Sosyal">SOSYAL PSİKOLOJİ</button>
+  <button class="category-btn" data-category="Duygu">DUYGU & DAVRANIŞ</button>
+ </div>
+
+ <div class="alphabet" id="alphabet"></div>
+
+ <div class="dictionary-layout">
+  <div>
+   <div class="word-list" id="wordList"></div>
+   <div class="empty" id="empty">
+    <strong>Bu kelime henüz arşivde yok.</strong>
+    Başka bir kavram veya harf deneyebilirsin.
+   </div>
+  </div>
+
+  <aside class="detail-panel" id="detailPanel">
+   <div class="detail-top">
+    <div class="detail-label">SELECTED ENTRY / 001</div>
+    <h3 id="detailTitle">Anchoring Effect</h3>
+    <div class="detail-pronunciation" id="detailPronunciation"></div>
+   </div>
+   <div class="detail-content">
+    <h4>Tanım</h4>
+    <p id="detailDefinition"></p>
+    <h4>Günlük hayatta nasıl görünür?</h4>
+    <div class="example-box" id="detailExample"></div>
+    <h4>Neden önemlidir?</h4>
+    <p id="detailImportance"></p>
+    <h4>Bağlantılı kavramlar</h4>
+    <div class="related" id="detailRelated"></div>
+   </div>
+   <div class="detail-index">
+    <span id="detailNumber">ENTRY 001</span>
+    <span>THE MIND ARCHIVE</span>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section class="note-section">
+ <div class="note-icon">“</div>
+ <div>
+  <h3>Bir kavramı bilmek, onu her yerde görmek değildir.</h3>
+  <p>
+   Psikolojideki kavramlar insan davranışlarını anlamaya yardımcı olan
+   bilimsel araçlardır. Ancak tek bir kavram, bir insanın bütün
+   düşüncelerini veya davranışlarını açıklayamaz. Her açıklama;
+   bağlam, deneyim ve araştırma bulgularıyla birlikte değerlendirilmelidir.
+  </p>
+ </div>
+</section>
+
+<footer>
+ <span>THE OTHER SIDE © 2026</span>
+ <span>BEYOND WHAT WE KNOW</span>
+ <a href="../psychology.html">PSİKOLOJİ ARŞİVİ ↑</a>
+</footer>
+
+<script>
+const entries = [
+
+{
+word:"Anchoring Effect",tr:"Çıpalama etkisi",category:"Biliş",
+pronunciation:"/ˈæŋ.kər.ɪŋ/ · Bilişsel psikoloji",
+definition:"Bir karar verirken karşılaşılan ilk bilginin, sonraki değerlendirmeleri orantısız biçimde etkilemesidir. İlk bilgi her zaman doğru veya ilgili olmak zorunda değildir; yine de zihinsel bir başlangıç noktası hâline gelebilir.",
+example:"Bir ürünün önce yüksek bir fiyatla gösterilip ardından indirimli sunulması, ikinci fiyatın olduğundan daha avantajlı algılanmasına yol açabilir. İlk fiyat zihinde bir referans noktası oluşturmuştur.",
+importance:"Çıpalama etkisi, insanların kararlarının yalnızca mevcut seçeneklere değil, bilgiyle karşılaşma sırasına da bağlı olabileceğini gösterir.",
+related:["Bilişsel kestirme","Karar verme","Çerçeveleme etkisi"]
+},
+{
+word:"Algı",tr:"Perception",category:"Algı",
+pronunciation:"/al-gı/ · Algı psikolojisi",
+definition:"Duyular yoluyla elde edilen bilgilerin seçilmesi, düzenlenmesi ve yorumlanması sürecidir. Duyum çevreden gelen fiziksel bilgiyi alırken algı bu bilgiyi anlamlı bir deneyime dönüştürür.",
+example:"Aynı ses bir kişi tarafından rahatlatıcı, başka biri tarafından rahatsız edici bulunabilir. Ses aynıdır; ancak kişinin deneyimi ve içinde bulunduğu bağlam algıyı etkileyebilir.",
+importance:"Algı, dünyayı doğrudan ve tarafsız biçimde kopyalamadığımızı; duyusal bilgiyi sürekli yorumladığımızı anlamamızı sağlar.",
+related:["Duyum","Seçici dikkat","Pareidolia"]
+},
+{
+word:"Asch Etkisi",tr:"Uyma davranışı",category:"Sosyal",
+pronunciation:"/aş/ · Sosyal psikoloji",
+definition:"Solomon Asch'in grup baskısı üzerine yaptığı araştırmalarla ilişkilendirilen kavramdır. İnsanlar bazen kendi algıları farklı olsa bile grubun açıkça ifade ettiği görüşe uyabilir.",
+example:"Bir grup insan bir görseldeki çizgiyi yanlış tanımladığında, kişi kendi gördüğünden emin olmasına rağmen grubun cevabını tekrar etmeyi tercih edebilir.",
+importance:"Bu araştırma geleneği, sosyal ortamın bireysel yargılar üzerindeki etkisini ve çoğunluğa uyma davranışını anlamaya yardımcı olur.",
+related:["Sosyal etki","Uyma davranışı","Normatif etki"]
+},
+{
+word:"Bilişsel Çelişki",tr:"Cognitive dissonance",category:"Biliş",
+pronunciation:"/bi-liş-sel çe-liş-ki/ · Bilişsel psikoloji",
+definition:"Bir kişinin inançları, değerleri veya davranışları arasında tutarsızlık algıladığında yaşayabildiği psikolojik rahatsızlık durumudur. Leon Festinger tarafından sistematik biçimde incelenmiştir.",
+example:"Sağlıklı yaşama önem verdiğini düşünen biri, kendi alışkanlıklarının bu değerle uyuşmadığını fark ettiğinde davranışını değiştirebilir veya davranışını haklı gösterecek açıklamalar geliştirebilir.",
+importance:"İnsanların mevcut inançlarıyla tutarlı bir benlik algısı kurmaya çalıştığını gösterir.",
+related:["Benlik algısı","Tutum","Karar verme"]
+},
+{
+word:"Çerçeveleme Etkisi",tr:"Framing effect",category:"Biliş",
+pronunciation:"/çer-çe-ve-le-me/ · Karar psikolojisi",
+definition:"Bir bilginin sunuluş biçiminin, içerdiği temel bilgi aynı kalsa bile insanların değerlendirmelerini ve tercihlerini değiştirebilmesidir.",
+example:"Bir seçenek 'yüzde 90 başarı' olarak anlatıldığında farklı; 'yüzde 10 başarısızlık' olarak anlatıldığında farklı algılanabilir. Sayısal içerik aynı, sunum biçimi farklıdır.",
+importance:"Bilginin yalnızca ne söylediğinin değil, nasıl ifade edildiğinin de karar süreçlerinde rol oynadığını açıklar.",
+related:["Kayıptan kaçınma","Çıpalama etkisi","Karar verme"]
+},
+{
+word:"Dikkat Körlüğü",tr:"Inattentional blindness",category:"Algı",
+pronunciation:"/dik-kat kör-lü-ğü/ · Algı psikolojisi",
+definition:"Bir kişi dikkatini belirli bir göreve yoğunlaştırdığında, görüş alanında bulunan beklenmedik bir nesneyi fark etmeyebilmesidir. Bu durum görme yetisinin kaybı değil, dikkatin sınırlı kaynaklarıyla ilgilidir.",
+example:"Bir ekrandaki belirli hareketleri saymaya odaklanan kişi, görüntüdeki başka ve belirgin bir değişikliği gözden kaçırabilir.",
+importance:"Görmek ile fark etmek arasındaki farkı gösterir. Dikkatimiz, çevremizden hangi bilgilerin bilincimize ulaşacağını etkiler.",
+related:["Seçici dikkat","Değişim körlüğü","Algı"]
+},
+{
+word:"Duygusal Bulaşma",tr:"Emotional contagion",category:"Duygu",
+pronunciation:"/duy-gu-sal bu-laş-ma/ · Sosyal psikoloji",
+definition:"Duygusal ifadelerin, ses tonunun ve sosyal etkileşimlerin bir kişinin duygusal durumunu başka bir kişiye etkileyebilmesi sürecidir.",
+example:"Bir ortamda insanların heyecanlı ve enerjik olması, oraya sonradan katılan kişinin de kendini daha hareketli hissetmesine katkıda bulunabilir.",
+importance:"Duyguların yalnızca bireyin içinde yaşanmadığını, sosyal çevreyle etkileşim içinde şekillenebildiğini gösterir.",
+related:["Empati","Duygu düzenleme","Sosyal etki"]
+},
+{
+word:"Empati",tr:"Empathy",category:"Duygu",
+pronunciation:"/em-pa-ti/ · Sosyal ve duygusal psikoloji",
+definition:"Başka bir kişinin duygularını veya bakış açısını anlamaya çalışabilme kapasitesidir. Duygusal empati, başkasının duygusuna karşılık vermeyi; bilişsel empati ise onun bakış açısını anlamayı ifade eder.",
+example:"Bir arkadaşının neden üzüldüğünü anlamaya çalışmak, hemen çözüm önermek yerine onun yaşadığı durumu kendi bakış açısından değerlendirmek empatik bir yaklaşım olabilir.",
+importance:"İnsanlar arası iletişim, iş birliği ve sosyal ilişkilerde önemli bir rol oynar. Empati, bir kişinin her düşüncesine katılmak anlamına gelmez.",
+related:["Duygusal bulaşma","Perspektif alma","Sosyal biliş"]
+},
+{
+word:"Halo Etkisi",tr:"Halo effect",category:"Sosyal",
+pronunciation:"/hey-lo/ · Sosyal psikoloji",
+definition:"Bir kişi hakkındaki belirgin bir özelliğin, o kişinin başka özelliklerine yönelik değerlendirmeleri de etkilemesidir. Tek bir olumlu veya olumsuz izlenim, genel yargıya yayılabilir.",
+example:"Birini ilk karşılaşmada çok etkileyici bulan kişi, onun aynı zamanda daha güvenilir veya başarılı olduğunu da varsayabilir. Oysa bu özellikler birbirinden bağımsız olabilir.",
+importance:"İlk izlenimlerin ve görünür özelliklerin, insanları değerlendirirken nasıl genellemelere yol açabileceğini açıklar.",
+related:["İlk izlenim","Atıf hatası","Onaylama yanlılığı"]
+},
+{
+word:"Hafıza",tr:"Memory",category:"Bellek",
+pronunciation:"/hafı-za/ · Bilişsel psikoloji",
+definition:"Bilginin kodlanması, depolanması ve gerektiğinde geri getirilmesi süreçlerini kapsayan bilişsel sistemdir. Hafıza tek bir depo değildir; farklı işlevlere sahip sistemlerden oluşur.",
+example:"Bir telefon numarasını kısa süre akılda tutmak çalışma belleğiyle; çocuklukta yaşanan bir olayı hatırlamak ise otobiyografik bellekle ilişkilidir.",
+importance:"Öğrenme, kimlik, karar verme ve geçmiş deneyimlerden yararlanma süreçlerinin temel parçalarından biridir. Hatırlama her zaman birebir kayıt oynatmak gibi işlemez.",
+related:["Çalışma belleği","Kodlama","Geri getirme"]
+},
+{
+word:"İçgörü",tr:"Insight",category:"Biliş",
+pronunciation:"/iç-gö-rü/ · Bilişsel psikoloji",
+definition:"Bir problem veya durum hakkında daha önce fark edilmeyen bir bağlantının ya da çözümün aniden anlaşılmasıdır. İçgörü, problem çözme araştırmalarında incelenen bilişsel süreçlerden biridir.",
+example:"Uzun süredir çözülemeyen bir sorunun parçaları arasında yeni bir bağlantı kurup çözümü bir anda fark etmek içgörü deneyimine örnek olabilir.",
+importance:"Düşünmenin yalnızca adım adım ilerleyen mantıksal işlemlerden ibaret olmadığını; yeniden yapılandırma ve bağlantı kurmanın da önemli olduğunu gösterir.",
+related:["Problem çözme","Yaratıcılık","Biliş"]
+},
+{
+word:"Kayıptan Kaçınma",tr:"Loss aversion",category:"Biliş",
+pronunciation:"/ka-yıp-tan ka-çın-ma/ · Davranışsal karar araştırmaları",
+definition:"Kayıpların, benzer büyüklükteki kazançlara kıyasla çoğu zaman daha güçlü hissedilmesi eğilimidir. Davranışsal ekonomi ve karar verme araştırmalarında önemli bir kavramdır.",
+example:"Bir miktar para kaybetmenin yarattığı rahatsızlık, aynı miktarda para kazanmanın verdiği mutluluktan daha güçlü hissedilebilir.",
+importance:"Risk değerlendirmelerini, ekonomik tercihleri ve insanların değişime karşı tutumlarını anlamaya yardımcı olur.",
+related:["Beklenti teorisi","Çerçeveleme etkisi","Karar verme"]
+},
+{
+word:"Metabiliş",tr:"Metacognition",category:"Biliş",
+pronunciation:"/me-ta-bi-liş/ · Üstbiliş",
+definition:"Kişinin kendi düşünme ve öğrenme süreçleri hakkında bilgi sahibi olması ve bu süreçleri izleyip düzenleyebilmesidir. Kısaca düşünme üzerine düşünmektir.",
+example:"Bir konuyu gerçekten anlayıp anlamadığını kontrol etmek, hangi çalışma yönteminin işe yaradığını fark etmek ve öğrenme stratejisini değiştirmek metabilişe örnektir.",
+importance:"Öğrenme sürecini planlama, izleme ve değerlendirmede önemli rol oynar.",
+related:["Öz düzenleme","Öğrenme","Çalışma belleği"]
+},
+{
+word:"Onaylama Yanlılığı",tr:"Confirmation bias",category:"Biliş",
+pronunciation:"/o-nay-la-ma yan-lı-lı-ğı/ · Bilişsel psikoloji",
+definition:"İnsanların mevcut inançlarını destekleyen bilgileri aramaya, fark etmeye veya daha kolay kabul etmeye; bunlarla çelişen bilgileri ise göz ardı etmeye eğilimli olabilmesidir.",
+example:"Bir kişi belirli bir düşüncenin doğru olduğuna inanıyorsa, internette yalnızca bu düşünceyi destekleyen örnekleri arayıp karşıt araştırmaları incelemeyebilir.",
+importance:"Eleştirel düşünme ve bilgi değerlendirme açısından önemlidir. Özellikle sosyal medyada farklı görüşlerle karşılaşma biçimimizi etkileyebilir.",
+related:["Bilişsel çelişki","Halo etkisi","Seçici dikkat"]
+},
+{
+word:"Pareidolia",tr:"Anlamlı şekil algısı",category:"Algı",
+pronunciation:"/pa-rey-do-li-ya/ · Algı psikolojisi",
+definition:"Belirsiz veya rastgele görsel ya da işitsel uyaranlarda tanıdık ve anlamlı örüntüler algılama eğilimidir. Yüzleri bulutlarda veya nesnelerde görmek yaygın örneklerindendir.",
+example:"Bir arabanın farları ve ön ızgarası insana gülümseyen bir yüzü hatırlatabilir. Aslında orada gerçek bir yüz bulunmaz; beyin görsel parçaları tanıdık bir örüntü olarak yorumlar.",
+importance:"Beynin belirsiz bilgiyi nasıl anlamlandırdığını ve örüntü tanımanın algıdaki rolünü gösterir.",
+related:["Algı","Yüz tanıma","Örüntü tanıma"]
+},
+{
+word:"Priming",tr:"Ön etkinleştirme",category:"Biliş",
+pronunciation:"/pray-ming/ · Bilişsel psikoloji",
+definition:"Daha önce karşılaşılan bir uyaranın, daha sonra gelen ilgili bir uyaranın işlenmesini veya ona verilen tepkiyi etkileyebilmesidir. Bu etki her zaman bilinçli farkındalık gerektirmez.",
+example:"Bir kişiye önce 'doktor' kelimesi gösterildikten sonra 'hemşire' kelimesini tanıması, bazı deneysel koşullarda daha hızlı olabilir.",
+importance:"Bellek ve algı süreçlerinin önceki deneyimlerden nasıl etkilendiğini anlamaya yardımcı olur. Etkinin büyüklüğü koşullara göre değişebilir.",
+related:["Bellek","Çağrışım","Algı"]
+},
+{
+word:"Projeksiyon",tr:"Yansıtma",category:"Duygu",
+pronunciation:"/pro-jek-si-yon/ · Psikodinamik yaklaşım",
+definition:"Psikodinamik kuramda kişinin kendisiyle ilgili kabul etmekte zorlandığı duygu veya düşünceleri başka bir kişiye atfetmesi olarak tanımlanan savunma mekanizmalarından biridir.",
+example:"Kendi içinde yoğun rekabet duygusu yaşayan birinin, çevresindeki herkesin kendisiyle yarıştığını düşünmesi yansıtma kavramıyla açıklanabilir. Ancak tek bir örnek, bu mekanizmanın kesinlikle var olduğunu göstermez.",
+importance:"Psikodinamik yaklaşımın kişinin iç çatışmalarını ve kendini koruma biçimlerini açıklamak için kullandığı kavramlardan biridir.",
+related:["Savunma mekanizmaları","Bilinçdışı","Psikodinamik yaklaşım"]
+},
+{
+word:"Seçici Dikkat",tr:"Selective attention",category:"Algı",
+pronunciation:"/se-çi-ci dik-kat/ · Bilişsel psikoloji",
+definition:"Çevrede aynı anda bulunan çok sayıda uyaran arasından belirli bir bilgiye odaklanıp diğerlerini daha az işlemeye yönelik dikkat sürecidir.",
+example:"Kalabalık bir kafede arkadaşının konuşmasına odaklanırken çevredeki diğer konuşmaları arka plana atabilirsin.",
+importance:"Dikkatin sınırlı kaynaklarını nasıl kullandığımızı ve hangi bilgileri ön plana çıkardığımızı açıklar.",
+related:["Dikkat körlüğü","Algı","Çalışma belleği"]
+},
+{
+word:"Zeigarnik Etkisi",tr:"Tamamlanmamış işler",category:"Bellek",
+pronunciation:"/zey-gar-nik/ · Bellek araştırmaları",
+definition:"Bluma Zeigarnik ile ilişkilendirilen araştırma geleneğinde, tamamlanmamış veya kesintiye uğramış görevlerin zihinde daha belirgin kalabilmesi olgusu olarak tanımlanır. Etkinin her durumda aynı biçimde ortaya çıkmadığı unutulmamalıdır.",
+example:"Yarım bırakılan bir kitabın sonunu merak etmek veya tamamlanmamış bir görevi gün içinde tekrar hatırlamak bu kavramı düşündürebilir.",
+importance:"Görevlerin tamamlanma durumu ile hatırlama arasındaki ilişkiyi incelemek için kullanılır. Popüler anlatımlarda bazen olduğundan daha genel bir kural gibi sunulur.",
+related:["Bellek","Motivasyon","Görev tamamlama"]
+},
+
+{
+word:"Gestalt İlkesi",tr:"Bütüncül algılama",category:"Algı",
+pronunciation:"/ges-talt/ · Algı psikolojisi",
+definition:"Gestalt yaklaşımı, zihnin görsel ve duyusal bilgileri birbirinden bağımsız parçalar olarak değil, anlamlı bütünler ve örüntüler hâlinde düzenleme eğilimini inceler. Bütünün özellikleri, parçaların tek tek özelliklerinden farklı olabilir.",
+example:"Birbirine yakın yerleştirilmiş noktaları ayrı ayrı değil, bir grup olarak algılamamız Gestalt'ın yakınlık ilkesine örnektir.",
+importance:"Algısal organizasyonun nasıl gerçekleştiğini anlamamızı sağlar. Görsel tasarım, sanat ve insan algısı araştırmalarında önemli bir yere sahiptir.",
+related:["Yakınlık ilkesi","Benzerlik ilkesi","Tamamlama ilkesi"]
+},
+{
+word:"Optik İllüzyon",tr:"Görsel yanılsama",category:"Algı",
+pronunciation:"/op-tik il-lüz-yon/ · Görsel algı",
+definition:"Görsel sistemin bir görüntüyü fiziksel özelliklerinden farklı biçimde yorumlamasıdır. Görsel yanılsamalar, algının yalnızca gözden gelen bilgiye değil, bağlama ve zihinsel işlemlemeye de bağlı olduğunu gösterir.",
+example:"Aynı uzunluktaki iki çizgi, uçlarına eklenen ok benzeri şekiller nedeniyle farklı uzunluklardaymış gibi görünebilir.",
+importance:"Görme sisteminin bilgiyi nasıl yorumladığını ve algının neden her zaman fiziksel gerçeklikle birebir örtüşmediğini araştırmaya yardımcı olur.",
+related:["Gestalt ilkeleri","Derinlik algısı","Pareidolia"]
+},
+{
+word:"Değişim Körlüğü",tr:"Change blindness",category:"Algı",
+pronunciation:"/de-ği-şim kör-lü-ğü/ · Görsel dikkat",
+definition:"Bir görüntüde meydana gelen belirgin bir değişikliğin, kişinin dikkati uygun noktada değilse fark edilmeyebilmesidir. Özellikle görüntüler arasında kesinti olduğunda bu durum ortaya çıkabilir.",
+example:"Bir fotoğraftaki nesnenin yeri değiştirildiğinde, iki görüntü arasındaki geçiş sırasında değişiklik hemen fark edilmeyebilir.",
+importance:"Görsel belleğin ve dikkatin sınırlarını anlamamıza yardımcı olur. İnsanların çevrelerindeki her ayrıntıyı sürekli kaydetmediğini gösterir.",
+related:["Dikkat körlüğü","Seçici dikkat","Görsel bellek"]
+},
+{
+word:"Yüz Tanıma",tr:"Face recognition",category:"Algı",
+pronunciation:"/yüz ta-nı-ma/ · Bilişsel sinirbilim",
+definition:"İnsanların yüzleri algılama, birbirinden ayırt etme ve tanıdıkları kişileri belirleme süreçlerini kapsar. Bu süreçte görsel özellikler, önceki deneyimler ve beyindeki özel işlemleme ağları rol oynar.",
+example:"Kalabalık bir ortamda tanıdığın bir kişinin yüzünü diğerlerinden ayırt edebilmen yüz tanıma süreçleriyle ilişkilidir.",
+importance:"Sosyal iletişim ve kişi tanıma açısından önemlidir. Yüz algısındaki farklılıklar bilişsel psikoloji ve nörobilim araştırmalarında incelenir.",
+related:["Pareidolia","Algı","Görsel bellek"]
+},
+{
+word:"Derinlik Algısı",tr:"Depth perception",category:"Algı",
+pronunciation:"/de-rin-lik al-gı-sı/ · Görsel algı",
+definition:"Çevremizdeki nesnelerin uzaklığını ve üç boyutlu konumunu değerlendirebilme yeteneğidir. İki gözden gelen görüntü farklılıkları ve tek gözle kullanılabilen görsel ipuçları bu süreçte rol oynar.",
+example:"Bir topun sana mı yaklaştığını yoksa senden uzaklaştığını mı anlaman derinlik algısıyla ilişkilidir.",
+importance:"Hareket etme, nesneler arasındaki mesafeyi değerlendirme ve çevreyle etkileşim kurma açısından gereklidir.",
+related:["Binoküler görme","Görsel ipuçları","Optik illüzyon"]
+},
+{
+word:"Sinestezi",tr:"Synesthesia",category:"Algı",
+pronunciation:"/si-nes-te-zi/ · Algı ve nörobilim",
+definition:"Bir duyusal veya bilişsel uyaranın, istemsiz ve tutarlı biçimde başka bir duyusal deneyimi de tetiklemesiyle tanımlanan algısal olgudur. Örneğin bazı kişiler harfleri veya sayıları belirli renklerle ilişkilendirir.",
+example:"Bir kişinin belirli bir harfi her karşılaştığında aynı renkte deneyimlemesi harf-renk sinestezisine örnek olabilir.",
+importance:"Duyuların ve zihinsel temsillerin nasıl etkileşebildiğini araştırmak için önemli bir konudur.",
+related:["Duyusal algı","Çağrışım","Bilişsel sinirbilim"]
+},
+{
+word:"Çalışma Belleği",tr:"Working memory",category:"Bellek",
+pronunciation:"/ça-lış-ma bel-le-ği/ · Bilişsel psikoloji",
+definition:"Bilgiyi kısa süreliğine zihinde tutarken aynı zamanda bu bilgi üzerinde işlem yapmamızı sağlayan sınırlı kapasiteli sistemdir.",
+example:"Zihinden matematik işlemi yaparken ara sonuçları aklında tutman çalışma belleğini kullanmanı gerektirir.",
+importance:"Anlama, akıl yürütme, problem çözme ve öğrenme süreçlerinde temel rol oynar.",
+related:["Kısa süreli bellek","Dikkat","Metabiliş"]
+},
+{
+word:"Kısa Süreli Bellek",tr:"Short-term memory",category:"Bellek",
+pronunciation:"/kı-sa sü-re-li bel-lek/ · Bellek psikolojisi",
+definition:"Bilginin kısa bir süre boyunca, sınırlı miktarda tutulmasını sağlayan bellek sistemidir. Çalışma belleğiyle yakından ilişkilidir ancak çalışma belleği bilgiyi zihinsel olarak işleme boyutunu da kapsar.",
+example:"Bir telefon numarasını arama ekranına geçene kadar aklında tutmak kısa süreli belleğe örnek olabilir.",
+importance:"Bilginin geçici olarak korunmasını ve daha uzun süreli belleğe aktarılabilecek şekilde işlenmesini anlamaya yardımcı olur.",
+related:["Çalışma belleği","Uzun süreli bellek","Kodlama"]
+},
+{
+word:"Uzun Süreli Bellek",tr:"Long-term memory",category:"Bellek",
+pronunciation:"/u-zun sü-re-li bel-lek/ · Bellek psikolojisi",
+definition:"Bilgilerin uzun süreler boyunca saklanabildiği bellek sistemidir. Kişisel yaşantılar, genel bilgiler ve beceriler farklı uzun süreli bellek türleri içinde ele alınır.",
+example:"Bisiklet sürmeyi nasıl öğrendiğini hatırlamasan bile bu beceriyi yıllar sonra gerçekleştirebilmen uzun süreli bellekle ilişkilidir.",
+importance:"Öğrenmenin kalıcılığı, kişisel geçmiş ve dünyaya ilişkin bilgilerimizin korunması açısından önemlidir.",
+related:["Anlamsal bellek","Epizodik bellek","İşlemsel bellek"]
+},
+{
+word:"Yanlış Anı",tr:"False memory",category:"Bellek",
+pronunciation:"/yan-lış a-nı/ · Bellek araştırmaları",
+definition:"Bir kişinin gerçekte yaşanmamış bir olayı yaşanmış gibi hatırlaması veya yaşanan bir olayın ayrıntılarını hatalı biçimde hatırlamasıdır. Bellek, geçmişin kusursuz bir kaydı değildir.",
+example:"Bir aile üyesinin yıllar önce anlattığı bir olayı, zamanla kişinin kendi gözleriyle görmüş gibi hatırlaması yanlış anı araştırmalarıyla ilişkilendirilebilir.",
+importance:"Tanıklık, kişisel hatırlama ve belleğin yeniden yapılandırılması konularında dikkatli değerlendirme yapılması gerektiğini gösterir.",
+related:["Belleğin yeniden yapılandırılması","Telkin","Geri getirme"]
+},
+{
+word:"Unutma Eğrisi",tr:"Forgetting curve",category:"Bellek",
+pronunciation:"/u-nut-ma eğ-ri-si/ · Öğrenme psikolojisi",
+definition:"Hermann Ebbinghaus'un araştırmalarıyla ilişkilendirilen, öğrenilen bilginin hatırlanma düzeyinin zaman içinde nasıl değişebildiğini gösteren modeldir. Tekrar ve anlamlı öğrenme bu süreci etkileyebilir.",
+example:"Yeni öğrenilen bir konunun üzerinden tekrar yapmadan zaman geçtikçe bazı ayrıntıların hatırlanması zorlaşabilir.",
+importance:"Tekrar aralıklarını planlama ve öğrenilen bilgilerin kalıcılığını artırmaya yönelik çalışma yöntemlerinin geliştirilmesinde önemlidir.",
+related:["Aralıklı tekrar","Bellek","Geri getirme pratiği"]
+},
+{
+word:"Geri Getirme",tr:"Retrieval",category:"Bellek",
+pronunciation:"/ge-ri ge-tir-me/ · Bellek psikolojisi",
+definition:"Daha önce kodlanmış ve bellekte saklanmış bilginin gerektiğinde yeniden erişilebilir hâle gelmesidir. Hatırlama, tanıma ve ipuçlarıyla anımsama bu sürecin farklı biçimleridir.",
+example:"Bir sınavda daha önce öğrendiğin bir tanımı kendi cümlelerinle açıklamaya çalışmak geri getirme sürecini kullanır.",
+importance:"Öğrenmenin yalnızca bilgiyi tekrar okumak olmadığını, bilgiyi zihinden çağırabilmenin de önemli olduğunu gösterir.",
+related:["Kodlama","Uzun süreli bellek","Unutma eğrisi"]
+},
+{
+word:"Bilişsel Çarpıtma",tr:"Cognitive distortion",category:"Biliş",
+pronunciation:"/bi-liş-sel çar-pıt-ma/ · Bilişsel psikoloji",
+definition:"Olayları değerlendirirken ortaya çıkabilen, düşünceyi tek yönlü veya hatalı bir biçimde şekillendiren düşünce kalıplarıdır. Özellikle bilişsel terapi yaklaşımında incelenir.",
+example:"Bir sunumda küçük bir hata yapan kişinin 'Her şeyi mahvettim' diye düşünmesi, tek bir olumsuz ayrıntıyı bütün deneyime yaymasına örnek olabilir.",
+importance:"Düşünceler ile duygular ve davranışlar arasındaki ilişkileri anlamaya yardımcı olur. Her olumsuz düşünce otomatik olarak çarpıtma değildir; bağlam önemlidir.",
+related:["Ya hep ya hiç düşünme","Aşırı genelleme","Felaketleştirme"]
+},
+{
+word:"Aşırı Güven Yanlılığı",tr:"Overconfidence bias",category:"Biliş",
+pronunciation:"/a-şı-rı gü-ven yan-lı-lı-ğı/ · Karar psikolojisi",
+definition:"Kişinin kendi bilgisine, tahminlerine veya performansına ilişkin güven düzeyinin gerçek doğruluk düzeyinden yüksek olabilmesidir.",
+example:"Bir sınavda soruların tamamını doğru çözdüğünden emin olan birinin, cevaplarını kontrol ettiğinde bazı hatalar yaptığını görmesi bu yanlılığa örnek olabilir.",
+importance:"Risk değerlendirmesi, karar verme ve kişinin kendi bilgisini değerlendirmesi üzerinde etkili olabilir.",
+related:["Metabiliş","Bilişsel yanlılık","Karar verme"]
+},
+{
+word:"Kullanılabilirlik Kestirmesi",tr:"Availability heuristic",category:"Biliş",
+pronunciation:"/kul-la-nı-la-bi-lir-lik/ · Bilişsel psikoloji",
+definition:"Bir olayın ne kadar olası veya yaygın olduğunu değerlendirirken, akla kolayca gelen örneklerden yararlanma eğilimidir.",
+example:"Haberlerde sık karşılaşılan bir olayın, gerçek istatistiklerden daha yaygın olduğunu düşünmek bu kestirmeyle ilişkili olabilir.",
+importance:"Zihnin hızlı karar verirken kullandığı yöntemlerden biridir; ancak akla kolay gelen örnekler her zaman gerçek sıklığı yansıtmaz.",
+related:["Temsil edilebilirlik kestirmesi","Bilişsel yanlılık","Çıpalama etkisi"]
+},
+{
+word:"Batık Maliyet Yanılgısı",tr:"Sunk cost fallacy",category:"Biliş",
+pronunciation:"/ba-tık ma-li-yet/ · Karar psikolojisi",
+definition:"Geçmişte harcanmış ve artık geri kazanılamayacak zaman, para veya emeğin, gelecekteki kararları gereğinden fazla etkilemesidir.",
+example:"İlginin kalmadığı bir kursa yalnızca daha önce ödeme yapıldığı için devam etmek, batık maliyet yanılgısıyla ilişkilendirilebilir.",
+importance:"Geçmişte yapılan harcamalar yerine mevcut koşullara ve gelecekteki olası sonuçlara odaklanmanın önemini gösterir.",
+related:["Karar verme","Kayıptan kaçınma","Çerçeveleme etkisi"]
+},
+{
+word:"Problem Çözme",tr:"Problem solving",category:"Biliş",
+pronunciation:"/prob-lem çöz-me/ · Bilişsel psikoloji",
+definition:"Bir hedefe ulaşmayı engelleyen durumları tanımlama, olası çözüm yolları üretme, bunları değerlendirme ve uygun bir yöntemi uygulama sürecidir.",
+example:"Bir bilgisayarın neden internete bağlanmadığını anlamak için olası nedenleri sırayla kontrol etmek problem çözme sürecidir.",
+importance:"Akıl yürütme, planlama, yaratıcılık ve öğrenme gibi bilişsel becerilerin birlikte çalışmasını gerektirir.",
+related:["İçgörü","Metabiliş","Karar verme"]
+},
+{
+word:"Seyirci Etkisi",tr:"Bystander effect",category:"Sosyal",
+pronunciation:"/seyir-ci et-ki-si/ · Sosyal psikoloji",
+definition:"Bir olaya başka insanların da tanık olduğu durumlarda, bireyin yardım etme olasılığının bazı koşullarda azalabilmesi olgusudur. Sorumluluğun paylaşılması bu süreçte etkili olabilir.",
+example:"Kalabalık bir ortamda herkesin başka birinin yardım edeceğini düşünmesi, bireysel sorumluluk hissini azaltabilir.",
+importance:"Sosyal ortamın yardım davranışını nasıl etkileyebildiğini açıklar. Acil durumlarda açıkça belirli bir kişiden yardım istemek sorumluluğun belirsizleşmesini azaltabilir.",
+related:["Sorumluluğun dağılması","Sosyal etki","Grup davranışı"]
+},
+{
+word:"Grup Düşüncesi",tr:"Groupthink",category:"Sosyal",
+pronunciation:"/grup dü-şün-ce-si/ · Sosyal psikoloji",
+definition:"Bir grubun uyumunu koruma isteğinin, eleştirel değerlendirmeyi ve alternatiflerin yeterince incelenmesini zayıflatabildiği karar verme biçimidir.",
+example:"Bir ekipte herkes aynı kararı destekliyormuş gibi davrandığında, bazı üyeler olası sorunları dile getirmekten kaçınabilir.",
+importance:"Grup kararlarında farklı görüşlerin dinlenmesinin ve seçeneklerin bağımsız değerlendirilmesinin önemini gösterir.",
+related:["Uyma davranışı","Grup baskısı","Sosyal etki"]
+},
+{
+word:"Sosyal Kolaylaştırma",tr:"Social facilitation",category:"Sosyal",
+pronunciation:"/sos-yal ko-lay-laş-tır-ma/ · Sosyal psikoloji",
+definition:"Başkalarının varlığının, bazı görevlerde kişinin performansını etkileyebilmesidir. İyi öğrenilmiş ve kolay görevlerde performans artabilirken zor veya yeni görevlerde düşüş görülebilir.",
+example:"İyi bildiğin bir konuyu sınıfta anlatırken dinleyicilerin varlığı performansını artırabilir; henüz öğrenmediğin karmaşık bir görevde ise baskı yaratabilir.",
+importance:"Sosyal ortamın performans üzerindeki etkisinin görevin niteliğine göre değişebileceğini gösterir.",
+related:["Sosyal ketlenme","Uyarılma","Grup performansı"]
+},
+{
+word:"Stereotip",tr:"Stereotype",category:"Sosyal",
+pronunciation:"/ste-re-o-tip/ · Sosyal psikoloji",
+definition:"Bir sosyal grup hakkında, o grubun üyelerine genellenen basitleştirilmiş inanç veya beklentilerdir. Bu genellemeler bireysel farklılıkları göz ardı edebilir.",
+example:"Bir mesleği yapan herkesin aynı kişilik özelliklerine sahip olduğunu varsaymak stereotipik düşünmeye örnek olabilir.",
+importance:"İnsanları bireysel özellikleri yerine grup üyelikleri üzerinden değerlendirmeye yol açabileceği için sosyal algı ve önyargı araştırmalarında önemlidir.",
+related:["Önyargı","Ayrımcılık","Sosyal kimlik"]
+},
+{
+word:"Temel Atıf Hatası",tr:"Fundamental attribution error",category:"Sosyal",
+pronunciation:"/te-mel a-tıf ha-ta-sı/ · Sosyal psikoloji",
+definition:"Başkalarının davranışlarını açıklarken kişisel özelliklere gereğinden fazla, durumsal koşullara ise daha az ağırlık verme eğilimidir.",
+example:"Otobüse geç kalan birini hemen sorumsuz olarak değerlendirmek, trafik veya beklenmedik bir durum gibi koşulları düşünmemek bu hatayla ilişkili olabilir.",
+importance:"İnsan davranışlarını değerlendirirken içinde bulunulan koşulları da dikkate almanın önemini gösterir.",
+related:["Atıf kuramı","Halo etkisi","Sosyal algı"]
+},
+{
+word:"Sosyal Kimlik",tr:"Social identity",category:"Sosyal",
+pronunciation:"/sos-yal ki-mik-lik/ · Sosyal psikoloji",
+definition:"Bireyin kendisini ait olduğu sosyal gruplar üzerinden tanımlayan kimlik boyutudur. Grup üyelikleri kişinin aidiyet ve benlik algısının bir parçası olabilir.",
+example:"Bir kişinin kendisini öğrenci, spor takımı taraftarı veya belirli bir topluluğun üyesi olarak tanımlaması sosyal kimlikle ilişkilidir.",
+importance:"Grup aidiyeti, grup içi dayanışma ve gruplar arası değerlendirmeleri anlamaya yardımcı olur.",
+related:["Benlik şeması","Grup davranışı","Stereotip"]
+},
+{
+word:"Duygu Düzenleme",tr:"Emotion regulation",category:"Duygu",
+pronunciation:"/duy-gu dü-zen-le-me/ · Duygu psikolojisi",
+definition:"Kişinin hangi duyguları ne zaman ve nasıl deneyimlediğini veya ifade ettiğini etkileyen süreçlerdir. Duyguyu fark etmek, anlamlandırmak ve uygun yollarla yönetmek bu sürece dahildir.",
+example:"Önemli bir sunum öncesinde heyecanını fark edip dikkatini hazırlığına yöneltmek duygu düzenleme stratejisi olabilir.",
+importance:"Duygusal deneyimlerin davranışlar ve sosyal ilişkilerle nasıl etkileştiğini anlamamızı sağlar.",
+related:["Duygusal farkındalık","Başa çıkma","Motivasyon"]
+},
+{
+word:"Motivasyon",tr:"Motivation",category:"Duygu",
+pronunciation:"/mo-ti-vas-yon/ · Motivasyon psikolojisi",
+definition:"Davranışı başlatan, yönlendiren ve sürdürmeye yardımcı olan süreçlerin genel adıdır. İhtiyaçlar, hedefler, beklentiler ve çevresel koşullar motivasyonu etkileyebilir.",
+example:"Bir konuyu merak ettiğin için araştırmaya devam etmen veya belirli bir hedefe ulaşmak için planlı çalışman farklı motivasyon kaynaklarıyla ilişkilidir.",
+importance:"İnsanların neden belirli hedeflere yöneldiğini ve çabalarını nasıl sürdürdüğünü açıklamak için kullanılır.",
+related:["İçsel motivasyon","Dışsal motivasyon","Hedef belirleme"]
+},
+{
+word:"Klasik Koşullanma",tr:"Classical conditioning",category:"Duygu",
+pronunciation:"/kla-sik ko-şul-lan-ma/ · Öğrenme psikolojisi",
+definition:"Başlangıçta belirli bir tepki oluşturmayan bir uyaranın, başka bir uyaranla tekrar tekrar eşleşmesi sonucunda öğrenilmiş bir tepkiyle ilişkilendirilmesidir. Ivan Pavlov'un çalışmaları bu öğrenme biçiminin tarihsel örneklerindendir.",
+example:"Bir müziğin belirli bir anıyla sürekli birlikte yaşanması, daha sonra o müziğin tek başına o anıyı ve ona eşlik eden duyguları hatırlatmasına yol açabilir.",
+importance:"Öğrenilmiş duygusal tepkileri ve uyaranlar arasındaki çağrışımları anlamaya yardımcı olur.",
+related:["Edimsel koşullanma","Koşullu uyaran","Öğrenme"]
+},
+{
+word:"Pekiştirme",tr:"Reinforcement",category:"Duygu",
+pronunciation:"/pe-kiş-tir-me/ · Davranış psikolojisi",
+definition:"Bir davranışın gelecekte tekrarlanma olasılığını artıran sonuçtur. Olumlu pekiştirme davranışın ardından bir uyaran eklenmesiyle, olumsuz pekiştirme ise rahatsız edici bir uyaranın kaldırılmasıyla gerçekleşebilir.",
+example:"Ödevini tamamlayan bir öğrencinin takdir edilmesi olumlu pekiştirmeye örnektir. Olumsuz pekiştirme ise ceza ile aynı şey değildir.",
+importance:"Davranışların sonuçlardan nasıl etkilendiğini anlamak için öğrenme psikolojisinde kullanılır.",
+related:["Edimsel koşullanma","Ceza","Davranış"]
+},
+{
+word:"Öğrenilmiş Çaresizlik",tr:"Learned helplessness",category:"Duygu",
+pronunciation:"/öğ-re-nil-miş ça-re-siz-lik/ · Öğrenme psikolojisi",
+definition:"Kişinin kontrol edemediği olumsuz deneyimlerden sonra, kontrolün mümkün olduğu yeni durumlarda bile etkili davranış göstermekte zorlanabilmesi olgusudur. Araştırmalarda öğrenme ve kontrol algısı bağlamında incelenmiştir.",
+example:"Bir kişi geçmişte çabalarının sonuç vermediği bir görevle karşılaştıktan sonra, koşullar değişse bile yeni çözüm yollarını denemekte isteksiz davranabilir.",
+importance:"Kontrol algısı, öğrenme ve motivasyon arasındaki ilişkiyi anlamaya yardımcı olur. Her başarısızlık deneyimi bu duruma yol açmaz.",
+related:["Kontrol algısı","Motivasyon","Başa çıkma"]
+},
+{
+word:"İçsel Motivasyon",tr:"Intrinsic motivation",category:"Duygu",
+pronunciation:"/iç-sel mo-ti-vas-yon/ · Motivasyon psikolojisi",
+definition:"Bir etkinliğin dış ödül veya baskıdan çok, kişinin o etkinliğe duyduğu ilgi, merak veya aldığı tatmin nedeniyle yapılmasıdır.",
+example:"Bir konuyu not almak için değil, gerçekten merak ettiğin için araştırman içsel motivasyona örnektir.",
+importance:"Öğrenme, yaratıcılık ve uzun süreli ilgi üzerinde etkili olabilir. Dışsal ödüllerle birlikte de bulunabilir.",
+related:["Dışsal motivasyon","Özerklik","Öz belirleme kuramı"]
+},
+{
+word:"Benlik Saygısı",tr:"Self-esteem",category:"Biliş",
+pronunciation:"/ben-lik say-gı-sı/ · Benlik psikolojisi",
+definition:"Kişinin kendisine yönelik genel değer ve kabul değerlendirmesidir. Kişinin kendisini her alanda kusursuz görmesi anlamına gelmez.",
+example:"Bir konuda hata yaptığında bunu kendi değerinin tamamı olarak görmemek, daha dengeli bir benlik değerlendirmesiyle ilişkilidir.",
+importance:"Benlik algısı, sosyal ilişkiler ve kişinin kendisine yaklaşımıyla bağlantılı olarak araştırılır.",
+related:["Benlik kavramı","Öz farkındalık","Benlik şeması"]
+},
+{
+word:"Benlik Şeması",tr:"Self-schema",category:"Biliş",
+pronunciation:"/ben-lik şe-ma-sı/ · Bilişsel psikoloji",
+definition:"Kişinin kendisi hakkındaki bilgileri, inançları ve deneyimleri düzenleyen zihinsel yapılardır. Bu şemalar kişinin kendisiyle ilgili bilgileri nasıl işlediğini etkileyebilir.",
+example:"Kendini düzenli biri olarak tanımlayan bir kişinin, planlama ve alışkanlıklarla ilgili bilgileri daha kolay fark etmesi benlik şemasıyla ilişkilendirilebilir.",
+importance:"Benlik algısının hafıza, dikkat ve davranış üzerindeki etkisini anlamaya yardımcı olur.",
+related:["Benlik saygısı","Sosyal kimlik","Öz farkındalık"]
+},
+{
+word:"Kişilik Özellikleri",tr:"Personality traits",category:"Biliş",
+pronunciation:"/ki-şi-lik ö-zel-lik-le-ri/ · Kişilik psikolojisi",
+definition:"Bireyler arasında farklılık gösteren ve zaman içinde görece tutarlı olabilen düşünme, hissetme ve davranma eğilimleridir. Kişilik araştırmalarında farklı modellerle incelenir.",
+example:"Bazı kişilerin yeni deneyimlere daha açık, bazılarının ise planlı ve düzenli davranmaya daha yatkın olması kişilik özellikleriyle açıklanabilir.",
+importance:"Bireysel farklılıkları anlamak için kullanılır. Bir kişiyi tek bir özellik veya kısa bir test sonucu bütünüyle tanımlamak doğru değildir.",
+related:["Beş Faktör Modeli","Mizaç","Benlik kavramı"]
+},
+{
+word:"Öz Farkındalık",tr:"Self-awareness",category:"Biliş",
+pronunciation:"/öz far-kın-da-lık/ · Benlik psikolojisi",
+definition:"Kişinin kendi düşüncelerini, duygularını, davranışlarını ve bunların olası nedenlerini fark edebilme kapasitesidir.",
+example:"Bir tartışmada neden gerildiğini fark edip verdiğin tepkiyi değerlendirmek öz farkındalıkla ilişkilidir.",
+importance:"Kişinin kendisini değerlendirmesine, davranışlarını anlamasına ve hedeflerini gözden geçirmesine yardımcı olabilir.",
+related:["Metabiliş","Benlik şeması","Duygu düzenleme"]
+}
+
+];
+
+let activeCategory="all";
+let activeLetter="all";
+let selectedWord="Anchoring Effect";
+
+const wordList=document.getElementById("wordList");
+const searchInput=document.getElementById("searchInput");
+const resultCount=document.getElementById("resultCount");
+const empty=document.getElementById("empty");
+const alphabet=document.getElementById("alphabet");
+
+function normalize(text){
+ return text.toLocaleLowerCase("tr")
+ .replaceAll("ı","i")
+ .replaceAll("ğ","g")
+ .replaceAll("ü","u")
+ .replaceAll("ş","s")
+ .replaceAll("ö","o")
+ .replaceAll("ç","c");
+}
+
+function getFiltered(){
+ const q=normalize(searchInput.value.trim());
+
+ return entries.filter(item=>{
+  const full=normalize(
+   item.word+" "+item.tr+" "+item.definition+" "+item.category+" "+item.related.join(" ")
+  );
+
+  const matchesSearch=!q || full.includes(q);
+  const matchesCategory=activeCategory==="all" || item.category===activeCategory;
+  const matchesLetter=activeLetter==="all" ||
+   normalize(item.word).startsWith(normalize(activeLetter));
+
+  return matchesSearch && matchesCategory && matchesLetter;
+ });
+}
+
+function renderAlphabet(){
+ const letters=[..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"];
+ alphabet.innerHTML="";
+
+ const all=document.createElement("button");
+ all.className="letter";
+ all.textContent="ALL";
+ all.onclick=()=>{
+  activeLetter="all";
+  renderAlphabet();
+  renderWords();
+ };
+ alphabet.appendChild(all);
+
+ letters.forEach(letter=>{
+  const button=document.createElement("button");
+  button.className="letter";
+  button.textContent=letter;
+
+  const hasWord=entries.some(item=>
+   normalize(item.word).startsWith(normalize(letter))
+  );
+
+  button.disabled=!hasWord;
+  button.onclick=()=>{
+   activeLetter=letter;
+   renderAlphabet();
+   renderWords();
+  };
+
+  if(activeLetter===letter)button.classList.add("active");
+  alphabet.appendChild(button);
+ });
+
+ if(activeLetter==="all")all.classList.add("active");
+}
+
+function renderWords(){
+ const filtered=getFiltered();
+ wordList.innerHTML="";
+ resultCount.textContent=filtered.length+" / "+entries.length+" KAVRAM";
+ empty.style.display=filtered.length?"none":"block";
+
+ filtered.forEach(item=>{
+  const entry=document.createElement("div");
+  entry.className="word-entry";
+
+  if(item.word===selectedWord)entry.classList.add("selected");
+
+  const first=item.word.charAt(0).toLocaleUpperCase("tr");
+
+  const letter=document.createElement("div");
+  letter.className="word-letter";
+  letter.textContent=first;
+
+  const info=document.createElement("div");
+  info.className="word-info";
+
+  const title=document.createElement("h3");
+  title.textContent=item.word;
+
+  const description=document.createElement("p");
+  description.textContent=item.tr+" — "+item.definition.slice(0,115)+"...";
+
+  info.append(title,description);
+
+  const category=document.createElement("div");
+  category.className="word-category";
+  category.textContent=item.category;
+
+  const arrow=document.createElement("span");
+  arrow.className="word-arrow";
+  arrow.textContent=" ↗";
+  category.appendChild(arrow);
+
+  entry.append(letter,info,category);
+
+  entry.onclick=()=>{
+   selectedWord=item.word;
+   showDetail(item);
+   renderWords();
+
+   if(window.innerWidth<=900){
+    document.getElementById("detailPanel").scrollIntoView({
+     behavior:"smooth",block:"start"
+    });
+   }
+  };
+
+  wordList.appendChild(entry);
+ });
+
+ if(filtered.length && !filtered.some(item=>item.word===selectedWord)){
+  selectedWord=filtered[0].word;
+  showDetail(filtered[0]);
+ }
+}
+
+function showDetail(item){
+ document.getElementById("detailTitle").textContent=item.word;
+ document.getElementById("detailPronunciation").textContent=item.pronunciation;
+ document.getElementById("detailDefinition").textContent=item.definition;
+ document.getElementById("detailExample").textContent=item.example;
+ document.getElementById("detailImportance").textContent=item.importance;
+
+ const number=String(entries.indexOf(item)+1).padStart(3,"0");
+ document.getElementById("detailNumber").textContent="ENTRY "+number;
+ document.querySelector(".detail-label").textContent="SELECTED ENTRY / "+number;
+
+ const related=document.getElementById("detailRelated");
+ related.innerHTML="";
+
+ item.related.forEach(term=>{
+  const tag=document.createElement("span");
+  tag.textContent=term;
+  related.appendChild(tag);
+ });
+}
+
+document.querySelectorAll(".category-btn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  activeCategory=button.dataset.category;
+  activeLetter="all";
+  renderAlphabet();
+  renderWords();
+ });
+});
+
+searchInput.addEventListener("input",()=>{
+ activeLetter="all";
+ renderAlphabet();
+ renderWords();
+});
+
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const value=max>0?(window.scrollY/max)*100:0;
+ document.getElementById("progress").style.width=value+"%";
+});
+
+renderAlphabet();
+showDetail(entries[0]);
+renderWords();
+</script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rüyaların Bilimsel Dünyası | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#171b19;
+ --deep:#101614;
+ --panel:#202824;
+ --panel2:#29332d;
+ --cream:#eeeadd;
+ --muted:#aaa99d;
+ --gold:#c9ab79;
+ --sage:#a5b6a4;
+ --blue:#8daab5;
+ --rust:#b98268;
+ --line:rgba(220,220,195,.14);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.progress-track{position:fixed;top:0;left:0;width:100%;height:3px;background:#ffffff0c;z-index:1000}
+.progress-bar{height:100%;width:0;background:var(--gold)}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.back{font-size:11px;color:var(--muted)}
+.back:hover{color:var(--gold)}
+.container{width:min(1120px,86%);margin:auto}
+.mono{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold)}
+section{padding:95px 0}
+.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:42px}
+.section-top h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);font-weight:400;line-height:1.2;margin-top:12px}
+.section-top>p{color:var(--muted);font-size:12px;line-height:2;max-width:390px}
+.hero{min-height:590px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px;padding:85px 0}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(45px,6vw,76px);line-height:1.1;font-weight:400;margin:22px 0}
+.hero h1 em{color:var(--gold)}
+.hero p{color:var(--muted);font-size:13px;line-height:2.1;max-width:490px}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--sage);font-family:'Space Mono',monospace;font-size:9px}
+.hero-image{height:440px;position:relative;overflow:hidden}
+.hero-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(.7)}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11171599,transparent 65%)}
+.image-caption{position:absolute;bottom:22px;left:25px;z-index:2;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px}
+.index-bar{display:flex;gap:25px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.index-bar a{font-size:11px;color:var(--muted)}
+.index-bar a:hover{color:var(--gold)}
+.intro{background:#1c2420;padding:70px 9%;margin-top:65px;display:grid;grid-template-columns:.7fr 1.3fr;gap:55px}
+.intro h2{font-family:'Playfair Display',serif;font-size:34px;line-height:1.3;font-weight:400}
+.intro p,.body-copy{font-size:13px;color:var(--muted);line-height:2.15;margin-bottom:15px}
+.fact-line{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:35px}
+.fact{background:var(--panel);padding:22px}
+.fact strong{display:block;font-family:'Playfair Display',serif;font-size:27px;color:var(--gold);font-weight:400}
+.fact span{font-size:10px;color:var(--muted)}
+.sleep-section{background:var(--deep)}
+.sleep-grid,.measure-layout,.memory-layout,.lucid-layout{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.sleep-image,.measure-image,.memory-image,.lucid-image,.research-image{height:420px;overflow:hidden}
+.sleep-image img,.measure-image img,.memory-image img,.lucid-image img,.research-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.7)}
+.sleep-content p,.measure-text p,.memory-text p,.lucid-info p,.research-text p{font-size:13px;color:var(--muted);line-height:2.1;margin:17px 0}
+.sleep-stages{margin-top:28px;border-top:1px solid var(--line)}
+.stage{display:grid;grid-template-columns:70px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
+.stage-no{font-family:'Space Mono',monospace;color:var(--gold);font-size:11px}
+.stage h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:400}
+.stage p{font-size:11px;margin:5px 0}
+.measure-section{background:#1b2420}
+.measure-item{display:grid;grid-template-columns:65px 1fr;gap:15px;padding:16px 0;border-top:1px solid var(--line)}
+.measure-item strong{font-family:'Space Mono',monospace;font-size:12px;color:var(--blue)}
+.measure-item p{margin:0;font-size:12px}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.theory{background:var(--bg);padding:32px;min-height:235px}
+.theory-number{font-family:'Space Mono',monospace;font-size:10px;color:var(--gold)}
+.theory h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:400;margin:17px 0 12px}
+.theory p{font-size:12px;line-height:2;color:var(--muted)}
+.theory small{display:block;color:var(--sage);margin-top:16px;font-size:10px}
+.memory-section{background:#202822}
+.memory-text h2,.research-text h2{font-family:'Playfair Display',serif;font-size:39px;font-weight:400;line-height:1.3}
+.memory-note{border-left:2px solid var(--gold);padding:15px 20px;color:var(--sage);font-size:12px;line-height:2;margin-top:24px}
+.lucid-section{background:#18232a;position:relative;overflow:hidden}
+.lucid-section:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #8daab51c;border-radius:50%;right:-170px;top:-180px;box-shadow:0 0 0 50px #8daab508,0 0 0 100px #8daab506;pointer-events:none}
+.lucid-heading{position:relative;z-index:1;max-width:750px}
+.lucid-heading h2{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.2;margin:15px 0}
+.lucid-heading h2 em{color:var(--blue)}
+.lucid-heading p{color:var(--muted);font-size:13px;line-height:2.1}
+.lucid-layout{margin-top:48px;position:relative;z-index:1}
+.lucid-info h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:400}
+.lucid-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.lucid-point{padding:16px;border-top:1px solid #8daab54d}
+.lucid-point strong{display:block;font-family:'Playfair Display',serif;font-size:17px;font-weight:400;color:var(--blue)}
+.lucid-point span{font-size:10px;color:var(--muted)}
+
+/* LABORATUVAR */
+.lab-section{background:#10191c;position:relative}
+.lab-intro{font-size:13px;line-height:2.1;color:var(--muted);max-width:800px}
+.lab-shell{margin-top:35px;border:1px solid #8daab538;background:#111d20;box-shadow:0 25px 70px #0003}
+.lab-topbar{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:17px 22px;background:#1b292b;border-bottom:1px solid #8daab52b}
+.lab-topbar span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--blue)}
+.lab-topbar .live{color:#a5b6a4}
+.lab-layout{display:grid;grid-template-columns:1fr 260px;min-height:540px}
+.lab-main{padding:28px;border-right:1px solid #8daab526}
+.lab-side{padding:25px 20px;background:#152124}
+.lab-stage-title{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:20px}
+.lab-stage-title h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:400}
+.lab-stage-title span{font-family:'Space Mono',monospace;font-size:9px;color:var(--gold)}
+.lab-description{font-size:12px;line-height:2;color:var(--muted);min-height:65px}
+.channel{margin-top:25px;border:1px solid #8daab526;background:#0d1719;padding:15px}
+.channel-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.channel-head strong{font-family:'Space Mono',monospace;font-size:10px;color:var(--blue)}
+.channel-head span{font-family:'Space Mono',monospace;font-size:8px;color:#7d8d8b}
+.signal-svg{width:100%;height:75px;display:block;overflow:visible}
+.signal-grid{stroke:#263a3b;stroke-width:1}
+.signal-path{fill:none;stroke:#8daab5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.signal-path.gold{stroke:var(--gold)}
+.signal-path.sage{stroke:var(--sage)}
+.lab-state{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;background:#203132;color:var(--sage);font-family:'Space Mono',monospace;font-size:9px;margin-bottom:15px}
+.state-dot{width:6px;height:6px;border-radius:50%;background:var(--sage)}
+.lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.lab-btn{padding:11px 17px;background:transparent;border:1px solid var(--blue);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:.2s}
+.lab-btn:hover{background:var(--blue);color:#10191c}
+.lab-btn:disabled{opacity:.35;cursor:not-allowed}
+.lab-btn.secondary{border-color:#586763;color:var(--muted)}
+.lab-side h4{font-family:'Playfair Display',serif;font-size:21px;font-weight:400;margin-bottom:18px}
+.lab-metric{padding:14px 0;border-top:1px solid #8daab526}
+.lab-metric span{display:block;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:1px;color:#839b9c}
+.lab-metric strong{display:block;font-size:13px;font-weight:500;color:var(--cream);margin-top:5px}
+.lab-explanation{font-size:10px;color:var(--muted);line-height:1.9;margin-top:20px}
+.lab-progress{display:flex;gap:5px;margin:18px 0 25px}
+.lab-progress span{height:3px;flex:1;background:#2c3c3d}
+.lab-progress span.active{background:var(--gold)}
+.lab-bottom{border-top:1px solid #8daab526;padding:18px 25px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+.lab-bottom strong{color:var(--gold);font-weight:500}
+.eye-demo{display:flex;align-items:center;justify-content:center;gap:24px;min-height:110px;background:#0d1719;border:1px solid #8daab526;margin-top:20px}
+.eye-symbol{font-size:34px;color:var(--blue);display:inline-block}
+.eye-direction{font-family:'Space Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:1px}
+.eye-symbol.moving{animation:eyeMove 1.5s ease-in-out}
+@keyframes eyeMove{
+ 0%{transform:translateX(0)}
+ 25%{transform:translateX(23px)}
+ 50%{transform:translateX(-23px)}
+ 75%{transform:translateX(23px)}
+ 100%{transform:translateX(0)}
+}
+.interpret-box{margin-top:35px;padding:28px;background:#1c2929;border-left:2px solid var(--gold)}
+.interpret-box h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:400;margin-bottom:10px}
+.interpret-box p{font-size:12px;line-height:2;color:var(--muted)}
+.interpret-result{display:none;margin-top:18px;padding:17px;background:#111d20;border:1px solid #8daab52b;color:var(--sage);font-size:12px;line-height:2}
+.lab-disclaimer{font-size:10px;color:var(--muted);line-height:1.9;margin-top:18px}
+
+/* Diğer bölümler */
+.night-section{background:var(--deep)}
+.night-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.night-card{background:var(--panel)}
+.night-card img{width:100%;height:250px;object-fit:cover;filter:brightness(.76) saturate(.7);display:block}
+.night-content{padding:26px}
+.night-content h3{font-family:'Playfair Display',serif;font-size:27px;font-weight:400;margin:8px 0}
+.night-content p{font-size:12px;color:var(--muted);line-height:2}
+.facts-section{background:#1c2420}
+.fact-row{display:grid;grid-template-columns:145px 1fr;gap:25px;padding:20px 0;border-top:1px solid var(--line)}
+.fact-row strong{font-family:'Playfair Display',serif;font-size:19px;color:var(--gold);font-weight:400}
+.fact-row p{font-size:12px;color:var(--muted);line-height:2}
+.research-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}
+.quote-band{padding:80px 10%;background:#27322c;text-align:center}
+.quote-band p{max-width:760px;margin:auto;font-family:'Playfair Display',serif;font-size:clamp(23px,3vw,35px);line-height:1.5}
+.quote-band span{display:block;margin-top:20px;color:var(--sage);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px}
+.sources{padding:55px 0 80px;border-top:1px solid var(--line)}
+.sources h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:400;margin:12px 0}
+.sources p{font-size:11px;line-height:2.2;color:var(--muted)}
+footer{padding:30px 7%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+
+@media(max-width:800px){
+ .container{width:88%}
+ .hero,.intro,.sleep-grid,.measure-layout,.memory-layout,.lucid-layout,.research-layout{grid-template-columns:1fr}
+ .hero{padding:55px 0;gap:30px}
+ .hero-image{height:330px}
+ .intro{padding:40px 8%;gap:25px}
+ .section-top{display:block}
+ .section-top>p{margin-top:15px}
+ .fact-line{grid-template-columns:1fr}
+ .lab-layout{grid-template-columns:1fr}
+ .lab-main{border-right:0;border-bottom:1px solid #8daab526}
+ .lab-side{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ .lab-side h4{grid-column:1/-1}
+ .lab-explanation{grid-column:1/-1}
+}
+@media(max-width:560px){
+ header{height:68px;padding:0 6%}
+ .logo{font-size:17px}
+ section{padding:70px 0}
+ .hero h1{font-size:45px}
+ .theory-grid,.night-grid{grid-template-columns:1fr}
+ .fact-row{grid-template-columns:1fr;gap:5px}
+ .lab-main{padding:17px}
+ .lab-side{padding:20px 17px}
+ .lab-stage-title h3{font-size:22px}
+ .lab-bottom{padding:15px}
+ .eye-demo{gap:13px}
+ .eye-symbol{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<header>
+ <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+ <a href="../psychology.html" class="back">← PSİKOLOJİYE DÖN</a>
+</header>
+
+<main>
+<div class="container">
+
+<div class="hero">
+ <div>
+  <span class="mono">PSİKOLOJİ · BİLİNÇ VE UYKU</span>
+  <h1>Rüyaların <em>Bilimsel</em> Dünyası</h1>
+  <p>Uyku sırasında zihnimizde neler gerçekleşir? Gerçeklik algımız neden değişir, anılarımız rüyalara nasıl karışır ve bazen rüyada olduğumuzu fark etmemiz nasıl mümkün olur? Rüyaların nörobilimsel dünyasına yakından bakalım.</p>
+  <div class="hero-meta">
+   <span>OKUMA · 12 DK</span>
+   <span>BEYİN VE BİLİNÇ</span>
+   <span>DOSYA 006</span>
+  </div>
+ </div>
+ <div class="hero-image">
+  <img src="../images/dreams-hero.jpg" alt="Rüyalar ve uyku">
+  <div class="image-caption">THE UNSEEN WORLD OF SLEEP</div>
+ </div>
+</div>
+
+<div class="index-bar">
+ <a href="#sleep">Uyku evreleri</a>
+ <a href="#brain">Beyin ve ölçüm</a>
+ <a href="#theories">Rüya teorileri</a>
+ <a href="#memory">Hafıza</a>
+ <a href="#lucid">Bilinçli rüyalar</a>
+ <a href="#lab">Uyku laboratuvarı</a>
+ <a href="#night">Uyku deneyimleri</a>
+ <a href="#research">Araştırmalar</a>
+</div>
+
+<div class="intro">
+ <div>
+  <span class="mono">01 / BAŞLANGIÇ</span>
+  <h2>Uyuduğumuzda zihnimiz gerçekten kapanır mı?</h2>
+ </div>
+ <div>
+  <p>Uyku, beynin faaliyetini durdurduğu pasif bir dinlenme durumu değildir. Aksine, uyku boyunca beynimiz farklı etkinlik örüntülerinden geçer. Bazı bölgeler arasındaki iletişim değişir, anılar yeniden işlenir ve duygusal deneyimlerle ilişkili süreçler devam eder.</p>
+  <p>Rüyalar da bu karmaşık sürecin bir parçasıdır. Her rüyanın tek ve kesin bir açıklaması bulunmasa da nörobilim, psikoloji ve uyku araştırmaları rüya deneyiminin nasıl ortaya çıktığına dair önemli ipuçları sunar.</p>
+  <div class="fact-line">
+   <div class="fact"><strong>NREM</strong><span>Hızlı olmayan göz hareketleri</span></div>
+   <div class="fact"><strong>REM</strong><span>Hızlı göz hareketleri</span></div>
+   <div class="fact"><strong>EEG</strong><span>Beyin elektriksel etkinliği</span></div>
+  </div>
+ </div>
+</div>
+</div>
+
+<section class="sleep-section" id="sleep">
+<div class="container">
+ <div class="section-top">
+  <div><span class="mono">02 / SLEEP ARCHITECTURE</span><h2>Uykunun mimarisi</h2></div>
+  <p>Uyku tek bir durum değildir. Gece boyunca NREM ve REM evreleri belirli bir düzen içinde tekrar eder.</p>
+ </div>
+ <div class="sleep-grid">
+  <div class="sleep-image"><img src="../images/dreams-brain.jpg" alt="Uyku sırasında beyin"></div>
+  <div class="sleep-content">
+   <span class="mono">NREM VE REM DÖNGÜSÜ</span>
+   <p>Sağlıklı bir gece uykusunda beyin farklı evreler arasında geçiş yapar. Bu döngüler genellikle yaklaşık 90 dakika civarında sürse de kişiye ve gece boyunca değişen koşullara göre farklılık gösterebilir.</p>
+   <div class="sleep-stages">
+    <div class="stage"><div class="stage-no">N1</div><div><h3>Uykuya geçiş</h3><p>Uyanıklık ile uyku arasındaki geçiş dönemidir. Kas etkinliği azalabilir ve kısa süreli sıçrama hissi gibi deneyimler görülebilir.</p></div></div>
+    <div class="stage"><div class="stage-no">N2</div><div><h3>Hafif uyku</h3><p>Uyku iğcikleri ve K-kompleksleri adı verilen beyin dalgası örüntüleri görülür. Gece uykusunun önemli bir bölümü bu evrede geçer.</p></div></div>
+    <div class="stage"><div class="stage-no">N3</div><div><h3>Derin uyku</h3><p>Yavaş dalga etkinliği belirgindir. Bedensel toparlanma ve bazı bellek süreçleri açısından önemli bir dönemdir.</p></div></div>
+    <div class="stage"><div class="stage-no">REM</div><div><h3>Hızlı göz hareketleri</h3><p>Beyin etkinliği uyanıklığa bazı yönlerden benzerlik gösterebilir. Canlı ve hikâye benzeri rüyalar bu evrede sık bildirilir.</p></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="measure-section" id="brain">
+<div class="container">
+ <div class="section-top">
+  <div><span class="mono">03 / NEUROBIOLOGY</span><h2>Beyin rüya sırasında ne yapar?</h2></div>
+  <p>Rüyaları anlamak için yalnızca anlatılanları değil, uyku sırasında gerçekleşen biyolojik etkinliği de incelemek gerekir.</p>
+ </div>
+ <div class="measure-layout">
+  <div class="measure-text">
+   <p>REM uykusunda beynin bazı bölgelerinde etkinlik artarken bazı bölgelerde farklılaşmalar görülür. Duygular ve görsel imgelerle ilişkili ağlar etkin olabilir. Buna karşılık planlama ve eleştirel değerlendirmeyle ilişkili bazı ön bölgelerin etkinliği uyanıklıktan farklılaşabilir.</p>
+   <p>Bu durum, rüyada gerçek dışı olayları sorgulamadan kabul edebilmemizi açıklamaya yardımcı olabilir. Ancak rüya deneyimi tek bir beyin bölgesinin çalışmasıyla açıklanamaz.</p>
+   <div class="measure-item"><strong>EEG</strong><p>Beynin elektriksel etkinliğini kafa derisi üzerinden kaydeder.</p></div>
+   <div class="measure-item"><strong>EOG</strong><p>Göz hareketleriyle ilişkili elektriksel değişimleri ölçer.</p></div>
+   <div class="measure-item"><strong>EMG</strong><p>Kas etkinliğini kaydeder. REM sırasında kas tonusu belirgin biçimde azalır.</p></div>
+   <div class="measure-item"><strong>PSG</strong><p>Uyku polisomnografisi, farklı fizyolojik kayıtları birlikte değerlendirir.</p></div>
+  </div>
+  <div class="measure-image"><img src="../images/dreams-eeg.jpg" alt="Uyku laboratuvarı kaydı"></div>
+ </div>
+</div>
+</section>
+
+<section id="theories">
+<div class="container">
+ <div class="section-top">
+  <div><span class="mono">04 / SCIENTIFIC THEORIES</span><h2>Rüyalar neden görülür?</h2></div>
+  <p>Rüyaların işlevi konusunda bilim dünyasında tek bir kesin yanıt yoktur. Farklı teoriler farklı süreçlere dikkat çeker.</p>
+ </div>
+ <div class="theory-grid">
+  <article class="theory"><span class="theory-number">THEORY 01</span><h3>Aktivasyon-sentez yaklaşımı</h3><p>Allan Hobson ve Robert McCarley tarafından geliştirilen bu yaklaşım, özellikle REM uykusundaki beyin etkinliğinin ön beyin tarafından anlamlı bir hikâyeye dönüştürülmesini vurgular.</p><small>Hobson & McCarley · 1977</small></article>
+  <article class="theory"><span class="theory-number">THEORY 02</span><h3>Hafıza işleme yaklaşımı</h3><p>Uyku sırasında yeni öğrenilen bilgilerin daha önceki bilgilerle ilişkilendirilmesi ve bazı anı izlerinin yeniden düzenlenmesi üzerinde durur. Rüya içerikleri bu süreçlerle bağlantılı olabilir.</p><small>Memory Consolidation Research</small></article>
+  <article class="theory"><span class="theory-number">THEORY 03</span><h3>Duygusal işleme yaklaşımı</h3><p>Bazı araştırmacılar rüyaların duygusal deneyimlerin işlenmesiyle ilişkili olabileceğini savunur. Ancak rüyaların duyguları düzenlediği kesinleşmiş değildir.</p><small>Emotional Processing</small></article>
+  <article class="theory"><span class="theory-number">THEORY 04</span><h3>Tehdit simülasyonu teorisi</h3><p>Antti Revonsuo'nun yaklaşımı, bazı rüyaların tehdit içeren durumları simüle ederek zihnin bu tür deneyimleri işlemesine katkıda bulunabileceğini öne sürer.</p><small>Revonsuo · 2000</small></article>
+ </div>
+</div>
+</section>
+
+<section class="memory-section" id="memory">
+<div class="container">
+ <div class="memory-layout">
+  <div class="memory-image"><img src="../images/dreams-memory.jpg" alt="Hafıza ve rüya"></div>
+  <div class="memory-text">
+   <span class="mono">05 / MEMORY & DREAMS</span>
+   <h2>Anılarımız neden rüyalarımıza karışır?</h2>
+   <p>Rüyalarda bazen yıllar önce gördüğümüz bir yeri, uzun süredir konuşmadığımız bir kişiyi veya gün içinde yaşadığımız küçük bir ayrıntıyı görebiliriz.</p>
+   <p>Bunun nedenlerinden biri, hafızanın tek bir dosya gibi çalışmamasıdır. Anılar farklı özellikleriyle beynin farklı ağlarında temsil edilir. Uyku sırasında bu bilgiler yeniden etkinleşebilir ve birbirleriyle beklenmedik biçimlerde ilişkilendirilebilir.</p>
+   <p>Hipokampus, yeni anıların oluşturulması ve hatırlanmasında önemli rol oynayan yapılardan biridir. Uyku sırasında hipokampus ve korteks arasındaki etkileşim, bellek pekiştirilmesi araştırmalarında önemli bir yer tutar.</p>
+   <div class="memory-note">Rüyada gördüğümüz bir olayın gerçek bir anı olması gerekmez. Zihin, geçmiş deneyimlerden parçaları yeni ve hayalî bir bağlamda birleştirebilir.</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="lucid-section" id="lucid">
+<div class="container">
+ <div class="lucid-heading">
+  <span class="mono">06 / LUCID DREAMING</span>
+  <h2>Rüyanın içinde olduğunu <em>fark etmek</em></h2>
+  <p>Bazen rüya sırasında yaşananların gerçek olmadığını fark ederiz. Bu deneyime bilinçli rüya veya lucid dreaming adı verilir. Kişi rüya gördüğünün farkındadır; fakat bu, rüyadaki her şeyi kontrol edebildiği anlamına gelmez.</p>
+ </div>
+ <div class="lucid-layout">
+  <div class="lucid-image"><img src="../images/dreams-lucid.jpg" alt="Bilinçli rüya"></div>
+  <div class="lucid-info">
+   <h3>Farkındalık ve kontrol aynı şey değildir</h3>
+   <p>Bilinçli rüyada temel özellik, kişinin rüya gördüğünü bilmesidir. Bazı kişiler rüyanın akışını kısmen etkileyebildiğini bildirirken bazıları yalnızca farkındalık yaşar.</p>
+   <p>Araştırmalar, bilinçli rüyaların çoğunlukla REM uykusuyla ilişkili olduğunu göstermektedir. Bununla birlikte bu deneyimin beyin etkinliği ve bilinçle ilişkisi hâlâ araştırılmaktadır.</p>
+   <div class="lucid-points">
+    <div class="lucid-point"><strong>Farkındalık</strong><span>Rüyada olduğunu bilmek</span></div>
+    <div class="lucid-point"><strong>Kontrol</strong><span>Rüyanın akışını etkileyebilmek</span></div>
+    <div class="lucid-point"><strong>REM</strong><span>Önemli araştırma evresi</span></div>
+    <div class="lucid-point"><strong>EOG</strong><span>Göz hareketlerini kaydetmek</span></div>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- ETKİLEŞİMLİ UYKU LABORATUVARI -->
+<section class="lab-section" id="lab">
+<div class="container">
+ <div class="section-top">
+  <div><span class="mono">07 / INTERACTIVE RESEARCH FILE</span><h2>Uyku laboratuvarı</h2></div>
+  <p>Bir bilinçli rüya araştırmasının fizyolojik kayıtlarını incele. Sinyalleri takip et, göz hareketi örüntüsünü gözlemle ve araştırmacı gibi verileri yorumla.</p>
+ </div>
+
+ <p class="lab-intro">Bu simülasyon, lucid dreaming araştırmalarında kullanılan önceden kararlaştırılmış göz hareketi sinyalinin mantığını açıklar. Gerçek bir laboratuvar kaydı değildir; grafikler eğitim amacıyla oluşturulmuş temsili verilerdir.</p>
+
+ <div class="lab-shell">
+  <div class="lab-topbar">
+   <span>THE OTHER SIDE / SLEEP RESEARCH UNIT</span>
+   <span class="live">● SİMÜLASYON AKTİF</span>
+  </div>
+
+  <div class="lab-layout">
+   <div class="lab-main">
+    <div class="lab-stage-title">
+     <h3 id="labTitle">Kayıt istasyonu</h3>
+     <span id="labCounter">STAGE 01 / 05</span>
+    </div>
+
+    <div class="lab-state"><span class="state-dot"></span><span id="labStatus">SİSTEM BEKLEMEDE</span></div>
+    <p class="lab-description" id="labDescription">Araştırmanın başlangıç ekranındasın. Başlat butonuyla uyku kayıtlarının nasıl değerlendirildiğini adım adım inceleyebilirsin.</p>
+
+    <div class="lab-progress">
+     <span class="active" id="lp1"></span>
+     <span id="lp2"></span>
+     <span id="lp3"></span>
+     <span id="lp4"></span>
+     <span id="lp5"></span>
+    </div>
+
+    <div class="channel">
+     <div class="channel-head"><strong>EEG · BEYİN ETKİNLİĞİ</strong><span id="eegLabel">STANDBY</span></div>
+     <svg class="signal-svg" viewBox="0 0 600 75" preserveAspectRatio="none">
+      <path class="signal-grid" d="M0 15H600 M0 37H600 M0 60H600 M100 0V75 M200 0V75 M300 0V75 M400 0V75 M500 0V75"/>
+      <path id="eegPath" class="signal-path sage" d="M0 37 L600 37"/>
+     </svg>
+    </div>
+
+    <div class="channel">
+     <div class="channel-head"><strong>EOG · GÖZ HAREKETİ</strong><span id="eogLabel">STANDBY</span></div>
+     <svg class="signal-svg" viewBox="0 0 600 75" preserveAspectRatio="none">
+      <path class="signal-grid" d="M0 15H600 M0 37H600 M0 60H600 M100 0V75 M200 0V75 M300 0V75 M400 0V75 M500 0V75"/>
+      <path id="eogPath" class="signal-path gold" d="M0 37 L600 37"/>
+     </svg>
+    </div>
+
+    <div class="channel">
+     <div class="channel-head"><strong>EMG · KAS ETKİNLİĞİ</strong><span id="emgLabel">STANDBY</span></div>
+     <svg class="signal-svg" viewBox="0 0 600 75" preserveAspectRatio="none">
+      <path class="signal-grid" d="M0 15H600 M0 37H600 M0 60H600 M100 0V75 M200 0V75 M300 0V75 M400 0V75 M500 0V75"/>
+      <path id="emgPath" class="signal-path" d="M0 37 L600 37"/>
+     </svg>
+    </div>
+
+    <div class="eye-demo">
+     <span class="eye-direction" id="eyeBefore">GÖZLER KAPALI</span>
+     <span class="eye-symbol" id="eyeSymbol">◉</span>
+     <span class="eye-direction" id="eyeAfter">SİNYAL BEKLENİYOR</span>
+    </div>
+
+    <div class="lab-actions">
+     <button class="lab-btn" id="labNext" onclick="advanceLab()">Araştırmayı başlat →</button>
+     <button class="lab-btn secondary" onclick="resetLab()">Baştan başlat ↺</button>
+    </div>
+   </div>
+
+   <aside class="lab-side">
+    <h4>Ölçüm paneli</h4>
+    <div class="lab-metric"><span>UYKU EVRESİ</span><strong id="metricSleep">Henüz belirlenmedi</strong></div>
+    <div class="lab-metric"><span>GÖZ HAREKETİ</span><strong id="metricEye">Kayıt bekleniyor</strong></div>
+    <div class="lab-metric"><span>KAS TONUSU</span><strong id="metricMuscle">Ölçüm bekleniyor</strong></div>
+    <div class="lab-metric"><span>ARAŞTIRMA DURUMU</span><strong id="metricResult">Başlatılmadı</strong></div>
+    <p class="lab-explanation" id="labSideText">Her kanal farklı bir fizyolojik bilgiyi kaydeder. Bu veriler birlikte değerlendirilerek uyku evresi ve deney sırasında oluşan olaylar incelenebilir.</p>
+   </aside>
+  </div>
+
+  <div class="lab-bottom">
+   <span>RECORDING MODE: <strong>EDUCATIONAL SIMULATION</strong></span>
+   <span>DATA: TEMSİLİ / GERÇEK HASTA KAYDI DEĞİL</span>
+  </div>
+ </div>
+
+ <div class="interpret-box">
+  <span class="mono">RESEARCHER'S DESK / VERİ ANALİZİ</span>
+  <h3>Kaydı nasıl yorumlamalıyız?</h3>
+  <p>Bir uyku araştırmacısı tek bir dalgaya bakarak kesin sonuca varmaz. EEG, EOG ve EMG kayıtlarını, uyku evresini ve katılımcının uyanma sonrasında verdiği rüya raporunu birlikte değerlendirir.</p>
+  <button class="lab-btn" style="margin-top:18px" onclick="revealInterpretation()">Araştırmacının değerlendirmesini gör →</button>
+  <div class="interpret-result" id="interpretResult">
+   <strong>ÖRNEK KAYIT DEĞERLENDİRMESİ</strong><br>
+   Simülasyonda REM evresiyle uyumlu bir kayıt gösterilmiştir. EOG kanalındaki belirgin sağ-sol-sağ örüntüsü, önceden kararlaştırılmış göz hareketi sinyaliyle uyumlu kabul edilebilir. EMG kanalındaki düşük kas etkinliği de REM uykusunda beklenen özelliklerden biridir. Araştırmacı bu bulguları katılımcının sonradan aktardığı rüya raporuyla karşılaştırır. Bu örnek, gerçek bir ölçüm veya tanı değildir.
+  </div>
+ </div>
+
+ <p class="lab-disclaimer">Bilimsel not: EOG göz hareketleriyle ilişkili elektriksel değişimleri kaydeder. Katılımcının gözleri kapalıdır; göz hareketi sinyali göz kapaklarının arkasından ölçülebilir. Gösterilen sağ-sol-sağ sırası örnek bir anlaşmalı sinyaldir. Gerçek deneylerde kullanılacak hareket dizisi önceden belirlenir.</p>
+</div>
+</section>
+
+<section class="night-section" id="night">
+<div class="container">
+ <div class="section-top">
+  <div><span class="mono">08 / SLEEP EXPERIENCES</span><h2>Uykunun sıra dışı deneyimleri</h2></div>
+  <p>Uyku ile uyanıklık arasındaki geçişler, bazen oldukça gerçekçi ve şaşırtıcı deneyimlerle birlikte görülebilir.</p>
+ </div>
+ <div class="night-grid">
+  <article class="night-card">
+   <img src="../images/dreams-nightmare.jpg" alt="Kâbus">
+   <div class="night-content"><span class="mono">NIGHTMARES</span><h3>Kâbuslar</h3><p>Kâbuslar genellikle korku, kaygı veya tehdit içeren yoğun rüya deneyimleridir. Kişi çoğu zaman uyandığında rüyanın içeriğini hatırlayabilir. Stres, duygusal yaşantılar ve uyku düzenindeki değişimler bu deneyimlerle ilişkili olabilir.</p></div>
+  </article>
+  <article class="night-card">
+   <img src="../images/dreams-paralysis.jpg" alt="Uyku felci">
+   <div class="night-content"><span class="mono">SLEEP PARALYSIS</span><h3>Uyku felci</h3><p>Uyku felci, uykuya dalarken veya uyanırken kişinin kısa süreliğine hareket edememesiyle tanımlanır. REM uykusundaki kas hareketlerinin baskılanmasının uyanıklıkla örtüşmesiyle ilişkili olduğu düşünülür.</p></div>
+  </article>
+ </div>
+</div>
+</section>
+
+<section class="facts-section">
+<div class="container">
+ <div class="section-top">
+  <div><span class="mono">09 / MYTHS & FACTS</span><h2>Rüyalar hakkında doğru bilinen yanlışlar</h2></div>
+  <p>Popüler inanışları bilimsel bulgulardan ayırmak, rüyaları anlamanın önemli bir parçasıdır.</p>
+ </div>
+ <div class="fact-row"><strong>Yanlış</strong><p>Her rüyanın gizli ve kesin bir anlamı vardır. Rüya sembollerinin herkes için geçerli, bilimsel olarak doğrulanmış sabit anlamları bulunmaz.</p></div>
+ <div class="fact-row"><strong>Yanlış</strong><p>İnsanlar yalnızca REM uykusunda rüya görür. NREM evrelerinden uyandırılan kişiler de rüya benzeri deneyimler bildirebilir.</p></div>
+ <div class="fact-row"><strong>Yanlış</strong><p>Rüyalar geleceği kesin olarak haber verir. Rüyaların gelecekteki olayları güvenilir biçimde öngördüğünü gösteren sağlam bilimsel kanıt yoktur.</p></div>
+ <div class="fact-row"><strong>Doğruya yakın</strong><p>Rüyalar bazen gündelik yaşantılarımızdan izler taşır. Gün içinde karşılaştığımız kişiler, olaylar ve duygular rüya içeriğine karışabilir.</p></div>
+ <div class="fact-row"><strong>Yanlış</strong><p>Rüyadaki her ayrıntı mutlaka hatırlanır. Rüya anıları uyanma sonrasında hızla unutulabilir ve hatırlanan içerik eksik olabilir.</p></div>
+</div>
+</section>
+
+<section id="research">
+<div class="container">
+ <div class="research-layout">
+  <div class="research-image"><img src="../images/dreams-research.jpg" alt="Uyku araştırması"></div>
+  <div class="research-text">
+   <span class="mono">10 / THE SCIENCE CONTINUES</span>
+   <h2>Rüyaları araştırmak neden zor?</h2>
+   <p>Rüyalar öznel deneyimlerdir. Bir araştırmacı, kişinin rüyasını doğrudan göremez; çoğunlukla uyanma sonrasında anlatılan deneyimi ve uyku sırasında kaydedilen fizyolojik verileri birlikte değerlendirir.</p>
+   <p>Bu nedenle rüya araştırmalarında katılımcı raporları, EEG ve EOG gibi ölçümler, uyku evreleri ve kontrollü laboratuvar çalışmaları önem taşır.</p>
+   <p>Günümüzde nörobilim, bilişsel psikoloji ve uyku araştırmaları birlikte çalışarak bilincin uyku sırasında nasıl değiştiğini anlamaya çalışıyor. Buna rağmen rüyaların neden ve nasıl ortaya çıktığına dair cevaplanmamış pek çok soru bulunuyor.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<div class="quote-band">
+ <p>"Uyku, bilincin kaybolması değil; farklı bir biçimde yeniden örgütlenmesidir."</p>
+ <span>THE OTHER SIDE · BEYOND WHAT WE KNOW</span>
+</div>
+
+<div class="container">
+ <div class="sources">
+  <span class="mono">FURTHER READING</span>
+  <h3>Kaynakça ve bilimsel okumalar</h3>
+  <p>
+   Hobson, J. A. & McCarley, R. W. (1977). The brain as a dream state generator: An activation-synthesis hypothesis of the dream process. American Journal of Psychiatry.
+   <br><br>
+   Revonsuo, A. (2000). The reinterpretation of dreams: An evolutionary hypothesis of the function of dreaming. Behavioral and Brain Sciences.
+   <br><br>
+   Nir, Y. & Tononi, G. (2010). Dreaming and the brain: From phenomenology to neurophysiology. Trends in Cognitive Sciences.
+   <br><br>
+   Siclari, F. et al. (2017). The neural correlates of dreaming. Nature Neuroscience.
+   <br><br>
+   LaBerge, S. (1981). Lucid dreaming as a learnable skill: A case study. Perceptual and Motor Skills.
+  </p>
+ </div>
+</div>
+
+</main>
+
+<footer>
+ <span>THE OTHER SIDE © 2026</span>
+ <span>BEYOND WHAT WE KNOW</span>
+ <a href="../psychology.html">PSİKOLOJİYE DÖN ↑</a>
+</footer>
+
+<script>
+/* OKUMA İLERLEMESİ */
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const amount=max>0?(window.scrollY/max)*100:0;
+ document.getElementById("progressBar").style.width=amount+"%";
+});
+
+/* TEMSİLİ SİNYAL GRAFİKLERİ */
+const flat="M0 37 L600 37";
+const eegNrem="M0 38 L12 34 L24 40 L36 32 L48 39 L60 35 L72 41 L84 31 L96 38 L108 34 L120 39 L132 32 L144 40 L156 34 L168 38 L180 31 L192 39 L204 34 L216 40 L228 32 L240 38 L252 35 L264 41 L276 31 L288 38 L300 34 L312 40 L324 32 L336 39 L348 34 L360 41 L372 32 L384 38 L396 34 L408 40 L420 32 L432 39 L444 34 L456 40 L468 32 L480 38 L492 34 L504 40 L516 32 L528 38 L540 34 L552 40 L564 32 L576 39 L588 34 L600 38";
+const eegRem="M0 37 L10 27 L20 42 L30 32 L40 46 L50 24 L60 40 L70 31 L80 44 L90 26 L100 38 L110 30 L120 43 L130 24 L140 40 L150 29 L160 45 L170 25 L180 38 L190 30 L200 44 L210 23 L220 40 L230 31 L240 45 L250 26 L260 39 L270 29 L280 44 L290 25 L300 38 L310 30 L320 43 L330 24 L340 40 L350 29 L360 45 L370 25 L380 38 L390 31 L400 44 L410 23 L420 40 L430 29 L440 44 L450 25 L460 38 L470 30 L480 43 L490 24 L500 40 L510 30 L520 44 L530 25 L540 38 L550 30 L560 43 L570 24 L580 40 L590 30 L600 38";
+const eogRapid="M0 37 L65 37 L80 10 L95 62 L110 37 L190 37 L205 10 L220 62 L235 37 L315 37 L330 10 L345 62 L360 37 L440 37 L455 10 L470 62 L485 37 L600 37";
+const emgLow="M0 37 L20 35 L40 39 L60 36 L80 38 L100 36 L120 39 L140 35 L160 37 L180 39 L200 36 L220 38 L240 35 L260 37 L280 39 L300 35 L320 38 L340 36 L360 39 L380 35 L400 37 L420 39 L440 35 L460 38 L480 36 L500 39 L520 35 L540 37 L560 39 L580 35 L600 37";
+
+const labStages=[
+ {
+  title:"Kayıt istasyonu",
+  status:"SİSTEM HAZIR",
+  description:"Uyku laboratuvarında katılımcının fizyolojik kayıtları alınır. EEG, EOG ve EMG kanalları farklı biyolojik sinyalleri izler. İlk aşamada sistemin hangi bilgileri topladığını göreceksin.",
+  eeg:flat,eog:flat,emg:flat,
+  eegLabel:"BEKLEMEDE",eogLabel:"BEKLEMEDE",emgLabel:"BEKLEMEDE",
+  sleep:"Henüz belirlenmedi",eye:"Kayıt bekleniyor",muscle:"Ölçüm bekleniyor",result:"Başlatılmadı",
+  side:"EEG beyin etkinliğini, EOG göz hareketleriyle ilişkili elektriksel değişimleri, EMG ise kas etkinliğini kaydeder. Bu kanallar birlikte değerlendirilir."
+ },
+ {
+  title:"Uyku evresi belirleniyor",
+  status:"UYKU KAYDI ALINIYOR",
+  description:"Katılımcı uykuya geçmiştir. EEG kanalında uykuya özgü etkinlik örüntüleri izlenir. Araştırmacılar tek bir dalgaya değil, kayıtların genel yapısına ve diğer fizyolojik işaretlere bakarak evre belirler.",
+  eeg:eegNrem,eog:flat,emg:"M0 37 L20 32 L40 40 L60 34 L80 39 L100 33 L120 40 L140 34 L160 38 L180 31 L200 40 L220 34 L240 38 L260 32 L280 39 L300 34 L320 40 L340 32 L360 38 L380 34 L400 39 L420 32 L440 38 L460 34 L480 40 L500 32 L520 38 L540 34 L560 40 L580 33 L600 38",
+  eegLabel:"UYKU ETKİNLİĞİ",eogLabel:"DÜŞÜK HAREKET",emgLabel:"KAS TONUSU VAR",
+  sleep:"NREM kaydı",eye:"Belirgin hızlı hareket yok",muscle:"Değişken",result:"Evre izleniyor",
+  side:"Bu aşama, uykunun farklı evrelerinin fizyolojik kayıtlarla ayrılabileceğini gösterir. Buradaki grafikler gerçek ölçüm değil, şematik örneklerdir."
+ },
+ {
+  title:"REM evresi",
+  status:"REM ÖRÜNTÜSÜ GÖSTERİLİYOR",
+  description:"REM evresinde EEG etkinliği daha değişken bir örüntü gösterebilir. EOG kanalında hızlı göz hareketleri kaydedilebilir. EMG kanalında ise iskelet kaslarının tonusu genellikle belirgin biçimde düşüktür.",
+  eeg:eegRem,eog:eogRapid,emg:emgLow,
+  eegLabel:"DEĞİŞKEN ETKİNLİK",eogLabel:"HIZLI GÖZ HAREKETLERİ",emgLabel:"DÜŞÜK KAS TONUSU",
+  sleep:"REM evresi",eye:"Hızlı hareketler",muscle:"Düşük tonus",result:"REM ile uyumlu",
+  side:"REM uykusunun tipik özellikleri arasında hızlı göz hareketleri ve iskelet kaslarında belirgin tonus azalması bulunur. Beyin etkinliği ise tek tip değildir."
+ },
+ {
+  title:"Bilinçli rüya sinyali",
+  status:"ÖNCEDEN KARARLAŞTIRILMIŞ SİNYAL",
+  description:"Bazı lucid dreaming deneylerinde katılımcı, rüyada olduğunu fark ettiğinde önceden kararlaştırılmış bir göz hareketi dizisi gönderir. Gözler kapalı kalır; hareketler EOG kanalında ölçülebilir değişimler oluşturur.",
+  eeg:eegRem,eog:eogRapid,emg:emgLow,
+  eegLabel:"REM ÖRÜNTÜSÜ",eogLabel:"SİNYAL DİZİSİ",emgLabel:"DÜŞÜK KAS TONUSU",
+  sleep:"REM evresi",eye:"Sağ-sol-sağ örüntüsü",muscle:"Düşük tonus",result:"Sinyal inceleniyor",
+  side:"Göz hareketi dizisinin zamanı ve biçimi, deney öncesinde araştırmacı ve katılımcı arasında kararlaştırılır. Araştırmacılar kayıtta bu örüntüyü arar."
+ },
+ {
+  title:"Kayıtların karşılaştırılması",
+  status:"VERİ DEĞERLENDİRİLİYOR",
+  description:"Araştırmacı, EOG kanalındaki sinyali EEG ve EMG kayıtlarıyla birlikte inceler. Katılımcı daha sonra uyandırılıp deneyimini anlattığında, bildirilen rüya deneyimiyle fizyolojik kayıtların zamanlaması karşılaştırılabilir.",
+  eeg:eegRem,eog:eogRapid,emg:emgLow,
+  eegLabel:"REM İLE UYUMLU",eogLabel:"GÖZ SİNYALİ KAYDI",emgLabel:"DÜŞÜK TONUS",
+  sleep:"REM ile uyumlu",eye:"Önceden belirlenmiş sinyal",muscle:"Düşük tonus",result:"Karşılaştırma aşaması",
+  side:"Bu yöntem, kişinin rüya sırasında bilinçli olduğunu bildirmesini uyku kaydındaki zaman işaretleriyle ilişkilendirmeye yardımcı olur. Tek başına bir grafik, deneyimin tamamını kanıtlamaz."
+ }
+];
+
+let labIndex=0;
+
+function setPath(id,path){
+ document.getElementById(id).setAttribute("d",path);
+}
+
+function renderLab(){
+ const s=labStages[labIndex];
+ document.getElementById("labTitle").textContent=s.title;
+ document.getElementById("labCounter").textContent="STAGE 0"+(labIndex+1)+" / 05";
+ document.getElementById("labStatus").textContent=s.status;
+ document.getElementById("labDescription").textContent=s.description;
+ setPath("eegPath",s.eeg);
+ setPath("eogPath",s.eog);
+ setPath("emgPath",s.emg);
+ document.getElementById("eegLabel").textContent=s.eegLabel;
+ document.getElementById("eogLabel").textContent=s.eogLabel;
+ document.getElementById("emgLabel").textContent=s.emgLabel;
+ document.getElementById("metricSleep").textContent=s.sleep;
+ document.getElementById("metricEye").textContent=s.eye;
+ document.getElementById("metricMuscle").textContent=s.muscle;
+ document.getElementById("metricResult").textContent=s.result;
+ document.getElementById("labSideText").textContent=s.side;
+
+ for(let i=1;i<=5;i++){
+  document.getElementById("lp"+i).classList.toggle("active",i<=labIndex+1);
+ }
+
+ const eye=document.getElementById("eyeSymbol");
+ const before=document.getElementById("eyeBefore");
+ const after=document.getElementById("eyeAfter");
+ eye.classList.remove("moving");
+
+ if(labIndex===3){
+  before.textContent="GÖZLER KAPALI";
+  after.textContent="SAĞ → SOL → SAĞ";
+  void eye.offsetWidth;
+  eye.classList.add("moving");
+ }else if(labIndex===2){
+  before.textContent="REM EVRESİ";
+  after.textContent="HAREKETLER KAYDEDİLİYOR";
+ }else if(labIndex===4){
+  before.textContent="SİNYAL KAYDI";
+  after.textContent="VERİ KARŞILAŞTIRILIYOR";
+ }else{
+  before.textContent="GÖZ HAREKETİ";
+  after.textContent=labIndex===0?"SİNYAL BEKLENİYOR":"KAYIT İZLENİYOR";
+ }
+
+ const button=document.getElementById("labNext");
+ if(labIndex===4){
+  button.textContent="Araştırma tamamlandı ✓";
+  button.disabled=true;
+ }else{
+  button.textContent=labIndex===0?"Araştırmayı başlat →":"Sonraki aşama →";
+  button.disabled=false;
+ }
+}
+
+function advanceLab(){
+ if(labIndex<labStages.length-1){
+  labIndex++;
+  renderLab();
+ }
+}
+
+function resetLab(){
+ labIndex=0;
+ renderLab();
+}
+
+function revealInterpretation(){
+ const box=document.getElementById("interpretResult");
+ box.style.display=box.style.display==="block"?"none":"block";
+}
+
+renderLab();
+</script>
+</body>
+</html>

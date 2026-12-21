@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İki Farklı Yorum | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#191b18;
+ --dark:#111410;
+ --panel:#222620;
+ --cream:#eee9dd;
+ --muted:#aaa99e;
+ --gold:#c6a477;
+ --sage:#a7b49e;
+ --rust:#bc8068;
+ --line:rgba(225,215,190,.15);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.75;
+}
+
+a{color:inherit;text-decoration:none}
+
+.progress{
+ position:fixed;
+ top:0;left:0;
+ height:3px;width:0;
+ background:var(--gold);
+ z-index:100;
+}
+
+.topbar{
+ height:72px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:var(--bg);
+}
+
+.logo{
+ font-family:'DM Mono',monospace;
+ letter-spacing:3px;
+ font-size:13px;
+}
+
+.logo span{color:var(--gold)}
+
+.back{
+ font-size:12px;
+ color:var(--muted);
+ border-bottom:1px solid var(--gold);
+ padding-bottom:4px;
+ transition:.3s;
+}
+
+.back:hover{color:var(--gold)}
+
+.hero{
+ min-height:590px;
+ padding:100px 9%;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(17,20,16,.97),rgba(17,20,16,.76) 48%,rgba(17,20,16,.12)),
+ linear-gradient(0deg,rgba(17,20,16,.5),transparent),
+ url("../images/perspectives-hero.jpg") center/cover;
+}
+
+.hero-content{max-width:720px}
+
+.eyebrow,.label{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2.5px;
+ color:var(--gold);
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(50px,7vw,82px);
+ font-weight:500;
+ line-height:1.08;
+ margin:23px 0;
+}
+
+.hero h1 em{
+ color:var(--gold);
+ font-weight:500;
+}
+
+.hero p{
+ max-width:560px;
+ color:#c4c2b7;
+ font-size:14px;
+ line-height:2;
+}
+
+.hero-bottom{
+ display:flex;
+ gap:25px;
+ flex-wrap:wrap;
+ margin-top:35px;
+ color:var(--muted);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.hero-bottom span:before{
+ content:"";
+ display:inline-block;
+ width:5px;height:5px;
+ border-radius:50%;
+ background:var(--gold);
+ margin:0 9px 2px 0;
+}
+
+.wrap{
+ width:min(1120px,88%);
+ margin:auto;
+}
+
+.intro{
+ display:grid;
+ grid-template-columns:.8fr 1.4fr;
+ gap:80px;
+ padding:85px 0;
+ border-bottom:1px solid var(--line);
+}
+
+.intro h2,.section-title{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,4vw,43px);
+ line-height:1.25;
+ font-weight:500;
+}
+
+.intro-text{
+ color:#c0bfb4;
+ font-size:14px;
+ line-height:2;
+}
+
+.intro-text p+p{margin-top:15px}
+
+.quote{
+ margin-top:23px;
+ padding:13px 20px;
+ border-left:2px solid var(--gold);
+ color:var(--cream);
+ font-family:'Playfair Display',serif;
+ font-size:19px;
+}
+
+.contents{
+ padding:25px 0;
+ display:flex;
+ gap:25px;
+ flex-wrap:wrap;
+ border-bottom:1px solid var(--line);
+ align-items:center;
+}
+
+.contents strong{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--gold);
+ font-weight:400;
+}
+
+.contents a{
+ font-size:11px;
+ color:var(--muted);
+ transition:.2s;
+}
+
+.contents a:hover{color:var(--gold)}
+
+.section{
+ padding:78px 0;
+ border-bottom:1px solid var(--line);
+}
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:35px;
+ margin-bottom:35px;
+}
+
+.section-head .label{margin-bottom:13px}
+
+.section-desc{
+ max-width:390px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.case{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ background:var(--dark);
+ border:1px solid var(--line);
+}
+
+.case-main{
+ padding:35px;
+ grid-column:1/-1;
+ border-bottom:1px solid var(--line);
+}
+
+.case-main small{
+ font-family:'DM Mono',monospace;
+ color:var(--rust);
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.case-main h3{
+ font-family:'Playfair Display',serif;
+ font-size:29px;
+ font-weight:500;
+ line-height:1.4;
+ max-width:720px;
+ margin:13px 0;
+}
+
+.case-main p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:800px;
+ line-height:1.9;
+}
+
+.case-side{
+ padding:28px 32px;
+}
+
+.case-side:first-of-type{border-right:1px solid var(--line)}
+
+.case-side span{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--sage);
+}
+
+.case-side:last-child span{color:var(--rust)}
+
+.case-side h4{
+ font-family:'Playfair Display',serif;
+ font-size:22px;
+ font-weight:500;
+ margin:12px 0;
+}
+
+.case-side p{
+ color:#b9b8ad;
+ font-size:12px;
+ line-height:1.9;
+}
+
+.note{
+ margin-top:17px;
+ padding:14px 18px;
+ background:rgba(167,180,158,.07);
+ border-left:2px solid var(--sage);
+ color:#c4c9bd;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.approach-intro{
+ max-width:740px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:30px;
+}
+
+.approach-list{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ border-top:1px solid var(--line);
+ border-left:1px solid var(--line);
+}
+
+.approach{
+ padding:22px 19px;
+ min-height:190px;
+ border-right:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ transition:.3s;
+}
+
+.approach:hover{background:var(--panel)}
+
+.approach .num{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+}
+
+.approach h3{
+ font-family:'Playfair Display',serif;
+ font-size:20px;
+ font-weight:500;
+ margin:12px 0 8px;
+}
+
+.approach p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.approach small{
+ display:block;
+ margin-top:12px;
+ color:var(--sage);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ line-height:1.6;
+}
+
+.deep-section{
+ padding:80px 0;
+ border-bottom:1px solid var(--line);
+}
+
+.deep-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+ margin-top:45px;
+}
+
+.deep-row.reverse .deep-image{order:2}
+.deep-row.reverse .deep-text{order:1}
+
+.deep-image{
+ height:350px;
+ overflow:hidden;
+ background:var(--panel);
+}
+
+.deep-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:saturate(.72);
+ transition:.5s;
+}
+
+.deep-image:hover img{transform:scale(1.04)}
+
+.deep-text .label{margin-bottom:15px}
+
+.deep-text h3{
+ font-family:'Playfair Display',serif;
+ font-size:31px;
+ font-weight:500;
+ line-height:1.3;
+ margin-bottom:17px;
+}
+
+.deep-text p{
+ color:#bdbcb1;
+ font-size:12px;
+ line-height:2;
+ margin-bottom:13px;
+}
+
+.deep-text strong{color:var(--cream)}
+
+.key{
+ padding:13px 17px;
+ border-left:2px solid var(--gold);
+ background:rgba(198,164,119,.06);
+ color:#d2c7b4;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:17px;
+}
+
+.compare{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ border-top:1px solid var(--line);
+ border-left:1px solid var(--line);
+}
+
+.compare-item{
+ padding:22px;
+ border-right:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+
+.compare-item span{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.compare-item h3{
+ font-family:'Playfair Display',serif;
+ font-size:20px;
+ font-weight:500;
+ margin:10px 0;
+}
+
+.compare-item p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+}
+
+.debates{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.debate{
+ background:var(--panel);
+ padding:23px 25px;
+ border:1px solid var(--line);
+}
+
+.debate span{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.debate h3{
+ font-family:'Playfair Display',serif;
+ font-size:22px;
+ font-weight:500;
+ margin:8px 0;
+}
+
+.debate p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.85;
+}
+
+.debate .ends{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:15px;
+ padding-top:12px;
+ border-top:1px solid var(--line);
+ color:var(--sage);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+}
+
+.analysis{
+ background:var(--dark);
+ border:1px solid var(--line);
+ padding:35px;
+}
+
+.analysis h3{
+ font-family:'Playfair Display',serif;
+ font-size:29px;
+ font-weight:500;
+ margin-bottom:8px;
+}
+
+.analysis>p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+ max-width:650px;
+ margin-bottom:22px;
+}
+
+.buttons{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:25px;
+}
+
+.scenario-btn{
+ padding:10px 15px;
+ background:transparent;
+ border:1px solid var(--line);
+ color:var(--muted);
+ cursor:pointer;
+ font-size:11px;
+ transition:.2s;
+}
+
+.scenario-btn:hover,.scenario-btn.active{
+ border-color:var(--gold);
+ color:var(--cream);
+ background:rgba(198,164,119,.08);
+}
+
+.result{
+ display:none;
+ border-top:1px solid var(--line);
+ padding-top:22px;
+}
+
+.result.show{display:block}
+
+.result h4{
+ font-family:'Playfair Display',serif;
+ font-size:23px;
+ font-weight:500;
+ margin-bottom:17px;
+}
+
+.result-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.result-item{
+ background:var(--panel);
+ padding:16px;
+}
+
+.result-item span{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.result-item p{
+ color:#c0bfb4;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:7px;
+}
+
+.reflection{
+ margin-top:15px;
+ color:var(--sage);
+ font-size:11px;
+ line-height:1.8;
+}
+
+.closing{
+ text-align:center;
+ padding:90px 0;
+}
+
+.closing .label{margin-bottom:18px}
+
+.closing h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(31px,5vw,53px);
+ line-height:1.25;
+ font-weight:500;
+ max-width:760px;
+ margin:0 auto 20px;
+}
+
+.closing h2 em{
+ color:var(--gold);
+ font-weight:500;
+}
+
+.closing p{
+ max-width:650px;
+ margin:auto;
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+}
+
+.sources{
+ border-top:1px solid var(--line);
+ padding:28px 0;
+}
+
+.sources h3{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:14px;
+}
+
+.sources p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:2;
+}
+
+.sources a{
+ color:var(--sage);
+ text-decoration:underline;
+ text-underline-offset:3px;
+}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+@media(max-width:850px){
+ .approach-list{grid-template-columns:repeat(2,1fr)}
+ .compare{grid-template-columns:repeat(2,1fr)}
+ .intro{gap:35px}
+ .deep-row{gap:30px}
+}
+
+@media(max-width:650px){
+ .topbar{padding:0 6%}
+ .hero{min-height:540px;padding:75px 7%}
+ .wrap{width:88%}
+ .intro{grid-template-columns:1fr;gap:22px;padding:65px 0}
+ .section,.deep-section{padding:60px 0}
+ .section-head{display:block}
+ .section-desc{margin-top:14px}
+ .case{grid-template-columns:1fr}
+ .case-main{grid-column:auto;padding:25px}
+ .case-side{padding:23px 25px}
+ .case-side:first-of-type{border-right:0;border-bottom:1px solid var(--line)}
+ .deep-row,.deep-row.reverse{grid-template-columns:1fr;gap:22px}
+ .deep-row.reverse .deep-image,.deep-row.reverse .deep-text{order:initial}
+ .deep-image{height:270px}
+ .debates{grid-template-columns:1fr}
+ .analysis{padding:25px 20px}
+ .closing{padding:70px 0}
+}
+
+@media(max-width:430px){
+ .approach-list{grid-template-columns:1fr 1fr}
+ .approach{padding:17px 13px;min-height:205px}
+ .approach h3{font-size:17px}
+ .approach p{font-size:10px}
+ .compare{grid-template-columns:1fr}
+ .result-grid{grid-template-columns:1fr}
+ .hero h1{font-size:49px}
+ footer{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+ <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+ <a href="../psychology.html" class="back">← Psikoloji Arşivi</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">PSYCHOLOGY ARCHIVE · FILE 006</div>
+  <h1>İki Farklı <em>Yorum</em></h1>
+  <p>
+   Aynı insan, aynı davranış, aynı olay…
+   Peki neden psikoloji bunları birbirinden farklı
+   biçimlerde açıklayabiliyor? Zihne açılan farklı
+   pencereleri keşfet.
+  </p>
+  <div class="hero-bottom">
+   <span>PSİKOLOJİK YAKLAŞIMLAR</span>
+   <span>KARŞILAŞTIRMALI İNCELEME</span>
+   <span>12 DK OKUMA</span>
+  </div>
+ </div>
+</section>
+
+<main class="wrap">
+
+<section class="intro">
+ <div>
+  <div class="label">01 / BAŞLANGIÇ</div>
+  <h2>İnsan davranışının tek bir açıklaması var mı?</h2>
+ </div>
+
+ <div class="intro-text">
+  <p>
+   Bir insan neden sessiz kalır? Bir başkası neden aynı
+   ortamda konuşmayı tercih eder? Bir davranışın arkasında
+   geçmiş deneyimler, öğrenilmiş alışkanlıklar, düşünce
+   biçimleri, biyolojik süreçler veya sosyal çevre olabilir.
+  </p>
+  <p>
+   Psikoloji, insanı anlamaya çalışırken tek bir açıklamaya
+   bağlı kalmaz. Farklı yaklaşımlar aynı davranışın farklı
+   yönlerini inceler. Her biri başka sorular sorar ve
+   zihnin farklı bir katmanına odaklanır.
+  </p>
+  <div class="quote">
+   "İnsanı anlamak için bazen aynı olaya farklı pencerelerden bakmak gerekir."
+  </div>
+ </div>
+</section>
+
+<nav class="contents">
+ <strong>DOSYA İÇERİĞİ</strong>
+ <a href="#case">Aynı olay</a>
+ <a href="#approaches">Yaklaşımlar</a>
+ <a href="#deep">Derinlemesine</a>
+ <a href="#debates">Tartışmalar</a>
+ <a href="#analysis">Sen analiz et</a>
+</nav>
+
+<section class="section" id="case">
+ <div class="section-head">
+  <div>
+   <div class="label">02 / AYNI DAVRANIŞ, FARKLI AÇIKLAMALAR</div>
+   <h2 class="section-title">Bir olaya iki ayrı pencereden bakmak</h2>
+  </div>
+  <p class="section-desc">
+   Bir öğrenci, önemli bir sınavı olmasına rağmen
+   ders çalışmayı sürekli erteliyor. Bu davranışın
+   arkasında ne olabilir?
+  </p>
+ </div>
+
+ <div class="case">
+  <div class="case-main">
+   <small>CASE STUDY · 001</small>
+   <h3>Çalışması gerektiğini biliyor. Ama her seferinde başka şeylerle ilgileniyor.</h3>
+   <p>
+    Sınav tarihi yaklaşıyor. Öğrenci konuları yetiştirmesi
+    gerektiğinin farkında. Plan yapıyor, çalışacağı saati
+    belirliyor. Fakat o saat geldiğinde dikkatini başka
+    şeylere yöneltiyor. Bu durum tekrar ediyor.
+   </p>
+  </div>
+
+  <div class="case-side">
+   <span>BAKIŞ AÇISI A</span>
+   <h4>Geçmiş deneyimler ve içsel çatışmalar</h4>
+   <p>
+    Psikodinamik yaklaşım; başarısızlık korkusu,
+    geçmiş deneyimler veya farkında olunmayan
+    duygusal çatışmalar üzerinde durabilir.
+   </p>
+  </div>
+
+  <div class="case-side">
+   <span>BAKIŞ AÇISI B</span>
+   <h4>Öğrenilmiş davranışlar ve sonuçları</h4>
+   <p>
+    Davranışçı yaklaşım, ders çalışmak zorlayıcı
+    gelirken telefona yönelmenin anlık rahatlama
+    sağlaması gibi sonuçları inceler.
+   </p>
+  </div>
+ </div>
+
+ <div class="note">
+  Bu iki açıklama birbirini dışlamak zorunda değildir.
+  Aynı davranışta hem duygusal süreçler hem de öğrenilmiş
+  alışkanlıklar rol oynayabilir.
+ </div>
+</section>
+
+<section class="section" id="approaches">
+ <div class="section-head">
+  <div>
+   <div class="label">03 / ZİHNİN FARKLI HARİTALARI</div>
+   <h2 class="section-title">Psikolojinin temel yaklaşımları</h2>
+  </div>
+  <p class="section-desc">
+   Her yaklaşım insanı farklı bir mercekten inceler.
+   Birinin merkezinde beyin, diğerinde düşünceler,
+   bir başkasında çevre veya geçmiş deneyimler vardır.
+  </p>
+ </div>
+
+ <p class="approach-intro">
+  Bu yaklaşımlar psikolojinin insan davranışını açıklarken
+  kullandığı önemli kuramsal çerçevelerdir. Günümüzde
+  araştırmacılar çoğu zaman birden fazla yaklaşımdan
+  yararlanır.
+ </p>
+
+ <div class="approach-list">
+
+  <article class="approach">
+   <div class="num">01 / INNER WORLD</div>
+   <h3>Psikodinamik</h3>
+   <p>Bilinçdışı süreçler, erken dönem yaşantılar ve içsel çatışmalar üzerinde durur.</p>
+   <small>FREUD · JUNG · ADLER</small>
+  </article>
+
+  <article class="approach">
+   <div class="num">02 / LEARNING</div>
+   <h3>Davranışçı</h3>
+   <p>Öğrenme, koşullanma, pekiştirme ve çevresel sonuçları inceler.</p>
+   <small>PAVLOV · WATSON · SKINNER</small>
+  </article>
+
+  <article class="approach">
+   <div class="num">03 / THINKING</div>
+   <h3>Bilişsel</h3>
+   <p>Algı, dikkat, bellek, düşünme ve karar verme süreçlerine odaklanır.</p>
+   <small>PIAGET · NEISSER · BECK</small>
+  </article>
+
+  <article class="approach">
+   <div class="num">04 / BIOLOGY</div>
+   <h3>Biyolojik</h3>
+   <p>Beyin, sinir sistemi, hormonlar ve genetik özellikleri araştırır.</p>
+   <small>BEYİN · SİNİR SİSTEMİ</small>
+  </article>
+
+  <article class="approach">
+   <div class="num">05 / HUMAN</div>
+   <h3>Hümanistik</h3>
+   <p>Özgür seçim, kişisel gelişim ve kendini gerçekleştirme üzerinde durur.</p>
+   <small>ROGERS · MASLOW</small>
+  </article>
+
+  <article class="approach">
+   <div class="num">06 / SOCIETY</div>
+   <h3>Sosyokültürel</h3>
+   <p>Kültür, toplumsal roller, grup ilişkileri ve sosyal çevreyi inceler.</p>
+   <small>KÜLTÜR · TOPLUM</small>
+  </article>
+
+  <article class="approach">
+   <div class="num">07 / EVOLUTION</div>
+   <h3>Evrimsel</h3>
+   <p>Davranış eğilimlerinin evrimsel süreçte nasıl şekillenmiş olabileceğini araştırır.</p>
+   <small>UYUM · DOĞAL SEÇİLİM</small>
+  </article>
+
+  <article class="approach">
+   <div class="num">08 / OBSERVATION</div>
+   <h3>Sosyal Bilişsel</h3>
+   <p>Gözlem yoluyla öğrenme ve kişi-çevre-davranış etkileşimini inceler.</p>
+   <small>ALBERT BANDURA</small>
+  </article>
+
+ </div>
+</section>
+
+<section class="deep-section" id="deep">
+ <div class="label">04 / YAKLAŞIMLARIN DERİNLİĞİ</div>
+ <h2 class="section-title">Aynı insan, farklı açıklama katmanları</h2>
+
+ <article class="deep-row">
+  <div class="deep-image">
+   <img src="../images/perspectives-mirror.jpg" alt="Ayna ve insan yansıması">
+  </div>
+  <div class="deep-text">
+   <div class="label">01 · PSİKODİNAMİK</div>
+   <h3>Görünmeyen nedenler</h3>
+   <p>
+    Psikodinamik yaklaşım, insan davranışının her zaman
+    bilinçli farkındalıkla açıklanamayacağını savunur.
+    İnsan bazen neden belirli bir tepki verdiğini kendisi
+    de tam olarak anlayamayabilir.
+   </p>
+   <p>
+    Freud'un kuramında bilinçdışı süreçler, bastırma ve
+    içsel çatışmalar önemli yer tutar. Daha sonraki
+    düşünürler bu yaklaşımı farklı biçimlerde geliştirmiştir.
+    Freud'un bazı özgün iddiaları ise günümüzde tartışmalıdır.
+   </p>
+   <div class="key">
+    TEMEL FİKİR · Görünen davranış, kişinin farkında
+    olduğu nedenlerden daha karmaşık süreçlerle ilişkili olabilir.
+   </div>
+  </div>
+ </article>
+
+ <article class="deep-row reverse">
+  <div class="deep-image">
+   <img src="../images/perspectives-learning.jpg" alt="Psikoloji araştırma ortamı">
+  </div>
+  <div class="deep-text">
+   <div class="label">02 · DAVRANIŞÇI</div>
+   <h3>Öğrenilen davranışlar</h3>
+   <p>
+    Davranışçılık, gözlemlenebilir davranışlara ve çevresel
+    etkilere odaklanır. Klasik koşullanma, bir uyaranın
+    başka bir uyaranla eşleşmesiyle öğrenilen tepkileri;
+    edimsel koşullanma ise davranışın sonuçlarının
+    gelecekteki davranışlarla ilişkisini açıklar.
+   </p>
+   <p>
+    Örneğin ödevini tamamladıktan sonra olumlu geri bildirim
+    alan bir öğrenci, benzer davranışı tekrarlamaya daha
+    yatkın olabilir.
+   </p>
+   <div class="key">
+    TEMEL FİKİR · Davranışlar çevreyle etkileşim ve
+    öğrenme süreçleri içinde şekillenebilir.
+   </div>
+  </div>
+ </article>
+
+ <article class="deep-row">
+  <div class="deep-image">
+   <img src="../images/perspectives-thought.jpg" alt="Düşünme ve zihinsel süreçler">
+  </div>
+  <div class="deep-text">
+   <div class="label">03 · BİLİŞSEL</div>
+   <h3>Olayı nasıl yorumluyoruz?</h3>
+   <p>
+    Bilişsel psikoloji, insan zihnini bilgi işleyen
+    karmaşık bir sistem olarak ele alır. Dış dünyadan
+    gelen bilgiler; algılama, dikkat, bellek ve yorumlama
+    gibi süreçlerden geçer.
+   </p>
+   <p>
+    İki kişi aynı eleştiriyi duyabilir. Biri bunu gelişmek
+    için fırsat olarak görürken diğeri kişisel başarısızlık
+    olarak değerlendirebilir. Bilişsel yaklaşım bu
+    yorumlama farkını anlamaya çalışır.
+   </p>
+   <div class="key">
+    TEMEL FİKİR · Tepkimiz yalnızca olayın kendisiyle
+    değil, onu nasıl yorumladığımızla da ilişkilidir.
+   </div>
+  </div>
+ </article>
+
+ <article class="deep-row reverse">
+  <div class="deep-image">
+   <img src="../images/perspectives-brain.jpg" alt="Beyin ve sinir sistemi">
+  </div>
+  <div class="deep-text">
+   <div class="label">04 · BİYOLOJİK</div>
+   <h3>Beyin ve sinir sistemi</h3>
+   <p>
+    Biyolojik yaklaşım; beyin bölgeleri, sinir hücreleri
+    arasındaki iletişim, hormonlar ve genetik özelliklerin
+    zihinsel süreçlerle ilişkisini araştırır.
+   </p>
+   <p>
+    Dikkat, uyku, öğrenme ve duygusal tepkiler sinir
+    sisteminin işleyişiyle yakından ilişkilidir. Ancak
+    biyolojik açıklamalar da çevre ve yaşam deneyimlerinden
+    bağımsız değerlendirilmemelidir.
+   </p>
+   <div class="key">
+    TEMEL FİKİR · Zihin ve davranış, beynin ve bedenin
+    işleyişinden ayrı düşünülemez.
+   </div>
+  </div>
+ </article>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div>
+   <div class="label">05 / KARŞILAŞTIRMA</div>
+   <h2 class="section-title">Yaklaşımlar neye odaklanır?</h2>
+  </div>
+  <p class="section-desc">
+   Her yaklaşımın merkezindeki soruyu yan yana görelim.
+  </p>
+ </div>
+
+ <div class="compare">
+  <div class="compare-item">
+   <span>01 · PSİKODİNAMİK</span>
+   <h3>Bilinçdışı</h3>
+   <p>Farkında olmadığımız süreçler davranışlarımızı nasıl etkiler?</p>
+  </div>
+  <div class="compare-item">
+   <span>02 · DAVRANIŞÇI</span>
+   <h3>Öğrenme</h3>
+   <p>Çevre ve davranışın sonuçları bizi nasıl şekillendirir?</p>
+  </div>
+  <div class="compare-item">
+   <span>03 · BİLİŞSEL</span>
+   <h3>Düşünce</h3>
+   <p>Bilgiyi nasıl algılar, işler ve yorumlarız?</p>
+  </div>
+  <div class="compare-item">
+   <span>04 · BİYOLOJİK</span>
+   <h3>Beyin</h3>
+   <p>Beden ve sinir sistemi davranışlarla nasıl ilişkilidir?</p>
+  </div>
+  <div class="compare-item">
+   <span>05 · HÜMANİSTİK</span>
+   <h3>Gelişim</h3>
+   <p>İnsan kendi gelişiminde nasıl bir rol oynar?</p>
+  </div>
+  <div class="compare-item">
+   <span>06 · SOSYOKÜLTÜREL</span>
+   <h3>Toplum</h3>
+   <p>Kültür ve sosyal çevre düşüncelerimizi nasıl etkiler?</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="debates">
+ <div class="section-head">
+  <div>
+   <div class="label">06 / BÜYÜK TARTIŞMALAR</div>
+   <h2 class="section-title">Cevabı kolay olmayan sorular</h2>
+  </div>
+  <p class="section-desc">
+   Psikoloji, insan doğası hakkında önemli tartışmaları
+   da beraberinde getirir.
+  </p>
+ </div>
+
+ <div class="debates">
+  <article class="debate">
+   <span>DEBATE 01</span>
+   <h3>Kalıtım mı, çevre mi?</h3>
+   <p>
+    Davranışlarımız ne ölçüde genetik özelliklerle,
+    ne ölçüde yetişme koşulları ve yaşam deneyimleriyle
+    ilişkilidir? Çoğu özellikte iki etken birlikte rol oynar.
+   </p>
+   <div class="ends"><span>KALITIM</span><span>ÇEVRE</span></div>
+  </article>
+
+  <article class="debate">
+   <span>DEBATE 02</span>
+   <h3>Özgür irade mi, belirlenim mi?</h3>
+   <p>
+    Kararlarımızı ne ölçüde kendimiz veriyoruz?
+    Genetik, geçmiş deneyimler ve çevresel koşullar
+    seçimlerimizi nasıl etkiliyor?
+   </p>
+   <div class="ends"><span>ÖZGÜR İRADE</span><span>DETERMİNİZM</span></div>
+  </article>
+
+  <article class="debate">
+   <span>DEBATE 03</span>
+   <h3>Zihin mi, davranış mı?</h3>
+   <p>
+    Psikoloji gözlemlenebilir davranışlara mı,
+    yoksa düşünce ve bellek gibi zihinsel süreçlere
+    mi odaklanmalıdır?
+   </p>
+   <div class="ends"><span>DAVRANIŞ</span><span>ZİHİN</span></div>
+  </article>
+
+  <article class="debate">
+   <span>DEBATE 04</span>
+   <h3>Birey mi, toplum mu?</h3>
+   <p>
+    İnsan davranışını anlamak için kişinin özelliklerine
+    mi, yoksa içinde bulunduğu toplumsal koşullara mı
+    daha fazla dikkat etmeliyiz?
+   </p>
+   <div class="ends"><span>BİREY</span><span>TOPLUM</span></div>
+  </article>
+ </div>
+
+ <div class="note">
+  Bu tartışmaların çoğunda tek bir tarafı seçmek gerekmez.
+  Kalıtım ve çevre gibi etkenler gelişim boyunca birbirini
+  etkileyebilir.
+ </div>
+</section>
+
+<section class="section" id="analysis">
+ <div class="section-head">
+  <div>
+   <div class="label">07 / ETKİLEŞİMLİ İNCELEME</div>
+   <h2 class="section-title">Şimdi sen analiz et</h2>
+  </div>
+  <p class="section-desc">
+   Bir durum seç ve farklı psikolojik yaklaşımların
+   aynı davranışı nasıl yorumladığını keşfet.
+  </p>
+ </div>
+
+ <div class="analysis">
+  <h3>Bir davranışın arkasında ne var?</h3>
+  <p>
+   Aşağıdaki örneklerden birine dokun. Her yaklaşımın
+   sunduğu açıklamaları karşılaştır. Bunlar tanı değil,
+   farklı bakış açılarını anlatan örnek yorumlardır.
+  </p>
+
+  <div class="buttons">
+   <button class="scenario-btn active" data-case="one">Sürekli erteleme</button>
+   <button class="scenario-btn" data-case="two">Kalabalıkta sessizlik</button>
+   <button class="scenario-btn" data-case="three">Eleştiriden etkilenme</button>
+  </div>
+
+  <div class="result show" id="result">
+   <h4 id="result-title">Sürekli erteleme</h4>
+
+   <div class="result-grid">
+    <div class="result-item">
+     <span>PSİKODİNAMİK</span>
+     <p id="r1">Başarısızlık korkusu veya geçmiş deneyimlerle ilişkili içsel çatışmalar araştırılabilir.</p>
+    </div>
+    <div class="result-item">
+     <span>DAVRANIŞÇI</span>
+     <p id="r2">Ertelemenin kısa vadede sağladığı rahatlama, davranışın tekrarlanmasını pekiştiriyor olabilir.</p>
+    </div>
+    <div class="result-item">
+     <span>BİLİŞSEL</span>
+     <p id="r3">Görevi gözünde büyütme veya olumsuz beklentiler etkili olabilir.</p>
+    </div>
+    <div class="result-item">
+     <span>SOSYOKÜLTÜREL</span>
+     <p id="r4">Akademik beklentiler, aile tutumları ve çevresel koşullar davranışla ilişkili olabilir.</p>
+    </div>
+   </div>
+
+   <div class="reflection" id="reflection">
+    Bir davranışı açıklarken yalnızca sonuca değil,
+    o davranıştan önce ve sonra neler yaşandığına da bakmak gerekir.
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="closing">
+ <div class="label">DOSYANIN SONU</div>
+ <h2>İnsanı anlamanın yolu, <em>tek bir pencereye</em> bakmamaktır.</h2>
+ <p>
+  Psikolojinin farklı yaklaşımları bize insan davranışının
+  ne kadar katmanlı olduğunu gösterir. Güçlü bir açıklama,
+  soruya uygun bilimsel kanıtları bir araya getirir.
+ </p>
+</section>
+
+<section class="sources">
+ <h3>ARAŞTIRMA VE KAYNAK NOTLARI</h3>
+ <p>
+  <a href="https://opentextbc.ca/introductiontopsychology/" target="_blank" rel="noopener">Open Textbook BC – Introduction to Psychology</a>
+  ·
+  <a href="https://www.apa.org/" target="_blank" rel="noopener">American Psychological Association</a>
+  ·
+  <a href="https://open.baypath.edu/psy101introductiontopsychology/chapter/perspectives-of-psychology/" target="_blank" rel="noopener">Bay Path University – Perspectives of Psychology</a>
+ </p>
+</section>
+
+</main>
+
+<footer>
+ <span>THE OTHER SIDE © 2026</span>
+ <span>BEYOND WHAT WE KNOW</span>
+</footer>
+
+<script>
+const progress = document.getElementById("progress");
+
+window.addEventListener("scroll",()=>{
+ const total = document.documentElement.scrollHeight-window.innerHeight;
+ const value = total > 0 ? window.scrollY/total*100 : 0;
+ progress.style.width=value+"%";
+});
+
+const cases = {
+ one:{
+  title:"Sürekli erteleme",
+  r1:"Başarısızlık korkusu veya geçmiş deneyimlerle ilişkili içsel çatışmalar araştırılabilir.",
+  r2:"Ertelemenin kısa vadede sağladığı rahatlama, davranışın tekrarlanmasını pekiştiriyor olabilir.",
+  r3:"Görevi gözünde büyütme veya olumsuz beklentiler etkili olabilir.",
+  r4:"Akademik beklentiler, aile tutumları ve çevresel koşullar davranışla ilişkili olabilir.",
+  reflection:"Bir davranışı açıklarken yalnızca sonuca değil, o davranıştan önce ve sonra neler yaşandığına da bakmak gerekir."
+ },
+ two:{
+  title:"Kalabalıkta sessizlik",
+  r1:"Geçmiş sosyal deneyimler ve kişiler arası ilişkilerde yaşanan içsel çatışmalar incelenebilir.",
+  r2:"Daha önce konuştuğunda olumsuz tepkiler aldıysa sessiz kalma davranışı öğrenilmiş olabilir.",
+  r3:"Kişi başkalarının kendisi hakkında olumsuz düşüneceğini tahmin ediyor olabilir.",
+  r4:"Grubun iletişim biçimi, kültürel normlar ve kişinin gruptaki konumu davranışını etkileyebilir.",
+  reflection:"Sessiz kalmak tek başına bir soruna işaret etmez. Kişinin tercihi ve içinde bulunduğu ortam birlikte değerlendirilmelidir."
+ },
+ three:{
+  title:"Eleştiriden etkilenme",
+  r1:"Geçmiş ilişkiler, öz değer algısı ve eleştiriyle bağlantılı duygusal deneyimler araştırılabilir.",
+  r2:"Eleştiri sonrasında yaşanan olumsuz sonuçlar, kişinin benzer durumlardan kaçınmasına yol açabilir.",
+  r3:"Kişi yapıcı bir geri bildirimi kişisel bir reddedilme olarak yorumlayabilir.",
+  r4:"Aile, okul ve toplumdaki başarı beklentileri eleştiriye verilen anlamı şekillendirebilir.",
+  reflection:"Aynı cümle farklı kişilerde farklı etkiler yaratabilir. Kişinin yorumu ve içinde bulunduğu bağlam önemlidir."
+ }
+};
+
+document.querySelectorAll(".scenario-btn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const selected=cases[button.dataset.case];
+
+  document.querySelectorAll(".scenario-btn").forEach(item=>{
+   item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  document.getElementById("result-title").textContent=selected.title;
+  document.getElementById("r1").textContent=selected.r1;
+  document.getElementById("r2").textContent=selected.r2;
+  document.getElementById("r3").textContent=selected.r3;
+  document.getElementById("r4").textContent=selected.r4;
+  document.getElementById("reflection").textContent=selected.reflection;
+  document.getElementById("result").classList.add("show");
+ });
+});
+</script>
+
+</body>
+</html>

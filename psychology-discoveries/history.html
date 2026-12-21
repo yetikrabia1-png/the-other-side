@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir Bilim Dalının Doğuşu | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#171a18;
+ --deep:#101412;
+ --panel:#202622;
+ --panel2:#29312b;
+ --cream:#eeeade;
+ --muted:#aaa99d;
+ --gold:#c6a477;
+ --sage:#a4b29d;
+ --rust:#bd8067;
+ --blue:#8ca7ad;
+ --line:rgba(220,205,173,.17);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.75;
+ overflow-x:hidden;
+}
+
+::selection{background:var(--gold);color:#171a18}
+
+.progress-track{
+ position:fixed;
+ top:0;left:0;
+ width:100%;height:3px;
+ z-index:1000;
+ background:transparent;
+}
+
+.progress-bar{
+ height:100%;width:0;
+ background:var(--gold);
+}
+
+a{color:inherit;text-decoration:none}
+
+.container{
+ width:min(1160px,90%);
+ margin:auto;
+}
+
+.mono{
+ font-family:'DM Mono',monospace;
+ letter-spacing:1.5px;
+ font-size:10px;
+ color:var(--gold);
+ text-transform:uppercase;
+}
+
+header{
+ height:78px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 5%;
+ background:rgba(23,26,24,.94);
+}
+
+.logo{
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ letter-spacing:2px;
+}
+
+.logo span{color:var(--gold)}
+
+.back-link{
+ color:var(--muted);
+ font-size:12px;
+ transition:.3s;
+}
+
+.back-link:hover{color:var(--gold)}
+
+.hero{
+ min-height:660px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:55px;
+ padding:85px 0 100px;
+}
+
+.hero-copy{position:relative;z-index:2}
+
+.hero-number{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:3px;
+ margin-bottom:28px;
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(48px,6.2vw,82px);
+ line-height:1.07;
+ font-weight:400;
+ letter-spacing:-2px;
+ max-width:650px;
+}
+
+.hero h1 em{
+ color:var(--gold);
+ font-weight:400;
+}
+
+.hero-description{
+ color:#c0bdb1;
+ font-size:14px;
+ line-height:2;
+ max-width:480px;
+ margin-top:28px;
+}
+
+.hero-bottom{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ margin-top:38px;
+}
+
+.hero-button{
+ display:inline-block;
+ border:1px solid var(--gold);
+ padding:12px 19px;
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:1px;
+ transition:.3s;
+}
+
+.hero-button:hover{
+ background:var(--gold);
+ color:var(--deep);
+}
+
+.hero-meta{
+ color:var(--muted);
+ font-size:10px;
+ font-family:'DM Mono',monospace;
+}
+
+.hero-visual{
+ position:relative;
+ min-height:490px;
+}
+
+.hero-visual img{
+ position:absolute;
+ width:88%;
+ height:440px;
+ object-fit:cover;
+ right:0;top:20px;
+ filter:grayscale(75%) sepia(15%) brightness(.8);
+}
+
+.hero-visual:before{
+ content:"";
+ position:absolute;
+ width:88%;
+ height:440px;
+ border:1px solid var(--gold);
+ left:0;top:0;
+ z-index:0;
+ opacity:.5;
+}
+
+.hero-stamp{
+ position:absolute;
+ bottom:0;left:0;
+ z-index:2;
+ background:var(--panel2);
+ border:1px solid var(--line);
+ padding:20px 24px;
+ max-width:220px;
+}
+
+.hero-stamp strong{
+ display:block;
+ font-family:'Playfair Display',serif;
+ font-size:28px;
+ color:var(--gold);
+ font-weight:400;
+}
+
+.hero-stamp span{
+ display:block;
+ color:var(--muted);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1px;
+ margin-top:5px;
+}
+
+/* INTRO */
+
+.intro-band{
+ background:var(--deep);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ padding:42px 0;
+}
+
+.intro-grid{
+ display:grid;
+ grid-template-columns:180px 1fr 220px;
+ gap:35px;
+ align-items:center;
+}
+
+.intro-grid p{
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ line-height:1.6;
+ color:#d8d3c6;
+}
+
+.intro-side{
+ border-left:1px solid var(--gold);
+ padding-left:18px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+}
+
+/* CONTENT NAV */
+
+.contents{
+ padding:48px 0 60px;
+}
+
+.contents-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ margin-bottom:22px;
+}
+
+.contents-head h2{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:400;
+}
+
+.contents-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ border-top:1px solid var(--line);
+ border-left:1px solid var(--line);
+}
+
+.contents-grid a{
+ min-height:105px;
+ padding:19px;
+ border-right:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ transition:.3s;
+}
+
+.contents-grid a:hover{
+ background:var(--panel);
+}
+
+.contents-grid small{
+ display:block;
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:10px;
+ margin-bottom:10px;
+}
+
+.contents-grid span{
+ font-family:'Playfair Display',serif;
+ font-size:16px;
+}
+
+/* SECTION COMMON */
+
+.chapter{
+ padding:100px 0;
+ border-top:1px solid var(--line);
+}
+
+.chapter-heading{
+ display:grid;
+ grid-template-columns:100px 1fr;
+ gap:30px;
+ margin-bottom:55px;
+}
+
+.chapter-index{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:12px;
+ padding-top:12px;
+}
+
+.chapter-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(34px,4vw,53px);
+ font-weight:400;
+ line-height:1.2;
+}
+
+.chapter-heading p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:650px;
+ margin-top:16px;
+ line-height:1.9;
+}
+
+.section-label{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ color:var(--gold);
+ letter-spacing:2px;
+ text-transform:uppercase;
+ margin-bottom:15px;
+}
+
+/* PHILOSOPHY */
+
+.philosophy{
+ background:#1c211e;
+}
+
+.philosophy-layout{
+ display:grid;
+ grid-template-columns:.9fr 1.1fr;
+ gap:65px;
+ align-items:center;
+}
+
+.philosophy-image{
+ position:relative;
+}
+
+.philosophy-image img{
+ width:100%;
+ height:450px;
+ object-fit:cover;
+ filter:grayscale(70%) sepia(20%) brightness(.8);
+}
+
+.image-caption{
+ color:var(--muted);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ margin-top:12px;
+ letter-spacing:1px;
+}
+
+.philosophy-text h3{
+ font-family:'Playfair Display',serif;
+ font-size:34px;
+ line-height:1.3;
+ font-weight:400;
+ margin-bottom:23px;
+}
+
+.philosophy-text p{
+ color:#bcbcaf;
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.question-strip{
+ margin-top:30px;
+ border-left:2px solid var(--gold);
+ padding:18px 22px;
+ background:rgba(198,164,119,.07);
+}
+
+.question-strip strong{
+ display:block;
+ font-family:'Playfair Display',serif;
+ font-size:19px;
+ font-weight:400;
+ color:var(--cream);
+}
+
+.question-strip span{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:6px;
+}
+
+/* TIMELINE */
+
+.timeline-section{
+ background:var(--deep);
+}
+
+.timeline-intro{
+ max-width:700px;
+ color:var(--muted);
+ font-size:13px;
+ margin:-20px 0 45px 130px;
+ line-height:1.9;
+}
+
+.timeline{
+ position:relative;
+ margin-left:130px;
+ padding-left:48px;
+ border-left:1px solid rgba(198,164,119,.35);
+}
+
+.timeline-item{
+ position:relative;
+ padding:0 0 55px 0;
+}
+
+.timeline-item:last-child{padding-bottom:0}
+
+.timeline-dot{
+ position:absolute;
+ left:-55px;top:8px;
+ width:13px;height:13px;
+ border-radius:50%;
+ background:var(--gold);
+ box-shadow:0 0 0 6px rgba(198,164,119,.1);
+}
+
+.timeline-year{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+.timeline-item h3{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:400;
+ margin:8px 0 10px;
+}
+
+.timeline-item p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:700px;
+ line-height:1.9;
+}
+
+.timeline-tag{
+ display:inline-block;
+ margin-top:13px;
+ color:var(--sage);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1px;
+ border:1px solid rgba(164,178,157,.25);
+ padding:5px 9px;
+}
+
+/* WUNDT */
+
+.wundt-section{
+ background:#202722;
+}
+
+.wundt-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+}
+
+.wundt-image{
+ position:relative;
+}
+
+.wundt-image img{
+ width:100%;
+ height:500px;
+ object-fit:cover;
+ filter:grayscale(85%) sepia(18%);
+}
+
+.wundt-image:after{
+ content:"LEIPZIG · 1879";
+ position:absolute;
+ bottom:18px;left:18px;
+ background:var(--deep);
+ padding:10px 14px;
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.wundt-copy h2{
+ font-family:'Playfair Display',serif;
+ font-size:43px;
+ line-height:1.2;
+ font-weight:400;
+ margin:10px 0 22px;
+}
+
+.wundt-copy p{
+ color:#bcbfb3;
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.fact-row{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:28px;
+}
+
+.fact{
+ border-top:1px solid var(--line);
+ padding-top:15px;
+}
+
+.fact strong{
+ display:block;
+ font-family:'Playfair Display',serif;
+ font-size:28px;
+ color:var(--gold);
+ font-weight:400;
+}
+
+.fact span{
+ color:var(--muted);
+ font-size:10px;
+}
+
+/* SCHOOLS */
+
+.schools-section{
+ background:var(--bg);
+}
+
+.school-intro{
+ max-width:720px;
+ margin:-20px 0 50px 130px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+.school-list{
+ border-top:1px solid var(--line);
+}
+
+.school{
+ display:grid;
+ grid-template-columns:90px 1fr 1fr;
+ gap:30px;
+ padding:35px 10px;
+ border-bottom:1px solid var(--line);
+ align-items:center;
+ transition:.3s;
+}
+
+.school:hover{
+ background:rgba(255,255,255,.025);
+ padding-left:20px;
+}
+
+.school-number{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:12px;
+}
+
+.school h3{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:400;
+ line-height:1.3;
+}
+
+.school h3 small{
+ display:block;
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1px;
+ margin-top:9px;
+}
+
+.school p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.school-question{
+ margin-top:12px;
+ color:var(--sage);
+ font-size:11px;
+}
+
+/* SCHOOL DETAIL */
+
+.detail-section{
+ background:#1d2420;
+}
+
+.detail-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:55px;
+}
+
+.detail-card{
+ position:relative;
+ padding-bottom:28px;
+ border-bottom:1px solid var(--line);
+}
+
+.detail-card img{
+ width:100%;
+ height:260px;
+ object-fit:cover;
+ filter:grayscale(70%) sepia(12%) brightness(.82);
+ margin-bottom:22px;
+}
+
+.detail-card h3{
+ font-family:'Playfair Display',serif;
+ font-size:29px;
+ font-weight:400;
+ margin-bottom:12px;
+}
+
+.detail-card p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.detail-card .year{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ color:var(--gold);
+ letter-spacing:1px;
+ margin-bottom:9px;
+}
+
+/* COGNITIVE REVOLUTION */
+
+.cognitive{
+ background:var(--deep);
+}
+
+.cognitive-layout{
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:55px;
+ align-items:center;
+}
+
+.cognitive-copy h2{
+ font-family:'Playfair Display',serif;
+ font-size:43px;
+ font-weight:400;
+ line-height:1.2;
+ margin-bottom:20px;
+}
+
+.cognitive-copy p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.cognitive-image img{
+ width:100%;
+ height:420px;
+ object-fit:cover;
+ filter:grayscale(65%) sepia(15%) brightness(.8);
+}
+
+.quote{
+ border-left:2px solid var(--blue);
+ padding:15px 20px;
+ margin-top:25px;
+ background:rgba(140,167,173,.07);
+ color:#d5d5ca;
+ font-family:'Playfair Display',serif;
+ font-size:19px;
+ line-height:1.6;
+}
+
+/* MODERN */
+
+.modern{
+ background:#202822;
+}
+
+.modern-banner{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+}
+
+.modern-banner img{
+ width:100%;
+ height:380px;
+ object-fit:cover;
+ filter:grayscale(55%) sepia(15%) brightness(.8);
+}
+
+.modern-text h3{
+ font-family:'Playfair Display',serif;
+ font-size:36px;
+ font-weight:400;
+ margin-bottom:18px;
+}
+
+.modern-text p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:15px;
+}
+
+.modern-fields{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:1px;
+ background:var(--line);
+ margin-top:55px;
+ border:1px solid var(--line);
+}
+
+.field{
+ background:#202822;
+ padding:22px 18px;
+ min-height:135px;
+}
+
+.field span{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+}
+
+.field h4{
+ font-family:'Playfair Display',serif;
+ font-size:18px;
+ font-weight:400;
+ margin:10px 0 5px;
+}
+
+.field p{
+ color:var(--muted);
+ font-size:10px;
+ line-height:1.7;
+}
+
+/* INTERACTIVE */
+
+.discovery-lab{
+ padding:100px 0;
+ background:#121714;
+ border-top:1px solid var(--line);
+}
+
+.lab-box{
+ border:1px solid rgba(198,164,119,.3);
+ background:#1b211d;
+ padding:45px;
+}
+
+.lab-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--line);
+ padding-bottom:23px;
+ margin-bottom:30px;
+}
+
+.lab-top h2{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ font-weight:400;
+}
+
+.lab-top span{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:10px;
+}
+
+.lab-question{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ line-height:1.4;
+ max-width:800px;
+ margin-bottom:28px;
+}
+
+.lab-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.lab-option{
+ background:#252d27;
+ color:var(--cream);
+ border:1px solid var(--line);
+ padding:17px 19px;
+ text-align:left;
+ font-family:'DM Sans',sans-serif;
+ font-size:12px;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.lab-option:hover{
+ border-color:var(--gold);
+ background:#303b32;
+}
+
+.lab-option:disabled{
+ cursor:default;
+ opacity:.8;
+}
+
+.lab-feedback{
+ display:none;
+ margin-top:25px;
+ padding:22px;
+ border-left:2px solid var(--gold);
+ background:rgba(198,164,119,.07);
+}
+
+.lab-feedback strong{
+ display:block;
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ font-weight:400;
+ margin-bottom:8px;
+}
+
+.lab-feedback p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.lab-next{
+ display:none;
+ margin-top:20px;
+ background:var(--gold);
+ color:var(--deep);
+ border:0;
+ padding:13px 20px;
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:1px;
+ cursor:pointer;
+}
+
+.lab-result{
+ display:none;
+ margin-top:25px;
+ padding:25px;
+ background:#252d27;
+}
+
+.lab-result h3{
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ font-weight:400;
+ margin-bottom:10px;
+}
+
+.lab-result p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.lab-restart{
+ margin-top:18px;
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--gold);
+ padding:11px 18px;
+ cursor:pointer;
+ font-size:11px;
+}
+
+/* END */
+
+.closing{
+ padding:110px 0;
+ text-align:center;
+ background:#171d19;
+ border-top:1px solid var(--line);
+}
+
+.closing .mono{margin-bottom:24px}
+
+.closing h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(37px,5vw,62px);
+ line-height:1.2;
+ font-weight:400;
+ max-width:850px;
+ margin:0 auto;
+}
+
+.closing h2 em{
+ color:var(--gold);
+ font-weight:400;
+}
+
+.closing p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:580px;
+ margin:25px auto 0;
+ line-height:2;
+}
+
+.sources{
+ padding:45px 0;
+ border-top:1px solid var(--line);
+}
+
+.sources h3{
+ font-family:'Playfair Display',serif;
+ font-size:22px;
+ font-weight:400;
+ margin-bottom:20px;
+}
+
+.source-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px 30px;
+}
+
+.source-list a{
+ color:var(--muted);
+ font-size:11px;
+ border-bottom:1px solid var(--line);
+ padding:10px 0;
+ transition:.3s;
+}
+
+.source-list a:hover{color:var(--gold)}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:25px 5%;
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+ .hero{
+  grid-template-columns:1fr;
+  padding:65px 0 75px;
+  gap:45px;
+ }
+ .hero-visual{min-height:370px}
+ .hero-visual img,.hero-visual:before{height:330px}
+ .intro-grid{grid-template-columns:1fr;gap:15px}
+ .intro-side{max-width:350px}
+ .contents-grid{grid-template-columns:repeat(2,1fr)}
+ .chapter{padding:75px 0}
+ .chapter-heading{grid-template-columns:55px 1fr;gap:15px}
+ .timeline-intro,.school-intro{margin-left:70px}
+ .timeline{margin-left:70px}
+ .philosophy-layout,.wundt-layout,.cognitive-layout,.modern-banner{grid-template-columns:1fr}
+ .philosophy-image img{height:350px}
+ .wundt-image img{height:380px}
+ .school{grid-template-columns:45px 1fr;gap:15px}
+ .school p{grid-column:2}
+ .detail-grid{gap:30px}
+ .modern-fields{grid-template-columns:repeat(2,1fr)}
+ .lab-box{padding:25px}
+}
+
+@media(max-width:520px){
+ header{height:65px}
+ .logo{font-size:18px}
+ .hero h1{font-size:48px}
+ .hero-visual{min-height:310px}
+ .hero-visual img,.hero-visual:before{height:270px}
+ .hero-bottom{align-items:flex-start;flex-direction:column}
+ .contents-grid a{min-height:90px;padding:14px}
+ .contents-grid span{font-size:14px}
+ .chapter-heading h2{font-size:34px}
+ .chapter-heading{grid-template-columns:35px 1fr}
+ .timeline-intro,.school-intro{margin-left:0}
+ .timeline{margin-left:12px;padding-left:30px}
+ .timeline-dot{left:-37px}
+ .timeline-item h3{font-size:23px}
+ .school h3{font-size:23px}
+ .detail-grid{grid-template-columns:1fr}
+ .detail-card img{height:230px}
+ .modern-fields{grid-template-columns:1fr 1fr}
+ .field{padding:16px 12px}
+ .lab-top{align-items:flex-start;gap:15px;flex-direction:column}
+ .lab-question{font-size:23px}
+ .lab-options{grid-template-columns:1fr}
+ .lab-box{padding:20px}
+ .source-list{grid-template-columns:1fr}
+ footer{gap:15px;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-track">
+ <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header>
+ <a href="../index.html" class="logo">THE OTHER <span>SIDE</span></a>
+ <a href="../psychology.html" class="back-link">← Psikoloji arşivine dön</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="container hero">
+
+ <div class="hero-copy">
+  <div class="hero-number">HISTORY FILE · 001 / PSYCHOLOGY</div>
+
+  <h1>Bir Bilim Dalının <em>Doğuşu</em></h1>
+
+  <p class="hero-description">
+   İnsan zihni yüzyıllar boyunca filozofların, hekimlerin ve düşünürlerin
+   merak konusu oldu. Fakat bir gün, yalnızca düşünmek yeterli gelmedi.
+   Sorular laboratuvarlara taşındı, davranışlar ölçülmeye ve zihin
+   bilimsel yöntemlerle araştırılmaya başlandı.
+  </p>
+
+  <div class="hero-bottom">
+   <a href="#baslangic" class="hero-button">TARİHE YOLCULUK ET ↗</a>
+   <span class="hero-meta">OKUMA SÜRESİ · 12 DK</span>
+  </div>
+ </div>
+
+ <div class="hero-visual">
+  <img src="../images/history-hero.jpg" alt="Eski dönem psikoloji araştırma arşivi">
+  <div class="hero-stamp">
+   <strong>1879</strong>
+   <span>MODERN PSİKOLOJİNİN DÖNÜM NOKTASI</span>
+  </div>
+ </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro-band">
+ <div class="container intro-grid">
+  <div class="mono">DOSYA NOTU<br>01 / ORİJİN</div>
+
+  <p>
+   Psikoloji bir anda ortaya çıkmadı. Felsefenin sorularından,
+   fizyolojinin ölçümlerinden ve insan davranışını anlama çabasından
+   doğan uzun bir bilimsel dönüşümün ürünüdür.
+  </p>
+
+  <div class="intro-side">
+   Bu dosyada yalnızca tarihleri değil,
+   psikolojinin düşünme biçimini nasıl
+   değiştirdiğini de inceleyeceğiz.
+  </div>
+ </div>
+</section>
+
+<!-- CONTENTS -->
+
+<section class="container contents">
+ <div class="contents-head">
+  <h2>Dosyanın İçindekiler</h2>
+  <span class="mono">KONU HARİTASI / 08 BAŞLIK</span>
+ </div>
+
+ <div class="contents-grid">
+  <a href="#baslangic"><small>01 — KÖKLER</small><span>Felsefeden Bilime</span></a>
+  <a href="#zaman"><small>02 — ZAMAN ÇİZELGESİ</small><span>Dönüm Noktaları</span></a>
+  <a href="#wundt"><small>03 — 1879</small><span>İlk Laboratuvar</span></a>
+  <a href="#ekoller"><small>04 — YAKLAŞIMLAR</small><span>Farklı Psikolojiler</span></a>
+  <a href="#ekol-detay"><small>05 — TARİHSEL ETKİ</small><span>Ekollerin Mirası</span></a>
+  <a href="#bilissel"><small>06 — DEĞİŞİM</small><span>Bilişsel Devrim</span></a>
+  <a href="#modern"><small>07 — BUGÜN</small><span>Modern Psikoloji</span></a>
+  <a href="#laboratuvar"><small>08 — ETKİLEŞİM</small><span>Bilgi Kontrolü</span></a>
+ </div>
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="chapter philosophy" id="baslangic">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">01 / 08</div>
+   <div>
+    <div class="section-label">BİLİMİN ÖNCESİ</div>
+    <h2>Her şey bir soruyla başladı.</h2>
+    <p>
+     Psikolojinin bilimsel bir disiplin hâline gelmesinden çok önce
+     insanlar düşüncenin, hafızanın, duyguların ve davranışların
+     kaynağını anlamaya çalışıyordu.
+    </p>
+   </div>
+  </div>
+
+  <div class="philosophy-layout">
+   <div class="philosophy-image">
+    <img src="../images/history-philosophy.jpg" alt="Antik felsefe ve insan zihni üzerine düşünce tarihi">
+    <div class="image-caption">ANTİK DÜŞÜNCE · FELSEFİ KÖKLER</div>
+   </div>
+
+   <div class="philosophy-text">
+    <div class="section-label">ANTİK DÖNEMDEN 19. YÜZYILA</div>
+
+    <h3>Zihin, beden ve insan doğası üzerine ilk tartışmalar</h3>
+
+    <p>
+     Antik Yunan düşünürleri insanın nasıl düşündüğünü, öğrendiğini,
+     hatırladığını ve davrandığını sorguluyordu. Platon zihnin ve
+     bilginin doğası üzerine düşünürken Aristoteles hafıza, algı,
+     duyular ve öğrenme konularını ele aldı.
+    </p>
+
+    <p>
+     Yüzyıllar boyunca bu sorular felsefenin içinde tartışıldı.
+     Descartes'ın zihin ve beden arasındaki ilişkiye dair görüşleri,
+     Locke'un deneyim ve bilginin kaynağı üzerine düşünceleri,
+     insan zihninin nasıl çalıştığına ilişkin tartışmaları etkiledi.
+    </p>
+
+    <p>
+     Ancak felsefi açıklamalar tek başına yeterli değildi.
+     İnsanların algılarını, tepki sürelerini ve öğrenme süreçlerini
+     ölçmeye yönelik çalışmalar yeni bir kapı açtı.
+    </p>
+
+    <div class="question-strip">
+     <strong>Bir düşünce nasıl ölçülebilir?</strong>
+     <span>Psikolojiyi bilimsel araştırmaya yaklaştıran temel sorulardan biri buydu.</span>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- TIMELINE -->
+
+<section class="chapter timeline-section" id="zaman">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">02 / 08</div>
+   <div>
+    <div class="section-label">TARİHSEL KAYITLAR</div>
+    <h2>Bilimin şekillendiği yıllar</h2>
+    <p>
+     Psikolojinin doğuşu tek bir olaydan ibaret değildi.
+     Farklı araştırmacıların çalışmaları, birbirini izleyen
+     önemli değişimlerin önünü açtı.
+    </p>
+   </div>
+  </div>
+
+  <p class="timeline-intro">
+   Aşağıdaki zaman çizelgesi, modern psikolojinin gelişiminde
+   etkili olan bazı önemli tarihleri bir araya getiriyor.
+  </p>
+
+  <div class="timeline">
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">1874</div>
+    <h3>Psikolojinin deneysel temelleri</h3>
+    <p>
+     Franz Brentano, psikolojinin deneyime ve zihinsel eylemlere
+     dayalı biçimde incelenmesini savunan çalışmalarını yayımladı.
+     Aynı dönemde fizyoloji ve duyum araştırmaları da hız kazanıyordu.
+    </p>
+    <span class="timeline-tag">DENEYSEL YAKLAŞIM</span>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">1879</div>
+    <h3>Leipzig'de ilk psikoloji laboratuvarı</h3>
+    <p>
+     Wilhelm Wundt'un Leipzig Üniversitesi'ndeki laboratuvarı,
+     psikolojik süreçlerin sistematik deneylerle incelenmesinde
+     dönüm noktası oldu.
+    </p>
+    <span class="timeline-tag">MODERN PSİKOLOJİNİN DÖNÜM NOKTASI</span>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">1890</div>
+    <h3>William James ve Principles of Psychology</h3>
+    <p>
+     James'in kapsamlı eseri, bilincin işlevi, alışkanlık,
+     duygu ve öğrenme gibi konulara farklı bir bakış kazandırdı.
+    </p>
+    <span class="timeline-tag">İŞLEVSELCİLİK</span>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">1900</div>
+    <h3>Psikanalizin etkisi</h3>
+    <p>
+     Sigmund Freud'un Rüyaların Yorumu adlı eseri yayımlandı.
+     Bilinçdışı süreçler, rüyalar ve içsel çatışmalar psikoloji
+     tartışmalarında önemli bir yer kazandı.
+    </p>
+    <span class="timeline-tag">PSİKANALİTİK YAKLAŞIM</span>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">1913</div>
+    <h3>Davranışçılığın yükselişi</h3>
+    <p>
+     John B. Watson, psikolojinin gözlemlenebilir davranışa
+     odaklanması gerektiğini savunan yaklaşımını duyurdu.
+    </p>
+    <span class="timeline-tag">DAVRANIŞÇILIK</span>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">1950–1960'lar</div>
+    <h3>İnsan ve zihin yeniden gündemde</h3>
+    <p>
+     Hümanist psikoloji insanın gelişimini ve potansiyelini
+     öne çıkarırken bilişsel yaklaşım dikkat, hafıza,
+     dil ve düşünme süreçlerine yeniden yoğunlaştı.
+    </p>
+    <span class="timeline-tag">YENİ YAKLAŞIMLAR</span>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">GÜNÜMÜZ</div>
+    <h3>Çok yönlü bir bilim</h3>
+    <p>
+     Psikoloji artık davranışları, zihinsel süreçleri,
+     beyin işleyişini, sosyal çevreyi ve kültürü farklı
+     araştırma yöntemleriyle birlikte inceliyor.
+    </p>
+    <span class="timeline-tag">MODERN PSİKOLOJİ</span>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- WUNDT -->
+
+<section class="chapter wundt-section" id="wundt">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">03 / 08</div>
+   <div>
+    <div class="section-label">1879 · LEIPZIG / ALMANYA</div>
+    <h2>Zihin ilk kez laboratuvara taşındı.</h2>
+    <p>
+     Psikoloji tarihindeki önemli değişimlerden biri,
+     zihinsel süreçlerin kontrollü koşullarda araştırılmaya
+     başlanmasıydı.
+    </p>
+   </div>
+  </div>
+
+  <div class="wundt-layout">
+   <div class="wundt-image">
+    <img src="../images/history-wundt.jpg" alt="Wilhelm Wundt ve erken dönem psikoloji laboratuvarı">
+   </div>
+
+   <div class="wundt-copy">
+    <div class="section-label">WILHELM WUNDT · 1832–1920</div>
+
+    <h2>Psikolojinin laboratuvarla tanışması</h2>
+
+    <p>
+     Alman araştırmacı Wilhelm Wundt, 1879 yılında Leipzig
+     Üniversitesi'nde deneysel psikoloji laboratuvarını kurdu.
+     Bu gelişme, psikolojinin bağımsız bir bilimsel disiplin
+     olarak şekillenmesinde simgesel bir dönüm noktası kabul edilir.
+    </p>
+
+    <p>
+     Wundt, bilinçli deneyimi araştırmak için kontrollü deneylerden
+     yararlandı. Araştırmalarında tepki süresi, duyum ve algı gibi
+     konulara odaklandı. Katılımcılara belirli uyaranlar sunuluyor,
+     verdikleri tepkiler ölçülüyordu.
+    </p>
+
+    <p>
+     Wundt'un kullandığı içebakış yöntemi, eğitimli gözlemcilerin
+     kendi bilinçli deneyimlerini belirli koşullar altında
+     raporlamasına dayanıyordu. Bu yöntem daha sonra öznel
+     yönleri nedeniyle eleştirildi; fakat psikolojik deneylerin
+     gelişmesinde tarihsel bir rol oynadı.
+    </p>
+
+    <div class="fact-row">
+     <div class="fact">
+      <strong>1879</strong>
+      <span>Leipzig laboratuvarı</span>
+     </div>
+     <div class="fact">
+      <strong>Ölçüm</strong>
+      <span>Tepki süresi ve duyum</span>
+     </div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- SCHOOLS -->
+
+<section class="chapter schools-section" id="ekoller">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">04 / 08</div>
+   <div>
+    <div class="section-label">DÜŞÜNCE AKIMLARI</div>
+    <h2>Aynı zihin, farklı sorular.</h2>
+    <p>
+     Psikoloji geliştikçe araştırmacılar insanı anlamak için
+     farklı yollar önerdi. Her yaklaşım, insan deneyiminin
+     başka bir yönünü merkeze aldı.
+    </p>
+   </div>
+  </div>
+
+  <p class="school-intro">
+   Bu yaklaşımlar birbirinin basitçe yerine geçmedi.
+   Bazıları zamanla etkisini kaybetti, bazıları değişerek
+   günümüz psikolojisinin araştırma alanlarına katkı sundu.
+  </p>
+
+  <div class="school-list">
+
+   <div class="school">
+    <div class="school-number">01</div>
+    <h3>Yapısalcılık<small>STRUCTURALISM · TITCHENER</small></h3>
+    <div>
+     <p>
+      Bilinçli deneyimin hangi temel öğelerden oluştuğunu
+      anlamaya çalıştı. Duyumlar, imgeler ve duygular
+      araştırmanın merkezindeydi.
+     </p>
+     <div class="school-question">Temel soru: Bilinç hangi parçalardan oluşur?</div>
+    </div>
+   </div>
+
+   <div class="school">
+    <div class="school-number">02</div>
+    <h3>İşlevselcilik<small>FUNCTIONALISM · WILLIAM JAMES</small></h3>
+    <div>
+     <p>
+      Zihinsel süreçlerin ne işe yaradığını ve bireyin
+      çevresine uyum sağlamasına nasıl katkıda bulunduğunu
+      araştırdı.
+     </p>
+     <div class="school-question">Temel soru: Zihin ne işe yarar?</div>
+    </div>
+   </div>
+
+   <div class="school">
+    <div class="school-number">03</div>
+    <h3>Psikanaliz<small>PSYCHOANALYSIS · SIGMUND FREUD</small></h3>
+    <div>
+     <p>
+      Bilinçdışı süreçlerin, çocukluk deneyimlerinin ve
+      içsel çatışmaların insan davranışlarıyla ilişkisini
+      açıklamaya çalıştı.
+     </p>
+     <div class="school-question">Temel soru: Farkında olmadığımız süreçler bizi etkiler mi?</div>
+    </div>
+   </div>
+
+   <div class="school">
+    <div class="school-number">04</div>
+    <h3>Gestalt Psikolojisi<small>GESTALT · WERTHEIMER, KÖHLER, KOFFKA</small></h3>
+    <div>
+     <p>
+      Algının parçaların toplamından daha fazlası olduğunu
+      savundu. İnsan zihninin örüntüleri ve bütünlükleri
+      nasıl düzenlediğini inceledi.
+     </p>
+     <div class="school-question">Temel soru: Zihin bütünü nasıl algılar?</div>
+    </div>
+   </div>
+
+   <div class="school">
+    <div class="school-number">05</div>
+    <h3>Davranışçılık<small>BEHAVIORISM · WATSON, SKINNER</small></h3>
+    <div>
+     <p>
+      Gözlemlenebilir davranışları, çevresel uyaranları
+      ve öğrenme süreçlerini araştırmanın merkezine aldı.
+     </p>
+     <div class="school-question">Temel soru: Davranış nasıl öğrenilir?</div>
+    </div>
+   </div>
+
+   <div class="school">
+    <div class="school-number">06</div>
+    <h3>Hümanist Psikoloji<small>HUMANISTIC · ROGERS, MASLOW</small></h3>
+    <div>
+     <p>
+      Özgür irade, kişisel anlam, gelişim, öznel deneyim
+      ve insanın potansiyelini gerçekleştirmesi üzerinde durdu.
+     </p>
+     <div class="school-question">Temel soru: İnsan nasıl gelişir ve potansiyeline ulaşır?</div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- DETAILS -->
+
+<section class="chapter detail-section" id="ekol-detay">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">05 / 08</div>
+   <div>
+    <div class="section-label">YAKLAŞIMLARIN MİRASI</div>
+    <h2>İnsan zihnini anlamanın farklı yolları</h2>
+    <p>
+     Her yaklaşım farklı bir soruyu öne çıkardı.
+     Bu sorular, psikolojinin araştırma alanlarını
+     genişletti ve yeni yöntemlerin gelişmesine katkıda bulundu.
+    </p>
+   </div>
+  </div>
+
+  <div class="detail-grid">
+
+   <article class="detail-card">
+    <img src="../images/history-james.jpg" alt="William James ve işlevselcilik dönemi">
+    <div class="year">1890 · WILLIAM JAMES</div>
+    <h3>Zihnin işlevi</h3>
+    <p>
+     James, bilinci sabit ve birbirinden kopuk parçalardan oluşan
+     bir yapı gibi değil, sürekli değişen bir akış olarak ele aldı.
+     Düşüncenin ve alışkanlıkların günlük yaşamda ne işe yaradığını
+     sorguladı. İşlevselcilik, zihinsel süreçlerin uyumla ilişkisini
+     inceleyen önemli bir yaklaşım oldu.
+    </p>
+   </article>
+
+   <article class="detail-card">
+    <img src="../images/history-freud.jpg" alt="Sigmund Freud ve psikanaliz tarihi">
+    <div class="year">1900 · SIGMUND FREUD</div>
+    <h3>Bilinçdışının keşfi</h3>
+    <p>
+     Freud, düşünce ve davranışların yalnızca kişinin farkında
+     olduğu süreçlerle açıklanamayacağını savundu. Rüyalar,
+     bastırma ve içsel çatışmalar üzerine geliştirdiği kuramlar
+     büyük etki yarattı. Psikanalizin birçok görüşü bugün
+     tartışmalı olsa da bilinçdışı üzerine tartışmaları etkiledi.
+    </p>
+   </article>
+
+   <article class="detail-card">
+    <img src="../images/history-gestalt.jpg" alt="Gestalt psikolojisi ve görsel algı araştırmaları">
+    <div class="year">1910'LAR · GESTALT</div>
+    <h3>Parçalar mı, bütün mü?</h3>
+    <p>
+     Gestalt psikologları, insanın çevresini tek tek parçalar
+     hâlinde değil, düzenlenmiş bütünler ve örüntüler şeklinde
+     algıladığını gösteren çalışmalar yürüttü. Yaklaşım,
+     görsel algı ve problem çözme araştırmalarını etkiledi.
+    </p>
+   </article>
+
+   <article class="detail-card">
+    <img src="../images/history-behaviorism.jpg" alt="Davranışçılık ve öğrenme araştırmaları">
+    <div class="year">1913 SONRASI · DAVRANIŞÇILIK</div>
+    <h3>Gözlemlenebilir davranış</h3>
+    <p>
+     Watson ve daha sonra Skinner gibi araştırmacılar,
+     davranışın çevreyle ilişkisini ve öğrenme süreçlerini
+     inceledi. Pekiştirme, koşullanma ve gözlenebilir
+     tepkiler bu yaklaşımın temel konuları arasındaydı.
+    </p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- COGNITIVE -->
+
+<section class="chapter cognitive" id="bilissel">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">06 / 08</div>
+   <div>
+    <div class="section-label">1950–1960'LAR</div>
+    <h2>Zihne geri dönüş: Bilişsel devrim</h2>
+    <p>
+     Psikoloji, yalnızca dışarıdan gözlemlenebilen davranışlarla
+     sınırlı kalamayacağını yeniden güçlü biçimde tartışmaya başladı.
+    </p>
+   </div>
+  </div>
+
+  <div class="cognitive-layout">
+   <div class="cognitive-copy">
+    <h2>İnsan yalnızca tepki veren bir varlık mı?</h2>
+
+    <p>
+     Davranışçılık, psikolojinin bilimsel yöntemlerle ilerlemesine
+     önemli katkılar sağladı. Ancak dikkat, dil, hafıza ve problem
+     çözme gibi zihinsel süreçleri açıklamak için yeni modellere
+     ihtiyaç duyuluyordu.
+    </p>
+
+    <p>
+     Bilişsel devrim olarak adlandırılan dönüşümle birlikte
+     araştırmacılar zihni; bilgiyi alan, işleyen, depolayan
+     ve gerektiğinde geri çağıran karmaşık bir sistem olarak
+     incelemeye başladı.
+    </p>
+
+    <p>
+     Bilgisayar bilimi, dilbilim ve sinirbilimdeki gelişmeler
+     bu dönüşümü destekledi. Zihinsel süreçler artık deneyler,
+     bellek görevleri ve dikkat ölçümleriyle daha sistematik
+     biçimde araştırılabiliyordu.
+    </p>
+
+    <div class="quote">
+     Davranışı anlamak için bazen davranışın arkasındaki
+     zihinsel süreci de incelemek gerekir.
+    </div>
+   </div>
+
+   <div class="cognitive-image">
+    <img src="../images/history-cognitive.jpg" alt="Bilişsel psikoloji ve zihin araştırmaları">
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- MODERN -->
+
+<section class="chapter modern" id="modern">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">07 / 08</div>
+   <div>
+    <div class="section-label">BUGÜNÜN PSİKOLOJİSİ</div>
+    <h2>Tek bir açıklamadan çok yönlü bilime</h2>
+    <p>
+     Günümüz psikolojisi, insanı tek bir kuramla açıklamaya
+     çalışmaz. Farklı araştırma alanları ve yöntemler
+     birbirini tamamlayabilir.
+    </p>
+   </div>
+  </div>
+
+  <div class="modern-banner">
+   <img src="../images/history-modern.jpg" alt="Modern psikoloji ve beyin araştırmaları">
+
+   <div class="modern-text">
+    <div class="section-label">21. YÜZYIL</div>
+    <h3>Zihin, beyin ve çevre birlikte inceleniyor.</h3>
+
+    <p>
+     Modern psikoloji; deneysel araştırmalar, gözlem,
+     psikolojik ölçme araçları, beyin görüntüleme yöntemleri
+     ve istatistiksel analizlerden yararlanır.
+    </p>
+
+    <p>
+     İnsan davranışını anlamak için biyolojik süreçler,
+     bireysel deneyimler ve sosyal-kültürel çevre birlikte
+     değerlendirilebilir. Bu bakış, psikolojinin farklı
+     disiplinlerle kurduğu ilişkiyi de güçlendirmiştir.
+    </p>
+
+    <p>
+     Psikoloji artık yalnızca geçmişteki kuramları inceleyen
+     bir alan değil; öğrenme, hafıza, karar verme, gelişim,
+     ruh sağlığı ve toplumsal davranış üzerine sürekli
+     yeni sorular soran bir bilimdir.
+    </p>
+   </div>
+  </div>
+
+  <div class="modern-fields">
+
+   <div class="field">
+    <span>01 / BİYOLOJİK</span>
+    <h4>Biyopsikoloji</h4>
+    <p>Beyin, sinir sistemi ve davranış arasındaki ilişki.</p>
+   </div>
+
+   <div class="field">
+    <span>02 / ZİHİNSEL</span>
+    <h4>Bilişsel</h4>
+    <p>Dikkat, algı, hafıza ve düşünme süreçleri.</p>
+   </div>
+
+   <div class="field">
+    <span>03 / TOPLUMSAL</span>
+    <h4>Sosyal</h4>
+    <p>İnsanların birbirini ve grupları nasıl etkilediği.</p>
+   </div>
+
+   <div class="field">
+    <span>04 / GELİŞİM</span>
+    <h4>Gelişimsel</h4>
+    <p>İnsanın yaşam boyunca geçirdiği değişimler.</p>
+   </div>
+
+  </div>
+
+ </div>
+</section>
+
+<!-- INTERACTIVE LAB -->
+
+<section class="discovery-lab" id="laboratuvar">
+ <div class="container">
+
+  <div class="chapter-heading">
+   <div class="chapter-index">08 / 08</div>
+   <div>
+    <div class="section-label">THE OTHER SIDE · BİLGİ KONTROLÜ</div>
+    <h2>Tarihi ne kadar tanıyorsun?</h2>
+    <p>
+     Şimdi öğrendiklerini küçük bir tarih dosyasıyla
+     kontrol et. Her sorunun ardından kısa bir açıklama göreceksin.
+    </p>
+   </div>
+  </div>
+
+  <div class="lab-box">
+   <div class="lab-top">
+    <h2>Psikoloji Arşivi / Mini Test</h2>
+    <span id="questionCount">SORU 01 / 05</span>
+   </div>
+
+   <div class="lab-question" id="labQuestion">
+    Modern psikolojinin başlangıcı kabul edilen önemli gelişme hangisidir?
+   </div>
+
+   <div class="lab-options" id="labOptions"></div>
+
+   <div class="lab-feedback" id="labFeedback">
+    <strong id="feedbackTitle"></strong>
+    <p id="feedbackText"></p>
+   </div>
+
+   <button class="lab-next" id="nextQuestion" onclick="nextQuestion()">
+    SONRAKİ SORU →
+   </button>
+
+   <div class="lab-result" id="labResult">
+    <h3>Dosya tamamlandı.</h3>
+    <p id="resultText"></p>
+    <button class="lab-restart" onclick="restartQuiz()">YENİDEN BAŞLA ↻</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing">
+ <div class="container">
+  <div class="mono">DOSYA SONU · HISTORY 001</div>
+
+  <h2>Bir bilim dalının doğuşu, <em>soruların değişmesiyle</em> başladı.</h2>
+
+  <p>
+   Psikoloji bugün hâlâ aynı temel merakın peşinde:
+   İnsan nasıl düşünür, hisseder, öğrenir ve davranır?
+   Değişen şey, bu sorulara cevap ararken kullandığımız yöntemlerdir.
+  </p>
+ </div>
+</section>
+
+<!-- SOURCES -->
+
+<section class="sources">
+ <div class="container">
+  <h3>Kaynaklar ve ileri okuma</h3>
+
+  <div class="source-list">
+   <a href="https://openstax.org/books/psychology/pages/1-2-history-of-psychology" target="_blank" rel="noopener">OpenStax — History of Psychology ↗</a>
+
+   <a href="https://plato.stanford.edu/entries/wilhelm-wundt/" target="_blank" rel="noopener">Stanford Encyclopedia — Wilhelm Wundt ↗</a>
+
+   <a href="https://www.cambridge.org/highereducation/books/history-of-psychology/D922E32BCF5F7F66DBB5B8E673CE70FF" target="_blank" rel="noopener">Cambridge — History of Psychology ↗</a>
+
+   <a href="https://www.apa.org/about/apa/archives" target="_blank" rel="noopener">American Psychological Association — Archives ↗</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <span>THE OTHER SIDE · BEYOND WHAT WE KNOW</span>
+ <span>PSYCHOLOGY / HISTORY FILE 001</span>
+</footer>
+
+<script>
+// OKUMA İLERLEMESİ
+
+window.addEventListener("scroll",function(){
+ const scrollTop=window.scrollY;
+ const total=document.documentElement.scrollHeight-window.innerHeight;
+ const progress=total>0?(scrollTop/total)*100:0;
+ document.getElementById("progressBar").style.width=progress+"%";
+});
+
+
+// TARİH TESTİ
+
+const questions=[
+ {
+  question:"Modern psikolojinin başlangıcı kabul edilen önemli gelişme hangisidir?",
+  options:[
+   "Freud'un psikanalizi geliştirmesi",
+   "Wundt'un 1879'da Leipzig'de laboratuvar kurması",
+   "Davranışçılığın ortaya çıkması",
+   "Bilişsel devrimin başlaması"
+  ],
+  answer:1,
+  explanation:"Wilhelm Wundt'un 1879 yılında Leipzig Üniversitesi'nde kurduğu deneysel psikoloji laboratuvarı, psikolojinin bağımsız bir bilimsel disiplin olarak gelişmesinde önemli bir dönüm noktasıdır."
+ },
+ {
+  question:"William James hangi yaklaşımın gelişmesinde etkili olmuştur?",
+  options:[
+   "Yapısalcılık",
+   "Davranışçılık",
+   "İşlevselcilik",
+   "Gestalt psikolojisi"
+  ],
+  answer:2,
+  explanation:"William James, zihinsel süreçlerin ne işe yaradığını ve bireyin çevresine uyum sağlamasına nasıl katkıda bulunduğunu inceleyen işlevselci yaklaşımın önemli isimlerindendir."
+ },
+ {
+  question:"Davranışçılık öncelikle neye odaklanmıştır?",
+  options:[
+   "Gözlemlenebilir davranışlara",
+   "Rüyaların sembollerine",
+   "Bilinçdışı çatışmalara",
+   "Yalnızca kişisel anlamlara"
+  ],
+  answer:0,
+  explanation:"Davranışçılık, gözlemlenebilir davranışları ve bu davranışların çevreyle ve öğrenmeyle ilişkisini araştırmanın merkezine almıştır."
+ },
+ {
+  question:"Gestalt psikolojisinin temel düşüncelerinden biri hangisidir?",
+  options:[
+   "Davranış yalnızca ödülle açıklanır.",
+   "Bilinçdışı her davranışı belirler.",
+   "Zihin yalnızca tek tek duyumları kaydeder.",
+   "Bütün, parçaların toplamından farklı özellikler taşır."
+  ],
+  answer:3,
+  explanation:"Gestalt yaklaşımı, algının parçaların basit toplamı olmadığını; zihnin öğeleri anlamlı bütünler ve örüntüler hâlinde düzenlediğini savunur."
+ },
+ {
+  question:"Bilişsel devrimle birlikte psikolojide hangi konu yeniden önem kazanmıştır?",
+  options:[
+   "Yalnızca refleksler",
+   "Dikkat, hafıza ve düşünme gibi zihinsel süreçler",
+   "Sadece fiziksel görünüm",
+   "Yalnızca içgüdüler"
+  ],
+  answer:1,
+  explanation:"Bilişsel yaklaşım, zihinsel süreçlerin bilimsel yöntemlerle araştırılmasına yeniden ağırlık verdi. Dikkat, bellek, dil ve problem çözme önemli araştırma alanları hâline geldi."
+ }
+];
+
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+const questionElement=document.getElementById("labQuestion");
+const optionsElement=document.getElementById("labOptions");
+const countElement=document.getElementById("questionCount");
+const feedbackElement=document.getElementById("labFeedback");
+const feedbackTitle=document.getElementById("feedbackTitle");
+const feedbackText=document.getElementById("feedbackText");
+const nextButton=document.getElementById("nextQuestion");
+const resultElement=document.getElementById("labResult");
+
+function renderQuestion(){
+
+ answered=false;
+
+ const q=questions[currentQuestion];
+
+ countElement.textContent="SORU "+String(currentQuestion+1).padStart(2,"0")+" / "+questions.length;
+
+ questionElement.textContent=q.question;
+
+ optionsElement.innerHTML="";
+
+ feedbackElement.style.display="none";
+ nextButton.style.display="none";
+ resultElement.style.display="none";
+
+ q.options.forEach((option,index)=>{
+
+  const button=document.createElement("button");
+
+  button.className="lab-option";
+  button.textContent=String.fromCharCode(65+index)+". "+option;
+
+  button.onclick=()=>selectAnswer(index);
+
+  optionsElement.appendChild(button);
+
+ });
+
+}
+
+function selectAnswer(index){
+
+ if(answered)return;
+
+ answered=true;
+
+ const q=questions[currentQuestion];
+ const buttons=optionsElement.querySelectorAll("button");
+
+ buttons.forEach(button=>button.disabled=true);
+
+ if(index===q.answer){
+  score++;
+  feedbackTitle.textContent="Doğru cevap.";
+ }else{
+  feedbackTitle.textContent="Bu kez doğru değil.";
+ }
+
+ feedbackText.textContent=q.explanation;
+
+ feedbackElement.style.display="block";
+
+ if(currentQuestion===questions.length-1){
+  nextButton.textContent="SONUCU GÖR →";
+ }else{
+  nextButton.textContent="SONRAKİ SORU →";
+ }
+
+ nextButton.style.display="inline-block";
+
+}
+
+function nextQuestion(){
+
+ currentQuestion++;
+
+ if(currentQuestion>=questions.length){
+
+  questionElement.textContent="";
+
+  optionsElement.innerHTML="";
+
+  feedbackElement.style.display="none";
+  nextButton.style.display="none";
+
+  countElement.textContent="DOSYA TAMAMLANDI";
+
+  resultElement.style.display="block";
+
+  document.getElementById("resultText").textContent=
+   "5 sorudan "+score+" doğru cevap verdin. Psikoloji tarihindeki temel dönüm noktalarını tekrar gözden geçirmek için dosyayı inceleyebilirsin.";
+
+  return;
+ }
+
+ renderQuestion();
+
+}
+
+function restartQuiz(){
+
+ currentQuestion=0;
+ score=0;
+ answered=false;
+
+ renderQuestion();
+
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>

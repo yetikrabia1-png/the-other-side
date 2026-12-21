@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kararlarımızı Kim Veriyor? | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#111714;
+ --panel:#19211d;
+ --panel2:#202a24;
+ --cream:#eeeae0;
+ --muted:#aaa99d;
+ --copper:#c38b68;
+ --sage:#a5b5a0;
+ --line:rgba(220,215,195,.15);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.8;
+}
+
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+
+/* SAYFA İLERLEME ÇİZGİSİ */
+
+.progress-track{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:3px;
+ background:rgba(255,255,255,.08);
+ z-index:9999;
+}
+
+.progress-bar{
+ width:0%;
+ height:100%;
+ background:var(--copper);
+}
+
+/* ÜST MENÜ */
+
+header{
+ height:76px;
+ padding:0 8%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:rgba(17,23,20,.96);
+ position:relative;
+ z-index:10;
+}
+
+.logo{
+ font-family:'Playfair Display',serif;
+ font-size:17px;
+ letter-spacing:3px;
+}
+
+.back-link{
+ font-size:12px;
+ color:var(--muted);
+ letter-spacing:1px;
+ transition:.3s;
+}
+
+.back-link:hover{color:var(--copper)}
+
+/* HERO */
+
+.hero{
+ min-height:620px;
+ padding:85px 8%;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:55px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 80% 45%,rgba(129,145,112,.13),transparent 38%),
+ linear-gradient(120deg,#111714,#17201a);
+}
+
+.hero-copy{position:relative;z-index:2}
+
+.eyebrow{
+ color:var(--copper);
+ font-size:10px;
+ letter-spacing:3px;
+ margin-bottom:23px;
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(43px,5.5vw,72px);
+ font-weight:400;
+ line-height:1.12;
+ max-width:650px;
+ margin-bottom:25px;
+}
+
+.hero h1 em{
+ color:var(--copper);
+ font-weight:400;
+}
+
+.hero-description{
+ color:#b8b8aa;
+ max-width:510px;
+ font-size:14px;
+ line-height:2;
+}
+
+.hero-meta{
+ display:flex;
+ gap:25px;
+ flex-wrap:wrap;
+ margin-top:34px;
+ padding-top:20px;
+ border-top:1px solid var(--line);
+ max-width:430px;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+.hero-image{
+ height:440px;
+ position:relative;
+}
+
+.hero-image:before{
+ content:"";
+ position:absolute;
+ inset:15px -15px -15px 15px;
+ border:1px solid rgba(195,139,104,.45);
+ z-index:0;
+}
+
+.hero-image img{
+ position:relative;
+ z-index:1;
+ filter:brightness(.8) saturate(.75);
+}
+
+.image-caption{
+ position:absolute;
+ bottom:0;
+ left:0;
+ z-index:2;
+ width:100%;
+ padding:35px 20px 17px;
+ background:linear-gradient(transparent,rgba(0,0,0,.8));
+ color:#eeeae0;
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+/* GENEL BÖLÜMLER */
+
+main{overflow:hidden}
+
+.content-width{
+ max-width:1120px;
+ margin:auto;
+ padding:0 7%;
+}
+
+.section{
+ padding:100px 0;
+}
+
+.section-dark{
+ background:#171f1a;
+ padding:100px 0;
+}
+
+.section-kicker{
+ color:var(--copper);
+ font-size:10px;
+ letter-spacing:2.5px;
+ margin-bottom:17px;
+}
+
+.section-title{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(32px,4vw,47px);
+ line-height:1.25;
+ font-weight:400;
+ max-width:700px;
+}
+
+.section-intro{
+ max-width:720px;
+ color:var(--muted);
+ font-size:14px;
+ margin-top:19px;
+ line-height:2;
+}
+
+.lead{
+ font-family:'Playfair Display',serif;
+ font-size:23px;
+ line-height:1.65;
+ color:#e2ded2;
+}
+
+.body-copy{
+ color:var(--muted);
+ font-size:14px;
+ line-height:2;
+}
+
+.body-copy p{margin-bottom:17px}
+
+.copper{color:var(--copper)}
+.sage{color:var(--sage)}
+
+/* GİRİŞ */
+
+.intro-grid{
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:75px;
+ align-items:start;
+ margin-top:48px;
+}
+
+.intro-side{
+ border-left:1px solid var(--copper);
+ padding:5px 0 5px 23px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+
+.intro-main .lead{margin-bottom:23px}
+
+/* İKİ DÜŞÜNME BİÇİMİ */
+
+.dual-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+ margin-top:48px;
+}
+
+.thinking-card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ overflow:hidden;
+}
+
+.thinking-image{
+ height:235px;
+ position:relative;
+}
+
+.thinking-image img{
+ filter:brightness(.76) saturate(.75);
+}
+
+.thinking-number{
+ position:absolute;
+ top:17px;
+ left:18px;
+ color:#fff;
+ background:rgba(17,23,20,.75);
+ padding:6px 11px;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.thinking-content{padding:28px 30px 32px}
+
+.thinking-content h3{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:400;
+ margin-bottom:13px;
+}
+
+.thinking-content p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+.example{
+ margin-top:22px;
+ padding:15px 17px;
+ background:rgba(165,181,160,.07);
+ border-left:2px solid var(--sage);
+ color:#d5d6ca;
+ font-size:12px;
+ line-height:1.8;
+}
+
+/* ALINTI */
+
+.quote{
+ padding:55px 8%;
+ margin-top:55px;
+ background:var(--panel2);
+ border-left:3px solid var(--copper);
+}
+
+.quote p{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(22px,3vw,31px);
+ line-height:1.55;
+ max-width:800px;
+}
+
+.quote span{
+ display:block;
+ margin-top:18px;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+/* KARARIN AŞAMALARI */
+
+.stages{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ margin-top:50px;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+
+.stage{
+ padding:27px 20px 30px 0;
+ position:relative;
+}
+
+.stage:not(:last-child){
+ border-right:1px solid var(--line);
+}
+
+.stage:not(:first-child){padding-left:20px}
+
+.stage-no{
+ color:var(--copper);
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.stage h3{
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ font-weight:400;
+ margin:17px 0 10px;
+}
+
+.stage p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+/* GÖRSEL VE METİN */
+
+.split-feature{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+ margin-top:55px;
+}
+
+.feature-image{
+ height:410px;
+ position:relative;
+}
+
+.feature-image img{
+ filter:brightness(.78) saturate(.75);
+}
+
+.feature-image:after{
+ content:"";
+ position:absolute;
+ inset:16px -16px -16px 16px;
+ border:1px solid rgba(195,139,104,.4);
+ pointer-events:none;
+}
+
+.feature-copy h3{
+ font-family:'Playfair Display',serif;
+ font-size:34px;
+ font-weight:400;
+ line-height:1.3;
+ margin-bottom:20px;
+}
+
+.feature-copy p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+/* BİLİŞSEL YANLILIKLAR */
+
+.bias-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:25px;
+ margin-bottom:42px;
+}
+
+.bias-heading .side-note{
+ color:var(--muted);
+ font-size:11px;
+ max-width:230px;
+}
+
+.bias-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:1px;
+ background:var(--line);
+ border:1px solid var(--line);
+}
+
+.bias-card{
+ background:var(--bg);
+ padding:30px;
+ min-height:245px;
+ transition:.3s;
+}
+
+.bias-card:hover{background:#1b241e}
+
+.bias-card .index{
+ color:var(--copper);
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.bias-card h3{
+ font-family:'Playfair Display',serif;
+ font-size:24px;
+ font-weight:400;
+ margin:13px 0;
+}
+
+.bias-card p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.bias-example{
+ border-top:1px solid var(--line);
+ margin-top:18px;
+ padding-top:14px;
+ color:var(--sage);
+ font-size:11px;
+ line-height:1.8;
+}
+
+/* KAYIPTAN KAÇINMA */
+
+.loss-layout{
+ display:grid;
+ grid-template-columns:.9fr 1.1fr;
+ gap:65px;
+ align-items:center;
+}
+
+.loss-image{height:420px}
+
+.loss-image img{
+ filter:brightness(.76) saturate(.7);
+}
+
+.loss-copy h2{
+ font-family:'Playfair Display',serif;
+ font-size:39px;
+ line-height:1.25;
+ font-weight:400;
+ margin-bottom:22px;
+}
+
+.loss-copy p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:16px;
+}
+
+.fact-box{
+ margin-top:25px;
+ padding:20px 23px;
+ background:var(--panel);
+ border-left:2px solid var(--copper);
+}
+
+.fact-box strong{
+ display:block;
+ color:var(--copper);
+ font-size:10px;
+ letter-spacing:1.5px;
+ margin-bottom:8px;
+}
+
+.fact-box p{
+ margin:0;
+ color:#d0d0c4;
+ font-size:12px;
+}
+
+/* DUYGULAR */
+
+.emotion-grid{
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:55px;
+ align-items:center;
+ margin-top:45px;
+}
+
+.emotion-image{height:380px}
+
+.emotion-image img{
+ filter:brightness(.75) saturate(.7);
+}
+
+.emotion-text p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.emotion-text h3{
+ font-family:'Playfair Display',serif;
+ font-size:29px;
+ font-weight:400;
+ margin-bottom:17px;
+}
+
+/* ARAŞTIRMA ZAMAN ÇİZELGESİ */
+
+.timeline{
+ margin-top:45px;
+ border-top:1px solid var(--line);
+}
+
+.timeline-item{
+ display:grid;
+ grid-template-columns:115px 1fr;
+ gap:25px;
+ padding:28px 0;
+ border-bottom:1px solid var(--line);
+}
+
+.timeline-year{
+ color:var(--copper);
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+}
+
+.timeline-item h3{
+ font-family:'Playfair Display',serif;
+ font-size:22px;
+ font-weight:400;
+ margin-bottom:8px;
+}
+
+.timeline-item p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+ max-width:760px;
+}
+
+/* SON */
+
+.closing{
+ margin:80px 0;
+ padding:65px 8%;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(165,181,160,.13),transparent 65%),
+ #1a241e;
+ border:1px solid var(--line);
+}
+
+.closing .section-kicker{margin-bottom:20px}
+
+.closing h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,4vw,44px);
+ font-weight:400;
+ line-height:1.3;
+ max-width:760px;
+ margin:0 auto 20px;
+}
+
+.closing p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:680px;
+ margin:auto;
+ line-height:2;
+}
+
+.closing .last-line{
+ color:var(--copper);
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ font-style:italic;
+ margin-top:25px;
+}
+
+/* KAYNAKÇA */
+
+.sources{
+ padding:0 0 85px;
+}
+
+.sources h2{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:400;
+ margin-bottom:20px;
+}
+
+.sources ul{
+ padding-left:20px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:2.1;
+}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:28px 8%;
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+/* MOBİL */
+
+@media(max-width:800px){
+ .hero{
+  grid-template-columns:1fr;
+  padding:70px 7%;
+  gap:40px;
+ }
+ .hero-image{height:340px}
+ .intro-grid,.split-feature,.loss-layout,.emotion-grid{
+  grid-template-columns:1fr;
+  gap:30px;
+ }
+ .stages{grid-template-columns:1fr 1fr}
+ .stage:nth-child(2){border-right:0}
+ .stage:nth-child(3){padding-left:0}
+ .dual-grid{grid-template-columns:1fr}
+ .bias-heading{display:block}
+ .bias-heading .side-note{margin-top:15px}
+}
+
+@media(max-width:520px){
+ header{padding:0 6%;height:68px}
+ .logo{font-size:14px;letter-spacing:2px}
+ .back-link{font-size:10px}
+ .hero{min-height:auto;padding:65px 7%}
+ .hero h1{font-size:43px}
+ .hero-image{height:280px}
+ .content-width{padding:0 7%}
+ .section,.section-dark{padding:70px 0}
+ .intro-grid{gap:25px}
+ .stages{grid-template-columns:1fr 1fr}
+ .stage{padding:20px 12px 22px 0}
+ .stage:not(:first-child){padding-left:12px}
+ .stage:nth-child(3){padding-left:0}
+ .stage h3{font-size:18px}
+ .stage p{font-size:11px}
+ .bias-grid{grid-template-columns:1fr}
+ .bias-card{min-height:auto;padding:25px}
+ .feature-image,.loss-image,.emotion-image{height:290px}
+ .feature-copy h3,.loss-copy h2{font-size:30px}
+ .timeline-item{grid-template-columns:70px 1fr;gap:15px}
+ .timeline-year{font-size:21px}
+ .quote{padding:32px 25px}
+ .closing{padding:45px 22px}
+ footer{flex-direction:column;padding:25px 7%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-track">
+ <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header>
+ <a href="../index.html" class="logo">THE OTHER SIDE</a>
+ <a href="../psychology.html" class="back-link">← PSİKOLOJİ ARŞİVİ</a>
+</header>
+
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow">ARAŞTIRMA DOSYASI 002 · PSİKOLOJİ</div>
+  <h1>Kararlarımızı <em>kim</em> veriyor?</h1>
+  <p class="hero-description">
+   Bir seçim yaparken gerçekten özgür müyüz?
+   Yoksa duygularımız, geçmiş deneyimlerimiz ve farkında
+   olmadığımız zihinsel süreçler mi kararlarımızı şekillendiriyor?
+  </p>
+  <div class="hero-meta">
+   <span>OKUMA · 10 DK</span>
+   <span>DAVRANIŞ BİLİMLERİ</span>
+  </div>
+ </div>
+
+ <div class="hero-image">
+  <img src="../images/decision-hero.jpg"
+       alt="Karar verme ve insan zihni">
+  <div class="image-caption">THE ARCHITECTURE OF A CHOICE</div>
+ </div>
+</section>
+
+<main>
+
+<!-- 01 -->
+
+<section class="section">
+ <div class="content-width">
+  <div class="section-kicker">01 — BİR SEÇİMİN ARKASINDA</div>
+  <h2 class="section-title">Bir karar, düşündüğümüzden çok daha karmaşık.</h2>
+
+  <div class="intro-grid">
+   <div class="intro-side">
+    Her gün sayısız seçim yapıyoruz.
+    Bazıları birkaç saniye sürüyor, bazılarıysa hayatımızın yönünü
+    değiştirebiliyor. Peki bu seçimlerin arkasında neler var?
+   </div>
+
+   <div class="intro-main">
+    <p class="lead">
+     Bir karar verdiğimizde yalnızca iki seçenek arasında tercih yapmayız.
+     Zihnimiz aynı anda birçok bilgiyi değerlendirir.
+    </p>
+    <div class="body-copy">
+     <p>
+      Önceki deneyimlerimiz, içinde bulunduğumuz ruh hâli,
+      beklentilerimiz, çevremizden aldığımız mesajlar ve olası
+      sonuçlara ilişkin tahminlerimiz seçimlerimizi etkileyebilir.
+     </p>
+     <p>
+      Üstelik bu etkenlerin hepsini bilinçli biçimde fark etmeyiz.
+      Bazen bir seçeneğe neden yöneldiğimizi açıklamakta bile
+      zorlanabiliriz.
+     </p>
+     <p>
+      Karar verme psikolojisi, tam da bu noktada devreye girer:
+      İnsanların nasıl düşündüğünü, seçenekleri nasıl tarttığını
+      ve hangi koşullarda farklı kararlar verdiğini araştırır.
+     </p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 02 -->
+
+<section class="section-dark">
+ <div class="content-width">
+  <div class="section-kicker">02 — DÜŞÜNMENİN İKİ YÜZÜ</div>
+  <h2 class="section-title">Zihnimiz her zaman aynı şekilde çalışmaz.</h2>
+  <p class="section-intro">
+   Psikolog Daniel Kahneman'ın yaygınlaştırdığı iki sistem yaklaşımı,
+   hızlı ve yavaş düşünme biçimlerini anlamamıza yardımcı olur.
+   Bunlar beynin iki ayrı bölümü değil, düşünme süreçlerini açıklayan
+   bir modeldir.
+  </p>
+
+  <div class="dual-grid">
+   <article class="thinking-card">
+    <div class="thinking-image">
+     <img src="../images/decision-fast.jpg"
+          alt="Hızlı ve sezgisel düşünme">
+     <span class="thinking-number">SYSTEM 01</span>
+    </div>
+    <div class="thinking-content">
+     <h3>Hızlı düşünme</h3>
+     <p>
+      Otomatik, hızlı ve çoğu zaman fazla zihinsel çaba gerektirmeyen
+      düşünme biçimidir. Tanıdık bir yüzü fark etmek, basit bir
+      cümleyi okumak veya ani bir sese yönelmek bu tür süreçlere örnektir.
+     </p>
+     <div class="example">
+      GÜNLÜK ÖRNEK — Çok iyi bildiğin bir kelimeyi okurken
+      harfleri tek tek çözümlemek zorunda kalmazsın.
+     </div>
+    </div>
+   </article>
+
+   <article class="thinking-card">
+    <div class="thinking-image">
+     <img src="../images/decision-slow.jpg"
+          alt="Analitik ve dikkatli düşünme">
+     <span class="thinking-number">SYSTEM 02</span>
+    </div>
+    <div class="thinking-content">
+     <h3>Yavaş düşünme</h3>
+     <p>
+      Dikkat, zihinsel çaba ve bilinçli değerlendirme gerektirir.
+      Karmaşık bir problemi çözmek, seçenekleri karşılaştırmak
+      veya zor bir matematik işlemini yapmak buna örnektir.
+     </p>
+     <div class="example">
+      GÜNLÜK ÖRNEK — Bir ürün almadan önce fiyatını, ihtiyacını
+      ve uzun vadeli kullanımını değerlendirmek.
+     </div>
+    </div>
+   </article>
+  </div>
+
+  <div class="quote">
+   <p>
+    Zihnimiz bazen hızlı bir yanıt üretir; bazen de durup
+    seçenekleri yeniden değerlendirmemiz gerekir.
+   </p>
+   <span>HIZLI VE YAVAŞ DÜŞÜNME MODELİ</span>
+  </div>
+ </div>
+</section>
+
+<!-- 03 -->
+
+<section class="section">
+ <div class="content-width">
+  <div class="section-kicker">03 — KARARIN OLUŞUMU</div>
+  <h2 class="section-title">Bir seçim zihinde nasıl şekillenir?</h2>
+  <p class="section-intro">
+   Her karar aynı sırayla ve aynı biçimde oluşmaz. Ancak karar verme
+   sürecini anlamak için bazı temel aşamaları inceleyebiliriz.
+  </p>
+
+  <div class="stages">
+   <article class="stage">
+    <span class="stage-no">01 / FARK ETME</span>
+    <h3>Bilgi toplama</h3>
+    <p>Durumu algılar, çevremizden ve belleğimizden gelen bilgileri işleriz.</p>
+   </article>
+   <article class="stage">
+    <span class="stage-no">02 / TARTMA</span>
+    <h3>Değerlendirme</h3>
+    <p>Seçenekleri, beklentileri ve olası sonuçları karşılaştırırız.</p>
+   </article>
+   <article class="stage">
+    <span class="stage-no">03 / YÖNELME</span>
+    <h3>Seçim yapma</h3>
+    <p>Mevcut koşullar içinde bir seçeneğe yöneliriz.</p>
+   </article>
+   <article class="stage">
+    <span class="stage-no">04 / ÖĞRENME</span>
+    <h3>Sonucu görme</h3>
+    <p>Kararın sonuçları sonraki deneyimlerimizi ve seçimlerimizi etkileyebilir.</p>
+   </article>
+  </div>
+
+  <div class="split-feature">
+   <div class="feature-image">
+    <img src="../images/decision-path.jpg"
+         alt="Farklı karar yolları">
+   </div>
+   <div class="feature-copy">
+    <div class="section-kicker">KARAR VE DENEYİM</div>
+    <h3>Geçmişimiz, gelecekteki seçimlerimize eşlik eder.</h3>
+    <p>
+     Daha önce yaşadığımız olaylar, benzer durumlarla karşılaştığımızda
+     ne beklediğimizi etkileyebilir. Bir deneyimin olumlu ya da olumsuz
+     sonuçlanması, sonraki seçimlerimizde dikkate aldığımız bilgileri
+     değiştirebilir.
+    </p>
+    <p>
+     Bu nedenle aynı seçenek, farklı deneyimlere sahip iki kişide
+     aynı karşılığı bulmayabilir. İnsanlar yalnızca seçenekleri değil,
+     o seçeneklerin kendileri için ne ifade ettiğini de değerlendirir.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 04 -->
+
+<section class="section-dark">
+ <div class="content-width">
+  <div class="bias-heading">
+   <div>
+    <div class="section-kicker">04 — ZİHNİN KESTİRME YOLLARI</div>
+    <h2 class="section-title">Kararlarımızı etkileyen görünmez yanlılıklar.</h2>
+   </div>
+   <p class="side-note">
+    Zihinsel kestirmeler hızlı düşünmemizi sağlar; ancak bazen
+    değerlendirmelerimizi yanıltabilir.
+   </p>
+  </div>
+
+  <div class="bias-grid">
+   <article class="bias-card">
+    <div class="index">BIAS 01</div>
+    <h3>Onaylama yanlılığı</h3>
+    <p>
+     Mevcut düşüncelerimizi destekleyen bilgilere daha fazla
+     dikkat etme, karşıt kanıtları ise göz ardı etme eğilimidir.
+    </p>
+    <div class="bias-example">
+     ÖRNEK — Bir kişi hakkındaki ilk izlenimimizi destekleyen
+     davranışları daha çok fark etmek.
+    </div>
+   </article>
+
+   <article class="bias-card">
+    <div class="index">BIAS 02</div>
+    <h3>Çerçeveleme etkisi</h3>
+    <p>
+     Aynı bilginin farklı biçimlerde sunulması, insanların
+     değerlendirmelerini ve tercihlerini değiştirebilir.
+    </p>
+    <div class="bias-example">
+     ÖRNEK — “Başarı oranı %90” ifadesi ile “başarısızlık oranı
+     %10” ifadesi aynı bilgiyi farklı biçimde sunar.
+    </div>
+   </article>
+
+   <article class="bias-card">
+    <div class="index">BIAS 03</div>
+    <h3>Batık maliyet yanılgısı</h3>
+    <p>
+     Daha önce harcanan para, zaman veya emek nedeniyle,
+     artık yararlı olmayan bir seçeneği sürdürme eğilimidir.
+    </p>
+    <div class="bias-example">
+     ÖRNEK — Keyif vermeyen bir etkinliğe, ücretini önceden
+     ödediğin için devam etmek.
+    </div>
+   </article>
+
+   <article class="bias-card">
+    <div class="index">BIAS 04</div>
+    <h3>Çapa etkisi</h3>
+    <p>
+     İlk karşılaşılan bilginin, daha sonra yaptığımız
+     değerlendirmeleri gereğinden fazla etkilemesidir.
+    </p>
+    <div class="bias-example">
+     ÖRNEK — Önce yüksek bir fiyat görüp indirimli fiyatı
+     olduğundan daha avantajlı değerlendirmek.
+    </div>
+   </article>
+
+   <article class="bias-card">
+    <div class="index">BIAS 05</div>
+    <h3>Mevcut durumu koruma eğilimi</h3>
+    <p>
+     Değişikliğin getirebileceği belirsizlik nedeniyle
+     mevcut seçeneği sürdürmeye yönelme eğilimidir.
+    </p>
+    <div class="bias-example">
+     ÖRNEK — Daha iyi bir alternatif olsa bile alıştığın
+     yöntemi değiştirmek istememek.
+    </div>
+   </article>
+
+   <article class="bias-card">
+    <div class="index">BIAS 06</div>
+    <h3>Erişilebilirlik sezgisi</h3>
+    <p>
+     Bir olayın ne kadar sık yaşandığını, aklımıza ne kadar
+     kolay geldiğine bakarak tahmin etme eğilimidir.
+    </p>
+    <div class="bias-example">
+     ÖRNEK — Yakın zamanda duyduğun çarpıcı bir olayın
+     gerçekte olduğundan daha yaygın olduğunu düşünmek.
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- 05 -->
+
+<section class="section">
+ <div class="content-width">
+  <div class="loss-layout">
+   <div class="loss-image">
+    <img src="../images/decision-loss.jpg"
+         alt="Kayıp ve kazanç arasındaki psikolojik değerlendirme">
+   </div>
+
+   <div class="loss-copy">
+    <div class="section-kicker">05 — KAYIPTAN KAÇINMA</div>
+    <h2>Kaybetmek neden daha ağır gelebilir?</h2>
+    <p>
+     Davranışsal ekonomi ve psikolojide kayıptan kaçınma,
+     insanların benzer büyüklükteki kazanç ve kayıpları
+     her zaman aynı şekilde değerlendirmediğini açıklar.
+    </p>
+    <p>
+     Örneğin 100 lira kazanmanın verdiği memnuniyet ile
+     100 lira kaybetmenin yarattığı rahatsızlık aynı
+     şiddette hissedilmeyebilir.
+    </p>
+    <p>
+     Bu eğilim, belirsizlik içeren seçimlerde riskleri
+     nasıl değerlendirdiğimizi etkileyebilir.
+    </p>
+    <div class="fact-box">
+     <strong>BİLİMSEL KAVRAM</strong>
+     <p>
+      Kayıptan kaçınma, Kahneman ve Tversky'nin
+      Beklenti Teorisi ile ilişkilendirilen önemli
+      bulgulardan biridir.
+     </p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 06 -->
+
+<section class="section-dark">
+ <div class="content-width">
+  <div class="section-kicker">06 — DUYGULARIN ETKİSİ</div>
+  <h2 class="section-title">Karar verirken yalnızca mantığımız konuşmaz.</h2>
+
+  <div class="emotion-grid">
+   <div class="emotion-image">
+    <img src="../images/decision-emotion.jpg"
+         alt="Duygular ve karar verme ilişkisi">
+   </div>
+
+   <div class="emotion-text">
+    <h3>Duygular, seçenekleri nasıl gördüğümüzü değiştirebilir.</h3>
+    <p>
+     Korku, heyecan, öfke veya mutluluk gibi duygular,
+     bir durumun riskini ve olası sonuçlarını nasıl
+     değerlendirdiğimiz üzerinde etkili olabilir.
+    </p>
+    <p>
+     Örneğin yoğun kaygı yaşadığımızda belirsiz bir durumu
+     daha tehdit edici algılayabiliriz. Heyecanlı olduğumuzda
+     ise bazı riskleri yeterince dikkate almayabiliriz.
+    </p>
+    <p>
+     Bu, duyguların her zaman yanlış karar verdirdiği anlamına
+     gelmez. Duygular, karar verirken kullandığımız bilgilerin
+     ve değerlendirmelerin bir parçasıdır.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 -->
+
+<section class="section">
+ <div class="content-width">
+  <div class="section-kicker">07 — BİLİMSEL ARAŞTIRMALAR</div>
+  <h2 class="section-title">Karar verme biliminin dönüm noktaları.</h2>
+  <p class="section-intro">
+   İnsanların belirsizlik altında nasıl düşündüğünü anlamaya yönelik
+   araştırmalar, psikoloji ve ekonomi alanlarının kesişmesini sağladı.
+  </p>
+
+  <div class="timeline">
+   <article class="timeline-item">
+    <div class="timeline-year">1974</div>
+    <div>
+     <h3>Heuristics and Biases</h3>
+     <p>
+      Amos Tversky ve Daniel Kahneman, belirsizlik altında
+      karar verirken kullanılan zihinsel kestirme yolları
+      ve bunların yol açabildiği sistematik yanlılıkları inceledi.
+     </p>
+    </div>
+   </article>
+
+   <article class="timeline-item">
+    <div class="timeline-year">1979</div>
+    <div>
+     <h3>Prospect Theory — Beklenti Teorisi</h3>
+     <p>
+      Kahneman ve Tversky, insanların riskli seçenekleri
+      nasıl değerlendirdiğini açıklayan teorilerini yayımladı.
+      Çalışma, kazanç ve kayıpların kararlarımızda farklı
+      biçimlerde değerlendirilebildiğini ortaya koydu.
+     </p>
+    </div>
+   </article>
+
+   <article class="timeline-item">
+    <div class="timeline-year">2002</div>
+    <div>
+     <h3>Psikolojinin ekonomiyle buluşması</h3>
+     <p>
+      Daniel Kahneman, psikolojik araştırmalardan elde edilen
+      bulguları ekonomik bilimlere kazandıran çalışmaları
+      nedeniyle Ekonomi Bilimleri Nobel Ödülü'nü aldı.
+     </p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- KAPANIŞ -->
+
+<div class="content-width">
+ <section class="closing">
+  <div class="section-kicker">THE FINAL THOUGHT</div>
+  <h2>Bir kararın arkasında, çoğu zaman göremediğimiz bir zihin vardır.</h2>
+  <p>
+   Seçimlerimizi etkileyen düşünme biçimlerini, duyguları ve
+   zihinsel yanlılıkları tanımak her zaman kusursuz kararlar
+   vereceğimiz anlamına gelmez. Ancak kendi değerlendirmelerimizi
+   daha dikkatli incelememize yardımcı olabilir.
+  </p>
+  <div class="last-line">
+   Bazen önemli olan yalnızca neyi seçtiğimiz değil,
+   neden seçtiğimizi anlayabilmektir.
+  </div>
+ </section>
+
+ <section class="sources">
+  <h2>Kaynakça ve ileri okuma</h2>
+  <ul>
+   <li>Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux.</li>
+   <li>Kahneman, D. & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica.</li>
+   <li>Tversky, A. & Kahneman, D. (1974). Judgment under Uncertainty: Heuristics and Biases. Science.</li>
+   <li>Nobel Prize — Daniel Kahneman, 2002 Nobel Prize in Economic Sciences.</li>
+  </ul>
+ </section>
+</div>
+
+</main>
+
+<footer>
+ <span>THE OTHER SIDE</span>
+ <span>BEYOND WHAT WE KNOW · FILE 002</span>
+</footer>
+
+<script>
+const progressBar = document.getElementById("progressBar");
+
+window.addEventListener("scroll", function(){
+ const scrollTop = window.scrollY;
+ const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+ const progress = pageHeight > 0 ? (scrollTop / pageHeight) * 100 : 0;
+ progressBar.style.width = progress + "%";
+});
+</script>
+
+</body>
+</html>

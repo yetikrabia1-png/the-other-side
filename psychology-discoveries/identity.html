@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kendimizi Nasıl Tanırız? | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#191b17;
+ --panel:#22251f;
+ --panel2:#292d25;
+ --cream:#eee9dc;
+ --muted:#aaa99d;
+ --gold:#c6a477;
+ --sage:#a9b59d;
+ --rust:#b98268;
+ --line:rgba(220,205,174,.17);
+ --serif:'Playfair Display',serif;
+ --mono:'Space Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.8;
+ overflow-x:hidden;
+}
+
+.progress{
+ position:fixed;
+ z-index:1000;
+ top:0;
+ left:0;
+ width:100%;
+ height:3px;
+ background:#33362e;
+}
+.progress span{
+ display:block;
+ height:100%;
+ width:0;
+ background:var(--gold);
+}
+
+header{
+ height:72px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+}
+.logo{
+ color:var(--cream);
+ text-decoration:none;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:4px;
+}
+.back{
+ color:var(--muted);
+ text-decoration:none;
+ font-family:var(--mono);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:0 7%;
+}
+
+.eyebrow{
+ font-family:var(--mono);
+ font-size:9px;
+ color:var(--gold);
+ letter-spacing:2px;
+}
+.muted{color:var(--muted)}
+
+/* HERO */
+
+.hero{
+ padding:75px 0 65px;
+ border-bottom:1px solid var(--line);
+}
+
+.hero-meta{
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:27px;
+}
+
+.hero-meta span:last-child{
+ color:var(--muted);
+ font-family:var(--mono);
+ font-size:9px;
+}
+
+.hero h1{
+ font-family:var(--serif);
+ font-size:clamp(48px,7vw,82px);
+ line-height:1.1;
+ font-weight:400;
+ letter-spacing:-1.5px;
+}
+
+.hero h1 em{
+ color:var(--gold);
+ font-weight:400;
+}
+
+.hero-grid{
+ display:grid;
+ grid-template-columns:.9fr 1.1fr;
+ gap:55px;
+ align-items:center;
+ margin-top:30px;
+}
+
+.hero-description{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2.1;
+ max-width:420px;
+}
+
+.hero-description strong{
+ color:var(--cream);
+ font-weight:500;
+}
+
+.hero-facts{
+ display:flex;
+ gap:25px;
+ margin-top:24px;
+ flex-wrap:wrap;
+}
+
+.hero-facts div{
+ color:var(--sage);
+ font-family:var(--mono);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.hero-image{
+ height:350px;
+ position:relative;
+ overflow:hidden;
+}
+.hero-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:brightness(.78) saturate(.68);
+}
+.image-stamp{
+ position:absolute;
+ bottom:15px;
+ left:15px;
+ background:rgba(24,27,22,.88);
+ color:var(--cream);
+ padding:9px 13px;
+ font-family:var(--mono);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+/* INDEX */
+
+.index-bar{
+ display:flex;
+ gap:25px;
+ align-items:center;
+ flex-wrap:wrap;
+ padding:20px 0;
+ border-bottom:1px solid var(--line);
+}
+.index-bar span{
+ color:var(--gold);
+ font-family:var(--mono);
+ font-size:9px;
+}
+.index-bar a{
+ text-decoration:none;
+ color:var(--muted);
+ font-size:10px;
+ transition:.2s;
+}
+.index-bar a:hover{color:var(--cream)}
+
+/* INTRO */
+
+.intro{
+ display:grid;
+ grid-template-columns:160px 1fr;
+ gap:45px;
+ padding:65px 0 75px;
+}
+.intro-label{
+ color:var(--gold);
+ font-family:var(--mono);
+ font-size:9px;
+ letter-spacing:2px;
+}
+.intro-content p{
+ max-width:800px;
+ font-family:var(--serif);
+ font-size:clamp(21px,2.6vw,29px);
+ line-height:1.65;
+}
+.intro-content em{color:var(--sage)}
+.intro-content .small{
+ color:var(--muted);
+ font-family:'DM Sans',sans-serif;
+ font-size:12px;
+ line-height:2;
+ margin-top:20px;
+ max-width:700px;
+}
+
+/* CHAPTER */
+
+.chapter{
+ padding:75px 0;
+ border-top:1px solid var(--line);
+}
+
+.chapter-head{
+ display:grid;
+ grid-template-columns:75px 1fr auto;
+ align-items:start;
+ gap:20px;
+ margin-bottom:38px;
+}
+.chapter-no{
+ color:var(--gold);
+ font-family:var(--serif);
+ font-size:49px;
+ line-height:1;
+}
+.chapter-head h2{
+ font-family:var(--serif);
+ font-size:clamp(32px,4.5vw,51px);
+ line-height:1.22;
+ font-weight:400;
+ margin-top:8px;
+}
+.chapter-head h2 em{color:var(--sage)}
+.chapter-note{
+ color:var(--muted);
+ font-family:var(--mono);
+ font-size:9px;
+ letter-spacing:1px;
+ padding-top:13px;
+}
+
+.body-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+
+.article p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2.1;
+ margin-bottom:18px;
+}
+.article strong{color:var(--cream)}
+
+.article-image img{
+ width:100%;
+ height:365px;
+ object-fit:cover;
+ filter:saturate(.68) brightness(.88);
+}
+.caption{
+ display:flex;
+ justify-content:space-between;
+ margin-top:10px;
+ color:var(--sage);
+ font-family:var(--mono);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+/* EDITORIAL QUOTE */
+
+.quote-line{
+ margin:45px 0;
+ padding:25px 0 25px 30px;
+ border-left:2px solid var(--gold);
+}
+.quote-line p{
+ font-family:var(--serif);
+ font-size:25px;
+ line-height:1.6;
+ max-width:800px;
+}
+.quote-line span{
+ display:block;
+ margin-top:12px;
+ color:var(--gold);
+ font-family:var(--mono);
+ font-size:9px;
+}
+
+/* THREE COLUMNS WITHOUT BOXES */
+
+.three-points{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ margin-top:40px;
+}
+.point{
+ padding:25px 25px 25px 0;
+ margin-right:25px;
+ border-right:1px solid var(--line);
+}
+.point:last-child{
+ border:0;
+ margin:0;
+}
+.point span{
+ color:var(--gold);
+ font-family:var(--mono);
+ font-size:9px;
+}
+.point h3{
+ font-family:var(--serif);
+ font-size:23px;
+ font-weight:400;
+ margin:10px 0;
+}
+.point p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+}
+
+/* CONTRAST SECTION */
+
+.dual-section{
+ margin:60px 0;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+}
+.dual-image{
+ height:390px;
+ overflow:hidden;
+}
+.dual-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:saturate(.65);
+}
+.dual-copy .eyebrow{margin-bottom:15px}
+.dual-copy h3{
+ font-family:var(--serif);
+ font-size:34px;
+ font-weight:400;
+ line-height:1.3;
+ margin-bottom:20px;
+}
+.dual-copy p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:15px;
+}
+
+/* MODEL */
+
+.model{
+ margin-top:35px;
+ border-top:1px solid var(--line);
+}
+.model-row{
+ display:grid;
+ grid-template-columns:100px 1fr 1.1fr;
+ gap:25px;
+ padding:24px 0;
+ border-bottom:1px solid var(--line);
+}
+.model-row .num{
+ color:var(--gold);
+ font-family:var(--mono);
+ font-size:10px;
+ padding-top:8px;
+}
+.model-row h3{
+ font-family:var(--serif);
+ font-size:24px;
+ font-weight:400;
+}
+.model-row p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+/* FULL IMAGE */
+
+.image-break{
+ margin:70px calc(50% - 50vw);
+ height:350px;
+ position:relative;
+}
+.image-break img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:brightness(.48) saturate(.65);
+}
+.image-break .break-text{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ padding:0 10%;
+}
+.break-text span{
+ font-family:var(--mono);
+ font-size:9px;
+ color:var(--gold);
+ letter-spacing:2px;
+}
+.break-text h2{
+ max-width:700px;
+ font-family:var(--serif);
+ font-size:clamp(33px,5vw,55px);
+ font-weight:400;
+ line-height:1.3;
+ margin-top:15px;
+}
+
+/* BIASES */
+
+.biases{
+ margin-top:25px;
+}
+.bias{
+ display:grid;
+ grid-template-columns:65px 260px 1fr;
+ gap:25px;
+ padding:25px 0;
+ border-bottom:1px solid var(--line);
+}
+.bias:first-child{border-top:1px solid var(--line)}
+.bias-no{
+ color:var(--gold);
+ font-family:var(--serif);
+ font-size:33px;
+}
+.bias h3{
+ font-family:var(--serif);
+ font-size:22px;
+ font-weight:400;
+}
+.bias p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+
+/* JOHARI */
+
+.johari-wrap{
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:50px;
+ align-items:center;
+}
+.johari-copy p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2.1;
+ margin-top:17px;
+}
+.johari-diagram{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:3px;
+}
+.j-cell{
+ min-height:170px;
+ padding:23px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ background:linear-gradient(145deg,#30382d,#242a23);
+ border-bottom:2px solid rgba(200,164,119,.5);
+}
+.j-cell:nth-child(2){background:linear-gradient(145deg,#37352b,#292b24)}
+.j-cell:nth-child(3){background:linear-gradient(145deg,#2b332c,#232821)}
+.j-cell:nth-child(4){background:linear-gradient(145deg,#3a3028,#28251f)}
+.j-cell span{
+ color:var(--gold);
+ font-family:var(--mono);
+ font-size:9px;
+}
+.j-cell h3{
+ font-family:var(--serif);
+ font-size:23px;
+ font-weight:400;
+}
+.j-cell p{
+ color:#c0bfb2;
+ font-size:11px;
+ line-height:1.8;
+}
+
+/* SCIENCE NOTE */
+
+.science-note{
+ margin:55px 0;
+ padding:32px 35px;
+ background:linear-gradient(110deg,#252b23,#20241e);
+ border-left:3px solid var(--rust);
+}
+.science-note h3{
+ font-family:var(--serif);
+ font-size:29px;
+ font-weight:400;
+ margin:12px 0;
+}
+.science-note p{
+ max-width:850px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+
+/* METHODS */
+
+.methods{
+ margin-top:35px;
+}
+.method{
+ display:grid;
+ grid-template-columns:75px 1fr 1fr;
+ gap:25px;
+ padding:25px 0;
+ border-top:1px solid var(--line);
+}
+.method:last-child{border-bottom:1px solid var(--line)}
+.method-no{
+ color:var(--gold);
+ font-family:var(--serif);
+ font-size:37px;
+}
+.method h3{
+ font-family:var(--serif);
+ font-size:23px;
+ font-weight:400;
+}
+.method p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+/* REFLECTION */
+
+.reflection{
+ margin:75px 0;
+ padding:42px;
+ background:#242920;
+ position:relative;
+ overflow:hidden;
+}
+.reflection:after{
+ content:"?";
+ position:absolute;
+ right:35px;
+ top:-75px;
+ font-family:var(--serif);
+ font-size:250px;
+ color:rgba(238,233,220,.035);
+}
+.reflection h2{
+ position:relative;
+ z-index:1;
+ font-family:var(--serif);
+ font-size:38px;
+ font-weight:400;
+ margin:14px 0;
+}
+.reflection>p{
+ position:relative;
+ z-index:1;
+ color:var(--muted);
+ font-size:12px;
+ max-width:680px;
+ line-height:2;
+}
+.questions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:0 35px;
+ margin-top:25px;
+ position:relative;
+ z-index:1;
+}
+.question{
+ display:flex;
+ gap:15px;
+ align-items:flex-start;
+ padding:15px 0;
+ border-bottom:1px solid var(--line);
+}
+.question span{
+ color:var(--gold);
+ font-family:var(--mono);
+ font-size:9px;
+ padding-top:5px;
+}
+.question p{
+ font-family:var(--serif);
+ font-size:17px;
+}
+
+/* ENDING */
+
+.ending{
+ height:390px;
+ position:relative;
+ margin:75px 0;
+ overflow:hidden;
+}
+.ending img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:brightness(.43) saturate(.65);
+}
+.ending-content{
+ position:absolute;
+ inset:0;
+ padding:45px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.ending-content h2{
+ font-family:var(--serif);
+ font-size:clamp(35px,5vw,59px);
+ line-height:1.25;
+ font-weight:400;
+ max-width:750px;
+}
+.ending-content h2 em{color:var(--gold)}
+.ending-content p{
+ color:#dedbd0;
+ font-size:12px;
+ line-height:2;
+ max-width:550px;
+ margin-top:18px;
+}
+
+/* SOURCES */
+
+.sources{
+ border-top:1px solid var(--line);
+ padding:45px 0 70px;
+}
+.sources h2{
+ font-family:var(--serif);
+ font-size:32px;
+ font-weight:400;
+ margin:13px 0 25px;
+}
+.source-list{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:0 35px;
+}
+.source-list p{
+ padding:13px 0;
+ border-bottom:1px solid var(--line);
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+}
+
+footer{
+ padding:27px 7%;
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ color:var(--muted);
+ font-family:var(--mono);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+@media(max-width:760px){
+ header{padding:0 6%}
+ main{padding:0 6%}
+ .hero{padding:50px 0}
+ .hero h1{font-size:clamp(47px,11vw,68px)}
+ .hero-grid{grid-template-columns:1fr;gap:25px}
+ .hero-image{height:290px}
+ .index-bar{gap:15px}
+ .intro{grid-template-columns:1fr;gap:17px;padding:50px 0}
+ .intro-content p{font-size:23px}
+ .chapter{padding:60px 0}
+ .chapter-head{grid-template-columns:48px 1fr;gap:12px}
+ .chapter-no{font-size:36px}
+ .chapter-head h2{font-size:34px}
+ .chapter-note{display:none}
+ .body-grid{grid-template-columns:1fr;gap:25px}
+ .article-image img{height:300px}
+ .three-points{grid-template-columns:1fr}
+ .point{margin:0;padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .point:last-child{border:0}
+ .dual-section{grid-template-columns:1fr;gap:25px}
+ .dual-image{height:290px}
+ .model-row{grid-template-columns:45px 1fr;gap:12px}
+ .model-row p{grid-column:2}
+ .image-break{height:280px}
+ .bias{grid-template-columns:42px 1fr;gap:12px}
+ .bias p{grid-column:2}
+ .bias-no{font-size:27px}
+ .johari-wrap{grid-template-columns:1fr;gap:25px}
+ .j-cell{min-height:155px;padding:16px}
+ .j-cell h3{font-size:19px}
+ .science-note{padding:25px 22px}
+ .method{grid-template-columns:45px 1fr;gap:12px}
+ .method p{grid-column:2}
+ .reflection{padding:28px 22px}
+ .reflection h2{font-size:31px}
+ .questions{grid-template-columns:1fr}
+ .ending{height:350px}
+ .ending-content{padding:25px}
+ .source-list{grid-template-columns:1fr}
+ footer{padding:25px 6%;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress"><span id="progressBar"></span></div>
+
+<header>
+ <a href="../index.html" class="logo">THE OTHER SIDE</a>
+ <a href="../psychology.html" class="back">← PSİKOLOJİ ARŞİVİ</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+
+ <div class="hero-meta">
+  <span class="eyebrow">PSYCHOLOGY / THE INNER WORLD</span>
+  <span>FILE 006 · OKUMA 12DK</span>
+ </div>
+
+ <h1>Kendimizi Nasıl<br><em>Tanırız?</em></h1>
+
+ <div class="hero-grid">
+
+  <div>
+   <p class="hero-description">
+    Kendimizi tanımak, yalnızca karakterimizi
+    tanımlamak değildir. <strong>Düşüncelerimizin,
+    davranışlarımızın ve bizi biz yapan deneyimlerin
+    ardındaki nedenleri anlamaya çalışmaktır.</strong>
+    Peki kendimiz hakkındaki bildiklerimiz ne kadar
+    gerçeği yansıtıyor?
+   </p>
+
+   <div class="hero-facts">
+    <div>BENLİK</div>
+    <div>ÖZ FARKINDALIK</div>
+    <div>DAVRANIŞ BİLİMLERİ</div>
+   </div>
+  </div>
+
+  <div class="hero-image">
+   <img src="../images/identity-hero.jpg" alt="İnsan ve yansıma">
+   <div class="image-stamp">FIG 01 / THE INNER IMAGE</div>
+  </div>
+
+ </div>
+</section>
+
+<nav class="index-bar">
+ <span>EXPLORE</span>
+ <a href="#self">Benlik</a>
+ <a href="#identity">Kimliğin katmanları</a>
+ <a href="#bias">Zihinsel yanılgılar</a>
+ <a href="#johari">Johari modeli</a>
+ <a href="#awareness">Öz farkındalık</a>
+</nav>
+
+<!-- INTRO -->
+<section class="intro">
+ <div class="intro-label">A QUESTION<br>OF IDENTITY<br>——— 001</div>
+
+ <div class="intro-content">
+  <p>
+   Bazen kendimizi çok iyi tanıdığımızı düşünürüz.
+   Ancak bazı davranışlarımızın nedenlerini,
+   bizi etkileyen düşünceleri veya henüz
+   keşfetmediğimiz yönlerimizi
+   <em>her zaman fark edemeyebiliriz.</em>
+  </p>
+
+  <p class="small">
+   Psikoloji, benliği tek bir kişilik etiketiyle
+   açıklamaz. Onu; deneyimlerin, anıların,
+   düşüncelerin ve sosyal ilişkilerin etkileşimi
+   içinde inceler.
+  </p>
+ </div>
+</section>
+
+<!-- 01 -->
+<section class="chapter" id="self">
+
+ <div class="chapter-head">
+  <div class="chapter-no">01</div>
+  <div>
+   <div class="eyebrow">THE CONCEPT OF SELF</div>
+   <h2>Benlik: İçimizdeki <em>zihinsel harita</em></h2>
+  </div>
+  <div class="chapter-note">FOUNDATION</div>
+ </div>
+
+ <div class="body-grid">
+
+  <div class="article">
+   <p>
+    Psikolojide <strong>benlik kavramı</strong>,
+    kişinin kendisi hakkındaki düşüncelerini,
+    inançlarını ve değerlendirmelerini kapsar.
+    Kendimizi yaratıcı, sabırlı, çekingen,
+    cesur veya kararlı olarak tanımlamamız
+    bu yapının parçalarıdır.
+   </p>
+
+   <p>
+    Bu algı bir anda oluşmaz. Çocukluk
+    deneyimleri, aile ilişkileri, okul hayatı,
+    başarılar, başarısızlıklar ve sosyal
+    çevreden aldığımız tepkiler kendimiz
+    hakkındaki düşüncelerimizi şekillendirebilir.
+   </p>
+
+   <p>
+    Psikolog Hazel Markus'un 1977 tarihli
+    çalışması, benlik şemalarının bilgiyi
+    işleme biçimimizle ilişkisini incelemiştir.
+    Benlik şemaları, kendimiz hakkındaki
+    bilgileri düzenlemeye yardımcı olan
+    zihinsel yapılardır.
+   </p>
+  </div>
+
+  <div class="article-image">
+   <img src="../images/identity-layers.jpg" alt="İnsan silüeti ve katmanlar">
+   <div class="caption">
+    <span>FIG 02 / SELF SCHEMAS</span>
+    <span>MARKUS · 1977</span>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="quote-line">
+  <p>
+   Kendimiz hakkındaki inançlarımız,
+   yalnızca kendimizi nasıl gördüğümüzü
+   değil, yeni deneyimleri nasıl
+   yorumladığımızı da etkileyebilir.
+  </p>
+  <span>THE STRUCTURE OF SELF-PERCEPTION</span>
+ </div>
+
+ <div class="three-points">
+
+  <div class="point">
+   <span>01 / EXPERIENCE</span>
+   <h3>Deneyim</h3>
+   <p>Yaşadığımız olaylar kendimiz hakkındaki değerlendirmeleri etkiler.</p>
+  </div>
+
+  <div class="point">
+   <span>02 / BELIEF</span>
+   <h3>İnanç</h3>
+   <p>Kendimize dair düşüncelerimiz yeni bilgileri yorumlama biçimimizi şekillendirebilir.</p>
+  </div>
+
+  <div class="point">
+   <span>03 / MEMORY</span>
+   <h3>Hafıza</h3>
+   <p>Geçmişimizi nasıl hatırladığımız kişisel hikâyemizin bir parçasıdır.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 02 -->
+<section class="chapter" id="identity">
+
+ <div class="chapter-head">
+  <div class="chapter-no">02</div>
+  <div>
+   <div class="eyebrow">THE MANY DIMENSIONS</div>
+   <h2>Kimliğin <em>farklı katmanları</em></h2>
+  </div>
+  <div class="chapter-note">IDENTITY STUDY</div>
+ </div>
+
+ <div class="dual-section">
+
+  <div class="dual-image">
+   <img src="../images/identity-masks.jpg" alt="Farklı yüzler ve kimlik">
+  </div>
+
+  <div class="dual-copy">
+   <div class="eyebrow">MORE THAN ONE PERSPECTIVE</div>
+   <h3>Kendimizin farklı hâlleriyle tanışmak</h3>
+   <p>
+    Kendimizi değerlendirirken yalnızca şu an
+    olduğumuz kişiye bakmayız. Olmak istediğimiz
+    kişi, geçmişteki deneyimlerimiz ve sosyal
+    ilişkilerimiz de benlik algımızın parçalarıdır.
+   </p>
+   <p>
+    Carl Rogers'ın yaklaşımında gerçek benlik
+    ile ideal benlik arasındaki ilişki önemlidir.
+    Bu iki algı arasındaki uyum veya farklılık,
+    kişinin kendisini deneyimleme biçimiyle
+    ilişkilidir.
+   </p>
+  </div>
+
+ </div>
+
+ <div class="model">
+
+  <div class="model-row">
+   <div class="num">01 / NOW</div>
+   <h3>Gerçek benlik</h3>
+   <p>Kişinin şu anda kendisini nasıl algıladığı ve kendisine hangi özellikleri atfettiği.</p>
+  </div>
+
+  <div class="model-row">
+   <div class="num">02 / IDEAL</div>
+   <h3>İdeal benlik</h3>
+   <p>Kişinin olmak istediği kişiyle ilgili düşünceleri, beklentileri ve hedefleri.</p>
+  </div>
+
+  <div class="model-row">
+   <div class="num">03 / SOCIAL</div>
+   <h3>Sosyal kimlik</h3>
+   <p>Aile, arkadaşlık, okul ve ait olduğumuz gruplarla ilişkili kimlik yönlerimiz.</p>
+  </div>
+
+  <div class="model-row">
+   <div class="num">04 / FUTURE</div>
+   <h3>Olası benlik</h3>
+   <p>Gelecekte dönüşebileceğimiz veya dönüşmekten kaçındığımız kişilere dair tasarımlarımız.</p>
+  </div>
+
+ </div>
+
+ <div class="science-note">
+  <div class="eyebrow">A NOTE ON IDENTITY</div>
+  <h3>Farklı ortamlarda farklı davranmak, sahte olmak değildir.</h3>
+  <p>
+   İnsanlar sosyal bağlama göre davranışlarını
+   düzenleyebilir. Aile içinde, arkadaş çevresinde
+   veya okulda farklı yönlerimizi göstermemiz
+   insan ilişkilerinin doğal bir parçasıdır.
+   Bu değişim tek başına kimliğimizin tutarsız
+   olduğu anlamına gelmez.
+  </p>
+ </div>
+
+</section>
+
+<!-- VISUAL BREAK -->
+<div class="image-break">
+ <img src="../images/identity-social.jpg" alt="Toplum içinde birey">
+ <div class="break-text">
+  <span>THE SOCIAL MIRROR / 003</span>
+  <h2>Bazen kendimizi,<br>başkalarının gözünden görürüz.</h2>
+ </div>
+</div>
+
+<!-- 03 -->
+<section class="chapter" id="bias">
+
+ <div class="chapter-head">
+  <div class="chapter-no">03</div>
+  <div>
+   <div class="eyebrow">COGNITIVE BIASES</div>
+   <h2>Zihnimizin <em>görünmeyen filtreleri</em></h2>
+  </div>
+  <div class="chapter-note">MENTAL PROCESSES</div>
+ </div>
+
+ <div class="body-grid">
+
+  <div class="article">
+   <p>
+    Kendimizi değerlendirirken her zaman
+    tarafsız bir gözlemci olmayız. Zihin,
+    bilgileri seçer, düzenler ve geçmiş
+    inançlarımızla ilişkilendirir.
+   </p>
+   <p>
+    Bazen kendimiz hakkındaki düşüncelerimizi
+    destekleyen örnekleri daha kolay fark
+    ederken, onlarla çelişen deneyimleri
+    göz ardı edebiliriz.
+   </p>
+   <p>
+    Bilişsel yanlılıklar, insan zihninin
+    bilgiyi işleme biçimlerini anlamamıza
+    yardımcı olur. Bunlar kişilik kusurları
+    veya psikolojik tanılar değildir.
+   </p>
+  </div>
+
+  <div class="article-image">
+   <img src="../images/identity-memory.jpg" alt="Hafıza ve algı">
+   <div class="caption">
+    <span>FIG 03 / PERCEPTION</span>
+    <span>COGNITIVE SCIENCE</span>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="biases">
+
+  <div class="bias">
+   <div class="bias-no">01</div>
+   <h3>Doğrulama yanlılığı</h3>
+   <p>
+    Mevcut inançlarımızı destekleyen bilgilere
+    daha fazla dikkat etme eğilimidir. Kendini
+    başarısız gören biri, olumlu sonuçlarından
+    çok hatalarını hatırlayabilir.
+   </p>
+  </div>
+
+  <div class="bias">
+   <div class="bias-no">02</div>
+   <h3>Kendini kayırma yanlılığı</h3>
+   <p>
+    Bazı durumlarda başarıyı kişisel
+    özelliklere, başarısızlığı ise dış
+    koşullara bağlama eğilimidir.
+   </p>
+  </div>
+
+  <div class="bias">
+   <div class="bias-no">03</div>
+   <h3>Bilişsel uyumsuzluk</h3>
+   <p>
+    Birbiriyle çelişen düşünceler veya
+    davranışlar rahatsızlık yaratabilir.
+    Leon Festinger'in kuramı, insanların
+    bu uyumsuzluğu azaltmak için düşünce
+    ve davranışlarını nasıl değiştirebildiğini
+    inceler.
+   </p>
+  </div>
+
+  <div class="bias">
+   <div class="bias-no">04</div>
+   <h3>İç gözlemin sınırları</h3>
+   <p>
+    İnsanlar bazen davranışlarının nedenlerini
+    doğru açıklayamayabilir. Nisbett ve Wilson'ın
+    1977 tarihli çalışması, zihinsel süreçler
+    hakkındaki öz bildirimlerin sınırlılıklarını
+    ele almıştır.
+   </p>
+  </div>
+
+ </div>
+
+ <div class="science-note">
+  <div class="eyebrow">RESEARCH FILE / 1977</div>
+  <h3>Her zaman neden böyle davrandığımızı biliyor muyuz?</h3>
+  <p>
+   Richard Nisbett ve Timothy Wilson, insanların
+   bazı zihinsel süreçlerinin nedenleri hakkında
+   gerçekte sahip olduklarından daha fazla bilgi
+   sahibi olduklarını düşünebildiklerini tartıştı.
+   Bu, kendimizi tanıyamayacağımız anlamına gelmez;
+   yalnızca iç gözlemin tek başına her zaman
+   yeterli olmayabileceğini gösterir.
+  </p>
+ </div>
+
+</section>
+
+<!-- 04 -->
+<section class="chapter" id="johari">
+
+ <div class="chapter-head">
+  <div class="chapter-no">04</div>
+  <div>
+   <div class="eyebrow">THE JOHARI WINDOW</div>
+   <h2>Kendimizin bile <em>göremediği</em> yönler</h2>
+  </div>
+  <div class="chapter-note">SELF & OTHERS</div>
+ </div>
+
+ <div class="johari-wrap">
+
+  <div class="johari-copy">
+   <div class="eyebrow">A MODEL OF SELF-AWARENESS</div>
+   <p>
+    Johari Penceresi, 1955 yılında Joseph Luft
+    ve Harrington Ingham tarafından geliştirilen
+    bir iletişim modelidir. Kişinin kendisi
+    hakkındaki bilgileriyle başkalarının
+    gözlemlerini dört alanda ele alır.
+   </p>
+   <p>
+    Bu model klinik bir test değildir.
+    İnsanların kendilerini ve başkalarıyla
+    iletişimlerini değerlendirmelerine
+    yardımcı olan bir düşünme aracıdır.
+   </p>
+  </div>
+
+  <div class="johari-diagram">
+
+   <div class="j-cell">
+    <span>01 / OPEN</span>
+    <h3>Açık alan</h3>
+    <p>Hem kişinin hem de çevresindekilerin bildiği yönler.</p>
+   </div>
+
+   <div class="j-cell">
+    <span>02 / BLIND</span>
+    <h3>Kör alan</h3>
+    <p>Başkalarının fark ettiği, kişinin henüz fark etmediği yönler.</p>
+   </div>
+
+   <div class="j-cell">
+    <span>03 / HIDDEN</span>
+    <h3>Gizli alan</h3>
+    <p>Kişinin bildiği fakat başkalarıyla paylaşmadığı bilgiler.</p>
+   </div>
+
+   <div class="j-cell">
+    <span>04 / UNKNOWN</span>
+    <h3>Bilinmeyen alan</h3>
+    <p>Henüz kişinin de çevresinin de keşfetmediği yönler.</p>
+   </div>
+
+  </div>
+
+ </div>
+
+ <div class="quote-line">
+  <p>
+   Kendimizi daha iyi anlamak bazen içimize
+   bakmayı, bazen de güvenilir insanların
+   gözlemlerini dinlemeyi gerektirir.
+  </p>
+  <span>THE VALUE OF FEEDBACK</span>
+ </div>
+
+</section>
+
+<!-- 05 -->
+<section class="chapter">
+
+ <div class="chapter-head">
+  <div class="chapter-no">05</div>
+  <div>
+   <div class="eyebrow">MEMORY & IDENTITY</div>
+   <h2>Geçmişimiz bugünkü <em>benliğimizi</em><br>nasıl etkiler?</h2>
+  </div>
+  <div class="chapter-note">PERSONAL MEMORY</div>
+ </div>
+
+ <div class="dual-section">
+
+  <div class="dual-copy">
+   <div class="eyebrow">AUTOBIOGRAPHICAL MEMORY</div>
+   <h3>Hatırladığımız geçmiş, anlattığımız hikâye</h3>
+   <p>
+    Otobiyografik bellek, kişinin kendi yaşamında
+    yaşadığı olayları ve deneyimleri hatırlamasıdır.
+    Bu anılar geçmişimizle bugünümüz arasında
+    bağlantı kurmamıza yardımcı olur.
+   </p>
+   <p>
+    Ancak hafıza bir kamera gibi çalışmaz.
+    Hatırlama süreci yeniden yapılandırıcıdır.
+    Zaman, yeni bilgiler ve mevcut bakış açımız
+    geçmişi hatırlama biçimimizi etkileyebilir.
+   </p>
+   <p>
+    Bu yüzden aynı olayı yıllar sonra farklı
+    bir anlamla hatırlayabiliriz.
+   </p>
+  </div>
+
+  <div class="dual-image">
+   <img src="../images/identity-memory.jpg" alt="Geçmiş anılar">
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 06 -->
+<section class="chapter" id="awareness">
+
+ <div class="chapter-head">
+  <div class="chapter-no">06</div>
+  <div>
+   <div class="eyebrow">PRACTICE OF SELF-AWARENESS</div>
+   <h2>Kendimizi tanımayı <em>geliştirmek</em></h2>
+  </div>
+  <div class="chapter-note">OBSERVE / REFLECT</div>
+ </div>
+
+ <div class="article">
+  <p>
+   Öz farkındalık, düşüncelerimizi, duygularımızı
+   ve davranışlarımızı gözlemleyebilme becerisidir.
+   Tek bir keşifle tamamlanmaz; deneyim, değerlendirme
+   ve farklı bakış açılarına açıklıkla gelişebilir.
+  </p>
+ </div>
+
+ <div class="methods">
+
+  <div class="method">
+   <div class="method-no">01</div>
+   <h3>Düşünce günlüğü</h3>
+   <p>Belirli bir durumda ne düşündüğünü, ne hissettiğini ve nasıl tepki verdiğini yaz. Tekrarlayan örüntüleri gözlemle.</p>
+  </div>
+
+  <div class="method">
+   <div class="method-no">02</div>
+   <h3>Davranış gözlemi</h3>
+   <p>Kendini yalnızca niyetlerinle değil, farklı koşullarda sergilediğin davranışlarla da değerlendir.</p>
+  </div>
+
+  <div class="method">
+   <div class="method-no">03</div>
+   <h3>Geri bildirim</h3>
+   <p>Güvendiğin kişilerden belirli davranışların hakkında somut ve açıklayıcı gözlemler iste.</p>
+  </div>
+
+  <div class="method">
+   <div class="method-no">04</div>
+   <h3>Yeni deneyimler</h3>
+   <p>Alışık olmadığın durumlarda kendini gözlemle. Farklı koşullar yeni yönlerini keşfetmene yardımcı olabilir.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- REFLECTION -->
+<section class="reflection">
+
+ <div class="eyebrow">A MOMENT OF REFLECTION / 006</div>
+ <h2>Kendine başka bir açıdan bak.</h2>
+
+ <p>
+  Bunlar bir kişilik testi veya psikolojik
+  değerlendirme değildir. Kendin hakkındaki
+  düşüncelerini farklı açılardan incelemek
+  için hazırlanmış sorulardır.
+ </p>
+
+ <div class="questions">
+  <div class="question"><span>01</span><p>Hangi özelliğimi kendimde en çok önemsiyorum?</p></div>
+  <div class="question"><span>02</span><p>Başkalarının beklentileri kararlarımı etkiliyor mu?</p></div>
+  <div class="question"><span>03</span><p>Bir hata yaptığımda kendime nasıl davranıyorum?</p></div>
+  <div class="question"><span>04</span><p>Hangi düşüncem zamanla değişti?</p></div>
+  <div class="question"><span>05</span><p>Farklı ortamlarda hangi yönlerim ortaya çıkıyor?</p></div>
+  <div class="question"><span>06</span><p>Kendim hakkında henüz keşfetmediğim ne olabilir?</p></div>
+ </div>
+
+</section>
+
+<!-- END -->
+<section class="ending">
+
+ <img src="../images/identity-unknown.jpg" alt="Bilinmeyene açılan yol">
+
+ <div class="ending-content">
+  <div class="eyebrow">THE LAST PAGE / 006</div>
+  <h2>Kendini tanımak,<br><em>kendini keşfetmeye</em><br>devam etmektir.</h2>
+  <p>
+   İnsan tek bir tanıma sığmaz. Zamanla değişir,
+   yeni deneyimler kazanır ve kendisi hakkındaki
+   düşüncelerini yeniden değerlendirir.
+   Belki de kendimizi tanımanın en güzel yanı,
+   keşfin hiçbir zaman tamamen bitmemesidir.
+  </p>
+ </div>
+
+</section>
+
+<!-- SOURCES -->
+<section class="sources">
+
+ <div class="eyebrow">RESEARCH REFERENCES</div>
+ <h2>Bilimsel kaynaklar</h2>
+
+ <div class="source-list">
+  <p>Markus, H. (1977). Self-Schemata and Processing Information About the Self. Journal of Personality and Social Psychology.</p>
+  <p>Rogers, C. R. (1959). A Theory of Therapy, Personality, and Interpersonal Relationships.</p>
+  <p>Festinger, L. (1957). A Theory of Cognitive Dissonance.</p>
+  <p>Nisbett, R. E. & Wilson, T. D. (1977). Telling More Than We Can Know. Psychological Review.</p>
+  <p>Luft, J. & Ingham, H. (1955). The Johari Window.</p>
+  <p>Wilson, T. D. & Dunn, E. W. (2004). Self-Knowledge: Its Limits, Value, and Potential for Improvement.</p>
+  <p>Tajfel, H. & Turner, J. C. (1979). An Integrative Theory of Intergroup Conflict.</p>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ <span>THE OTHER SIDE</span>
+ <span>BEYOND WHAT WE KNOW</span>
+ <span>FILE 006 / IDENTITY</span>
+</footer>
+
+<script>
+const progressBar=document.getElementById("progressBar");
+
+function updateProgress(){
+ const total=document.documentElement.scrollHeight-window.innerHeight;
+ const current=window.scrollY;
+ const percent=total>0?(current/total)*100:0;
+ progressBar.style.width=percent+"%";
+}
+
+window.addEventListener("scroll",updateProgress);
+window.addEventListener("resize",updateProgress);
+updateProgress();
+</script>
+
+</body>
+</html>

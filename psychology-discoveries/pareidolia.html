@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beynin Tamamladığı Boşluklar | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#171a16;
+ --deep:#10130f;
+ --panel:#222720;
+ --panel2:#2a3028;
+ --cream:#eee9dc;
+ --muted:#aaa99c;
+ --gold:#c7a477;
+ --sage:#aab59d;
+ --rust:#bc8069;
+ --line:rgba(225,210,177,.16);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+ line-height:1.7;
+}
+
+::selection{background:var(--gold);color:var(--deep)}
+
+button{font:inherit}
+
+.progress{
+ position:fixed;
+ top:0;
+ left:0;
+ height:3px;
+ width:0;
+ background:var(--gold);
+ z-index:999;
+}
+
+header{
+ height:74px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:rgba(23,26,22,.94);
+ backdrop-filter:blur(15px);
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+
+.logo{
+ font-family:'Playfair Display',serif;
+ letter-spacing:2px;
+ font-size:19px;
+ text-decoration:none;
+ color:var(--cream);
+}
+
+.logo span{color:var(--gold)}
+
+.back{
+ color:var(--muted);
+ text-decoration:none;
+ font-size:11px;
+ letter-spacing:1.5px;
+ transition:.3s;
+}
+
+.back:hover{color:var(--gold)}
+
+.hero{
+ min-height:690px;
+ display:grid;
+ grid-template-columns:1.02fr .98fr;
+ align-items:center;
+ padding:75px 8%;
+ gap:45px;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:600px;
+ height:600px;
+ border:1px solid rgba(198,164,119,.09);
+ border-radius:50%;
+ right:-170px;
+ top:30px;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:430px;
+ height:430px;
+ border:1px solid rgba(198,164,119,.08);
+ border-radius:50%;
+ right:-85px;
+ top:115px;
+}
+
+.hero-text{position:relative;z-index:2}
+
+.kicker{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--gold);
+ margin-bottom:25px;
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-weight:400;
+ font-size:clamp(48px,6.4vw,86px);
+ line-height:1.02;
+ letter-spacing:-2px;
+ max-width:650px;
+}
+
+.hero h1 em{
+ color:var(--sage);
+ font-weight:400;
+}
+
+.hero-description{
+ max-width:450px;
+ color:#b6b5a9;
+ font-size:14px;
+ line-height:1.95;
+ margin-top:27px;
+}
+
+.hero-bottom{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ margin-top:37px;
+}
+
+.hero-bottom span{
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ color:#93968a;
+ letter-spacing:1.5px;
+}
+
+.hero-visual{
+ min-height:470px;
+ position:relative;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.hero-photo{
+ width:78%;
+ height:430px;
+ position:relative;
+ overflow:hidden;
+ border-radius:180px 180px 4px 4px;
+ border:1px solid rgba(198,164,119,.35);
+}
+
+.hero-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:brightness(.75) saturate(.7);
+}
+
+.hero-photo:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,rgba(16,19,15,.55),transparent 65%);
+}
+
+.hero-stamp{
+ position:absolute;
+ z-index:3;
+ bottom:34px;
+ left:7%;
+ width:115px;
+ height:115px;
+ border:1px solid var(--gold);
+ border-radius:50%;
+ background:#1c211a;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ line-height:1.7;
+ letter-spacing:1px;
+ transform:rotate(-10deg);
+}
+
+.hero-index{
+ position:absolute;
+ top:40px;
+ right:0;
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ writing-mode:vertical-rl;
+}
+
+.marquee{
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ background:#20251f;
+ overflow:hidden;
+ padding:15px 0;
+ white-space:nowrap;
+}
+
+.marquee-track{
+ display:inline-flex;
+ gap:45px;
+ animation:move 35s linear infinite;
+}
+
+.marquee span{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2px;
+ color:#aaa99c;
+}
+
+.marquee b{color:var(--gold);font-weight:400}
+
+@keyframes move{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+
+.intro{
+ padding:95px 10%;
+ display:grid;
+ grid-template-columns:.65fr 1.35fr;
+ gap:70px;
+ align-items:start;
+}
+
+.intro-label{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ color:var(--gold);
+ letter-spacing:2px;
+}
+
+.intro h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,4vw,47px);
+ line-height:1.25;
+ font-weight:400;
+}
+
+.intro h2 em{color:var(--sage)}
+
+.intro p{
+ color:#b7b6aa;
+ font-size:14px;
+ line-height:2;
+ margin-top:20px;
+ max-width:750px;
+}
+
+.intro strong{color:var(--cream);font-weight:500}
+
+.section{
+ padding:90px 9%;
+ scroll-margin-top:90px;
+}
+
+.section.dark{background:#111510}
+
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-end;
+ gap:30px;
+ margin-bottom:45px;
+}
+
+.section-number{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:14px;
+}
+
+.section-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(34px,4.4vw,55px);
+ font-weight:400;
+ line-height:1.15;
+}
+
+.section-heading h2 em{color:var(--sage)}
+
+.section-heading p{
+ max-width:360px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+.definition-layout{
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ gap:55px;
+ align-items:center;
+}
+
+.definition-image{
+ height:440px;
+ position:relative;
+ overflow:hidden;
+}
+
+.definition-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:brightness(.8) saturate(.72);
+}
+
+.definition-image:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border:1px solid rgba(198,164,119,.25);
+ pointer-events:none;
+}
+
+.image-note{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ background:rgba(16,19,15,.88);
+ padding:13px 18px;
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.definition-copy h3{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ font-weight:400;
+ line-height:1.3;
+ margin-bottom:20px;
+}
+
+.definition-copy p{
+ color:#b6b5a9;
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.definition-copy .big-letter{
+ font-family:'Playfair Display',serif;
+ font-size:72px;
+ float:left;
+ line-height:.9;
+ color:var(--gold);
+ padding:8px 13px 0 0;
+}
+
+.mini-fact{
+ margin-top:30px;
+ padding:20px 22px;
+ border-left:2px solid var(--gold);
+ background:rgba(198,164,119,.07);
+}
+
+.mini-fact span{
+ display:block;
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-bottom:8px;
+}
+
+.mini-fact p{margin:0}
+
+.split-title{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:end;
+ margin-bottom:35px;
+}
+
+.split-title h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(34px,4vw,52px);
+ font-weight:400;
+ line-height:1.15;
+}
+
+.split-title p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+.brain-diagram{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ border:1px solid var(--line);
+}
+
+.brain-step{
+ padding:30px 25px;
+ min-height:230px;
+ background:linear-gradient(145deg,#232a22,#191e18);
+ position:relative;
+ overflow:hidden;
+}
+
+.brain-step:not(:last-child){border-right:1px solid var(--line)}
+
+.brain-step:after{
+ content:attr(data-num);
+ position:absolute;
+ right:12px;
+ bottom:-33px;
+ font-family:'Playfair Display',serif;
+ font-size:120px;
+ color:rgba(198,164,119,.055);
+}
+
+.brain-step span{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.brain-step h3{
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ font-weight:400;
+ margin:23px 0 12px;
+}
+
+.brain-step p{
+ position:relative;
+ z-index:2;
+ color:#aaa99d;
+ font-size:12px;
+ line-height:1.9;
+ max-width:280px;
+}
+
+.callout{
+ margin-top:28px;
+ display:grid;
+ grid-template-columns:130px 1fr;
+ gap:25px;
+ padding:25px 30px;
+ background:#252b23;
+ align-items:center;
+}
+
+.callout strong{
+ font-family:'DM Mono',monospace;
+ color:var(--sage);
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.callout p{
+ color:#c1c0b5;
+ font-size:13px;
+ line-height:1.9;
+}
+
+.face-section{
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:65px;
+ align-items:center;
+}
+
+.face-copy h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,4.5vw,55px);
+ font-weight:400;
+ line-height:1.15;
+ margin-bottom:23px;
+}
+
+.face-copy h2 em{color:var(--rust)}
+
+.face-copy p{
+ color:#b4b4a8;
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.face-visual{
+ min-height:400px;
+ background:#20251f;
+ border:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.face-visual:before,.face-visual:after{
+ content:"";
+ position:absolute;
+ border:1px solid rgba(198,164,119,.15);
+ border-radius:50%;
+ width:300px;
+ height:300px;
+}
+
+.face-visual:after{width:380px;height:380px}
+
+.face-art{
+ position:relative;
+ z-index:2;
+ width:240px;
+ height:270px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.face-art svg{width:100%;height:100%;overflow:visible}
+
+.face-caption{
+ position:absolute;
+ bottom:18px;
+ left:20px;
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.fact-band{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:1px;
+ background:var(--line);
+ margin-top:35px;
+ border:1px solid var(--line);
+}
+
+.fact-band div{
+ background:#1c211b;
+ padding:24px;
+}
+
+.fact-band span{
+ display:block;
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ margin-bottom:10px;
+}
+
+.fact-band p{
+ color:#b4b4a8;
+ font-size:12px;
+ line-height:1.8;
+}
+
+.gallery{
+ display:grid;
+ grid-template-columns:1.2fr .8fr .8fr;
+ grid-template-rows:230px 230px;
+ gap:13px;
+}
+
+.gallery-item{
+ position:relative;
+ overflow:hidden;
+ background:#252b23;
+}
+
+.gallery-item:first-child{grid-row:span 2}
+
+.gallery-item img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:brightness(.75) saturate(.7);
+ transition:transform .7s,filter .5s;
+}
+
+.gallery-item:hover img{
+ transform:scale(1.06);
+ filter:brightness(.9) saturate(.85);
+}
+
+.gallery-item:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,rgba(12,15,12,.85),transparent 65%);
+}
+
+.gallery-caption{
+ position:absolute;
+ z-index:2;
+ bottom:18px;
+ left:18px;
+ right:15px;
+}
+
+.gallery-caption span{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.gallery-caption h3{
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ font-weight:400;
+ margin-top:5px;
+}
+
+.gallery-item:first-child .gallery-caption h3{font-size:28px}
+
+.gallery-note{
+ margin-top:20px;
+ color:#99998e;
+ font-size:12px;
+ line-height:1.8;
+}
+
+/* INTERACTIVE LAB */
+
+.lab-intro{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-end;
+ gap:25px;
+ margin-bottom:35px;
+}
+
+.lab-intro h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,4.5vw,57px);
+ font-weight:400;
+ line-height:1.15;
+}
+
+.lab-intro h2 em{color:var(--gold)}
+
+.lab-intro p{
+ max-width:350px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+.lab-tabs{
+ display:flex;
+ gap:8px;
+ border-bottom:1px solid var(--line);
+ margin-bottom:25px;
+ flex-wrap:wrap;
+}
+
+.lab-tab{
+ background:transparent;
+ border:0;
+ color:#8f9387;
+ padding:13px 18px;
+ cursor:pointer;
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:1px;
+ border-bottom:2px solid transparent;
+ transition:.25s;
+}
+
+.lab-tab.active{
+ color:var(--gold);
+ border-color:var(--gold);
+}
+
+.lab-panel{
+ display:none;
+ background:#20251f;
+ border:1px solid var(--line);
+ padding:35px;
+ animation:appear .35s ease;
+}
+
+.lab-panel.active{display:block}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.lab-panel-head{
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ align-items:flex-start;
+ margin-bottom:25px;
+}
+
+.lab-panel-head h3{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:400;
+}
+
+.lab-panel-head p{
+ color:var(--muted);
+ font-size:12px;
+ max-width:430px;
+ margin-top:7px;
+ line-height:1.8;
+}
+
+.lab-code{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.5px;
+ white-space:nowrap;
+}
+
+/* TEST 1 */
+
+.face-hunt-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.hunt-tile{
+ height:180px;
+ border:1px solid rgba(255,255,255,.08);
+ background:#171b16;
+ position:relative;
+ cursor:pointer;
+ overflow:hidden;
+ transition:.25s;
+}
+
+.hunt-tile:hover{border-color:var(--gold);transform:translateY(-3px)}
+.hunt-tile.selected{border:2px solid var(--gold)}
+.hunt-tile.found{border:2px solid var(--sage);background:#252d23}
+.hunt-tile.missed{border:2px solid var(--rust)}
+
+.hunt-tile svg{width:100%;height:100%}
+
+.hunt-tile .tile-mark{
+ position:absolute;
+ top:9px;
+ right:11px;
+ color:#777b70;
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+}
+
+.lab-actions{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-top:22px;
+ flex-wrap:wrap;
+}
+
+.lab-counter{
+ color:#a5a69a;
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.lab-button{
+ background:var(--gold);
+ color:#171a16;
+ border:1px solid var(--gold);
+ padding:12px 20px;
+ cursor:pointer;
+ font-size:11px;
+ letter-spacing:1px;
+ transition:.25s;
+}
+
+.lab-button:hover{
+ background:transparent;
+ color:var(--gold);
+}
+
+.lab-feedback{
+ color:var(--sage);
+ font-size:12px;
+ margin-top:18px;
+ min-height:22px;
+}
+
+/* TEST 2 */
+
+.illusion-stage{
+ min-height:340px;
+ background:#171b16;
+ border:1px solid var(--line);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ position:relative;
+}
+
+.illusion-stage svg{
+ width:min(100%,540px);
+ height:310px;
+}
+
+.illusion-switch{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ margin-top:18px;
+}
+
+.illusion-switch button{
+ padding:11px 18px;
+ background:transparent;
+ border:1px solid var(--line);
+ color:#aaa99d;
+ cursor:pointer;
+ font-size:11px;
+ transition:.2s;
+}
+
+.illusion-switch button.active{
+ border-color:var(--gold);
+ color:var(--gold);
+ background:rgba(198,164,119,.08);
+}
+
+.illusion-explain{
+ margin-top:20px;
+ padding:20px;
+ background:#181d17;
+ border-left:2px solid var(--gold);
+ color:#b8b8ac;
+ font-size:12px;
+ line-height:1.9;
+}
+
+/* TEST 3 */
+
+.ambiguous-stage{
+ min-height:330px;
+ background:#171b16;
+ border:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.ambiguous-stage svg{
+ width:min(90%,440px);
+ height:270px;
+}
+
+.ambiguous-controls{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ margin-top:18px;
+ flex-wrap:wrap;
+}
+
+.ambiguous-controls button{
+ padding:11px 17px;
+ background:transparent;
+ border:1px solid var(--line);
+ color:#aaa99d;
+ cursor:pointer;
+ font-size:11px;
+}
+
+.ambiguous-controls button.active{
+ border-color:var(--sage);
+ color:var(--sage);
+}
+
+.lab-disclaimer{
+ margin-top:24px;
+ color:#85887d;
+ font-size:10px;
+ line-height:1.8;
+}
+
+/* EXPLANATION */
+
+.explanation{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:60px;
+ align-items:start;
+}
+
+.explanation h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,4vw,52px);
+ line-height:1.15;
+ font-weight:400;
+}
+
+.explanation h2 em{color:var(--sage)}
+
+.explanation-text p{
+ color:#b5b5a9;
+ font-size:13px;
+ line-height:2;
+ margin-bottom:18px;
+}
+
+.fact-list{
+ margin-top:20px;
+ border-top:1px solid var(--line);
+}
+
+.fact-row{
+ display:grid;
+ grid-template-columns:100px 1fr;
+ gap:20px;
+ padding:19px 0;
+ border-bottom:1px solid var(--line);
+}
+
+.fact-row span{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ color:var(--gold);
+}
+
+.fact-row p{
+ margin:0;
+ color:#b7b6aa;
+ font-size:12px;
+ line-height:1.9;
+}
+
+/* END */
+
+.end-note{
+ text-align:center;
+ max-width:800px;
+ margin:auto;
+ padding:65px 25px;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+
+.end-note .symbol{
+ color:var(--gold);
+ font-size:35px;
+ margin-bottom:20px;
+}
+
+.end-note h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,4vw,47px);
+ font-weight:400;
+ line-height:1.25;
+}
+
+.end-note h2 em{color:var(--sage)}
+
+.end-note p{
+ max-width:590px;
+ margin:20px auto 0;
+ color:#aaa99e;
+ font-size:13px;
+ line-height:2;
+}
+
+.sources{
+ padding:60px 9% 70px;
+}
+
+.sources h3{
+ font-family:'Playfair Display',serif;
+ font-size:26px;
+ font-weight:400;
+ margin-bottom:20px;
+}
+
+.sources a{
+ display:block;
+ max-width:800px;
+ padding:12px 0;
+ border-bottom:1px solid var(--line);
+ color:#aaa99d;
+ font-size:11px;
+ text-decoration:none;
+ transition:.2s;
+}
+
+.sources a:hover{color:var(--gold)}
+
+footer{
+ padding:30px 7%;
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ color:#777b70;
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+footer b{color:var(--gold);font-weight:400}
+
+@media(max-width:900px){
+ .hero{padding:65px 6%;gap:20px}
+ .hero-photo{width:90%;height:370px}
+ .intro{padding:75px 7%;gap:35px}
+ .section{padding:75px 7%}
+ .definition-layout{gap:30px}
+ .face-section{gap:30px}
+ .gallery{grid-template-rows:190px 190px}
+ .lab-panel{padding:25px}
+}
+
+@media(max-width:650px){
+ header{height:65px;padding:0 5%}
+ .logo{font-size:16px}
+ .back{font-size:9px}
+ .hero{
+  grid-template-columns:1fr;
+  padding:55px 7% 65px;
+  gap:25px;
+ }
+ .hero h1{font-size:58px}
+ .hero-visual{min-height:330px}
+ .hero-photo{height:320px;width:78%}
+ .hero-stamp{width:90px;height:90px;font-size:8px;left:2%}
+ .intro{grid-template-columns:1fr;gap:20px;padding:65px 7%}
+ .section{padding:65px 7%}
+ .section-heading{display:block}
+ .section-heading p{margin-top:15px}
+ .definition-layout,.face-section,.explanation{grid-template-columns:1fr}
+ .definition-image{height:300px}
+ .face-visual{min-height:320px}
+ .split-title{grid-template-columns:1fr;gap:15px}
+ .brain-diagram{grid-template-columns:1fr}
+ .brain-step{min-height:170px}
+ .brain-step:not(:last-child){border-right:0;border-bottom:1px solid var(--line)}
+ .callout{grid-template-columns:1fr;gap:10px}
+ .fact-band{grid-template-columns:1fr}
+ .gallery{
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:240px 180px 180px;
+ }
+ .gallery-item:first-child{grid-column:span 2;grid-row:auto}
+ .gallery-item:first-child .gallery-caption h3{font-size:24px}
+ .lab-intro{display:block}
+ .lab-intro p{margin-top:15px}
+ .lab-panel{padding:20px 14px}
+ .lab-panel-head{display:block}
+ .lab-code{display:block;margin-top:12px}
+ .face-hunt-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+ .hunt-tile{height:145px}
+ .illusion-stage{min-height:250px}
+ .illusion-stage svg{height:240px}
+ .ambiguous-stage{min-height:260px}
+ .ambiguous-stage svg{height:220px}
+ .fact-row{grid-template-columns:75px 1fr;gap:10px}
+ .sources{padding:50px 7%}
+ footer{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+ <a href="../psychology.html" class="logo">THE <span>OTHER</span> SIDE</a>
+ <a href="../psychology.html" class="back">← PSİKOLOJİ ARŞİVİ</a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div class="hero-text">
+  <div class="kicker">THE PERCEPTION ARCHIVE · 006</div>
+
+  <h1>Beynin<br><em>Tamamladığı</em><br>Boşluklar.</h1>
+
+  <p class="hero-description">
+   Bir bulutta yüz, bir duvarda siluet, bir prizde şaşkın
+   bir ifade... Bazen dünya bize bir şey göstermez.
+   Zihnimiz gördüğümüz şeyin ne olduğuna kendisi karar verir.
+  </p>
+
+  <div class="hero-bottom">
+   <span>ALGILAMA PSİKOLOJİSİ</span>
+   <span>·</span>
+   <span>8 DK OKUMA</span>
+   <span>·</span>
+   <span>3 GÖRSEL DENEY</span>
+  </div>
+ </div>
+
+ <div class="hero-visual">
+  <div class="hero-index">FILE 006 / VISUAL PERCEPTION</div>
+  <div class="hero-photo">
+   <img src="../images/pareidolia-cover.jpg" alt="Pareidolia örneği, yüzü andıran doğal görüntü">
+  </div>
+  <div class="hero-stamp">WHAT YOU<br>SEE IS NOT<br>ALWAYS WHAT<br>IS THERE</div>
+ </div>
+</section>
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>GÖRMEK <b>≠</b> ANLAMAK</span>
+  <span>·</span>
+  <span>BEYİN <b>+</b> BEKLENTİ</span>
+  <span>·</span>
+  <span>GÖRSEL ALGILAMA</span>
+  <span>·</span>
+  <span>ANLAM ARAYIŞI</span>
+  <span>·</span>
+  <span>GÖRMEK <b>≠</b> ANLAMAK</span>
+  <span>·</span>
+  <span>BEYİN <b>+</b> BEKLENTİ</span>
+  <span>·</span>
+  <span>GÖRSEL ALGILAMA</span>
+  <span>·</span>
+  <span>ANLAM ARAYIŞI</span>
+ </div>
+</div>
+
+<!-- INTRO -->
+
+<section class="intro">
+ <div class="intro-label">01 / İLK BAKIŞTA</div>
+
+ <div>
+  <h2>Gözlerin görüntüyü yakalar.<br><em>Beynin ona anlam verir.</em></h2>
+
+  <p>
+   Bir otomobilin ön kısmına baktığında farları göz,
+   ızgarayı ağız gibi algılayabilirsin. Bir bulut sana
+   bir hayvanı hatırlatabilir. Oysa orada ne bir yüz
+   ne de bir hayvan vardır.
+  </p>
+
+  <p>
+   Bu algısal olguya <strong>pareidolia</strong> denir.
+   Belirsiz veya rastlantısal görsel uyaranların
+   tanıdık şekiller olarak yorumlanmasıdır.
+   Beynimizin çevremizdeki dünyayı nasıl anlamlandırdığını
+   gösteren ilginç bir örnektir.
+  </p>
+ </div>
+</section>
+
+<!-- DEFINITION -->
+
+<section class="section dark" id="definition">
+ <div class="section-heading">
+  <div>
+   <div class="section-number">02 / KAVRAMIN ARKASINDA</div>
+   <h2>Olmayanı görmek,<br><em>nasıl mümkün?</em></h2>
+    
+  </div>
+  <p>
+   Pareidolia bir göz bozukluğu değildir. Görsel sistemimizin
+   belirsiz bilgileri düzenleme ve yorumlama biçimiyle
+   ilişkilidir.
+  </p>
+ </div>
+
+ <div class="definition-layout">
+  <div class="definition-image">
+   <img src="../images/pareidolia-objects.jpg" alt="Yüzü andıran gündelik nesneler">
+   <div class="image-note">FIG. 01 — GÜNDELİK NESNELERDE YÜZ ALGISI</div>
+  </div>
+
+  <div class="definition-copy">
+   <h3>Bir şekil, zihinde başka bir şeye dönüşebilir.</h3>
+
+   <p>
+    Görsel çevremiz her zaman net ve düzenli değildir.
+    Gölgeler, düzensiz çizgiler, eksik görüntüler ve
+    birbirine benzeyen şekillerle karşılaşırız.
+   </p>
+
+   <p>
+    Beyin bu görüntüleri anlamlandırırken daha önce
+    öğrendiği örüntülerden yararlanır. Bazen birkaç
+    çizgi ve gölge, tanıdık bir yüz düzenini çağrıştırmaya
+    yeter.
+   </p>
+
+   <p>
+    Burada önemli olan, görüntünün kendisi ile ona
+    yüklediğimiz anlamın aynı şey olmamasıdır.
+   </p>
+
+   <div class="mini-fact">
+    <span>AKLINDA KALSIN</span>
+    <p>
+     Pareidolia'da gerçek bir görsel uyaran vardır.
+     Ancak beynin o uyaranı yorumlama biçimi,
+     nesnenin gerçek yapısından farklı olabilir.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BRAIN PROCESS -->
+
+<section class="section" id="brain">
+ <div class="split-title">
+  <h2>Beyin neden<br>boşlukları <em>doldurur?</em></h2>
+  <p>
+   Görsel algı yalnızca gözden gelen bilgiyi kaydetmekten
+   ibaret değildir. Önceki deneyimlerimiz ve beklentilerimiz
+   de ne gördüğümüzü etkileyebilir.
+  </p>
+ </div>
+
+ <div class="brain-diagram">
+  <div class="brain-step" data-num="01">
+   <span>01 — DUYUSAL BİLGİ</span>
+   <h3>Görüntü</h3>
+   <p>
+    Gözler ışık, renk, kenar, çizgi ve şekil gibi
+    özellikleri algılar. Görsel sistem bu bilgileri
+    işlemeye başlar.
+   </p>
+  </div>
+
+  <div class="brain-step" data-num="02">
+   <span>02 — ÖRÜNTÜLER</span>
+   <h3>Karşılaştırma</h3>
+   <p>
+    Beyin, görüntünün özelliklerini daha önce
+    öğrenilmiş şekiller ve tanıdık örüntülerle
+    ilişkilendirir.
+   </p>
+  </div>
+
+  <div class="brain-step" data-num="03">
+   <span>03 — YORUMLAMA</span>
+   <h3>Anlam</h3>
+   <p>
+    Belirsiz görüntü tanıdık bir şekil olarak
+    algılanabilir. Yeni bilgi geldikçe yorum
+    değişebilir.
+   </p>
+  </div>
+ </div>
+
+ <div class="callout">
+  <strong>İKİ YÖNLÜ İŞLEME</strong>
+  <p>
+   <b>Bottom-up:</b> Algının görsel özelliklerden başlaması.
+   <b>Top-down:</b> Önceki bilgiler, beklentiler ve bağlamın
+   algıyı etkilemesi. Pareidolia, bu iki yönün birlikte
+   nasıl çalışabildiğini anlamamıza yardımcı olur.
+  </p>
+ </div>
+</section>
+
+<!-- FACE RECOGNITION -->
+
+<section class="section dark" id="faces">
+ <div class="face-section">
+  <div class="face-copy">
+   <div class="section-number">03 / YÜZ TANIMA</div>
+   <h2>Neden her yerde<br><em>yüz görüyoruz?</em></h2>
+
+   <p>
+    İnsanlar yüzleri tanımaya oldukça duyarlıdır.
+    Çünkü yüzler, sosyal yaşamda kimlik, dikkat yönü
+    ve duygu gibi önemli bilgiler taşır.
+   </p>
+
+   <p>
+    Bu duyarlılık bazen yüz olmayan nesnelerde de
+    yüz algılamamıza yol açar. İki koyu nokta ve
+    onların altında bir çizgi, zihnimizde bir yüz
+    düzenini çağrıştırabilir.
+   </p>
+
+   <p>
+    Araştırmalar, yüz benzeri nesnelerin beyinde
+    gerçek yüzlerle ilişkili bazı erken görsel
+    tepkileri tetikleyebildiğini gösteriyor.
+    Ancak beyin daha sonra görüntünün gerçek bir
+    yüz olmadığını ayırt edebilir.
+   </p>
+  </div>
+
+  <div class="face-visual">
+   <div class="face-art">
+    <svg viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg">
+     <path d="M120 18 C48 18 25 76 39 153 C48 215 83 250 120 252 C157 250 192 215 201 153 C215 76 192 18 120 18Z"
+      fill="#a8a68e" opacity=".18" stroke="#c7a477" stroke-width="1.5"/>
+     <path d="M68 112 Q88 90 106 111" fill="none" stroke="#c7a477" stroke-width="3"/>
+     <path d="M134 111 Q152 90 174 112" fill="none" stroke="#c7a477" stroke-width="3"/>
+     <ellipse cx="88" cy="126" rx="7" ry="10" fill="#eee9dc"/>
+     <ellipse cx="153" cy="126" rx="7" ry="10" fill="#eee9dc"/>
+     <path d="M120 130 Q105 160 121 166" fill="none" stroke="#c7a477" stroke-width="2"/>
+     <path d="M87 190 Q120 211 154 190" fill="none" stroke="#c7a477" stroke-width="3"/>
+     <path d="M52 65 Q120 0 188 65" fill="none" stroke="#aab59d" stroke-width="1" opacity=".7"/>
+     <circle cx="120" cy="135" r="115" fill="none" stroke="#aab59d" stroke-width=".5" opacity=".35"/>
+    </svg>
+   </div>
+   <div class="face-caption">FACE DETECTION / VISUAL PATTERN</div>
+  </div>
+ </div>
+
+ <div class="fact-band">
+  <div>
+   <span>YÜZ DUYARLILIĞI</span>
+   <p>Yüz benzeri düzenler, görsel sistemin dikkatini kolayca çekebilir.</p>
+  </div>
+  <div>
+   <span>BEKLENTİ</span>
+   <p>Bir görüntüde ne aradığımız, neyi fark ettiğimizi etkileyebilir.</p>
+  </div>
+  <div>
+   <span>YORUM</span>
+   <p>İlk algı her zaman görüntünün gerçek yapısını yansıtmayabilir.</p>
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="section" id="examples">
+ <div class="section-heading">
+  <div>
+   <div class="section-number">04 / GÖRSEL ARŞİV</div>
+   <h2>Dünya bazen<br><em>yüzünü gösterir.</em></h2>
+  </div>
+  <p>
+   Pareidolia yalnızca bulutlarda görülmez. Doğadaki
+   oluşumlardan mimariye ve günlük eşyalara kadar
+   pek çok yerde karşımıza çıkabilir.
+  </p>
+ </div>
+
+ <div class="gallery">
+  <div class="gallery-item">
+   <img src="../images/pareidolia-clouds.jpg" alt="Bulutlarda yüzü andıran şekil">
+   <div class="gallery-caption">
+    <span>01 / ATMOSFER</span>
+    <h3>Bulutların arasındaki yüzler</h3>
+   </div>
+  </div>
+
+  <div class="gallery-item">
+   <img src="../images/pareidolia-house.jpg" alt="Yüzü andıran bina cephesi">
+   <div class="gallery-caption">
+    <span>02 / MİMARİ</span>
+    <h3>Binanın ifadesi</h3>
+   </div>
+  </div>
+
+  <div class="gallery-item">
+   <img src="../images/pareidolia-rock.jpg" alt="Yüzü andıran kaya oluşumu">
+   <div class="gallery-caption">
+    <span>03 / DOĞA</span>
+    <h3>Kayaların silueti</h3>
+   </div>
+  </div>
+
+  <div class="gallery-item">
+   <img src="../images/pareidolia-face.jpg" alt="Doğal bir yüz benzerliği">
+   <div class="gallery-caption">
+    <span>04 / YÜZ ALGISI</span>
+    <h3>Tanıdık bir düzen</h3>
+   </div>
+  </div>
+
+  <div class="gallery-item">
+   <img src="../images/pareidolia-objects.jpg" alt="Gündelik eşyalarda pareidolia">
+   <div class="gallery-caption">
+    <span>05 / GÜNLÜK HAYAT</span>
+    <h3>Eşyaların yüzleri</h3>
+   </div>
+  </div>
+ </div>
+
+ <p class="gallery-note">
+  Görsellerdeki benzerlikler algısal yorum örnekleridir;
+  nesnelerin gerçek biçimleri değişmez.
+ </p>
+</section>
+
+<!-- INTERACTIVE LAB -->
+
+<section class="section dark" id="lab">
+ <div class="lab-intro">
+  <div>
+   <div class="section-number">05 / THE PERCEPTION LABORATORY</div>
+   <h2>Şimdi sıra <em>sende.</em></h2>
+  </div>
+  <p>
+   Bu bölümde yalnızca okumayacaksın. Görüntülere
+   bakacak, farklı şekilleri keşfedecek ve algının
+   nasıl değiştiğini deneyimleyeceksin.
+  </p>
+ </div>
+
+ <div class="lab-tabs">
+  <button class="lab-tab active" onclick="openLab('hunt',this)">01 · YÜZÜ BUL</button>
+  <button class="lab-tab" onclick="openLab('vase',this)">02 · İKİ ANLAM</button>
+  <button class="lab-tab" onclick="openLab('ambiguous',this)">03 · GÖRÜNTÜYÜ ÇEVİR</button>
+ </div>
+
+ <!-- LAB 1 -->
+
+ <div class="lab-panel active" id="lab-hunt">
+  <div class="lab-panel-head">
+   <div>
+    <h3>Gözlerin neyi yakalıyor?</h3>
+    <p>
+     Altı farklı şekle bak. İçlerinden yüz düzeni
+     oluşturanları seç. İlk izlenimine güven ama
+     şekilleri dikkatle incele.
+    </p>
+   </div>
+   <div class="lab-code">EXPERIMENT / 001</div>
+  </div>
+
+  <div class="face-hunt-grid" id="huntGrid">
+
+   <button class="hunt-tile" data-face="true" aria-label="Birinci şekli seç" onclick="selectTile(this)">
+    <span class="tile-mark">FIG. 01</span>
+    <svg viewBox="0 0 180 160">
+     <path d="M35 30 Q90 5 145 30 L135 125 Q90 150 45 125Z" fill="#aab59d" opacity=".15" stroke="#aab59d"/>
+     <circle cx="65" cy="75" r="10" fill="#c7a477"/>
+     <circle cx="115" cy="75" r="10" fill="#c7a477"/>
+     <path d="M65 108 Q90 125 115 108" stroke="#c7a477" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+   </button>
+
+   <button class="hunt-tile" data-face="false" aria-label="İkinci şekli seç" onclick="selectTile(this)">
+    <span class="tile-mark">FIG. 02</span>
+    <svg viewBox="0 0 180 160">
+     <path d="M25 110 L50 30 L80 105 L105 25 L155 115Z" fill="#aab59d" opacity=".18" stroke="#aab59d" stroke-width="2"/>
+     <circle cx="90" cy="75" r="16" fill="none" stroke="#c7a477" stroke-width="2"/>
+     <path d="M35 130 L145 130" stroke="#c7a477" opacity=".6"/>
+    </svg>
+   </button>
+
+   <button class="hunt-tile" data-face="true" aria-label="Üçüncü şekli seç" onclick="selectTile(this)">
+    <span class="tile-mark">FIG. 03</span>
+    <svg viewBox="0 0 180 160">
+     <path d="M28 48 Q90 10 152 48 L140 125 Q90 150 40 125Z" fill="#bc8069" opacity=".18" stroke="#bc8069"/>
+     <ellipse cx="65" cy="75" rx="8" ry="12" fill="#eee9dc"/>
+     <ellipse cx="115" cy="75" rx="8" ry="12" fill="#eee9dc"/>
+     <path d="M70 110 Q90 92 110 110" fill="none" stroke="#eee9dc" stroke-width="4"/>
+    </svg>
+   </button>
+
+   <button class="hunt-tile" data-face="false" aria-label="Dördüncü şekli seç" onclick="selectTile(this)">
+    <span class="tile-mark">FIG. 04</span>
+    <svg viewBox="0 0 180 160">
+     <path d="M25 80 Q50 20 90 80 Q130 140 155 80" fill="none" stroke="#aab59d" stroke-width="9" stroke-linecap="round"/>
+     <path d="M35 35 L145 125 M145 35 L35 125" stroke="#c7a477" stroke-width="2" opacity=".65"/>
+    </svg>
+   </button>
+
+   <button class="hunt-tile" data-face="true" aria-label="Beşinci şekli seç" onclick="selectTile(this)">
+    <span class="tile-mark">FIG. 05</span>
+    <svg viewBox="0 0 180 160">
+     <path d="M40 30 Q90 5 140 30 L130 130 Q90 145 50 130Z" fill="#aab59d" opacity=".12" stroke="#aab59d"/>
+     <circle cx="65" cy="70" r="8" fill="#c7a477"/>
+     <circle cx="115" cy="70" r="8" fill="#c7a477"/>
+     <path d="M80 90 L100 90" stroke="#c7a477" stroke-width="4"/>
+     <path d="M70 115 Q90 125 110 115" stroke="#c7a477" stroke-width="3" fill="none"/>
+    </svg>
+   </button>
+
+   <button class="hunt-tile" data-face="false" aria-label="Altıncı şekli seç" onclick="selectTile(this)">
+    <span class="tile-mark">FIG. 06</span>
+    <svg viewBox="0 0 180 160">
+     <path d="M20 120 L60 30 L90 110 L125 20 L160 120" fill="none" stroke="#bc8069" stroke-width="7"/>
+     <circle cx="90" cy="65" r="22" fill="none" stroke="#aab59d" stroke-width="2"/>
+     <path d="M30 140 H150" stroke="#c7a477" stroke-width="2"/>
+    </svg>
+   </button>
+
+  </div>
+
+  <div class="lab-actions">
+   <div class="lab-counter" id="huntCounter">0 / 6 ŞEKİL SEÇİLDİ</div>
+   <button class="lab-button" onclick="checkHunt()">SEÇİMLERİ KONTROL ET ↗</button>
+  </div>
+
+  <div class="lab-feedback" id="huntFeedback">
+   Yüz olduğunu düşündüğün şekillere dokun.
+  </div>
+ </div>
+
+ <!-- LAB 2 -->
+
+ <div class="lab-panel" id="lab-vase">
+  <div class="lab-panel-head">
+   <div>
+    <h3>Aynı görüntü, iki farklı yorum.</h3>
+    <p>
+     Bu klasik görsel yanılsamada ön plandaki şekil
+     ile arka plandaki boşluk farklı nesneler gibi
+     algılanabilir.
+    </p>
+   </div>
+   <div class="lab-code">EXPERIMENT / 002</div>
+  </div>
+
+  <div class="illusion-stage">
+   <svg viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <clipPath id="vaseLeft">
+      <path d="M0 0 H270 V310 H0Z"/>
+     </clipPath>
+     <clipPath id="vaseRight">
+      <path d="M270 0 H540 V310 H270Z"/>
+     </clipPath>
+    </defs>
+
+    <rect x="0" y="0" width="540" height="310" fill="#171b16"/>
+
+    <g id="vaseShape">
+     <path d="M190 48
+      C190 80 215 95 222 120
+      C230 155 205 205 190 255
+      L350 255
+      C335 205 310 155 318 120
+      C325 95 350 80 350 48
+      Z" fill="#c7a477"/>
+     <path d="M190 48 H350" stroke="#eee9dc" stroke-width="3"/>
+    </g>
+
+    <g id="faceLeft" fill="#aab59d">
+     <path d="M190 48
+      C160 48 125 55 105 75
+      C125 85 140 95 140 112
+      C140 130 120 138 102 148
+      C120 160 138 170 140 190
+      C142 215 125 230 110 242
+      C145 250 170 252 190 255Z"/>
+    </g>
+
+    <g id="faceRight" fill="#aab59d">
+     <path d="M350 48
+      C380 48 415 55 435 75
+      C415 85 400 95 400 112
+      C400 130 420 138 438 148
+      C420 160 402 170 400 190
+      C398 215 415 230 430 242
+      C395 250 370 252 350 255Z"/>
+    </g>
+
+    <g id="noseMarks" fill="none" stroke="#171b16" stroke-width="2">
+     <path d="M135 109 L150 113 L135 120"/>
+     <path d="M405 109 L390 113 L405 120"/>
+    </g>
+   </svg>
+  </div>
+
+  <div class="illusion-switch">
+   <button class="active" onclick="showVase('vase',this)">Vazo biçimini gör</button>
+   <button onclick="showVase('faces',this)">Yüzleri fark et</button>
+  </div>
+
+  <div class="illusion-explain" id="vaseExplain">
+   İlk bakışta ortadaki açık renkli alanı bir vazo
+   olarak yorumlayabilirsin. Ancak çevresindeki koyu
+   alanlara odaklandığında iki yüz profiline benzeyen
+   şekiller fark edebilirsin. Görsel aynı kalır;
+   dikkatinin yöneldiği alan değişir.
+  </div>
+ </div>
+
+ <!-- LAB 3 -->
+
+ <div class="lab-panel" id="lab-ambiguous">
+  <div class="lab-panel-head">
+   <div>
+    <h3>Gördüğün şey değişebilir mi?</h3>
+    <p>
+     Belirsiz bir şekil, farklı yönlerden veya farklı
+     dikkat noktalarından incelendiğinde başka bir
+     nesneyi çağrıştırabilir.
+    </p>
+   </div>
+   <div class="lab-code">EXPERIMENT / 003</div>
+  </div>
+
+  <div class="ambiguous-stage">
+   <svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">
+    <g id="rabbitDrawing" fill="none" stroke="#c7a477" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M160 160 C135 120 130 30 150 22 C173 17 178 100 185 128"/>
+     <path d="M195 130 C205 85 220 22 240 28 C260 40 232 115 220 153"/>
+     <path d="M120 165 C125 130 165 115 205 125 C252 135 275 170 260 205 C245 240 165 245 130 215 C115 200 112 180 120 165Z"/>
+     <circle cx="205" cy="164" r="5" fill="#c7a477"/>
+     <path d="M245 190 Q270 180 278 195"/>
+     <path d="M278 195 L288 188 M278 195 L290 201"/>
+    </g>
+
+    <g id="duckDrawing" fill="none" stroke="#aab59d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+     <path d="M130 160 C145 120 180 112 210 130 C235 145 250 170 260 195 C235 225 170 235 135 210 C115 195 115 175 130 160Z"/>
+     <path d="M205 135 C200 110 205 85 230 80 C250 78 265 95 265 115"/>
+     <path d="M260 115 L315 125 L265 140"/>
+     <circle cx="244" cy="100" r="5" fill="#aab59d"/>
+     <path d="M125 195 Q95 205 75 190"/>
+    </g>
+   </svg>
+  </div>
+
+  <div class="ambiguous-controls">
+   <button class="active" onclick="showAmbiguous('rabbit',this)">İlk yorum: Tavşan</button>
+   <button onclick="showAmbiguous('duck',this)">İkinci yorum: Ördek</button>
+  </div>
+
+  <div class="illusion-explain" id="ambiguousExplain">
+   Şeklin bazı parçalarına odaklandığında kulakları
+   ve başı olan bir tavşan hayal edebilirsin.
+   Aynı çizgilerin farklı yorumlanması, görsel
+   algının tek bir anlama bağlı olmadığını gösterir.
+  </div>
+ </div>
+
+ <p class="lab-disclaimer">
+  Bu bölümdeki çizimler eğitim amacıyla hazırlanmış
+  basitleştirilmiş görsel örneklerdir. Klinik veya
+  standartlaştırılmış psikolojik test değildir.
+ </p>
+</section>
+
+<!-- EXPLANATION -->
+
+<section class="section" id="meaning">
+ <div class="explanation">
+  <div>
+   <div class="section-number">06 / ALGININ SINIRLARI</div>
+   <h2>Gördüğümüz her şey<br><em>gerçek mi?</em></h2>
+  </div>
+
+  <div class="explanation-text">
+   <p>
+    Pareidolia, insan algısının doğal özelliklerinden
+    biridir. Bir nesnede yüz görmek, orada gerçekten
+    bir yüz bulunduğu anlamına gelmez.
+   </p>
+
+   <p>
+    Özellikle belirsiz görüntülerde beklentilerimiz
+    ve dikkatimiz algımızı etkileyebilir. Aynı fotoğrafı
+    inceleyen iki kişi farklı şekiller fark edebilir.
+   </p>
+
+   <p>
+    Bu nedenle algıladığımız şey ile görüntünün
+    fiziksel olarak içerdiği özellikleri birbirinden
+    ayırmak önemlidir.
+   </p>
+
+   <div class="fact-list">
+    <div class="fact-row">
+     <span>GERÇEK</span>
+     <p>Pareidolia, birçok insanın yaşayabildiği normal bir algı olgusudur.</p>
+    </div>
+    <div class="fact-row">
+     <span>YANILGI</span>
+     <p>Bir nesnede yüz görmek, gizli bir mesaj veya gerçek bir yüz bulunduğunu kanıtlamaz.</p>
+    </div>
+    <div class="fact-row">
+     <span>SONUÇ</span>
+     <p>Algı, duyusal bilgi ile deneyim ve beklentilerin etkileşimi içinde oluşur.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- END -->
+
+<section class="section dark">
+ <div class="end-note">
+  <div class="symbol">◉</div>
+  <h2>Belki de dünya değişmedi.<br><em>Sadece ona bakışın değişti.</em></h2>
+  <p>
+   Bir sonraki kez bulutlarda bir yüz gördüğünde,
+   bir duvarı bir siluete benzettiğinde veya sıradan
+   bir nesnede bir ifade fark ettiğinde, zihninin
+   nasıl anlam ürettiğini hatırla.
+  </p>
+ </div>
+</section>
+
+<section class="sources">
+ <div class="section-number">RESEARCH NOTES / KAYNAKLAR</div>
+ <h3>Bilimsel okumalar</h3>
+
+ <a href="https://www.nature.com/articles/s41467-020-18325-8" target="_blank" rel="noopener">
+  01 — Rapid and dynamic processing of face pareidolia in the human brain · Nature Communications (2020)
+ </a>
+
+ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6290235/" target="_blank" rel="noopener">
+  02 — Neural mechanisms underlying visual pareidolia processing: An fMRI study
+ </a>
+</section>
+
+<footer>
+ <div>THE <b>OTHER</b> SIDE</div>
+ <div>BEYOND WHAT WE KNOW · 2026</div>
+</footer>
+
+<script>
+
+/* SAYFA İLERLEMESİ */
+
+window.addEventListener("scroll",function(){
+ const top=document.documentElement.scrollTop;
+ const height=document.documentElement.scrollHeight-window.innerHeight;
+ const value=height>0?(top/height)*100:0;
+ document.getElementById("progress").style.width=value+"%";
+});
+
+
+/* LAB SEKME GEÇİŞLERİ */
+
+function openLab(name,button){
+ document.querySelectorAll(".lab-tab").forEach(function(tab){
+  tab.classList.remove("active");
+ });
+
+ document.querySelectorAll(".lab-panel").forEach(function(panel){
+  panel.classList.remove("active");
+ });
+
+ button.classList.add("active");
+ document.getElementById("lab-"+name).classList.add("active");
+}
+
+
+/* DENEY 1 — YÜZÜ BUL */
+
+let selectedTiles=[];
+
+function selectTile(tile){
+ if(tile.classList.contains("found") || tile.classList.contains("missed")){
+  return;
+ }
+
+ if(tile.classList.contains("selected")){
+  tile.classList.remove("selected");
+  selectedTiles=selectedTiles.filter(function(item){
+   return item!==tile;
+  });
+ }else{
+  tile.classList.add("selected");
+  selectedTiles.push(tile);
+ }
+
+ document.getElementById("huntCounter").textContent=
+ selectedTiles.length+" / 6 ŞEKİL SEÇİLDİ";
+
+ document.getElementById("huntFeedback").textContent=
+ "Seçimlerini tamamladığında kontrol et.";
+}
+
+function checkHunt(){
+ const tiles=document.querySelectorAll(".hunt-tile");
+ let correct=0;
+ let wrong=0;
+
+ tiles.forEach(function(tile){
+  const shouldSelect=tile.dataset.face==="true";
+  const selected=tile.classList.contains("selected");
+
+  tile.classList.remove("selected");
+
+  if(shouldSelect && selected){
+   tile.classList.add("found");
+   correct++;
+  }else if(!shouldSelect && selected){
+   tile.classList.add("missed");
+   wrong++;
+  }else if(shouldSelect){
+   tile.classList.add("found");
+  }
+ });
+
+ document.getElementById("huntFeedback").textContent=
+ correct+" doğru seçim, "+wrong+
+ " hatalı seçim. Yeşil çerçeveler yüz düzeni içeren şekilleri gösteriyor.";
+
+ document.getElementById("huntCounter").textContent=
+ correct+" / 3 DOĞRU";
+}
+
+
+/* DENEY 2 — VAZO / YÜZLER */
+
+function showVase(type,button){
+ document.querySelectorAll(".illusion-switch button").forEach(function(btn){
+  btn.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ const vase=document.getElementById("vaseShape");
+ const left=document.getElementById("faceLeft");
+ const right=document.getElementById("faceRight");
+ const marks=document.getElementById("noseMarks");
+ const explain=document.getElementById("vaseExplain");
+
+ if(type==="vase"){
+  vase.style.opacity="1";
+  left.style.opacity=".15";
+  right.style.opacity=".15";
+  marks.style.opacity=".15";
+
+  explain.textContent=
+  "Ortadaki açık renkli alanı bir vazo olarak yorumluyorsun. Dikkatin ön plandaki şekle yöneliyor.";
+ }else{
+  vase.style.opacity=".08";
+  left.style.opacity="1";
+  right.style.opacity="1";
+  marks.style.opacity="1";
+
+  explain.textContent=
+  "Şimdi çevredeki şekillere odaklan. İki yüz profiline benzeyen alanları fark edebilirsin. Aynı görüntüde ön plan ve arka plan farklı biçimde algılanabilir.";
+ }
+}
+
+
+/* DENEY 3 — ŞEKİL DEĞİŞTİRME */
+
+function showAmbiguous(type,button){
+ document.querySelectorAll(".ambiguous-controls button").forEach(function(btn){
+  btn.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ const rabbit=document.getElementById("rabbitDrawing");
+ const duck=document.getElementById("duckDrawing");
+ const explain=document.getElementById("ambiguousExplain");
+
+ if(type==="rabbit"){
+  rabbit.style.display="block";
+  duck.style.display="none";
+
+  explain.textContent=
+  "Bu çizimde yukarı uzanan iki şekli kulak, öndeki çıkıntıyı ise burun olarak yorumladığında tavşan figürü oluşur.";
+ }else{
+  rabbit.style.display="none";
+  duck.style.display="block";
+
+  explain.textContent=
+  "Şimdi aynı alanı bir ördek başı ve gagası olarak yorumluyoruz. Bu çizim iki ayrı görsel yorumun nasıl oluşturulabileceğini anlatan basitleştirilmiş bir örnektir.";
+ }
+}
+
+</script>
+
+</body>
+</html>

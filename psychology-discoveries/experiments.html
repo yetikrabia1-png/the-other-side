@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psikolojinin Tartışmalı Deneyleri | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#171817;
+ --deep:#111311;
+ --panel:#20221f;
+ --panel2:#292b26;
+ --cream:#eee9dd;
+ --muted:#aaa69a;
+ --gold:#c5a477;
+ --rust:#b77d68;
+ --sage:#9eaa96;
+ --line:rgba(215,195,158,.19);
+ --blue:#879ca4;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.75;
+ overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+
+::selection{background:var(--gold);color:#171817}
+
+.progress-track{
+ position:fixed;
+ top:0;left:0;
+ width:100%;
+ height:3px;
+ z-index:1000;
+ background:transparent;
+}
+.progress-bar{
+ height:100%;
+ width:0;
+ background:var(--gold);
+}
+
+header{
+ height:78px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ border-bottom:1px solid var(--line);
+ background:rgba(23,24,23,.95);
+ position:relative;
+ z-index:10;
+}
+
+.logo{
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ letter-spacing:3px;
+}
+
+.logo span{color:var(--gold)}
+
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:28px;
+ font-size:12px;
+ color:var(--muted);
+}
+
+.back-link{
+ border:1px solid var(--line);
+ padding:9px 15px;
+ transition:.3s;
+}
+.back-link:hover{
+ border-color:var(--gold);
+ color:var(--gold);
+}
+
+.hero{
+ min-height:640px;
+ padding:85px 8% 90px;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:65px;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:520px;
+ height:520px;
+ border:1px solid rgba(197,164,119,.08);
+ border-radius:50%;
+ right:-130px;
+ top:50px;
+ box-shadow:0 0 0 55px rgba(197,164,119,.025),
+ 0 0 0 110px rgba(197,164,119,.018);
+ pointer-events:none;
+}
+
+.eyebrow{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2.5px;
+ margin-bottom:24px;
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(42px,6vw,76px);
+ line-height:1.08;
+ font-weight:500;
+ max-width:650px;
+ margin-bottom:25px;
+}
+
+.hero h1 em{
+ color:var(--gold);
+ font-weight:500;
+}
+
+.hero-description{
+ max-width:510px;
+ color:var(--muted);
+ font-size:14px;
+ line-height:2;
+}
+
+.hero-meta{
+ display:flex;
+ gap:28px;
+ margin-top:35px;
+ padding-top:22px;
+ border-top:1px solid var(--line);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ color:var(--muted);
+ letter-spacing:1px;
+}
+
+.hero-visual{
+ position:relative;
+ min-height:440px;
+}
+
+.hero-visual img{
+ height:440px;
+ filter:brightness(.72) saturate(.65);
+}
+
+.hero-visual:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,var(--bg),transparent 35%),
+ linear-gradient(0deg,var(--bg),transparent 45%);
+}
+
+.image-note{
+ position:absolute;
+ z-index:2;
+ bottom:25px;
+ right:22px;
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ color:#d9d0bf;
+ letter-spacing:1px;
+}
+
+.intro-strip{
+ background:var(--panel);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ padding:30px 8%;
+ display:grid;
+ grid-template-columns:180px 1fr;
+ gap:35px;
+ align-items:center;
+}
+
+.intro-label{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.intro-strip p{
+ color:#c2bdb1;
+ font-size:13px;
+ max-width:850px;
+ line-height:1.9;
+}
+
+.contents{
+ padding:55px 8%;
+ display:grid;
+ grid-template-columns:180px 1fr;
+ gap:35px;
+ border-bottom:1px solid var(--line);
+}
+
+.contents-label{
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ color:var(--gold);
+ letter-spacing:2px;
+}
+
+.contents-links{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+}
+
+.contents-links a{
+ border:1px solid var(--line);
+ padding:9px 14px;
+ font-size:11px;
+ color:var(--muted);
+ transition:.25s;
+}
+.contents-links a:hover{
+ color:var(--cream);
+ border-color:var(--gold);
+}
+
+.section{
+ padding:100px 9%;
+}
+
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:30px;
+ margin-bottom:48px;
+}
+
+.section-kicker{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:13px;
+}
+
+.section-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,4vw,46px);
+ font-weight:500;
+ line-height:1.2;
+}
+
+.section-heading p{
+ max-width:370px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.case{
+ margin-bottom:100px;
+}
+
+.case:last-child{margin-bottom:0}
+
+.case-topline{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-top:1px solid var(--line);
+ padding:17px 0;
+ margin-bottom:25px;
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ color:var(--muted);
+ letter-spacing:1.5px;
+}
+
+.case-number{color:var(--gold)}
+
+.case-grid{
+ display:grid;
+ grid-template-columns:.85fr 1.15fr;
+ gap:55px;
+ align-items:start;
+}
+
+.case-image{
+ position:relative;
+ min-height:430px;
+ background:var(--panel);
+}
+
+.case-image img{
+ height:430px;
+ filter:brightness(.78) saturate(.65);
+}
+
+.case-image-caption{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:35px 20px 17px;
+ background:linear-gradient(transparent,rgba(0,0,0,.8));
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1px;
+ color:#e0d9cc;
+}
+
+.case-content h3{
+ font-family:'Playfair Display',serif;
+ font-size:34px;
+ font-weight:500;
+ line-height:1.2;
+ margin-bottom:10px;
+}
+
+.case-subtitle{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:1px;
+ margin-bottom:24px;
+}
+
+.case-content>p{
+ color:#c2bdb2;
+ font-size:13px;
+ line-height:2;
+ margin-bottom:20px;
+}
+
+.info-line{
+ display:grid;
+ grid-template-columns:125px 1fr;
+ gap:18px;
+ padding:15px 0;
+ border-top:1px solid var(--line);
+}
+
+.info-line strong{
+ font-family:'DM Mono',monospace;
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:1px;
+ font-weight:400;
+ padding-top:4px;
+}
+
+.info-line span{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.case-verdict{
+ margin-top:24px;
+ padding:20px 22px;
+ border-left:2px solid var(--rust);
+ background:rgba(183,125,104,.08);
+}
+
+.case-verdict small{
+ display:block;
+ font-family:'DM Mono',monospace;
+ color:var(--rust);
+ font-size:9px;
+ letter-spacing:1.5px;
+ margin-bottom:8px;
+}
+
+.case-verdict p{
+ font-size:12px;
+ color:#d0c7b9;
+ line-height:1.9;
+}
+
+/* farklı düzen: Asch */
+
+.case.reverse .case-grid{
+ grid-template-columns:1.15fr .85fr;
+}
+.case.reverse .case-image{order:2}
+.case.reverse .case-content{order:1}
+
+/* Stanford özel yatay düzen */
+
+.stanford{
+ background:var(--deep);
+ padding:75px 8%;
+ margin:0 -9%;
+}
+
+.stanford .case-grid{
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+}
+
+.stanford .case-image,
+.stanford .case-image img{height:390px;min-height:390px}
+
+.stanford .case-content h3{font-size:39px}
+
+.stanford .case-topline{border-color:rgba(197,164,119,.25)}
+
+.fact-band{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:1px;
+ background:var(--line);
+ border:1px solid var(--line);
+ margin-top:40px;
+}
+
+.fact{
+ background:var(--deep);
+ padding:23px;
+}
+.fact strong{
+ display:block;
+ font-family:'Playfair Display',serif;
+ color:var(--gold);
+ font-size:25px;
+ font-weight:500;
+ margin-bottom:8px;
+}
+.fact span{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.7;
+}
+
+/* deneyleri karşılaştırma */
+
+.comparison{
+ background:#20231f;
+ padding:85px 8%;
+}
+
+.comparison-intro{
+ display:flex;
+ justify-content:space-between;
+ gap:30px;
+ align-items:end;
+ margin-bottom:35px;
+}
+
+.comparison h2{
+ font-family:'Playfair Display',serif;
+ font-size:39px;
+ font-weight:500;
+}
+
+.comparison-intro p{
+ max-width:390px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.table-wrap{overflow-x:auto}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:650px;
+}
+
+th{
+ text-align:left;
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.3px;
+ color:var(--gold);
+ font-weight:400;
+ padding:17px 14px;
+ border-bottom:1px solid var(--line);
+}
+
+td{
+ padding:18px 14px;
+ border-bottom:1px solid rgba(255,255,255,.07);
+ font-size:11px;
+ color:#c0bbae;
+ vertical-align:top;
+ line-height:1.8;
+}
+
+td:first-child{
+ color:var(--cream);
+ font-weight:600;
+}
+
+/* Robbers Cave */
+
+.robbers{
+ padding:100px 9%;
+}
+
+.robbers-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+}
+
+.robbers-image{
+ height:470px;
+ position:relative;
+}
+.robbers-image img{
+ height:100%;
+ filter:brightness(.72) saturate(.6);
+}
+
+.robbers-text h2{
+ font-family:'Playfair Display',serif;
+ font-size:42px;
+ font-weight:500;
+ line-height:1.2;
+ margin-bottom:20px;
+}
+
+.robbers-text>p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:20px;
+}
+
+.phase{
+ display:grid;
+ grid-template-columns:35px 1fr;
+ gap:15px;
+ padding:17px 0;
+ border-top:1px solid var(--line);
+}
+.phase-number{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:11px;
+}
+.phase h4{
+ font-size:13px;
+ font-weight:600;
+ margin-bottom:5px;
+}
+.phase p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+/* etik */
+
+.ethics{
+ background:#111613;
+ padding:100px 8%;
+ position:relative;
+ overflow:hidden;
+}
+
+.ethics:after{
+ content:"ETHICS";
+ position:absolute;
+ right:-25px;
+ top:20px;
+ font-family:'Playfair Display',serif;
+ font-size:150px;
+ color:rgba(197,164,119,.035);
+ pointer-events:none;
+}
+
+.ethics-heading{
+ max-width:700px;
+ margin-bottom:55px;
+ position:relative;
+ z-index:1;
+}
+.ethics-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(34px,4vw,50px);
+ font-weight:500;
+ margin-bottom:17px;
+}
+.ethics-heading p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:2;
+}
+
+.ethics-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:0;
+ border-top:1px solid var(--line);
+ border-left:1px solid var(--line);
+ position:relative;
+ z-index:1;
+}
+
+.ethic-item{
+ padding:28px 25px;
+ border-right:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ min-height:190px;
+}
+.ethic-item span{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+}
+.ethic-item h3{
+ font-family:'Playfair Display',serif;
+ font-size:21px;
+ font-weight:500;
+ margin:17px 0 9px;
+}
+.ethic-item p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.9;
+}
+
+/* interaktif bölüm */
+
+.lab{
+ padding:100px 9%;
+}
+
+.lab-intro{
+ display:grid;
+ grid-template-columns:1fr .8fr;
+ gap:50px;
+ align-items:end;
+ margin-bottom:45px;
+}
+.lab-intro h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(34px,4vw,49px);
+ font-weight:500;
+ line-height:1.2;
+}
+.lab-intro p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:2;
+}
+
+.scenario{
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:35px;
+}
+
+.scenario-top{
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ margin-bottom:25px;
+}
+.scenario-top span{
+ color:var(--gold);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.scenario h3{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-weight:500;
+ margin-bottom:13px;
+}
+.scenario-question{
+ color:#c8c1b4;
+ font-size:13px;
+ line-height:1.9;
+ max-width:780px;
+ margin-bottom:25px;
+}
+
+.scenario-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.scenario-options button{
+ background:var(--panel2);
+ border:1px solid var(--line);
+ color:var(--cream);
+ padding:17px;
+ text-align:left;
+ font-family:'DM Sans',sans-serif;
+ font-size:12px;
+ line-height:1.7;
+ cursor:pointer;
+ transition:.25s;
+}
+.scenario-options button:hover{
+ border-color:var(--gold);
+ background:#30342c;
+}
+.scenario-options button.selected{
+ border-color:var(--gold);
+ background:rgba(197,164,119,.12);
+}
+
+.feedback{
+ margin-top:22px;
+ padding:20px;
+ background:rgba(158,170,150,.08);
+ border-left:2px solid var(--sage);
+ display:none;
+}
+.feedback.show{display:block}
+.feedback strong{
+ display:block;
+ color:var(--sage);
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:1px;
+ margin-bottom:8px;
+}
+.feedback p{
+ color:#c8c2b6;
+ font-size:12px;
+ line-height:1.9;
+}
+
+.next-question{
+ display:inline-block;
+ margin-top:20px;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:transparent;
+ padding:11px 18px;
+ font-size:11px;
+ cursor:pointer;
+ transition:.25s;
+}
+.next-question:hover{
+ background:var(--gold);
+ color:var(--deep);
+}
+
+.lab-progress{
+ height:2px;
+ background:#3a3c35;
+ margin-bottom:28px;
+}
+.lab-progress div{
+ height:100%;
+ width:33.33%;
+ background:var(--gold);
+ transition:.3s;
+}
+
+/* kapanış */
+
+.closing{
+ padding:95px 9%;
+ background:#242720;
+ text-align:center;
+}
+
+.closing .eyebrow{margin-bottom:20px}
+.closing h2{
+ max-width:800px;
+ margin:0 auto 22px;
+ font-family:'Playfair Display',serif;
+ font-size:clamp(32px,4.5vw,54px);
+ line-height:1.25;
+ font-weight:500;
+}
+.closing h2 em{color:var(--gold)}
+.closing p{
+ max-width:650px;
+ margin:auto;
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+}
+
+.sources{
+ padding:65px 9%;
+ border-top:1px solid var(--line);
+}
+.sources h3{
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ font-weight:500;
+ margin-bottom:20px;
+}
+.source-list{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px 35px;
+}
+.source-list p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.8;
+ padding-bottom:12px;
+ border-bottom:1px solid rgba(255,255,255,.07);
+}
+.source-list strong{color:#d8d0c1;font-weight:500}
+
+footer{
+ padding:25px 8%;
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ color:var(--muted);
+ font-family:'DM Mono',monospace;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+@media(max-width:850px){
+ header{padding:0 5%;height:68px}
+ .header-right{gap:12px}
+ .hero{
+  grid-template-columns:1fr;
+  padding:65px 7%;
+  gap:35px;
+ }
+ .hero-visual,.hero-visual img{min-height:300px;height:300px}
+ .intro-strip,.contents{
+  grid-template-columns:1fr;
+  gap:15px;
+ }
+ .section{padding:75px 7%}
+ .case-grid,.case.reverse .case-grid{
+  grid-template-columns:1fr;
+  gap:30px;
+ }
+ .case.reverse .case-image,.case.reverse .case-content{
+  order:initial;
+ }
+ .case-image,.case-image img{height:330px;min-height:330px}
+ .stanford{margin:0 -7%;padding:60px 7%}
+ .stanford .case-grid{grid-template-columns:1fr}
+ .comparison{padding:70px 7%}
+ .robbers-layout{grid-template-columns:1fr}
+ .robbers-image{height:350px}
+ .ethics-grid{grid-template-columns:repeat(2,1fr)}
+ .lab-intro{grid-template-columns:1fr;gap:15px}
+ .source-list{grid-template-columns:1fr}
+}
+
+@media(max-width:520px){
+ .logo{font-size:17px}
+ .header-right{font-size:10px}
+ .back-link{padding:7px 9px}
+ .hero h1{font-size:43px}
+ .hero-meta{gap:13px;font-size:8px;flex-wrap:wrap}
+ .section-heading{display:block}
+ .section-heading p{margin-top:15px}
+ .case-content h3{font-size:29px}
+ .info-line{grid-template-columns:95px 1fr;gap:10px}
+ .fact-band{grid-template-columns:1fr}
+ .comparison-intro{display:block}
+ .comparison-intro p{margin-top:15px}
+ .robbers-text h2{font-size:34px}
+ .ethics-grid{grid-template-columns:1fr}
+ .scenario{padding:23px 17px}
+ .scenario-options{grid-template-columns:1fr}
+ .closing{padding:75px 7%}
+ footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-track">
+ <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header>
+ <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+ <div class="header-right">
+  <span>PSİKOLOJİ ARŞİVİ</span>
+  <a href="../psychology.html" class="back-link">← Psikolojiye dön</a>
+ </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div>
+  <div class="eyebrow">RESEARCH FILE · 006 / HUMAN BEHAVIOR</div>
+  <h1>Psikolojinin <em>Tartışmalı</em> Deneyleri</h1>
+  <p class="hero-description">
+   İnsan davranışını anlamak için yapılan bazı araştırmalar,
+   bilim tarihinin en büyük sorularından birini ortaya çıkardı:
+   Bir şeyi öğrenmek uğruna insanlara ne kadar ileri gidilebilir?
+   Bu dosyada psikolojinin en çok tartışılan deneylerini,
+   bulgularını ve etik sınırlarını inceliyoruz.
+  </p>
+  <div class="hero-meta">
+   <span>ARAŞTIRMA TARİHİ</span>
+   <span>ETİK VE DAVRANIŞ</span>
+   <span>OKUMA · 14 DK</span>
+  </div>
+ </div>
+
+ <div class="hero-visual">
+  <img src="../images/experiments-hero.jpg" alt="Psikoloji araştırmalarını simgeleyen arşiv ve laboratuvar atmosferi">
+  <div class="image-note">ARCHIVE / HUMAN STUDIES</div>
+ </div>
+</section>
+
+<div class="intro-strip">
+ <div class="intro-label">BU DOSYANIN AMACI</div>
+ <p>
+  Bu deneyleri yalnızca şaşırtıcı sonuçları nedeniyle değil,
+  bilimsel yöntemleri, yorumlanma biçimleri ve katılımcı hakları
+  açısından da ele alıyoruz. Bir araştırmanın etkileyici olması,
+  onun kusursuz veya etik olduğu anlamına gelmez.
+ </p>
+</div>
+
+<nav class="contents">
+ <div class="contents-label">DOSYA İÇERİĞİ</div>
+ <div class="contents-links">
+  <a href="#milgram">Milgram deneyi</a>
+  <a href="#stanford">Stanford hapishanesi</a>
+  <a href="#albert">Küçük Albert</a>
+  <a href="#asch">Asch deneyi</a>
+  <a href="#robbers">Robbers Cave</a>
+  <a href="#comparison">Karşılaştırma</a>
+  <a href="#ethics">Etik sınırlar</a>
+  <a href="#lab">Etik laboratuvarı</a>
+ </div>
+</nav>
+
+<!-- MILGRAM -->
+
+<section class="section" id="milgram">
+ <div class="section-heading">
+  <div>
+   <div class="section-kicker">DOSYA 01 · OTORİTE</div>
+   <h2>Bir emir karşısında<br>insan ne yapar?</h2>
+  </div>
+  <p>
+   Otoriteye itaat, sosyal psikolojinin en önemli araştırma
+   konularından biridir. Milgram'ın çalışması, sıradan insanların
+   otorite karşısındaki kararlarını incelemeyi amaçladı.
+  </p>
+ </div>
+
+ <article class="case">
+  <div class="case-topline">
+   <span class="case-number">EXPERIMENT 001</span>
+   <span>YALE ÜNİVERSİTESİ · 1961–1963</span>
+  </div>
+
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/milgram.jpg" alt="Milgram deneyini temsil eden psikoloji laboratuvarı">
+    <div class="case-image-caption">OTORİTE · İTAAT · KARAR VERME</div>
+   </div>
+
+   <div class="case-content">
+    <h3>Milgram İtaat Deneyi</h3>
+    <div class="case-subtitle">Stanley Milgram · 1960'lı yıllar</div>
+
+    <p>
+     Stanley Milgram, insanların bir otorite figürünün talimatlarına
+     ne ölçüde uyduğunu araştırdı. Çalışmanın temel sorusu şuydu:
+     Bir kişi, yaptığı şeyin başka birine zarar verebileceğini
+     düşünse bile otoritenin yönlendirmesini takip eder mi?
+    </p>
+
+    <div class="info-line">
+     <strong>ARAŞTIRMA SORUSU</strong>
+     <span>Otorite figürünün varlığı, insanların ahlaki kararlarını ve davranışlarını nasıl etkiler?</span>
+    </div>
+
+    <div class="info-line">
+     <strong>YÖNTEM</strong>
+     <span>Katılımcılara bir öğrenme ve hafıza araştırmasına katıldıkları söylendi. Deneyde öğretmen rolündeki kişiler, diğer katılımcının yanıtlarına göre elektrik şoku verdiğini düşündükleri bir düzenekle karşılaştı. Düzenek gerçek şok üretmiyordu.</span>
+    </div>
+
+    <div class="info-line">
+     <strong>BULGULAR</strong>
+     <span>Katılımcıların bir bölümü, araştırmacının yönlendirmesi altında beklediklerinden daha ileri düzeyde talimatları izledi. Sonuçlar, otoritenin davranış üzerindeki etkisini tartışmaya açtı.</span>
+    </div>
+
+    <div class="case-verdict">
+     <small>BUGÜN NEDEN TARTIŞILIYOR?</small>
+     <p>
+      Katılımcıların yaşadığı stres, araştırmanın yanıltıcı bilgilendirme
+      içermesi ve deneyden ayrılma özgürlüğünün ne ölçüde hissedildiği
+      etik tartışmaların merkezindedir. Ayrıca sonuçların yalnızca
+      körü körüne itaat olarak yorumlanamayacağı da belirtilmiştir.
+     </p>
+    </div>
+   </div>
+  </div>
+ </article>
+
+ <!-- STANFORD -->
+
+ <article class="case" id="stanford">
+  <div class="stanford">
+   <div class="case-topline">
+    <span class="case-number">EXPERIMENT 002</span>
+    <span>STANFORD ÜNİVERSİTESİ · 1971</span>
+   </div>
+
+   <div class="case-grid">
+    <div class="case-content">
+     <div class="section-kicker">ROL VE GÜÇ İLİŞKİLERİ</div>
+     <h3>Stanford Hapishane Deneyi</h3>
+     <div class="case-subtitle">Philip Zimbardo · 1971</div>
+
+     <p>
+      Bu araştırma, insanların kendilerine verilen sosyal rollere
+      ve içinde bulundukları kurumsal ortama nasıl tepki
+      gösterebileceğini incelemek amacıyla tasarlandı.
+     </p>
+
+     <div class="info-line">
+      <strong>ARAŞTIRMA SORUSU</strong>
+      <span>İnsan davranışını kişilik özellikleri mi, yoksa içinde bulunulan sosyal ortam ve güç ilişkileri mi şekillendirir?</span>
+     </div>
+
+     <div class="info-line">
+      <strong>YÖNTEM</strong>
+      <span>Üniversite öğrencileri, yapay bir hapishane ortamında mahkûm ve gardiyan rollerine ayrıldı. Araştırmacılar, bu rollerin davranışlar üzerindeki etkisini gözlemlemeyi amaçladı.</span>
+     </div>
+
+     <div class="info-line">
+      <strong>SONUÇ VE SÜREÇ</strong>
+      <span>Araştırma planlanandan önce sonlandırıldı. Katılımcılar arasında ciddi psikolojik rahatsızlıklar ve güç dengesizlikleri ortaya çıktığı bildirildi.</span>
+     </div>
+
+     <div class="case-verdict">
+      <small>SONRADAN GELEN ELEŞTİRİLER</small>
+      <p>
+       Çalışmanın yöntemleri, araştırmacının sürece müdahalesi,
+       katılımcıların araştırmanın beklentilerini anlamış olma
+       ihtimali ve sonuçların genellenebilirliği eleştirildi.
+       Bu nedenle deney, bugün güçlü bir bilimsel kanıttan çok
+       yöntem ve etik tartışmalarının örneği olarak incelenir.
+      </p>
+     </div>
+    </div>
+
+    <div class="case-image">
+     <img src="../images/stanford-prison.jpg" alt="Stanford hapishane deneyini temsil eden boş koridor">
+     <div class="case-image-caption">SOCIAL ROLES / POWER / ENVIRONMENT</div>
+    </div>
+   </div>
+
+   <div class="fact-band">
+    <div class="fact">
+     <strong>1971</strong>
+     <span>Araştırmanın gerçekleştirildiği yıl.</span>
+    </div>
+    <div class="fact">
+     <strong>6 gün</strong>
+     <span>Çalışma, başlangıçta planlanandan çok daha erken sona erdi.</span>
+    </div>
+    <div class="fact">
+     <strong>Yöntem</strong>
+     <span>Sonraki yıllarda araştırmanın bilimsel geçerliliği yoğun biçimde sorgulandı.</span>
+    </div>
+   </div>
+  </div>
+ </article>
+
+ <!-- LITTLE ALBERT -->
+
+ <article class="case" id="albert">
+  <div class="case-topline">
+   <span class="case-number">EXPERIMENT 003</span>
+   <span>JOHNS HOPKINS · 1920</span>
+  </div>
+
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/little-albert.jpg" alt="Klasik koşullanma ve öğrenme araştırmasını temsil eden görsel">
+    <div class="case-image-caption">LEARNING · CONDITIONING · FEAR</div>
+   </div>
+
+   <div class="case-content">
+    <h3>Küçük Albert Deneyi</h3>
+    <div class="case-subtitle">John B. Watson ve Rosalie Rayner · 1920</div>
+
+    <p>
+     Davranışçı psikolojinin tarihindeki en bilinen araştırmalardan
+     biridir. Çalışma, duygusal tepkilerin öğrenme yoluyla
+     oluşup oluşamayacağını incelemeyi amaçladı.
+    </p>
+
+    <div class="info-line">
+     <strong>ARAŞTIRMA SORUSU</strong>
+     <span>Bir başlangıçta nötr olan uyaran, başka bir uyaranla eşleştirildiğinde korku tepkisi oluşturabilir mi?</span>
+    </div>
+
+    <div class="info-line">
+     <strong>YÖNTEM</strong>
+     <span>Bir bebek olan Albert'e başlangıçta nötr tepkiler verdiği bazı uyaranlar gösterildi. Bunlardan biri, rahatsız edici yüksek bir sesle ilişkilendirildi. Araştırmacılar, zaman içinde bebeğin tepkilerindeki değişimi gözlemledi.</span>
+    </div>
+
+    <div class="info-line">
+     <strong>BULGULAR</strong>
+     <span>Araştırmacılar, öğrenilmiş korku tepkisinin bazı benzer uyaranlara da genellenebildiğini ileri sürdü. Ancak çalışmanın bulguları ve yorumları günümüzde dikkatle değerlendirilmektedir.</span>
+    </div>
+
+    <div class="case-verdict">
+     <small>ETİK VE BİLİMSEL SORUNLAR</small>
+     <p>
+      Araştırmaya katılan kişinin bir bebek olması, korku tepkisi
+      oluşturulması, yeterli takip ve destek sürecinin bulunmaması
+      önemli etik sorunlardır. Ayrıca Albert'in kimliği ve
+      araştırmanın bazı ayrıntıları üzerine bilimsel tartışmalar
+      devam etmiştir.
+     </p>
+    </div>
+   </div>
+  </div>
+ </article>
+
+ <!-- ASCH -->
+
+ <article class="case reverse" id="asch">
+  <div class="case-topline">
+   <span class="case-number">EXPERIMENT 004</span>
+   <span>1951–1956 · SOSYAL PSİKOLOJİ</span>
+  </div>
+
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/asch.jpg" alt="Sosyal uyum ve grup etkisini simgeleyen çizgi karşılaştırma görseli">
+    <div class="case-image-caption">CONFORMITY / GROUP PRESSURE</div>
+   </div>
+
+   <div class="case-content">
+    <h3>Asch Uyum Deneyi</h3>
+    <div class="case-subtitle">Solomon Asch · 1950'li yıllar</div>
+
+    <p>
+     Bazen doğru cevabı açıkça bildiğimiz hâlde, çevremizdeki
+     insanların farklı bir cevap vermesi kararımızı etkileyebilir.
+     Solomon Asch, grup baskısının görsel yargılar üzerindeki
+     etkisini araştırdı.
+    </p>
+
+    <div class="info-line">
+     <strong>ARAŞTIRMA SORUSU</strong>
+     <span>Bir grup aynı yanlış cevabı verdiğinde kişi kendi doğru algısından vazgeçebilir mi?</span>
+    </div>
+
+    <div class="info-line">
+     <strong>YÖNTEM</strong>
+     <span>Katılımcılara çizgilerin uzunluklarını karşılaştırmaları istendi. Ortamdaki diğer kişiler önceden belirlenmiş cevaplar veriyordu. Gerçek katılımcının grup içindeki yanıtı gözlemlendi.</span>
+    </div>
+
+    <div class="info-line">
+     <strong>BULGULAR</strong>
+     <span>Katılımcıların bir kısmı, grubun çoğunluğuyla aynı cevabı vermeyi seçti. Ancak uyum her katılımcıda aynı değildi; bazıları kendi değerlendirmesini korudu.</span>
+    </div>
+
+    <div class="case-verdict">
+     <small>BU DENEY BİZE NE SÖYLER?</small>
+     <p>
+      Grup etkisi, bireysel düşüncenin her zaman ortadan kalktığı
+      anlamına gelmez. İnsanlar bazen kabul görmek, çatışmadan
+      kaçınmak veya grubun kendisinden daha fazla bilgi sahibi
+      olduğunu düşünmek nedeniyle uyum gösterebilir.
+     </p>
+    </div>
+   </div>
+  </div>
+ </article>
+</section>
+
+<!-- ROBBERS CAVE -->
+
+<section class="robbers" id="robbers">
+ <div class="robbers-layout">
+  <div class="robbers-image">
+   <img src="../images/robbers-cave.jpg" alt="Gruplar arası ilişkileri temsil eden kamp alanı">
+  </div>
+
+  <div class="robbers-text">
+   <div class="section-kicker">DOSYA 05 · GRUPLAR ARASI ÇATIŞMA</div>
+   <h2>Robbers Cave:<br>Biz ve Onlar</h2>
+
+   <p>
+    Muzafer Sherif ve çalışma arkadaşları tarafından 1954 yılında
+    gerçekleştirilen bu araştırma, gruplar arasındaki rekabetin
+    nasıl geliştiğini ve ortak hedeflerin ilişkileri nasıl
+    değiştirebildiğini incelemeyi amaçladı.
+   </p>
+
+   <p>
+    Araştırmaya katılan çocuklar, bir yaz kampı ortamında
+    farklı gruplara ayrıldı. Çalışmanın önemli yönü, grup
+    kimliğinin ve ortak amaçların sosyal ilişkiler üzerindeki
+    etkisini gözlemlemesiydi.
+   </p>
+
+   <div class="phase">
+    <div class="phase-number">01</div>
+    <div>
+     <h4>Grup kimliğinin oluşması</h4>
+     <p>Çocuklar kendi gruplarını oluşturdu; ortak etkinlikler ve aidiyet duygusu gelişti.</p>
+    </div>
+   </div>
+
+   <div class="phase">
+    <div class="phase-number">02</div>
+    <div>
+     <h4>Rekabetin ortaya çıkması</h4>
+     <p>Gruplar arasında rekabet oluşturuldu. Bu süreç, karşılıklı önyargıların ve gerilimin artmasına yol açtı.</p>
+    </div>
+   </div>
+
+   <div class="phase">
+    <div class="phase-number">03</div>
+    <div>
+     <h4>Ortak hedefler</h4>
+     <p>Grupların tek başlarına çözemediği ortak sorunlar üzerinde çalışmaları sağlandı. İş birliği, ilişkilerin değişmesinde rol oynadı.</p>
+    </div>
+   </div>
+
+   <div class="case-verdict">
+    <small>ÖNEMLİ ÇIKARIM</small>
+    <p>
+     Gruplar arası çatışma yalnızca kişisel düşmanlıklardan
+     kaynaklanmayabilir. Rekabet, kaynakların paylaşımı ve
+     ortak hedeflerin bulunup bulunmaması da ilişkileri etkileyebilir.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- COMPARISON -->
+
+<section class="comparison" id="comparison">
+ <div class="comparison-intro">
+  <div>
+   <div class="section-kicker">ANALİZ MASASI · 01</div>
+   <h2>Deneyler neyi<br>ortaya çıkardı?</h2>
+  </div>
+  <p>
+   Her çalışma farklı bir davranış alanına odaklandı.
+   Aşağıdaki karşılaştırma, araştırmaların temel sorularını
+   ve bugün nasıl değerlendirildiklerini bir arada gösterir.
+  </p>
+ </div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>ARAŞTIRMA</th>
+     <th>ODAK NOKTASI</th>
+     <th>ÖNE ÇIKAN KAVRAM</th>
+     <th>BUGÜNKÜ TARTIŞMA</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Milgram</td>
+     <td>Otorite karşısında davranış</td>
+     <td>İtaat</td>
+     <td>Katılımcı hakları ve sonuçların yorumu</td>
+    </tr>
+    <tr>
+     <td>Stanford</td>
+     <td>Sosyal roller ve güç</td>
+     <td>Durumsal etki</td>
+     <td>Yöntem, araştırmacı etkisi ve geçerlilik</td>
+    </tr>
+    <tr>
+     <td>Küçük Albert</td>
+     <td>Duygusal öğrenme</td>
+     <td>Klasik koşullanma</td>
+     <td>Çocuk katılımcıların korunması</td>
+    </tr>
+    <tr>
+     <td>Asch</td>
+     <td>Grup baskısı</td>
+     <td>Uyma davranışı</td>
+     <td>Kültür ve koşullara göre değişen uyum</td>
+    </tr>
+    <tr>
+     <td>Robbers Cave</td>
+     <td>Gruplar arası ilişkiler</td>
+     <td>Gerçekçi çatışma</td>
+     <td>Örneklemin ve ortamın sınırları</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- ETHICS -->
+
+<section class="ethics" id="ethics">
+ <div class="ethics-heading">
+  <div class="section-kicker">BİLİMİN SINIRLARI · ETHICS</div>
+  <h2>Bir araştırmayı bilimsel yapan şey yalnızca sonucu mudur?</h2>
+  <p>
+   Psikolojik araştırmalar insanlarla yürütüldüğünde, bilimsel
+   merakın yanında katılımcıların haklarını korumak da zorunludur.
+   Günümüzde araştırma etiği, araştırmanın tasarımından
+   sonuçların yayımlanmasına kadar her aşamayı kapsar.
+  </p>
+ </div>
+
+ <div class="ethics-grid">
+  <div class="ethic-item">
+   <span>01 / CONSENT</span>
+   <h3>Bilgilendirilmiş onam</h3>
+   <p>Katılımcılar araştırmanın amacı, olası riskleri ve hakları hakkında anlaşılır bilgi almalıdır.</p>
+  </div>
+
+  <div class="ethic-item">
+   <span>02 / WITHDRAWAL</span>
+   <h3>Çekilme hakkı</h3>
+   <p>Bir kişi, araştırmaya katılmayı istediği zaman bırakabilmelidir.</p>
+  </div>
+
+  <div class="ethic-item">
+   <span>03 / PROTECTION</span>
+   <h3>Zararın önlenmesi</h3>
+   <p>Katılımcıların fiziksel ve psikolojik güvenliği korunmalı, gereksiz risklerden kaçınılmalıdır.</p>
+  </div>
+
+  <div class="ethic-item">
+   <span>04 / PRIVACY</span>
+   <h3>Gizlilik</h3>
+   <p>Kişisel bilgiler ve araştırma sırasında elde edilen veriler uygun şekilde korunmalıdır.</p>
+  </div>
+
+  <div class="ethic-item">
+   <span>05 / DEBRIEFING</span>
+   <h3>Bilgilendirme</h3>
+   <p>Araştırma sonunda, gerektiğinde gizlenen veya eksik açıklanan bilgiler katılımcıya anlatılmalıdır.</p>
+  </div>
+
+  <div class="ethic-item">
+   <span>06 / REVIEW</span>
+   <h3>Etik kurul denetimi</h3>
+   <p>İnsan katılımcılarla yapılacak araştırmalar, başlamadan önce uygun etik değerlendirmeden geçmelidir.</p>
+  </div>
+ </div>
+</section>
+
+<!-- INTERACTIVE LAB -->
+
+<section class="lab" id="lab">
+ <div class="lab-intro">
+  <div>
+   <div class="section-kicker">INTERACTIVE FILE · 006-A</div>
+   <h2>Etik Laboratuvarı:<br>Sen olsaydın ne yapardın?</h2>
+  </div>
+  <p>
+   Şimdi araştırmacı koltuğuna geç. Karşına çıkan durumları
+   değerlendir. Burada tek bir ezber cevap aramıyoruz:
+   önemli olan hangi etik ilkenin devreye girdiğini
+   fark edebilmek.
+  </p>
+ </div>
+
+ <div class="scenario">
+  <div class="scenario-top">
+   <span id="scenarioNumber">CASE 01 / 03</span>
+   <span>RESEARCH ETHICS</span>
+  </div>
+
+  <div class="lab-progress">
+   <div id="labProgress"></div>
+  </div>
+
+  <h3 id="scenarioTitle">Katılımcı araştırmadan ayrılmak istiyor.</h3>
+  <p class="scenario-question" id="scenarioQuestion">
+   Bir araştırma sırasında katılımcı kendisini rahatsız hissettiğini
+   söyleyerek devam etmek istemediğini belirtiyor. Araştırmacı
+   nasıl davranmalıdır?
+  </p>
+
+  <div class="scenario-options" id="scenarioOptions">
+   <button onclick="chooseAnswer(0)">Araştırmanın yarım kalmaması için katılımcıyı devam etmeye ikna etmek.</button>
+   <button onclick="chooseAnswer(1)">Katılımcının kararına saygı duymak ve ayrılmasına izin vermek.</button>
+   <button onclick="chooseAnswer(2)">Katılımcının yerine başka birini seçip ona devam ettirmek.</button>
+   <button onclick="chooseAnswer(3)">Katılımcıya neden ayrılmak istediğini açıklamak zorunda olduğunu söylemek.</button>
+  </div>
+
+  <div class="feedback" id="feedback">
+   <strong id="feedbackTitle">ETİK DEĞERLENDİRME</strong>
+   <p id="feedbackText"></p>
+  </div>
+
+  <button class="next-question" id="nextQuestion" onclick="nextScenario()" style="display:none">
+   Sonraki duruma geç →
+  </button>
+ </div>
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing">
+ <div class="eyebrow">THE OTHER SIDE · FINAL NOTE</div>
+ <h2>Bilim, yalnızca neyi keşfettiğimizle değil, <em>nasıl keşfettiğimizle</em> de ilgilidir.</h2>
+ <p>
+  Geçmişte tartışma yaratan araştırmalar, psikolojinin yöntemlerini
+  ve etik standartlarını geliştirmesinde önemli rol oynadı.
+  Ancak bir araştırmanın tarihsel etkisi, yöntemlerinin
+  eleştiriden muaf olduğu anlamına gelmez.
+ </p>
+</section>
+
+<!-- SOURCES -->
+
+<section class="sources">
+ <div class="section-kicker">FURTHER READING · KAYNAKLAR</div>
+ <h3>İzini sürebileceğin araştırmalar</h3>
+
+ <div class="source-list">
+  <p><strong>Milgram, S. (1963).</strong> Behavioral Study of Obedience. Journal of Abnormal and Social Psychology.</p>
+  <p><strong>Haney, C., Banks, W. C. & Zimbardo, P. G. (1973).</strong> Interpersonal Dynamics in a Simulated Prison.</p>
+  <p><strong>Watson, J. B. & Rayner, R. (1920).</strong> Conditioned Emotional Reactions. Journal of Experimental Psychology.</p>
+  <p><strong>Asch, S. E. (1956).</strong> Studies of Independence and Conformity. Psychological Monographs.</p>
+  <p><strong>Sherif, M. (1954).</strong> Experimental Study of Positive and Negative Intergroup Attitudes.</p>
+  <p><strong>American Psychological Association.</strong> Ethical Principles of Psychologists and Code of Conduct.</p>
+ </div>
+</section>
+
+<footer>
+ <span>THE OTHER SIDE · BEYOND WHAT WE KNOW</span>
+ <span>PSYCHOLOGY ARCHIVE / FILE 006</span>
+</footer>
+
+<script>
+/* OKUMA İLERLEMESİ */
+
+window.addEventListener("scroll",()=>{
+ const scrollTop=window.scrollY;
+ const height=document.documentElement.scrollHeight-window.innerHeight;
+ const progress=height>0?(scrollTop/height)*100:0;
+ document.getElementById("progressBar").style.width=progress+"%";
+});
+
+/* ETİK LABORATUVARI */
+
+const scenarios=[
+ {
+  title:"Katılımcı araştırmadan ayrılmak istiyor.",
+  question:"Bir araştırma sırasında katılımcı kendisini rahatsız hissettiğini söyleyerek devam etmek istemediğini belirtiyor. Araştırmacı nasıl davranmalıdır?",
+  options:[
+   "Araştırmanın yarım kalmaması için katılımcıyı devam etmeye ikna etmek.",
+   "Katılımcının kararına saygı duymak ve ayrılmasına izin vermek.",
+   "Katılımcının yerine başka birini seçip ona devam ettirmek.",
+   "Katılımcıya neden ayrılmak istediğini açıklamak zorunda olduğunu söylemek."
+  ],
+  correct:1,
+  titleFeedback:"DOĞRU İLKE: ÇEKİLME HAKKI",
+  feedback:"Araştırmaya katılım gönüllü olmalıdır. Katılımcı, araştırmadan ayrılmak istediğinde baskı altında tutulmamalıdır. Araştırmanın tamamlanması, kişinin özgür kararından daha önemli değildir."
+ },
+ {
+  title:"Araştırmanın gerçek amacı açıklanmıyor.",
+  question:"Bir araştırmacı, sonuçların etkilenmemesi için katılımcılara araştırmanın tüm amacını başlangıçta açıklamıyor. Bu durum nasıl değerlendirilmelidir?",
+  options:[
+   "Her koşulda kabul edilebilir; araştırmacı ne isterse yapabilir.",
+   "Katılımcılara hiçbir zaman bilgi verilmemelidir.",
+   "Yanıltıcı bilgilendirme gerekiyorsa gerekçesi ve sınırları değerlendirilmeli, sonrasında uygun bilgilendirme yapılmalıdır.",
+   "Araştırmanın amacı önemli olmadığı için konu dikkate alınmamalıdır."
+  ],
+  correct:2,
+  titleFeedback:"DOĞRU İLKE: BİLGİLENDİRME VE DEBRİFİNG",
+  feedback:"Bazı araştırmalarda sonuçların etkilenmesini önlemek için sınırlı yanıltıcı bilgilendirme tartışılabilir. Ancak bunun güçlü bir gerekçesi olmalı, etik denetimden geçmeli ve katılımcılar uygun biçimde sonradan bilgilendirilmelidir."
+ },
+ {
+  title:"Araştırma katılımcıyı psikolojik açıdan zorluyor.",
+  question:"Bir deneyin katılımcılarda beklenenden fazla stres oluşturduğu fark ediliyor. Araştırmacı ne yapmalıdır?",
+  options:[
+   "Sonuçlar önemliyse araştırmaya aynı şekilde devam etmek.",
+   "Katılımcıların tepkilerini görmezden gelmek.",
+   "Araştırmayı durdurma veya değiştirme seçeneklerini değerlendirerek katılımcı güvenliğini önceliklendirmek.",
+   "Yalnızca araştırma bittikten sonra durumu düşünmek."
+  ],
+  correct:2,
+  titleFeedback:"DOĞRU İLKE: ZARARIN ÖNLENMESİ",
+  feedback:"Araştırmacı, katılımcıların güvenliğini izlemek ve ortaya çıkan riskleri azaltmakla sorumludur. Beklenmeyen bir zarar ihtimali ortaya çıktığında araştırmanın sürdürülmesi yeniden değerlendirilmelidir."
+ }
+];
+
+let currentScenario=0;
+let answered=false;
+
+function renderScenario(){
+ const item=scenarios[currentScenario];
+
+ document.getElementById("scenarioNumber").textContent=
+ "CASE 0"+(currentScenario+1)+" / 03";
+
+ document.getElementById("scenarioTitle").textContent=item.title;
+ document.getElementById("scenarioQuestion").textContent=item.question;
+
+ document.getElementById("labProgress").style.width=
+ ((currentScenario+1)/scenarios.length*100)+"%";
+
+ const options=document.getElementById("scenarioOptions");
+ options.innerHTML="";
+
+ item.options.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.textContent=option;
+  button.onclick=()=>chooseAnswer(index);
+  options.appendChild(button);
+ });
+
+ document.getElementById("feedback").classList.remove("show");
+ document.getElementById("nextQuestion").style.display="none";
+ answered=false;
+}
+
+function chooseAnswer(index){
+ if(answered)return;
+ answered=true;
+
+ const item=scenarios[currentScenario];
+ const buttons=document.querySelectorAll("#scenarioOptions button");
+
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(i===item.correct){
+   button.classList.add("selected");
+  }
+ });
+
+ document.getElementById("feedbackTitle").textContent=
+ item.titleFeedback;
+
+ document.getElementById("feedbackText").textContent=
+ item.feedback;
+
+ document.getElementById("feedback").classList.add("show");
+
+ const next=document.getElementById("nextQuestion");
+ next.style.display="inline-block";
+
+ if(currentScenario===scenarios.length-1){
+  next.textContent="Baştan değerlendir ↻";
+ }
+}
+
+function nextScenario(){
+ if(currentScenario<scenarios.length-1){
+  currentScenario++;
+ }else{
+  currentScenario=0;
+ }
+ renderScenario();
+}
+
+renderScenario();
+</script>
+
+</body>
+</html>

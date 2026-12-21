@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafızanın Görünmeyen Yüzü | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#191d18;
+    --bg2:#20271f;
+    --panel:#282f27;
+    --panel2:#30382e;
+    --cream:#eee9dd;
+    --muted:#aaa99c;
+    --gold:#c3a477;
+    --gold2:#9f805b;
+    --line:rgba(238,233,221,.14);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'DM Sans',sans-serif;
+    line-height:1.8;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+img{
+    display:block;
+    width:100%;
+}
+
+/* PROGRESS */
+
+.progress{
+    position:fixed;
+    top:0;
+    left:0;
+    height:2px;
+    width:100%;
+    z-index:100;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    width:0;
+    background:var(--gold);
+}
+
+/* HEADER */
+
+header{
+    height:76px;
+    padding:0 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    z-index:5;
+}
+
+.logo{
+    font-family:'Manrope',sans-serif;
+    font-size:13px;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.header-center{
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+.back-link{
+    font-size:11px;
+    color:var(--gold);
+    border-bottom:1px solid var(--gold2);
+    padding-bottom:4px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:690px;
+    padding:90px 9%;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-image{
+    position:absolute;
+    top:0;
+    right:0;
+    width:70%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    opacity:.65;
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 23%,black 85%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 23%,black 85%);
+}
+
+.hero:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,
+        var(--bg) 0%,
+        rgba(25,29,24,.97) 30%,
+        rgba(25,29,24,.35) 100%);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:700px;
+}
+
+.eyebrow{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+    font-weight:600;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(58px,8vw,100px);
+    font-weight:400;
+    line-height:1.02;
+    letter-spacing:-2px;
+    margin:30px 0;
+}
+
+.hero h1 em{
+    color:var(--gold);
+    font-weight:400;
+}
+
+.hero-description{
+    max-width:500px;
+    color:#c6c5ba;
+    font-size:15px;
+    line-height:1.9;
+}
+
+.hero-meta{
+    display:flex;
+    gap:35px;
+    margin-top:43px;
+}
+
+.meta-item{
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:1.5px;
+}
+
+.meta-item strong{
+    display:block;
+    color:var(--gold);
+    font-size:12px;
+    margin-bottom:5px;
+    font-weight:500;
+}
+
+.hero-bottom{
+    position:absolute;
+    z-index:2;
+    bottom:25px;
+    right:9%;
+    color:rgba(238,233,221,.55);
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+/* INTRO */
+
+.intro{
+    padding:65px 12%;
+    background:var(--bg2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.intro-label{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.intro h2{
+    font-family:'Playfair Display',serif;
+    font-size:36px;
+    font-weight:400;
+    line-height:1.35;
+    margin-top:15px;
+}
+
+.intro p{
+    color:#c1c0b5;
+    font-size:14px;
+    line-height:2;
+}
+
+/* MAIN LAYOUT */
+
+.article-shell{
+    max-width:1400px;
+    margin:auto;
+    padding:100px 7%;
+    display:grid;
+    grid-template-columns:190px minmax(0,850px);
+    gap:80px;
+}
+
+.toc{
+    position:sticky;
+    top:35px;
+    align-self:start;
+}
+
+.toc-title{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.toc a{
+    display:block;
+    padding:10px 0;
+    color:var(--muted);
+    font-size:12px;
+    border-bottom:1px solid var(--line);
+    transition:.25s;
+}
+
+.toc a:hover{
+    color:var(--gold);
+    padding-left:7px;
+}
+
+.article{min-width:0}
+
+.chapter{
+    margin-bottom:125px;
+    scroll-margin-top:40px;
+}
+
+.chapter-heading{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+}
+
+.chapter-number{
+    font-family:'Playfair Display',serif;
+    font-size:48px;
+    color:var(--gold);
+    line-height:1;
+}
+
+.chapter-label{
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:2.5px;
+}
+
+.chapter h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(36px,4vw,51px);
+    line-height:1.2;
+    font-weight:400;
+    margin-bottom:28px;
+}
+
+.chapter h3{
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    color:var(--gold);
+    font-weight:400;
+    margin:35px 0 12px;
+}
+
+.chapter p{
+    color:#c8c7bc;
+    font-size:14px;
+    line-height:2;
+    margin-bottom:20px;
+}
+
+.chapter strong{color:var(--cream)}
+
+/* OPENING FACT */
+
+.opening-fact{
+    margin:35px 0;
+    padding:25px 30px;
+    border-left:2px solid var(--gold);
+    background:var(--bg2);
+}
+
+.opening-fact span{
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:2px;
+    display:block;
+    margin-bottom:9px;
+}
+
+.opening-fact p{margin:0}
+
+/* BRAIN LAYOUT */
+
+.brain-layout{
+    display:grid;
+    grid-template-columns:1.08fr .92fr;
+    gap:35px;
+    align-items:center;
+    margin:40px 0;
+}
+
+.brain-image{
+    height:390px;
+    overflow:hidden;
+    position:relative;
+}
+
+.brain-image img{
+    height:100%;
+    object-fit:cover;
+    filter:brightness(.85);
+}
+
+.image-caption{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:18px;
+    background:linear-gradient(transparent,rgba(0,0,0,.8));
+    color:#eee9dd;
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.brain-description{
+    border-top:1px solid var(--line);
+    padding-top:20px;
+}
+
+.brain-description h3{
+    margin-top:0;
+}
+
+/* MEMORY PROCESS */
+
+.process{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    margin:40px 0;
+    border-top:1px solid var(--gold2);
+    border-bottom:1px solid var(--line);
+}
+
+.process-item{
+    padding:24px 20px 24px 0;
+    border-right:1px solid var(--line);
+}
+
+.process-item:not(:first-child){padding-left:20px}
+
+.process-item:last-child{border-right:0}
+
+.process-item span{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.process-item h3{
+    font-size:22px;
+    margin:12px 0;
+}
+
+.process-item p{
+    font-size:12px;
+    margin:0;
+}
+
+/* MEMORY TYPES */
+
+.memory-types{
+    margin-top:35px;
+    border-top:1px solid var(--line);
+}
+
+.memory-type{
+    display:grid;
+    grid-template-columns:55px 190px 1fr;
+    gap:20px;
+    padding:24px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+}
+
+.memory-type .number{
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:28px;
+}
+
+.memory-type h3{
+    margin:0;
+    font-size:22px;
+}
+
+.memory-type p{
+    font-size:13px;
+    margin:0;
+}
+
+/* SLEEP FEATURE */
+
+.sleep-feature{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:var(--bg2);
+    margin:40px 0;
+}
+
+.sleep-feature img{
+    height:360px;
+    object-fit:cover;
+    filter:brightness(.85);
+}
+
+.sleep-text{
+    padding:32px;
+    align-self:center;
+}
+
+.sleep-text .chapter-label{
+    color:var(--gold);
+}
+
+.sleep-text h3{
+    font-size:30px;
+    margin:13px 0;
+}
+
+.sleep-text p{
+    font-size:13px;
+}
+
+/* RESEARCH */
+
+.research-panel{
+    background:#252c24;
+    border:1px solid var(--line);
+    margin:40px 0;
+}
+
+.research-top{
+    display:flex;
+    justify-content:space-between;
+    padding:17px 22px;
+    border-bottom:1px solid var(--line);
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.research-body{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+}
+
+.research-body img{
+    height:100%;
+    min-height:310px;
+    object-fit:cover;
+    filter:brightness(.8);
+}
+
+.research-content{
+    padding:30px;
+}
+
+.research-content h3{
+    font-size:29px;
+    margin:0 0 15px;
+}
+
+.research-content p{
+    font-size:13px;
+}
+
+/* QUOTE */
+
+.quote{
+    margin:45px 0;
+    padding:35px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    font-family:'Playfair Display',serif;
+    font-size:clamp(25px,3vw,35px);
+    line-height:1.5;
+    color:#d5b991;
+}
+
+/* CASE FILE */
+
+.case-file{
+    background:var(--bg2);
+    padding:35px;
+    margin:40px 0;
+    border:1px solid var(--line);
+}
+
+.case-top{
+    display:flex;
+    justify-content:space-between;
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:2px;
+    margin-bottom:22px;
+}
+
+.case-file h3{
+    font-size:31px;
+    margin:0 0 15px;
+}
+
+/* HIGHLIGHT */
+
+.highlight{
+    padding:25px 28px;
+    margin:35px 0;
+    background:var(--panel);
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:20px;
+    align-items:center;
+}
+
+.highlight-number{
+    font-family:'Playfair Display',serif;
+    font-size:53px;
+    color:var(--gold);
+}
+
+.highlight p{
+    font-size:13px;
+    margin:0;
+}
+
+/* SOURCES */
+
+.sources{
+    border-top:1px solid var(--line);
+    margin-top:30px;
+}
+
+.source{
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+}
+
+.source strong{
+    color:var(--cream);
+}
+
+.source a{
+    display:inline-block;
+    color:var(--gold);
+    margin-top:7px;
+    text-decoration:underline;
+    text-underline-offset:4px;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--line);
+    padding:35px 8%;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+footer a{color:var(--gold)}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .article-shell{
+        grid-template-columns:1fr;
+        gap:35px;
+        padding:70px 7%;
+    }
+
+    .toc{position:static}
+
+    .toc nav{
+        display:flex;
+        flex-wrap:wrap;
+        gap:5px 17px;
+    }
+
+    .toc a{
+        border:0;
+        padding:4px 0;
+    }
+
+    .intro{
+        padding:50px 8%;
+        gap:35px;
+    }
+}
+
+@media(max-width:600px){
+
+    header{
+        height:68px;
+        padding:0 6%;
+    }
+
+    .header-center{display:none}
+
+    .logo{
+        font-size:11px;
+        letter-spacing:2px;
+    }
+
+    .hero{
+        min-height:650px;
+        padding:55px 7%;
+        align-items:flex-end;
+    }
+
+    .hero-image{
+        width:100%;
+        opacity:.5;
+        mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.5) 55%,transparent 100%);
+        -webkit-mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.5) 55%,transparent 100%);
+    }
+
+    .hero:after{
+        background:linear-gradient(0deg,var(--bg) 0%,rgba(25,29,24,.8) 40%,transparent 100%);
+    }
+
+    .hero h1{font-size:58px}
+
+    .hero-description{font-size:13px}
+
+    .hero-meta{gap:18px}
+
+    .hero-bottom{display:none}
+
+    .intro{
+        grid-template-columns:1fr;
+        gap:20px;
+        padding:45px 7%;
+    }
+
+    .intro h2{font-size:30px}
+
+    .brain-layout,
+    .sleep-feature,
+    .research-body{
+        grid-template-columns:1fr;
+    }
+
+    .brain-image{height:270px}
+
+    .process{grid-template-columns:1fr}
+
+    .process-item,
+    .process-item:not(:first-child){
+        padding:20px 0;
+        border-right:0;
+        border-bottom:1px solid var(--line);
+    }
+
+    .memory-type{
+        grid-template-columns:40px 1fr;
+        gap:12px;
+    }
+
+    .memory-type p{grid-column:2}
+
+    .sleep-feature img{height:250px}
+
+    .research-body img{
+        height:230px;
+        min-height:0;
+    }
+
+    .research-content{padding:25px}
+
+    .case-file{padding:25px 20px}
+
+    .highlight{
+        grid-template-columns:55px 1fr;
+        padding:20px;
+    }
+
+    .highlight-number{font-size:40px}
+
+    .chapter{margin-bottom:85px}
+
+    footer{
+        flex-direction:column;
+        padding:30px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress">
+    <span id="progressBar"></span>
+</div>
+
+<header>
+    <a href="../psychology.html" class="logo">THE OTHER SIDE</a>
+    <div class="header-center">PSYCHOLOGY / SPECIAL FILE</div>
+    <a href="../psychology.html" class="back-link">ARŞİVE DÖN ↗</a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <img src="../images/memory-hero.jpg"
+         class="hero-image"
+         alt="Hafıza ve insan zihni">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">THE HUMAN MIND · FILE 001</div>
+
+        <h1>Hafızanın<br><em>Görünmeyen</em><br>Yüzü</h1>
+
+        <p class="hero-description">
+            Bir anıyı hatırladığımızda zihnimizde tam olarak
+            ne gerçekleşir? Geçmişi sakladığımızı düşünürüz.
+            Oysa hafıza, düşündüğümüzden çok daha hareketli
+            ve karmaşık bir sistemdir.
+        </p>
+
+        <div class="hero-meta">
+            <div class="meta-item">
+                <strong>001</strong>
+                DOSYA NUMARASI
+            </div>
+            <div class="meta-item">
+                <strong>PSİKOLOJİ</strong>
+                ARAŞTIRMA ALANI
+            </div>
+            <div class="meta-item">
+                <strong>08 DK</strong>
+                OKUMA SÜRESİ
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">BEYOND WHAT WE KNOW — 2026</div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <div>
+        <div class="intro-label">THE QUESTION</div>
+        <h2>Hatırladığımız şey, gerçekten yaşadığımız şey mi?</h2>
+    </div>
+
+    <p>
+        Hafıza yalnızca geçmişi saklamaz. Öğrenmemizi,
+        karar vermemizi ve kim olduğumuzu anlamlandırmamızı
+        sağlar. Ancak beyin, yaşadığımız her anın kusursuz
+        bir kaydını tutmaz. Anılar; dikkat, duygu, bilgi
+        ve zamanla etkileşim içinde şekillenir.
+    </p>
+
+</section>
+
+<!-- ARTICLE -->
+
+<main class="article-shell">
+
+<aside class="toc">
+    <div class="toc-title">DOSYA İÇERİĞİ</div>
+    <nav>
+        <a href="#chapter1">01 · Hafıza nedir?</a>
+        <a href="#chapter2">02 · Beynin hafıza sistemi</a>
+        <a href="#chapter3">03 · Anıların oluşumu</a>
+        <a href="#chapter4">04 · Hafıza türleri</a>
+        <a href="#chapter5">05 · Uyku ve hafıza</a>
+        <a href="#chapter6">06 · Yanlış anılar</a>
+        <a href="#chapter7">07 · H.M. vakası</a>
+        <a href="#sources">Kaynakça</a>
+    </nav>
+</aside>
+
+<article class="article">
+
+<!-- 01 -->
+
+<section class="chapter" id="chapter1">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">01</div>
+        <div class="chapter-label">THE SCIENCE OF MEMORY</div>
+    </div>
+
+    <h2>Hafıza nedir ve neden önemlidir?</h2>
+
+    <p>
+        Hafıza, geçmiş deneyimlerden elde edilen bilgilerin
+        kodlanması, zaman içinde korunması ve gerektiğinde
+        yeniden hatırlanmasını sağlayan bilişsel süreçlerin
+        bütünüdür. Bir kelimeyi öğrenmek, çocukluğumuzdan
+        bir sahneyi hatırlamak veya bisiklet sürmek gibi
+        becerileri gerçekleştirmek hafızanın farklı
+        işleyişlerine örnektir.
+    </p>
+
+    <p>
+        Hafızayı yalnızca bilgi depolayan bir sistem olarak
+        düşünmek eksik kalır. Geçmiş deneyimlerimiz,
+        bugün karşılaştığımız durumları yorumlamamıza
+        yardımcı olur. Yeni bir bilgiyle karşılaştığımızda
+        onu daha önce öğrendiklerimizle ilişkilendiririz.
+    </p>
+
+    <div class="opening-fact">
+        <span>SCIENCE NOTE / 01</span>
+        <p>
+            Hafıza tek bir yetenek değildir. Farklı bilgi
+            türleri, farklı bellek sistemleri ve beyin
+            ağlarının birlikte çalışmasıyla işlenir.
+        </p>
+    </div>
+
+    <h3>Hatırlamak, yeniden kurmaktır</h3>
+
+    <p>
+        Bir anıyı hatırladığımızda beynimiz geçmişteki
+        olayın bütün ayrıntılarını bir kayıt cihazı gibi
+        oynatmaz. Hatırlama; saklanan bilgiler, mevcut
+        ipuçları ve kişinin önceki bilgileri arasında
+        kurulan bir etkileşimdir.
+    </p>
+
+    <p>
+        Bu nedenle aynı olayı farklı zamanlarda
+        hatırladığımızda bazı ayrıntılar değişebilir.
+        Bu durum hafızanın işe yaramaz olduğu anlamına
+        gelmez; belleğin esnek ve yeniden yapılandırılabilir
+        bir sistem olduğunu gösterir.
+    </p>
+
+</section>
+
+<!-- 02 -->
+
+<section class="chapter" id="chapter2">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">02</div>
+        <div class="chapter-label">NEUROSCIENCE / BRAIN</div>
+    </div>
+
+    <h2>Beynin içinde hafıza nasıl çalışır?</h2>
+
+    <p>
+        Hafıza, beynin tek bir noktasına yerleştirilmiş
+        değildir. Farklı bölgeler; bilgilerin
+        ilişkilendirilmesi, duygusal öneminin
+        değerlendirilmesi ve gerektiğinde geri
+        çağrılmasında birlikte görev alır.
+    </p>
+
+    <div class="brain-layout">
+
+        <div class="brain-image">
+            <img src="../images/hippocampus.jpg"
+                 alt="Hipokampus ve insan beyni">
+            <div class="image-caption">
+                THE HIPPOCAMPUS · MEMORY NETWORK
+            </div>
+        </div>
+
+        <div class="brain-description">
+
+            <h3>Hipokampus</h3>
+            <p>
+                Özellikle yeni olaylara ilişkin anıların
+                oluşturulmasında ve farklı bilgi parçalarının
+                birbiriyle ilişkilendirilmesinde önemli
+                rol oynar. Bir olayın nerede ve ne zaman
+                gerçekleştiğini hatırlama süreçleriyle
+                yakından ilişkilidir.
+            </p>
+
+            <h3>Amigdala</h3>
+            <p>
+                Duygusal açıdan önemli deneyimlerin
+                işlenmesine katkıda bulunur. Duyguların
+                bazı anıların hatırlanmasını nasıl
+                etkilediğini anlamamızda önemlidir.
+            </p>
+
+        </div>
+
+    </div>
+
+    <h3>Prefrontal korteks</h3>
+
+    <p>
+        Beynin ön bölümündeki prefrontal korteks;
+        dikkat, planlama, karar verme ve çalışma
+        belleği gibi işlevlerle ilişkilidir. Bir
+        bilgiyi zihnimizde tutup aynı anda onun
+        üzerinde işlem yaparken bu bölgenin
+        katkısından yararlanırız.
+    </p>
+
+    <h3>Neokorteks</h3>
+
+    <p>
+        Uzun süreli bilgiler beynin farklı kortikal
+        bölgelerindeki sinirsel ağlarla ilişkilidir.
+        Bir nesnenin görünüşü, adı ve kullanımına
+        ilişkin bilgiler farklı beyin sistemleriyle
+        bağlantılı olabilir.
+    </p>
+
+</section>
+
+<!-- 03 -->
+
+<section class="chapter" id="chapter3">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">03</div>
+        <div class="chapter-label">MEMORY FORMATION</div>
+    </div>
+
+    <h2>Bir anı nasıl oluşur?</h2>
+
+    <p>
+        Yeni bir bilgiyle karşılaştığımızda bu bilgi
+        doğrudan kalıcı bir anıya dönüşmez. Öğrenme
+        süreci; bilginin alınması, işlenmesi,
+        pekiştirilmesi ve gerektiğinde yeniden
+        erişilmesi gibi aşamaları içerir.
+    </p>
+
+    <div class="process">
+
+        <div class="process-item">
+            <span>01 / ENCODING</span>
+            <h3>Kodlama</h3>
+            <p>
+                Bilginin algılanması, seçilmesi ve
+                beynin işleyebileceği biçimde
+                temsil edilmesidir.
+            </p>
+        </div>
+
+        <div class="process-item">
+            <span>02 / CONSOLIDATION</span>
+            <h3>Pekiştirme</h3>
+            <p>
+                Öğrenilmiş bilginin zaman içinde
+                daha kalıcı hâle gelmesine katkıda
+                bulunan süreçlerdir.
+            </p>
+        </div>
+
+        <div class="process-item">
+            <span>03 / RETRIEVAL</span>
+            <h3>Hatırlama</h3>
+            <p>
+                Daha önce öğrenilmiş bilginin
+                gerektiğinde yeniden erişilebilir
+                hâle gelmesidir.
+            </p>
+        </div>
+
+    </div>
+
+    <h3>Unutmak neden gerçekleşir?</h3>
+
+    <p>
+        Unutma, hafıza sisteminin doğal bir parçasıdır.
+        Bazen bilgiye erişmek zorlaşır, bazen de yeni
+        öğrenmeler eski bilgilerin hatırlanmasını
+        etkileyebilir. Dikkat, zaman ve hatırlama
+        ipuçları bu süreçte rol oynar.
+    </p>
+
+    <div class="highlight">
+        <div class="highlight-number">03</div>
+        <p>
+            Bir bilgiyi o anda hatırlayamamak,
+            o bilginin mutlaka tamamen kaybolduğu
+            anlamına gelmez. Bazen uygun bir hatırlama
+            ipucu bilgiye erişimi kolaylaştırabilir.
+        </p>
+    </div>
+
+</section>
+
+<!-- 04 -->
+
+<section class="chapter" id="chapter4">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">04</div>
+        <div class="chapter-label">MEMORY SYSTEMS</div>
+    </div>
+
+    <h2>Her şeyi aynı şekilde mi hatırlarız?</h2>
+
+    <p>
+        Bir telefon numarasını kısa süreliğine akılda
+        tutmakla çocukluk anılarımızı hatırlamak veya
+        piyano çalmak aynı bellek sürecini gerektirmez.
+        Farklı hafıza sistemleri, farklı bilgi türlerinin
+        işlenmesinde rol oynar.
+    </p>
+
+    <div class="memory-types">
+
+        <div class="memory-type">
+            <div class="number">01</div>
+            <h3>Epizodik</h3>
+            <p>
+                Kişinin kendi yaşamında gerçekleşen olayları,
+                bunların zamanını ve bağlamını hatırlamasıdır.
+                Bir geziyi veya ilk okul gününü hatırlamak gibi.
+            </p>
+        </div>
+
+        <div class="memory-type">
+            <div class="number">02</div>
+            <h3>Anlamsal</h3>
+            <p>
+                Genel bilgiler, kavramlar ve dünyaya ilişkin
+                öğrendiklerimizi kapsar. Bir ülkenin
+                başkentini bilmek buna örnektir.
+            </p>
+        </div>
+
+        <div class="memory-type">
+            <div class="number">03</div>
+            <h3>İşlemsel</h3>
+            <p>
+                Bisiklet sürmek veya klavyede yazı yazmak
+                gibi becerilerin öğrenilmesi ve
+                uygulanmasıyla ilişkilidir.
+            </p>
+        </div>
+
+        <div class="memory-type">
+            <div class="number">04</div>
+            <h3>Çalışma belleği</h3>
+            <p>
+                Bilgiyi kısa süreliğine zihinde tutup aynı
+                anda işlememizi sağlar. Zihinden matematik
+                yaparken ara sonuçları akılda tutmak gibi.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 05 -->
+
+<section class="chapter" id="chapter5">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">05</div>
+        <div class="chapter-label">SLEEP & MEMORY</div>
+    </div>
+
+    <h2>Uyku sırasında beynimiz ne yapar?</h2>
+
+    <div class="sleep-feature">
+
+        <img src="../images/memory-sleep.jpg"
+             alt="Uyku ve hafıza araştırmaları">
+
+        <div class="sleep-text">
+            <div class="chapter-label">THE SCIENCE OF SLEEP</div>
+            <h3>Uyku ve öğrenme arasındaki bağ</h3>
+            <p>
+                Uyku sırasında beyin etkinliği tamamen
+                durmaz. Farklı uyku evrelerinde beyin
+                dalgaları ve sinirsel etkinlik değişir.
+                Bu süreçler öğrenilmiş bazı bilgilerin
+                pekiştirilmesine katkıda bulunabilir.
+            </p>
+        </div>
+
+    </div>
+
+    <p>
+        Özellikle yavaş dalgalı uyku sırasında,
+        gün içinde öğrenilen bazı bilgilerin yeniden
+        etkinleşmesi ve farklı beyin ağları arasında
+        düzenlenmesi araştırılmaktadır. REM uykusu da
+        hafıza ve öğrenmenin farklı yönleriyle
+        ilişkilendirilmiştir.
+    </p>
+
+    <p>
+        Ancak uyku ve hafıza arasındaki ilişki tek bir
+        mekanizmayla açıklanamaz. Öğrenilen bilginin
+        türü ve uyku evreleri gibi etkenler önem taşır.
+    </p>
+
+    <div class="opening-fact">
+        <span>RESEARCH NOTE</span>
+        <p>
+            Uyku, öğrenilmiş bilgilerin pekiştirilmesine
+            yardımcı olabilir; fakat uykunun her bilgiyi
+            otomatik olarak kalıcı hâle getirdiği
+            düşünülmemelidir.
+        </p>
+    </div>
+
+</section>
+
+<!-- 06 -->
+
+<section class="chapter" id="chapter6">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">06</div>
+        <div class="chapter-label">FALSE MEMORIES / RESEARCH</div>
+    </div>
+
+    <h2>Hiç yaşanmamış bir şeyi hatırlamak mümkün mü?</h2>
+
+    <p>
+        Hafızanın en dikkat çekici özelliklerinden biri,
+        hatırladığımız her ayrıntının geçmişte yaşananlarla
+        birebir örtüşmeyebilmesidir. Bellek araştırmalarında
+        bu durum yanlış anılar ve belleğin yeniden
+        yapılandırılması başlıkları altında incelenir.
+    </p>
+
+    <p>
+        Bir olaydan sonra duyduğumuz yorum, bize yöneltilen
+        bir soru veya sonradan öğrendiğimiz bilgiler,
+        o olayı nasıl hatırladığımızı etkileyebilir.
+    </p>
+
+    <div class="research-panel">
+
+        <div class="research-top">
+            <span>ARCHIVE RESEARCH</span>
+            <span>FILE 006 / 1974</span>
+        </div>
+
+        <div class="research-body">
+
+            <img src="../images/memory-research.jpg"
+                 alt="Bellek araştırması">
+
+            <div class="research-content">
+
+                <div class="chapter-label">LOFTUS & PALMER</div>
+
+                <h3>Bir soru, hatırlamayı değiştirebilir mi?</h3>
+
+                <p>
+                    Elizabeth Loftus ve John Palmer,
+                    katılımcılara otomobil kazası görüntüleri
+                    izletti. Ardından kazaya ilişkin sorular
+                    farklı ifadelerle yöneltildi.
+                </p>
+
+                <p>
+                    Sorularda kullanılan fiillerin değişmesi,
+                    katılımcıların kazanın şiddetine ilişkin
+                    tahminlerini etkileyebildi. Çalışma,
+                    sonradan kullanılan dilin hatırlama
+                    üzerindeki etkisini gösterdi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p>
+        Bu araştırma, belleğin dışarıdan gelen bilgilerden
+        etkilenebileceğini gösteren önemli çalışmalardan
+        biridir. Ancak buradan bütün anıların yanlış
+        olduğu sonucu çıkarılamaz.
+    </p>
+
+    <div class="quote">
+        Hatırladığımız şey, bazen yaşanan olay kadar
+        onu nasıl yorumladığımızla da ilgilidir.
+    </div>
+
+</section>
+
+<!-- 07 -->
+
+<section class="chapter" id="chapter7">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">07</div>
+        <div class="chapter-label">A FAMOUS CASE IN SCIENCE</div>
+    </div>
+
+    <h2>H.M. vakası: Hafıza araştırmalarını değiştiren insan</h2>
+
+    <p>
+        Hafıza biliminin gelişmesinde önemli rol oynayan
+        vakalardan biri, bilimsel literatürde H.M.
+        baş harfleriyle bilinen hastadır. Bu vaka,
+        farklı bellek sistemlerinin birbirinden
+        ayrılabileceğini gösteren önemli kanıtlardan
+        biri olmuştur.
+    </p>
+
+    <div class="case-file">
+
+        <div class="case-top">
+            <span>CASE STUDY</span>
+            <span>MEMORY SCIENCE</span>
+        </div>
+
+        <h3>H.M. — Bir hafıza vakası</h3>
+
+        <p>
+            Araştırmacılar, H.M.'nin yeni olaylara ilişkin
+            uzun süreli anılar oluşturmakta ciddi güçlük
+            yaşamasına rağmen bazı beceri öğrenme
+            görevlerinde gelişim gösterebildiğini
+            gözlemledi.
+        </p>
+
+        <p>
+            Bu gözlem, bilinçli olarak hatırlanan olaylarla
+            beceri öğrenmenin aynı bellek sistemine
+            dayanmadığını anlamak açısından büyük önem
+            taşımıştır.
+        </p>
+
+    </div>
+
+    <div class="highlight">
+        <div class="highlight-number">HM</div>
+        <p>
+            Bu vaka, hafızanın tek ve bütün bir sistem
+            olmadığını; farklı bellek türlerinin farklı
+            beyin sistemleriyle ilişkili olabileceğini
+            gösteren temel araştırma örneklerinden biridir.
+        </p>
+    </div>
+
+</section>
+
+<!-- SOURCES -->
+
+<section class="chapter" id="sources">
+
+    <div class="chapter-heading">
+        <div class="chapter-number">08</div>
+        <div class="chapter-label">REFERENCES / SOURCES</div>
+    </div>
+
+    <h2>Bilimsel kaynaklar</h2>
+
+    <p>
+        Bu dosyada yer alan açıklamalar, hafıza ve
+        bilişsel sinirbilim alanındaki akademik
+        çalışmalardan yararlanılarak hazırlanmıştır.
+    </p>
+
+    <div class="sources">
+
+        <div class="source">
+            <strong>Scoville, W. B. & Milner, B. (1957).</strong>
+            Loss of recent memory after bilateral hippocampal lesions.
+            <br>
+            <a href="https://doi.org/10.1136/jnnp.20.1.11" target="_blank">
+                Akademik makaleyi incele ↗
+            </a>
+        </div>
+
+        <div class="source">
+            <strong>Loftus, E. F. & Palmer, J. C. (1974).</strong>
+            Reconstruction of automobile destruction.
+            <br>
+            <a href="https://doi.org/10.1016/S0022-5371(74)80011-3" target="_blank">
+                Akademik makaleyi incele ↗
+            </a>
+        </div>
+
+        <div class="source">
+            <strong>Diekelmann, S. & Born, J. (2010).</strong>
+            The memory function of sleep.
+            <br>
+            <a href="https://doi.org/10.1038/nrn2762" target="_blank">
+                Akademik makaleyi incele ↗
+            </a>
+        </div>
+
+        <div class="source">
+            <strong>Klinzing, J. G., Niethard, N. & Born, J. (2019).</strong>
+            Mechanisms of systems memory consolidation during sleep.
+            <br>
+            <a href="https://doi.org/10.1038/s41593-019-0467-3" target="_blank">
+                Akademik makaleyi incele ↗
+            </a>
+        </div>
+
+        <div class="source">
+            <strong>McKenzie, S. & Eichenbaum, H. (2011).</strong>
+            Consolidation and reconsolidation: two lives of memories?
+            <br>
+            <a href="https://doi.org/10.1016/j.neuron.2011.06.037" target="_blank">
+                Akademik makaleyi incele ↗
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+</article>
+</main>
+
+<footer>
+    <div>THE OTHER SIDE · BEYOND WHAT WE KNOW</div>
+    <a href="../psychology.html">PSİKOLOJİ ARŞİVİNE DÖN ↑</a>
+</footer>
+
+<script>
+const progressBar = document.getElementById("progressBar");
+
+window.addEventListener("scroll", function(){
+    const totalHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const currentPosition = window.scrollY;
+
+    const percentage = totalHeight > 0
+        ? (currentPosition / totalHeight) * 100
+        : 0;
+
+    progressBar.style.width = percentage + "%";
+});
+</script>
+
+</body>
+</html>
