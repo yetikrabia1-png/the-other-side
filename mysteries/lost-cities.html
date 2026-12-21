@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kayıp Şehirler | THE OTHER SIDE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --bg:#11130f;
+  --panel:#1b1e18;
+  --cream:#e9e1cf;
+  --muted:#aaa896;
+  --gold:#b69a69;
+  --line:rgba(233,225,207,.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+.topbar{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:#11130f;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  letter-spacing:3px;
+}
+.logo span{color:var(--gold)}
+.back{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+.back:hover{color:var(--gold)}
+
+.hero{
+  min-height:620px;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  padding:90px 9%;
+  background:
+    linear-gradient(90deg,rgba(10,13,10,.92),rgba(10,13,10,.45),rgba(10,13,10,.1)),
+    linear-gradient(0deg,rgba(10,13,10,.9),transparent 65%),
+    url('../images/lost-cities-cover.jpg') center/cover;
+}
+.hero-content{max-width:760px;position:relative;z-index:1}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:10px;
+  font-weight:600;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(54px,9vw,105px);
+  font-weight:500;
+  line-height:.95;
+  margin:25px 0;
+}
+.hero p{
+  color:#d0cbbb;
+  max-width:600px;
+  font-size:14px;
+}
+.hero-bottom{
+  display:flex;
+  gap:30px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+.hero-bottom span{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.container{width:min(1120px,86%);margin:auto}
+section{padding:95px 0}
+.section-label{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,58px);
+  font-weight:500;
+  line-height:1.1;
+  margin-bottom:22px;
+}
+.section-intro{
+  color:var(--muted);
+  max-width:720px;
+  font-size:14px;
+}
+.intro-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+.intro-image{
+  width:100%;
+  height:410px;
+  object-fit:cover;
+  filter:sepia(.15);
+}
+.intro-note{
+  border-left:2px solid var(--gold);
+  padding:15px 20px;
+  margin-top:30px;
+  color:#c5bda9;
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-top:65px;
+}
+.stat{padding:28px 15px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);
+  font-size:34px;
+  font-weight:500;
+}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+
+.city-section{background:#171a15}
+.city-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:45px;
+}
+.city-heading small{color:var(--gold);letter-spacing:3px;font-size:10px}
+.city-heading h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,5vw,60px);
+  font-weight:500;
+}
+.city-heading p{max-width:380px;color:var(--muted);font-size:13px}
+
+.city-card{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+  padding:48px 0;
+  border-top:1px solid var(--line);
+}
+.city-card:nth-child(even) .city-photo{order:2}
+.city-photo{
+  width:100%;
+  height:390px;
+  object-fit:cover;
+  filter:saturate(.8);
+  transition:.5s;
+}
+.city-photo:hover{filter:saturate(1.1);transform:scale(1.01)}
+.city-number{color:var(--gold);font-size:11px;letter-spacing:3px}
+.city-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:43px;
+  font-weight:500;
+  margin:10px 0 18px;
+}
+.city-card p{color:var(--muted);font-size:13px;margin-bottom:15px}
+.city-fact{
+  border-top:1px solid var(--line);
+  margin-top:24px;
+  padding-top:18px;
+  color:#d8cfbb;
+  font-size:12px;
+}
+.city-fact b{color:var(--gold);font-weight:500}
+
+.timeline{position:relative;margin-top:50px}
+.timeline:before{
+  content:"";
+  position:absolute;
+  left:100px;top:0;bottom:0;
+  width:1px;background:var(--line);
+}
+.time-item{
+  display:grid;
+  grid-template-columns:100px 1fr;
+  gap:35px;
+  padding:0 0 38px;
+  position:relative;
+}
+.time-item:before{
+  content:"";
+  position:absolute;
+  left:95px;top:8px;
+  width:11px;height:11px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.time-year{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:22px}
+.time-text h3{font-size:15px;font-weight:500;margin-bottom:6px}
+.time-text p{color:var(--muted);font-size:13px}
+
+.myth-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:40px;
+}
+.myth-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:30px;
+}
+.myth-card span{color:var(--gold);font-size:10px;letter-spacing:2px}
+.myth-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  font-weight:500;
+  margin:10px 0;
+}
+.myth-card p{font-size:13px;color:var(--muted)}
+
+.research{background:#171a15}
+.research-list{margin-top:35px}
+.research-item{border-bottom:1px solid var(--line)}
+.research-question{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  background:none;
+  border:0;
+  color:var(--cream);
+  text-align:left;
+  padding:23px 0;
+  cursor:pointer;
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+}
+.research-question span{color:var(--gold);font-family:'DM Sans',sans-serif}
+.research-answer{
+  display:none;
+  color:var(--muted);
+  font-size:13px;
+  padding:0 35px 24px 0;
+}
+.research-item.active .research-answer{display:block}
+.research-item.active .research-question span{transform:rotate(45deg)}
+
+.quiz-box{
+  margin-top:35px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:35px;
+}
+.quiz-progress{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:18px;
+}
+.quiz-question{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  margin-bottom:25px;
+}
+.answers{display:grid;gap:12px}
+.answer{
+  padding:15px 18px;
+  background:#22251e;
+  border:1px solid var(--line);
+  color:var(--cream);
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+  font-size:13px;
+}
+.answer:hover{border-color:var(--gold)}
+.answer.correct{border-color:#8da77c;background:#263126}
+.answer.wrong{border-color:#b47b6c;background:#30231f}
+.quiz-controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:25px;
+  gap:15px;
+}
+.quiz-btn{
+  background:var(--gold);
+  color:#171811;
+  border:0;
+  padding:12px 22px;
+  cursor:pointer;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.quiz-btn:disabled{opacity:.35;cursor:not-allowed}
+.quiz-result{font-family:'Cormorant Garamond',serif;font-size:30px}
+.quiz-feedback{font-size:12px;color:var(--muted);margin-top:15px;min-height:20px}
+
+.sources{padding:65px 0}
+.source-list{margin-top:20px;display:grid;gap:12px}
+.source-list a{
+  color:var(--muted);
+  font-size:12px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+}
+.source-list a:hover{color:var(--gold)}
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+@media(max-width:760px){
+  .topbar{padding:0 5%;height:65px}
+  .hero{min-height:570px;padding:70px 7%}
+  .container{width:88%}
+  section{padding:70px 0}
+  .intro-grid,.city-card{grid-template-columns:1fr;gap:28px}
+  .intro-image{height:300px}
+  .city-card:nth-child(even) .city-photo{order:0}
+  .city-photo{height:290px}
+  .city-heading{display:block}
+  .city-heading p{margin-top:15px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .myth-grid{grid-template-columns:1fr}
+  .timeline:before{left:75px}
+  .time-item{grid-template-columns:75px 1fr;gap:25px}
+  .time-item:before{left:70px}
+  .quiz-box{padding:23px}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+  <a href="../mysteries.html" class="back">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">ARCHAEOLOGICAL FILE · 006</div>
+    <h1>Kayıp<br>Şehirler</h1>
+    <p>
+      Bir zamanlar milyonlarca insanın yaşadığı, ticaretin yapıldığı,
+      krallıkların yükseldiği şehirler... Peki bazıları nasıl tarihin
+      derinliklerine gömüldü ve yeniden keşfedilmeyi bekledi?
+    </p>
+    <div class="hero-bottom">
+      <span>ARKEOLOJİ</span>
+      <span>ANTİK UYGARLIKLAR</span>
+      <span>KEŞİF DOSYASI</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="intro-grid">
+      <div>
+        <div class="section-label">DOSYA GİRİŞİ · 01</div>
+        <h2 class="section-title">Haritalardan silinen, tarihten silinmeyen yerler.</h2>
+        <p class="section-intro">
+          Kayıp şehir kavramı, terk edilmiş, zamanla doğa tarafından örtülmüş,
+          yeri unutulmuş veya modern dünya tarafından çok daha sonra yeniden
+          tanınmış yerleşimleri anlatmak için kullanılır.
+          Ancak her şehir aynı şekilde kaybolmadı.
+        </p>
+        <p class="section-intro" style="margin-top:18px">
+          Bazıları savaşlar ve siyasi değişimlerle önemini yitirdi.
+          Bazıları doğal afetlerle zarar gördü. Bazılarıysa yüzyıllar boyunca
+          çevresindeki topluluklar tarafından bilinmeye devam etti.
+        </p>
+        <div class="intro-note">
+          “Bir şehrin kaybolması, onun hikâyesinin sona erdiği anlamına gelmez.”
+        </div>
+      </div>
+      <img class="intro-image" src="../images/lost-cities-cover.jpg" alt="Doğa içinde kalmış antik şehir">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>5</strong><span>İNCELEME DOSYASI</span></div>
+      <div class="stat"><strong>5</strong><span>FARKLI COĞRAFYA</span></div>
+      <div class="stat"><strong>2.000+</strong><span>YILLIK TARİH</span></div>
+      <div class="stat"><strong>∞</strong><span>CEVAP BEKLEYEN SORU</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="city-section">
+<div class="container">
+  <div class="city-heading">
+    <div>
+      <div class="section-label">BEŞ AYRI MEDENİYET</div>
+      <h2>Şehir Dosyaları</h2>
+    </div>
+    <p>
+      Her şehir farklı bir dönemin izlerini taşıyor.
+      Mimari, ticaret, inanç ve günlük yaşam hakkında
+      geride bıraktıkları kanıtları inceleyelim.
+    </p>
+  </div>
+
+  <article class="city-card">
+    <img class="city-photo" src="../images/lost-cities-petra.jpg" alt="Petra antik kenti">
+    <div>
+      <div class="city-number">DOSYA 01 / ÜRDÜN</div>
+      <h3>Petra</h3>
+      <p>
+        Gül kurusu renkli kayalara oyulmuş anıtsal yapılarıyla tanınan
+        Petra, Nebatî Krallığı'nın önemli merkezlerinden biriydi.
+        Çölün ortasındaki konumu, onu eski ticaret yolları açısından
+        değerli bir merkez hâline getirmişti.
+      </p>
+      <p>
+        Nebatîler, suyu toplamak ve depolamak için gelişmiş kanallar,
+        sarnıçlar ve su yönetim sistemleri kurdu. Bu altyapı,
+        kurak bir bölgede büyük bir yerleşimin gelişmesine yardımcı oldu.
+      </p>
+      <div class="city-fact">
+        <b>Önemli ayrıntı:</b> Petra'nın en tanınan yapılarından
+        El-Hazne, kayaya oyulmuş anıtsal bir cephedir.
+        Yapının ilk işlevi hakkında farklı yorumlar bulunmaktadır.
+      </div>
+    </div>
+  </article>
+
+  <article class="city-card">
+    <img class="city-photo" src="../images/lost-cities-machu.jpg" alt="Machu Picchu">
+    <div>
+      <div class="city-number">DOSYA 02 / PERU</div>
+      <h3>Machu Picchu</h3>
+      <p>
+        And Dağları'nın yükseklerinde bulunan Machu Picchu,
+        15. yüzyılda İnka uygarlığı döneminde inşa edildi.
+        Terasları, taş yapıları ve dağlık araziye uyum sağlayan
+        mimarisiyle dikkat çeker.
+      </p>
+      <p>
+        Kentin tam olarak hangi amaçlarla kullanıldığı konusunda
+        araştırmalar sürmektedir. Kraliyet mülkü, tören merkezi
+        ve seçkinlerin yaşadığı bir yerleşim olduğu yönünde
+        bilimsel değerlendirmeler bulunmaktadır.
+      </p>
+      <div class="city-fact">
+        <b>Önemli ayrıntı:</b> Hiram Bingham'ın 1911'deki ziyareti,
+        Machu Picchu'nun uluslararası bilim dünyasında tanınmasını
+        sağladı. Ancak bölge yerel topluluklar tarafından zaten biliniyordu.
+      </div>
+    </div>
+  </article>
+
+  <article class="city-card">
+    <img class="city-photo" src="../images/lost-cities-angkor.jpg" alt="Angkor Wat tapınakları">
+    <div>
+      <div class="city-number">DOSYA 03 / KAMBOÇYA</div>
+      <h3>Angkor</h3>
+      <p>
+        Angkor, Khmer İmparatorluğu'nun önemli siyasi ve kültürel
+        merkezlerinden biriydi. Tapınakları, su yapıları ve geniş
+        yerleşim alanları, bölgenin gelişmiş şehir planlamasını gösterir.
+      </p>
+      <p>
+        Angkor Wat, bu geniş tarihî alanın en tanınan yapılarından biridir.
+        Ancak Angkor yalnızca tek bir tapınaktan ibaret değildir:
+        farklı dönemlerde inşa edilmiş çok sayıda yapı ve yerleşimi kapsar.
+      </p>
+      <div class="city-fact">
+        <b>Önemli ayrıntı:</b> Angkor'un önem kaybetmesi tek bir olayla
+        açıklanamaz. Siyasi değişimler, çevresel koşullar ve su yönetimi
+        gibi etkenler birlikte değerlendirilir.
+      </div>
+    </div>
+  </article>
+
+  <article class="city-card">
+    <img class="city-photo" src="../images/lost-cities-pompeii.jpg" alt="Pompeii antik kenti">
+    <div>
+      <div class="city-number">DOSYA 04 / İTALYA</div>
+      <h3>Pompeii</h3>
+      <p>
+        Roma döneminin önemli kentlerinden Pompeii, Vezüv Yanardağı'nın
+        MS 79 yılında gerçekleşen patlamasıyla volkanik malzemelerin
+        altında kaldı. Bu olay, kent yaşamının birçok izinin korunmasına
+        neden oldu.
+      </p>
+      <p>
+        Evler, sokaklar, dükkânlar ve kamusal alanlar arkeologlara
+        Roma dönemindeki gündelik yaşamı inceleme fırsatı sunuyor.
+        Pompeii, yalnızca büyük yapılarıyla değil, sıradan insanların
+        hayatına dair buluntularıyla da önem taşıyor.
+      </p>
+      <div class="city-fact">
+        <b>Önemli ayrıntı:</b> Pompeii'de bulunan duvar yazıları,
+        ev eşyaları ve dükkân kalıntıları, geçmişteki günlük yaşamı
+        anlamamıza yardımcı oluyor.
+      </div>
+    </div>
+  </article>
+
+  <article class="city-card">
+    <img class="city-photo" src="../images/lost-cities-heracleion.jpg" alt="Heracleion ve çevresindeki antik yerleşimlerin haritası">
+    <div>
+      <div class="city-number">DOSYA 05 / MISIR</div>
+      <h3>Heracleion</h3>
+      <p>
+        Thonis-Heracleion olarak da bilinen bu antik liman kenti,
+        Mısır'ın Akdeniz kıyısında önemli bir ticaret ve ulaşım merkeziydi.
+        Antik kaynaklarda adı geçen kent, zamanla denizin altında kaldı.
+      </p>
+      <p>
+        Su altı arkeolojisi çalışmalarıyla kentten heykeller,
+        yazıtlar, mimari kalıntılar ve çeşitli eserler ortaya çıkarıldı.
+        Bu buluntular, Mısır ile Akdeniz dünyası arasındaki ticari
+        ve kültürel ilişkileri anlamak açısından önemlidir.
+      </p>
+      <div class="city-fact">
+        <b>Önemli ayrıntı:</b> Kentin su altında kalmasında
+        bölgenin jeolojik ve çevresel değişimlerinin etkili olduğu
+        değerlendiriliyor.
+      </div>
+    </div>
+  </article>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="section-label">ZAMANIN İZLERİ · 02</div>
+  <h2 class="section-title">Bir şehrin zaman içindeki yolculuğu</h2>
+  <p class="section-intro">
+    Bu zaman çizelgesi, beş yerleşimin tarihindeki önemli dönemleri
+    genel hatlarıyla bir araya getiriyor. Tarihler yaklaşık dönemleri
+    ifade eder; her kentin gelişimi çok daha uzun ve karmaşıktır.
+  </p>
+
+  <div class="timeline">
+    <div class="time-item">
+      <div class="time-year">MÖ 4. yy</div>
+      <div class="time-text">
+        <h3>Petra'nın yükselişi</h3>
+        <p>Nebatîlerin bölgede güç kazanmasıyla Petra önemli bir merkez hâline geldi.</p>
+      </div>
+    </div>
+    <div class="time-item">
+      <div class="time-year">15. yy</div>
+      <div class="time-text">
+        <h3>Machu Picchu'nun inşası</h3>
+        <p>İnka döneminde dağlık araziye uyum sağlayan bu etkileyici yerleşim inşa edildi.</p>
+      </div>
+    </div>
+    <div class="time-item">
+      <div class="time-year">9–15. yy</div>
+      <div class="time-text">
+        <h3>Angkor dönemi</h3>
+        <p>Khmer İmparatorluğu döneminde Angkor geniş bir kentsel ve törensel merkez olarak gelişti.</p>
+      </div>
+    </div>
+    <div class="time-item">
+      <div class="time-year">MS 79</div>
+      <div class="time-text">
+        <h3>Pompeii'nin volkanik kül altında kalması</h3>
+        <p>Vezüv Yanardağı'nın patlaması kentin tarihini değiştirdi.</p>
+      </div>
+    </div>
+    <div class="time-item">
+      <div class="time-year">Orta Çağ</div>
+      <div class="time-text">
+        <h3>Yerleşimlerin değişen kaderi</h3>
+        <p>Petra, Angkor ve Heracleion gibi merkezler farklı siyasi, ekonomik ve çevresel süreçlerden etkilendi.</p>
+      </div>
+    </div>
+    <div class="time-item">
+      <div class="time-year">2000</div>
+      <div class="time-text">
+        <h3>Heracleion araştırmaları</h3>
+        <p>Franck Goddio ve ekibinin su altı araştırmaları, kentin kalıntılarının incelenmesinde önemli bir dönüm noktası oldu.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="research">
+<div class="container">
+  <div class="section-label">ARAŞTIRMA LABORATUVARI · 03</div>
+  <h2 class="section-title">Gerçekler ve yanlış bilinenler</h2>
+  <p class="section-intro">
+    Kayıp şehirlerle ilgili popüler anlatılar bazen tarihî kanıtlarla
+    karışabilir. Aşağıdaki başlıklara dokunarak ayrıntıları incele.
+  </p>
+
+  <div class="myth-grid">
+    <div class="myth-card">
+      <span>YANLIŞ BİLİNEN</span>
+      <h3>“Machu Picchu tamamen unutulmuştu.”</h3>
+      <p>
+        Bölge yerel topluluklar tarafından biliniyordu.
+        1911'deki ziyaret, buranın uluslararası ölçekte tanınmasına
+        katkı sağladı.
+      </p>
+    </div>
+    <div class="myth-card">
+      <span>GERÇEK</span>
+      <h3>Angkor tek bir tapınaktan oluşmaz.</h3>
+      <p>
+        Angkor, geniş bir tarihî yerleşim alanıdır.
+        Tapınakların yanında su yapıları ve başka yerleşim izleri de bulunur.
+      </p>
+    </div>
+    <div class="myth-card">
+      <span>YANLIŞ BİLİNEN</span>
+      <h3>“Bütün şehirler aynı nedenle kayboldu.”</h3>
+      <p>
+        Her yerleşimin tarihi farklıdır. Siyasi değişimler, doğal süreçler,
+        ticaret yollarının değişmesi ve başka etkenler rol oynamıştır.
+      </p>
+    </div>
+    <div class="myth-card">
+      <span>GERÇEK</span>
+      <h3>Arkeoloji yalnızca kazı yapmak değildir.</h3>
+      <p>
+        Haritalama, uzaktan algılama, su altı araştırmaları,
+        yazıt incelemeleri ve laboratuvar analizleri de araştırmanın parçasıdır.
+      </p>
+    </div>
+  </div>
+
+  <div class="research-list">
+    <div class="research-item">
+      <button class="research-question">Bir şehir nasıl yeniden keşfedilir? <span>+</span></button>
+      <div class="research-answer">
+        Araştırmacılar eski haritaları, tarihî metinleri, yerel anlatıları
+        ve coğrafi kayıtları karşılaştırır. Uydu görüntüleri, hava fotoğrafları,
+        jeofizik yöntemler ve saha çalışmaları olası yerleşim alanlarını
+        belirlemeye yardımcı olabilir. Ardından buluntular bilimsel yöntemlerle
+        belgelenir ve tarihlendirilir.
+      </div>
+    </div>
+
+    <div class="research-item">
+      <button class="research-question">Doğa şehirleri nasıl örtebilir? <span>+</span></button>
+      <div class="research-answer">
+        Bitki örtüsünün büyümesi, toprak birikimi, nehir yataklarının değişmesi,
+        kıyı hareketleri ve jeolojik süreçler eski yapıların görünürlüğünü
+        azaltabilir. Bazı kalıntılar zamanla yüzeyin altında veya su altında kalabilir.
+      </div>
+    </div>
+
+    <div class="research-item">
+      <button class="research-question">Bir yerleşimin gerçekten kayıp olduğu nasıl anlaşılır? <span>+</span></button>
+      <div class="research-answer">
+        “Kayıp şehir” kesin bir arkeolojik sınıflandırma değildir.
+        Bir yerin eski kaynaklarda geçmesi, konumunun zamanla belirsizleşmesi
+        veya modern araştırmalarla yeniden belgelenmesi bu tanımın
+        kullanılmasına neden olabilir. Yerel toplulukların bilgisi de
+        araştırmalarda dikkate alınmalıdır.
+      </div>
+    </div>
+
+    <div class="research-item">
+      <button class="research-question">Heracleion neden su altında kaldı? <span>+</span></button>
+      <div class="research-answer">
+        Araştırmalar, bölgedeki zemin yapısı ve jeolojik değişimlerin,
+        sıvılaşma ve deniz seviyesindeki değişimlerle birlikte kentin
+        su altında kalmasına katkıda bulunmuş olabileceğini gösteriyor.
+        Tek bir açıklamaya indirgemek doğru değildir.
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="section-label">DOSYA SONU TESTİ · 04</div>
+  <h2 class="section-title">Ne kadarını keşfettin?</h2>
+  <p class="section-intro">
+    İncelediğin şehirlerle ilgili bilgilerini test et.
+    Her soruda bir cevap seç.
+  </p>
+
+  <div class="quiz-box" id="quiz">
+    <div class="quiz-progress" id="progress">SORU 1 / 10</div>
+    <div class="quiz-question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-controls">
+      <span id="score" style="color:var(--muted);font-size:12px">Puan: 0</span>
+      <button class="quiz-btn" id="next" disabled>SONRAKİ SORU →</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="sources">
+<div class="container">
+  <div class="section-label">KAYNAK DOSYASI · 05</div>
+  <h2 class="section-title">Daha fazlasını araştır</h2>
+  <p class="section-intro">
+    Bu sayfadaki tarihî bilgiler için UNESCO ve su altı arkeolojisi
+    araştırmalarının kaynaklarına başvurabilirsin.
+  </p>
+  <div class="source-list">
+    <a href="https://whc.unesco.org/en/list/326/" target="_blank" rel="noopener">UNESCO — Petra</a>
+    <a href="https://whc.unesco.org/en/list/274/" target="_blank" rel="noopener">UNESCO — Historic Sanctuary of Machu Picchu</a>
+    <a href="https://whc.unesco.org/en/list/668/" target="_blank" rel="noopener">UNESCO — Angkor</a>
+    <a href="https://whc.unesco.org/en/list/829/" target="_blank" rel="noopener">UNESCO — Pompeii ve çevresindeki arkeolojik alanlar</a>
+    <a href="https://www.ieasm.org/" target="_blank" rel="noopener">European Institute for Underwater Archaeology — Heracleion araştırmaları</a>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <span>THE OTHER SIDE · BEYOND WHAT WE KNOW</span>
+  <span>ARCHAEOLOGICAL FILE 006</span>
+</footer>
+
+<script>
+const researchItems = document.querySelectorAll('.research-item');
+
+researchItems.forEach(item => {
+  item.querySelector('.research-question').addEventListener('click', () => {
+    item.classList.toggle('active');
+  });
+});
+
+const questions = [
+  {
+    q:"Petra hangi uygarlığın önemli merkezlerinden biriydi?",
+    a:["Roma","Nebatîler","İnkalar","Khmerler"],
+    c:1
+  },
+  {
+    q:"Machu Picchu hangi ülkededir?",
+    a:["Mısır","İtalya","Peru","Kamboçya"],
+    c:2
+  },
+  {
+    q:"Angkor hangi imparatorlukla ilişkilidir?",
+    a:["Khmer İmparatorluğu","Roma İmparatorluğu","Osmanlı İmparatorluğu","Pers İmparatorluğu"],
+    c:0
+  },
+  {
+    q:"Pompeii hangi yanardağın patlamasından etkilenmiştir?",
+    a:["Etna","Vezüv","Fuji","Krakatoa"],
+    c:1
+  },
+  {
+    q:"Heracleion hangi ortamda araştırılmaktadır?",
+    a:["Çöl altında","Dağ zirvesinde","Deniz altında","Buzulların içinde"],
+    c:2
+  },
+  {
+    q:"Petra'da su yönetimi neden önemliydi?",
+    a:["Bölge kurak olduğu için","Deniz kıyısında olduğu için","Sürekli kar yağdığı için","Nehir üzerinde kurulduğu için"],
+    c:0
+  },
+  {
+    q:"Machu Picchu'nun 1911'de uluslararası tanınmasına katkı sağlayan isim kimdir?",
+    a:["Howard Carter","Hiram Bingham","Franck Goddio","Heinrich Schliemann"],
+    c:1
+  },
+  {
+    q:"Pompeii'nin korunmuş kalıntıları hangi dönemin yaşamını anlamamıza yardımcı olur?",
+    a:["Antik Roma","Orta Çağ Avrupa'sı","Antik Çin","Viking Çağı"],
+    c:0
+  },
+  {
+    q:"Angkor yalnızca tek bir tapınaktan mı oluşur?",
+    a:["Evet","Hayır, geniş bir tarihî alandır"],
+    c:1
+  },
+  {
+    q:"Arkeolojik araştırmalarda aşağıdakilerden hangisi kullanılabilir?",
+    a:["Uydu görüntüleri","Eski haritalar","Yazıt incelemeleri","Hepsi"],
+    c:3
+  }
+];
+
+let current = 0;
+let points = 0;
+let selected = false;
+
+const questionEl = document.getElementById('question');
+const answersEl = document.getElementById('answers');
+const progressEl = document.getElementById('progress');
+const feedbackEl = document.getElementById('feedback');
+const scoreEl = document.getElementById('score');
+const nextBtn = document.getElementById('next');
+
+function showQuestion(){
+  selected = false;
+  const item = questions[current];
+
+  progressEl.textContent = `SORU ${current + 1} / ${questions.length}`;
+  questionEl.textContent = item.q;
+  answersEl.innerHTML = '';
+  feedbackEl.textContent = '';
+  nextBtn.disabled = true;
+  nextBtn.textContent = current === questions.length - 1 ? 'SONUÇLARI GÖR →' : 'SONRAKİ SORU →';
+
+  item.a.forEach((answer,index) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer';
+    btn.textContent = answer;
+
+    btn.addEventListener('click', () => {
+      if(selected) return;
+      selected = true;
+
+      const buttons = answersEl.querySelectorAll('.answer');
+      buttons.forEach((b,i) => {
+        b.disabled = true;
+        if(i === item.c) b.classList.add('correct');
+      });
+
+      if(index === item.c){
+        points++;
+        btn.classList.add('correct');
+        feedbackEl.textContent = 'Doğru cevap! Güzel keşif.';
+      }else{
+        btn.classList.add('wrong');
+        feedbackEl.textContent = 'Bu kez olmadı. Doğru cevap yeşil renkle gösterildi.';
+      }
+
+      scoreEl.textContent = `Puan: ${points}`;
+      nextBtn.disabled = false;
+    });
+
+    answersEl.appendChild(btn);
+  });
+}
+
+nextBtn.addEventListener('click', () => {
+  if(!selected) return;
+
+  current++;
+
+  if(current < questions.length){
+    showQuestion();
+  }else{
+    progressEl.textContent = 'DOSYA TAMAMLANDI';
+    questionEl.innerHTML = `<div class="quiz-result">Keşif tamamlandı.</div>`;
+    answersEl.innerHTML = `<p style="color:var(--gold);font-size:18px">10 soruda ${points} doğru cevap!</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:10px">Kayıp şehirler dosyasını tamamladın.</p>`;
+    feedbackEl.textContent = '';
+    nextBtn.textContent = 'TEKRAR ÇÖZ';
+    nextBtn.disabled = false;
+    nextBtn.onclick = () => {
+      current = 0;
+      points = 0;
+      scoreEl.textContent = 'Puan: 0';
+      nextBtn.onclick = null;
+      showQuestion();
+    };
+  }
+});
+
+showQuestion();
+</script>
+
+</body>
+</html>

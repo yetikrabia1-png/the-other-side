@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Antikythera Mekanizması: Antik dünyanın astronomik hesap makinesi. Keşfini, dişlilerini ve sırlarını keşfet.">
+<meta name="keywords" content="Antikythera Mekanizması, antik bilgisayar, antik Yunan, astronomi, tarih">
+<title>Antikythera Mekanizması | THE OTHER SIDE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#0c0d0c;
+ --panel:#151713;
+ --gold:#b89a61;
+ --light:#e9e1d0;
+ --muted:#aaa493;
+ --line:rgba(184,154,97,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--light);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topline{
+ height:3px;
+ background:linear-gradient(90deg,transparent,var(--gold),#e5d2a0,transparent);
+}
+header{
+ position:absolute;
+ z-index:5;
+ top:0;left:0;width:100%;
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid rgba(255,255,255,.12);
+}
+.logo{
+ font-family:'Cinzel',serif;
+ letter-spacing:4px;
+ font-size:19px;
+}
+.logo span{color:var(--gold)}
+.header-link{
+ font-size:11px;
+ letter-spacing:2px;
+ color:#d6c8a8;
+}
+.hero{
+ min-height:690px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:150px 9% 90px;
+ background:
+ linear-gradient(90deg,rgba(8,10,8,.96),rgba(8,10,8,.7) 48%,rgba(8,10,8,.15)),
+ linear-gradient(0deg,#0c0d0c,transparent 40%),
+ url('../images/antikythera-cover.jpg') center/cover;
+}
+.hero-content{max-width:690px}
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:10px;
+ font-weight:700;
+ margin-bottom:22px;
+}
+.hero h1{
+ font-family:'Cinzel',serif;
+ font-size:clamp(38px,7vw,78px);
+ line-height:1.13;
+ font-weight:500;
+ letter-spacing:1px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-desc{
+ max-width:550px;
+ margin-top:24px;
+ color:#c7c0b1;
+ font-size:15px;
+}
+.hero-meta{
+ display:flex;gap:25px;flex-wrap:wrap;
+ margin-top:32px;
+ color:#c8b58e;
+ font-size:10px;
+ letter-spacing:2px;
+}
+.hero-button{
+ display:inline-block;
+ margin-top:35px;
+ border:1px solid var(--gold);
+ padding:13px 22px;
+ color:#e4d1a7;
+ font-size:10px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+.hero-button:hover{background:var(--gold);color:#111}
+.section{
+ padding:95px 9%;
+ max-width:1450px;
+ margin:auto;
+}
+.section-tag{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ margin-bottom:13px;
+}
+.section h2{
+ font-family:'Cinzel',serif;
+ font-size:clamp(27px,4vw,43px);
+ font-weight:500;
+ line-height:1.3;
+}
+.section-intro{
+ color:var(--muted);
+ max-width:700px;
+ margin-top:17px;
+ font-size:14px;
+}
+.gold-line{
+ width:65px;height:1px;
+ background:var(--gold);
+ margin:25px 0;
+}
+.intro-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+}
+.intro-image{
+ width:100%;height:440px;
+ object-fit:cover;
+ border:1px solid var(--line);
+ filter:saturate(.72);
+}
+.intro-text p{
+ color:#bdb7a9;
+ font-size:14px;
+ margin-bottom:17px;
+}
+.fact-strip{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ margin-top:45px;
+}
+.fact{
+ padding:25px 15px;
+ border-right:1px solid var(--line);
+}
+.fact:last-child{border:0}
+.fact strong{
+ display:block;
+ color:var(--gold);
+ font-family:'Cinzel',serif;
+ font-size:28px;
+ font-weight:500;
+}
+.fact span{
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+}
+.dark-section{
+ background:#11130f;
+ border-top:1px solid rgba(255,255,255,.04);
+ border-bottom:1px solid rgba(255,255,255,.04);
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(12,1fr);
+ gap:15px;
+ margin-top:40px;
+}
+.gallery-item{
+ position:relative;
+ overflow:hidden;
+ background:#20221b;
+ border:1px solid var(--line);
+}
+.gallery-item:nth-child(1){grid-column:span 7}
+.gallery-item:nth-child(2){grid-column:span 5}
+.gallery-item:nth-child(3){grid-column:span 5}
+.gallery-item:nth-child(4){grid-column:span 7}
+.gallery-item img{
+ width:100%;height:290px;
+ object-fit:cover;
+ display:block;
+ filter:saturate(.75);
+ transition:.6s;
+}
+.gallery-item:hover img{transform:scale(1.045);filter:saturate(1)}
+.gallery-caption{
+ position:absolute;
+ bottom:0;left:0;right:0;
+ padding:35px 20px 17px;
+ background:linear-gradient(transparent,rgba(0,0,0,.9));
+}
+.gallery-caption b{
+ font-family:'Cinzel',serif;
+ font-size:15px;
+ font-weight:500;
+}
+.gallery-caption small{
+ display:block;
+ color:#c5b995;
+ font-size:10px;
+ letter-spacing:1px;
+}
+.mechanism-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ margin-top:40px;
+}
+.mechanism-card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:30px;
+ transition:.3s;
+}
+.mechanism-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.card-number{
+ color:var(--gold);
+ font-family:'Cinzel',serif;
+ font-size:28px;
+}
+.mechanism-card h3{
+ font-family:'Cinzel',serif;
+ font-size:19px;
+ font-weight:500;
+ margin:12px 0;
+}
+.mechanism-card p{
+ color:var(--muted);
+ font-size:13px;
+}
+.timeline{
+ margin-top:45px;
+ border-left:1px solid var(--gold);
+ margin-left:10px;
+}
+.timeline-item{
+ position:relative;
+ padding:0 0 35px 32px;
+}
+.timeline-item:before{
+ content:'';
+ position:absolute;
+ left:-5px;top:7px;
+ width:9px;height:9px;
+ border-radius:50%;
+ background:var(--gold);
+ box-shadow:0 0 15px rgba(184,154,97,.5);
+}
+.timeline-item strong{
+ color:var(--gold);
+ font-family:'Cinzel',serif;
+ font-size:20px;
+}
+.timeline-item p{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:5px;
+}
+.research-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ margin-top:35px;
+}
+.research-card{
+ background:#171914;
+ border:1px solid var(--line);
+ padding:25px;
+}
+.status{
+ color:#a9c39c;
+ font-size:9px;
+ letter-spacing:2px;
+}
+.status.unknown{color:#d4ae70}
+.research-card h3{
+ font-family:'Cinzel',serif;
+ font-size:17px;
+ margin:10px 0;
+ font-weight:500;
+}
+.research-card p{
+ color:var(--muted);
+ font-size:13px;
+}
+.question-box{
+ margin-top:35px;
+ background:#171914;
+ border:1px solid var(--line);
+ padding:30px;
+}
+.question-box h3{
+ font-family:'Cinzel',serif;
+ font-size:20px;
+ font-weight:500;
+ margin-bottom:15px;
+}
+.question-box p{color:var(--muted);font-size:13px}
+.reveal-button{
+ background:transparent;
+ border:1px solid var(--gold);
+ color:#e1c996;
+ padding:10px 17px;
+ margin-top:18px;
+ cursor:pointer;
+ font-size:10px;
+ letter-spacing:2px;
+}
+.reveal{
+ display:none;
+ margin-top:15px;
+ padding:15px;
+ background:#22251c;
+ color:#d3c7ad;
+ font-size:13px;
+}
+.reveal.show{display:block}
+.quiz{
+ margin-top:30px;
+ background:#151713;
+ border:1px solid var(--line);
+ padding:30px;
+}
+.quiz-question{
+ padding:20px 0;
+ border-bottom:1px solid var(--line);
+}
+.quiz-question h4{
+ font-size:14px;
+ font-weight:600;
+ margin-bottom:12px;
+}
+.option{
+ display:block;
+ padding:10px 13px;
+ border:1px solid rgba(255,255,255,.1);
+ margin:7px 0;
+ cursor:pointer;
+ color:#c5c0b4;
+ font-size:13px;
+ transition:.2s;
+}
+.option:hover{border-color:var(--gold)}
+.option input{margin-right:9px;accent-color:var(--gold)}
+.quiz-button{
+ background:var(--gold);
+ color:#111;
+ border:0;
+ padding:13px 22px;
+ margin-top:25px;
+ cursor:pointer;
+ letter-spacing:1px;
+ font-weight:700;
+ font-size:11px;
+}
+#result{
+ margin-top:20px;
+ color:#e5d0a4;
+ font-family:'Cinzel',serif;
+ font-size:19px;
+}
+.sources{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:25px;
+}
+.sources a{
+ color:#d1b77e;
+ border-bottom:1px solid var(--gold);
+ font-size:12px;
+ padding-bottom:4px;
+}
+footer{
+ padding:35px 8%;
+ text-align:center;
+ border-top:1px solid var(--line);
+ color:#8d897e;
+ font-size:10px;
+ letter-spacing:2px;
+}
+footer span{color:var(--gold)}
+@media(max-width:750px){
+ header{padding:20px 6%}
+ .hero{min-height:620px;padding:130px 7% 70px}
+ .section{padding:70px 7%}
+ .intro-grid,.mechanism-grid,.research-grid{grid-template-columns:1fr}
+ .intro-image{height:300px}
+ .fact-strip{grid-template-columns:1fr 1fr}
+ .fact:nth-child(2){border-right:0}
+ .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .gallery-item:nth-child(n){grid-column:span 12}
+ .gallery-item img{height:250px}
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header>
+ <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+ <a href="../mysteries.html" class="header-link">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">ANCIENT TECHNOLOGY / CASE 006</div>
+  <h1>ANTİKYTHERA<br><span>MEKANİZMASI</span></h1>
+  <p class="hero-desc">
+   Deniz dibinde unutulmuş bir bronz kalıntı. İçinde saklı onlarca dişli.
+   Ve iki bin yıl önce gökyüzünün hareketlerini hesaplayabilen bir düzenek.
+  </p>
+  <div class="hero-meta">
+   <span>ANTİK YUNAN</span>
+   <span>İÖ 2. YÜZYIL</span>
+   <span>ASTRONOMİ</span>
+  </div>
+  <a href="#dosya" class="hero-button">ARAŞTIRMA DOSYASINI AÇ ↓</a>
+ </div>
+</section>
+
+<section class="section" id="dosya">
+ <div class="intro-grid">
+  <div class="intro-text">
+   <div class="section-tag">01 / KEŞİF DOSYASI</div>
+   <h2>Bir bilgisayarın iki bin yıllık hikâyesi</h2>
+   <div class="gold-line"></div>
+   <p>
+    Antikythera Mekanizması, Yunanistan'ın Antikythera adası yakınlarında
+    bulunan antik bir gemi batığında keşfedilen olağanüstü bir mekanik cihazdır.
+   </p>
+   <p>
+    1900 yılında sünger avcıları tarafından bulunan batıktan çıkarılan bronz
+    kalıntı, ilk bakışta sıradan ve aşınmış bir metal parçası gibi görünüyordu.
+    Ancak üzerindeki dişliler ve yazılar incelendiğinde çok daha büyük bir
+    keşfin parçası olduğu anlaşıldı.
+   </p>
+   <p>
+    Araştırmacılar cihazın Güneş ve Ay'ın hareketleri, Ay'ın evreleri,
+    takvimler ve tutulma döngüleri hakkında hesaplamalar yapabildiğini ortaya
+    çıkardı. Bu nedenle bugün sıklıkla dünyanın bilinen en eski analog
+    bilgisayarı olarak tanımlanır.
+   </p>
+  </div>
+  <img class="intro-image" src="../images/antikythera-artifact.jpg"
+       alt="Antikythera mekanizmasının antik bronz kalıntıları">
+ </div>
+
+ <div class="fact-strip">
+  <div class="fact"><strong>1900</strong><span>BATIĞIN KEŞFİ</span></div>
+  <div class="fact"><strong>82</strong><span>GÜNÜMÜZE ULAŞAN PARÇA</span></div>
+  <div class="fact"><strong>30</strong><span>TESPİT EDİLEN DİŞLİ</span></div>
+  <div class="fact"><strong>2.000+</strong><span>YILLIK TARİH</span></div>
+ </div>
+</section>
+
+<section class="dark-section">
+ <div class="section">
+  <div class="section-tag">02 / GÖRSEL ARŞİV</div>
+  <h2>Parçaların anlattığı hikâye</h2>
+  <p class="section-intro">
+   Mekanizmanın bugün bildiklerimiz, denizden çıkarılan parçalar,
+   üzerlerindeki yazılar ve modern görüntüleme teknikleri sayesinde ortaya çıktı.
+  </p>
+
+  <div class="gallery">
+   <div class="gallery-item">
+    <img src="../images/antikythera-inscriptions.jpg" alt="Mekanizma üzerindeki antik yazıtlar">
+    <div class="gallery-caption"><b>Metal Üzerindeki Yazılar</b><small>ANTİK YUNANCA YAZITLAR</small></div>
+   </div>
+   <div class="gallery-item">
+    <img src="../images/antikythera-exploded.jpg" alt="Mekanizmanın dişli parçalarının ayrılmış modeli">
+    <div class="gallery-caption"><b>İç Yapı</b><small>DİŞLİ SİSTEMİ</small></div>
+   </div>
+   <div class="gallery-item">
+    <img src="../images/antikythera-discovery.jpg" alt="Antikythera batığının keşfi">
+    <div class="gallery-caption"><b>Denizin Altındaki Keşif</b><small>1900–1901</small></div>
+   </div>
+   <div class="gallery-item">
+    <img src="../images/antikythera-cosmos.jpg" alt="Antikythera mekanizmasının kozmik modeli">
+    <div class="gallery-caption"><b>Antik Kozmos</b><small>GÖKYÜZÜNÜN MEKANİK MODELİ</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-tag">03 / MEKANİK ANALİZ</div>
+ <h2>Bu cihaz nasıl çalışıyordu?</h2>
+ <p class="section-intro">
+  Mekanizma, birbirine bağlı bronz dişlilerin hareketiyle astronomik döngüleri
+  gösterecek şekilde tasarlanmıştı. Bir giriş hareketi, birden fazla göstergenin
+  birlikte ilerlemesini sağlıyordu.
+ </p>
+
+ <div class="mechanism-grid">
+  <div class="mechanism-card">
+   <div class="card-number">01</div>
+   <h3>Güneş Takvimi</h3>
+   <p>Ön yüzündeki kadran, yılın günlerini ve Güneş'in burçlar kuşağındaki
+   konumunu göstermeye yönelik ölçekler içeriyordu.</p>
+  </div>
+  <div class="mechanism-card">
+   <div class="card-number">02</div>
+   <h3>Ay'ın Evreleri</h3>
+   <p>Özel dişli düzeni, Ay'ın gökyüzündeki hareketindeki düzensizliği
+   modellemeye ve Ay'ın evrelerini göstermeye yardımcı oluyordu.</p>
+  </div>
+  <div class="mechanism-card">
+   <div class="card-number">03</div>
+   <h3>Tutulma Döngüleri</h3>
+   <p>Arka kadranlardan biri, Güneş ve Ay tutulmalarının tekrarlanan
+   döngülerini hesaplamak için kullanılan Saros döngüsüyle bağlantılıydı.</p>
+  </div>
+  <div class="mechanism-card">
+   <div class="card-number">04</div>
+   <h3>Gezegen Hareketleri</h3>
+   <p>Yazıtlar, Güneş ve Ay'ın yanında antik çağda bilinen gezegenlerin
+   konumlarının da cihazın tasarımında yer aldığını düşündürüyor.
+   Bu bölümün tüm ayrıntıları hâlâ araştırılıyor.</p>
+  </div>
+ </div>
+</section>
+
+<section class="dark-section">
+ <div class="section">
+  <div class="section-tag">04 / TARİHSEL KAYIT</div>
+  <h2>Keşiften bilimsel çözüme</h2>
+  <p class="section-intro">
+   Bir gemi batığından modern laboratuvarlara uzanan araştırma süreci.
+  </p>
+
+  <div class="timeline">
+   <div class="timeline-item">
+    <strong>İÖ 2. yüzyıl</strong>
+    <p>Mekanizmanın bu dönemde yapıldığı düşünülüyor. Kesin üretim tarihi bilinmiyor.</p>
+   </div>
+   <div class="timeline-item">
+    <strong>Yaklaşık İÖ 60</strong>
+    <p>Taşıyan antik gemi Antikythera yakınlarında battı. Batığın tarihi farklı buluntularla ilişkilendiriliyor.</p>
+   </div>
+   <div class="timeline-item">
+    <strong>1900–1901</strong>
+    <p>Sünger avcıları batığı keşfetti ve mekanizmanın parçaları denizden çıkarıldı.</p>
+   </div>
+   <div class="timeline-item">
+    <strong>1902</strong>
+    <p>Arkeolog Spyridon Stais, bronz kalıntılardaki dişlilere dikkat çekti.</p>
+   </div>
+   <div class="timeline-item">
+    <strong>1950–1970'ler</strong>
+    <p>Derek de Solla Price, cihazın mekanik yapısını inceleyerek antik bir hesaplama aracı olduğunu savundu.</p>
+   </div>
+   <div class="timeline-item">
+    <strong>2005 ve sonrası</strong>
+    <p>Gelişmiş X-ışını tomografisi ve dijital görüntüleme teknikleri, görünmeyen dişlileri ve yazıtları incelemeyi mümkün kıldı.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-tag">05 / KANIT LABORATUVARI</div>
+ <h2>Bilinenler ve bilinmeyenler</h2>
+ <p class="section-intro">
+  Bir tarihî gizemi anlamanın en iyi yolu, kanıtlanmış bilgileri
+  hâlâ araştırılan sorulardan ayırmaktır.
+ </p>
+
+ <div class="research-grid">
+  <div class="research-card">
+   <div class="status">● GÜÇLÜ KANIT</div>
+   <h3>Astronomik hesaplama</h3>
+   <p>Cihazın Güneş ve Ay döngülerini, takvimleri ve tutulma döngülerini
+   hesaplamaya yönelik olduğu bilimsel araştırmalarla destekleniyor.</p>
+  </div>
+  <div class="research-card">
+   <div class="status">● GÜÇLÜ KANIT</div>
+   <h3>Gelişmiş dişli sistemi</h3>
+   <p>Günümüze ulaşan bronz parçalar, çok sayıda hassas dişli ve karmaşık
+   bir mekanik düzenek içeriyor.</p>
+  </div>
+  <div class="research-card">
+   <div class="status unknown">● ARAŞTIRILIYOR</div>
+   <h3>Kim tarafından üretildi?</h3>
+   <p>Üreticinin kimliği kesin olarak bilinmiyor. Rodos ve Korint gibi
+   merkezlerle bağlantılı olabileceğine dair görüşler bulunuyor.</p>
+  </div>
+  <div class="research-card">
+   <div class="status unknown">● ARAŞTIRILIYOR</div>
+   <h3>Benzer cihazlar var mıydı?</h3>
+   <p>Antik metinler gökyüzünü modelleyen araçlardan söz ediyor.
+   Ancak Antikythera kadar karmaşık başka bir cihaz günümüze ulaşmadı.</p>
+  </div>
+ </div>
+
+ <div class="question-box">
+  <h3>ARAŞTIRMACININ SORUSU</h3>
+  <p>Bir uygarlık böylesine gelişmiş bir mekanizma üretebildiyse,
+  benzer teknolojilerin ne kadarı zaman içinde kaybolmuş olabilir?</p>
+  <button class="reveal-button" onclick="revealAnswer()">KANITLARI GÖR</button>
+  <div class="reveal" id="answer">
+   Antik dünyada mekanik ve astronomik bilgiye dair yazılı kaynaklar
+   bulunuyor. Ancak günümüze ulaşan fiziksel araçlar çok sınırlı.
+   Bu nedenle başka cihazların var olmuş olması mümkün olsa da
+   kapsamları hakkında kesin bir sonuca ulaşamıyoruz.
+  </div>
+ </div>
+</section>
+
+<section class="dark-section">
+ <div class="section">
+  <div class="section-tag">06 / BİLGİNİ TEST ET</div>
+  <h2>Antikythera sınavı</h2>
+  <p class="section-intro">10 soruluk araştırma testi. Bakalım bu antik makinenin sırlarını ne kadar öğrendin?</p>
+
+  <div class="quiz" id="quiz">
+   <div class="quiz-question">
+    <h4>1. Antikythera Mekanizması hangi bölgede keşfedildi?</h4>
+    <label class="option"><input type="radio" name="q1" value="0"> Mısır kıyılarında</label>
+    <label class="option"><input type="radio" name="q1" value="1"> Antikythera adası yakınlarında</label>
+    <label class="option"><input type="radio" name="q1" value="0"> Karadeniz'de</label>
+   </div>
+   <div class="quiz-question">
+    <h4>2. Mekanizma yaklaşık hangi döneme tarihlenir?</h4>
+    <label class="option"><input type="radio" name="q2" value="1"> İÖ 2. yüzyıl</label>
+    <label class="option"><input type="radio" name="q2" value="0"> MS 12. yüzyıl</label>
+    <label class="option"><input type="radio" name="q2" value="0"> İÖ 8. yüzyıl</label>
+   </div>
+   <div class="quiz-question">
+    <h4>3. Mekanizmayı ilk bulan kişiler kimlerdi?</h4>
+    <label class="option"><input type="radio" name="q3" value="0"> Romalı askerler</label>
+    <label class="option"><input type="radio" name="q3" value="1"> Sünger avcıları</label>
+    <label class="option"><input type="radio" name="q3" value="0"> Mısırlı rahipler</label>
+   </div>
+   <div class="quiz-question">
+    <h4>4. Mekanizmanın temel amacı neydi?</h4>
+    <label class="option"><input type="radio" name="q4" value="0"> Müzik çalmak</label>
+    <label class="option"><input type="radio" name="q4" value="1"> Astronomik döngüleri hesaplamak</label>
+    <label class="option"><input type="radio" name="q4" value="0"> Savaş yönetmek</label>
+   </div>
+   <div class="quiz-question">
+    <h4>5. Mekanizmanın ana malzemesi neydi?</h4>
+    <label class="option"><input type="radio" name="q5" value="0"> Demir</label>
+    <label class="option"><input type="radio" name="q5" value="1"> Bronz</label>
+    <label class="option"><input type="radio" name="q5" value="0"> Gümüş</label>
+   </div>
+   <div class="quiz-question">
+    <h4>6. Saros döngüsü neyle ilişkilidir?</h4>
+    <label class="option"><input type="radio" name="q6" value="1"> Tutulmalar</label>
+    <label class="option"><input type="radio" name="q6" value="0"> Depremler</label>
+    <label class="option"><input type="radio" name="q6" value="0"> Mevsimsel rüzgârlar</label>
+   </div>
+   <div class="quiz-question">
+    <h4>7. Mekanizma hangi uygarlığın teknolojisiyle ilişkilidir?</h4>
+    <label class="option"><input type="radio" name="q7" value="0"> Maya</label>
+    <label class="option"><input type="radio" name="q7" value="1"> Antik Yunan</label>
+    <label class="option"><input type="radio" name="q7" value="0"> Viking</label>
+   </div>
+   <div class="quiz-question">
+    <h4>8. Modern araştırmalarda hangi yöntem kullanıldı?</h4>
+    <label class="option"><input type="radio" name="q8" value="0"> DNA klonlama</label>
+    <label class="option"><input type="radio" name="q8" value="1"> X-ışını tomografisi</label>
+    <label class="option"><input type="radio" name="q8" value="0"> Uydu navigasyonu</label>
+   </div>
+   <div class="quiz-question">
+    <h4>9. Mekanizmanın üreticisi kesin olarak biliniyor mu?</h4>
+    <label class="option"><input type="radio" name="q9" value="0"> Evet, kesin olarak biliniyor</label>
+    <label class="option"><input type="radio" name="q9" value="1"> Hayır, kesin değil</label>
+    <label class="option"><input type="radio" name="q9" value="0"> Mekanizma modern çağda yapıldı</label>
+   </div>
+   <div class="quiz-question">
+    <h4>10. Antikythera neden önemli kabul edilir?</h4>
+    <label class="option"><input type="radio" name="q10" value="1"> Antik çağdaki ileri mekanik ve astronomi bilgisini göstermesi</label>
+    <label class="option"><input type="radio" name="q10" value="0"> İlk elektrikli motor olması</label>
+    <label class="option"><input type="radio" name="q10" value="0"> Bir savaş aracı olması</label>
+   </div>
+
+   <button class="quiz-button" onclick="checkQuiz()">SONUÇLARI HESAPLA</button>
+   <div id="result" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-tag">07 / KAYNAK ARŞİVİ</div>
+ <h2>Daha fazlasını keşfet</h2>
+ <p class="section-intro">
+  Bu dosyada kullanılan tarihsel ve bilimsel bilgiler için başvurulan kaynaklar:
+ </p>
+ <div class="sources">
+  <a href="https://www.nature.com/articles/nature05357" target="_blank" rel="noopener">Nature – Scientific Research</a>
+  <a href="https://www.antikythera-mechanism.gr/" target="_blank" rel="noopener">Antikythera Research Project</a>
+  <a href="https://antikythera-mechanism.namuseum.gr/en/" target="_blank" rel="noopener">National Archaeological Museum</a>
+  <a href="https://www.nature.com/articles/s41550-017-0347-2" target="_blank" rel="noopener">Nature Astronomy – Review</a>
+ </div>
+</section>
+
+<footer>
+ THE OTHER SIDE <span>•</span> BEYOND WHAT WE KNOW
+ <br><br>
+ ANTİKYTHERA MEKANİZMASI / ARAŞTIRMA DOSYASI
+</footer>
+
+<script>
+function revealAnswer(){
+ const answer=document.getElementById('answer');
+ answer.classList.toggle('show');
+}
+
+function checkQuiz(){
+ let score=0;
+ let unanswered=0;
+
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else{
+   score+=Number(selected.value);
+  }
+ }
+
+ const result=document.getElementById('result');
+
+ if(unanswered>0){
+  result.textContent='Lütfen tüm soruları cevapla. Cevaplanmayan soru: '+unanswered;
+  return;
+ }
+
+ let message='';
+ if(score===10) message='Mükemmel! Bir Antikythera araştırmacısısın.';
+ else if(score>=8) message='Harika! Mekanizmanın sırlarını iyi öğrenmişsin.';
+ else if(score>=6) message='Güzel sonuç! Biraz daha araştırma yapabilirsin.';
+ else message='Araştırmaya devam! Dosyayı tekrar inceleyebilirsin.';
+
+ result.textContent='SONUÇ: '+score+'/10 — '+message;
+}
+</script>
+</body>
+</html>

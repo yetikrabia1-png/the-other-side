@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nazca Çizgileri | THE OTHER SIDE</title>
+   
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#10120f;
+ --panel:#1a1d18;
+ --gold:#c7a66a;
+ --cream:#eee9de;
+ --muted:#aaa99e;
+ --line:rgba(199,166,106,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Manrope,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topbar{
+ height:76px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line)
+}
+.logo{font:27px "Cormorant Garamond",serif;letter-spacing:4px;color:var(--gold)}
+.back{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.back:hover{color:var(--gold)}
+.hero{
+ min-height:680px;display:flex;align-items:end;padding:9% 10%;
+ background:
+ linear-gradient(90deg,rgba(10,12,9,.9),rgba(10,12,9,.15)),
+ linear-gradient(0deg,rgba(10,12,9,.9),transparent 70%),
+ url("../images/nazca.jpg") center/cover;
+}
+.hero-content{max-width:750px}
+.eyebrow,.kicker{
+ color:var(--gold);font-size:10px;letter-spacing:4px;margin-bottom:18px
+}
+.hero h1{
+ font:500 clamp(65px,10vw,125px)/.85 "Cormorant Garamond",serif;
+ margin-bottom:30px
+}
+.hero p{max-width:600px;color:#d2cec3;font-size:14px;line-height:2}
+.hero-meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:32px;color:var(--gold);font-size:10px;letter-spacing:2px}
+.section{padding:100px 10%;border-bottom:1px solid var(--line)}
+.section-head{margin-bottom:45px}
+h2{font:500 clamp(38px,5vw,60px)/1.05 "Cormorant Garamond",serif}
+.section-intro{color:var(--muted);font-size:13px;line-height:1.9;max-width:700px;margin-top:16px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.intro-text{font-size:13px;line-height:2.1;color:var(--muted)}
+.intro-text p+p{margin-top:18px}
+.photo-frame img{width:100%;height:390px;object-fit:cover;display:block}
+.photo-caption{font-size:10px;color:var(--gold);letter-spacing:2px;padding-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border:1px solid var(--line)}
+.stat{padding:25px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font:38px "Cormorant Garamond",serif;color:var(--gold)}
+.stat span{font-size:9px;letter-spacing:1px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.gallery-card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.gallery-card img{width:100%;height:300px;object-fit:cover;display:block;cursor:pointer;transition:.5s}
+.gallery-card:hover img{transform:scale(1.04)}
+.gallery-info{padding:22px}
+.gallery-info small{color:var(--gold);letter-spacing:2px;font-size:9px}
+.gallery-info h3{font:28px "Cormorant Garamond",serif;margin:8px 0}
+.gallery-info p{font-size:11px;line-height:1.8;color:var(--muted)}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.process-card{background:var(--panel);border:1px solid var(--line);padding:30px;min-height:230px}
+.process-card b{font:38px "Cormorant Garamond",serif;color:var(--gold)}
+.process-card h3{font:25px "Cormorant Garamond",serif;margin:14px 0}
+.process-card p{font-size:12px;line-height:1.9;color:var(--muted)}
+.feature{
+ display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;
+ background:var(--panel);border:1px solid var(--line);padding:28px
+}
+.feature img{width:100%;height:340px;object-fit:cover}
+.feature p{font-size:13px;line-height:2;color:var(--muted);margin-top:17px}
+.feature h3{font:36px "Cormorant Garamond",serif}
+.theories{display:grid;gap:12px}
+.theory{border:1px solid var(--line);background:var(--panel)}
+.theory button{
+ width:100%;padding:22px 25px;background:none;border:0;color:var(--cream);
+ text-align:left;display:flex;justify-content:space-between;cursor:pointer;
+ font:24px "Cormorant Garamond",serif
+}
+.theory button span{color:var(--gold)}
+.theory-content{display:none;padding:0 25px 24px;color:var(--muted);font-size:12px;line-height:2}
+.theory.open .theory-content{display:block}
+.tag{display:inline-block;color:var(--gold);border:1px solid var(--line);padding:5px 9px;font-size:9px;letter-spacing:1px;margin-bottom:12px}
+.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.evidence{background:var(--panel);border:1px solid var(--line);padding:30px}
+.evidence h3{font:29px "Cormorant Garamond",serif;margin-bottom:15px}
+.evidence li{list-style:none;color:var(--muted);font-size:12px;line-height:1.9;padding:12px 0;border-bottom:1px solid var(--line)}
+.evidence li:before{content:"✦";color:var(--gold);margin-right:10px}
+.quiz-box{max-width:800px;margin:auto;background:var(--panel);border:1px solid var(--line);padding:38px}
+.question-count{font-size:10px;letter-spacing:2px;color:var(--gold)}
+.progress{height:3px;background:#383b33;margin:20px 0 30px}
+.progress div{height:100%;width:0;background:var(--gold);transition:.3s}
+.question{font:30px "Cormorant Garamond",serif;margin:20px 0 25px}
+.answers{display:grid;gap:10px}
+.answer{text-align:left;padding:16px;background:#242820;border:1px solid var(--line);color:var(--cream);cursor:pointer}
+.answer:hover{border-color:var(--gold)}
+.answer.correct{border-color:#8da77a;background:#263328}
+.answer.wrong{border-color:#b87568;background:#382724}
+.quiz-next{margin-top:25px;padding:13px 25px;background:var(--gold);border:0;color:#171713;font-size:11px;letter-spacing:1px;cursor:pointer}
+.quiz-next:disabled{opacity:.35;cursor:not-allowed}
+.result{display:none;text-align:center;padding:20px}
+.result strong{display:block;font:55px "Cormorant Garamond",serif;color:var(--gold);margin:15px}
+.sources{font-size:12px;line-height:2;color:var(--muted)}
+.sources a{color:var(--gold);text-decoration:underline}
+footer{padding:40px 10%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:10px;letter-spacing:2px}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:20;align-items:center;justify-content:center;padding:25px}
+.lightbox img{max-width:92%;max-height:85vh;object-fit:contain}
+.lightbox button{position:absolute;top:20px;right:30px;color:white;background:none;border:0;font-size:38px;cursor:pointer}
+@media(max-width:800px){
+ .section{padding:70px 7%}
+ .intro-grid,.feature,.evidence-grid{grid-template-columns:1fr}
+ .process{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .hero{min-height:570px;padding:10% 7%}
+}
+@media(max-width:520px){
+ .gallery,.process{grid-template-columns:1fr}
+ .gallery-card img{height:250px}
+ .quiz-box{padding:22px}
+ .topbar{padding:0 5%}
+ .logo{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <a class="logo" href="../index.html">THE OTHER SIDE</a>
+ <a class="back" href="../mysteries.html">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">GİZEM DOSYASI / 004</div>
+  <h1>Nazca<br>Çizgileri</h1>
+  <p>Peru çölünün yüzeyine işlenmiş dev figürler... Yalnızca yüksekten bakıldığında bütünüyle fark edilebilen bu şekiller, binlerce yıldır geçmişin izlerini taşıyor.</p>
+  <div class="hero-meta"><span>PERU</span><span>MÖ 500 – MS 500</span><span>ARKEOLOJİ</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div class="kicker">01 / KEŞFİN HİKÂYESİ</div>
+  <h2>Çölün içine çizilmiş bir sır</h2>
+ </div>
+ <div class="intro-grid">
+  <div class="intro-text">
+   <p>Peru'nun güneyindeki Nazca Platosu, dünyanın en dikkat çekici arkeolojik alanlarından biridir. Bu kurak bölgede yüzlerce çizgi, geometrik şekil ve hayvan figürü bulunur.</p>
+   <p>Çizgiler, çöl yüzeyindeki koyu renkli taşların kaldırılmasıyla oluşturulmuştur. Böylece altlarında bulunan daha açık renkli zemin görünür hâle gelir.</p>
+   <p>Örümcek, maymun, sinek kuşu ve insan benzeri figürler; kilometrelerce uzanan düz çizgilerle aynı coğrafyada yer alır.</p>
+  </div>
+  <div class="photo-frame">
+   <img src="../images/nazca-hummingbird.jpg" alt="Nazca sinek kuşu figürü">
+   <div class="photo-caption">NAZCA / SİNEK KUŞU FİGÜRÜ</div>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>200+</strong><span>BİLİNEN FİGÜR</span></div>
+  <div class="stat"><strong>2.000</strong><span>YILLIK TARİH</span></div>
+  <div class="stat"><strong>450 km²</strong><span>GENİŞ ALAN</span></div>
+  <div class="stat"><strong>1994</strong><span>UNESCO LİSTESİ</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div class="kicker">02 / FİGÜR ARŞİVİ</div>
+  <h2>Gökyüzünden görülen sanat</h2>
+  <p class="section-intro">Nazca Platosu'nda farklı hayvanları ve biçimleri temsil eden figürler bulunur. Her biri çölün devasa yüzeyinde ayrı bir iz bırakmıştır.</p>
+ </div>
+
+ <div class="gallery">
+  <article class="gallery-card">
+   <img src="../images/nazca-hummingbird.jpg" alt="Nazca sinek kuşu" onclick="openImage(this.src)">
+   <div class="gallery-info"><small>FIGÜR 01</small><h3>Sinek Kuşu</h3><p>Uzun gagası ve geniş kanatlarıyla tanınan figür, Nazca çizimlerinin en bilinen örneklerinden biridir.</p></div>
+  </article>
+  <article class="gallery-card">
+   <img src="../images/nazca-monkey.jpg" alt="Nazca maymun figürü" onclick="openImage(this.src)">
+   <div class="gallery-info"><small>FIGÜR 02</small><h3>Maymun</h3><p>Spiral biçimli kuyruğuyla dikkat çeken bu figür, bölgedeki en tanınmış büyük tasvirlerden biridir.</p></div>
+  </article>
+  <article class="gallery-card">
+   <img src="../images/nazca-spider.jpg" alt="Nazca örümcek figürü" onclick="openImage(this.src)">
+   <div class="gallery-info"><small>FIGÜR 03</small><h3>Örümcek</h3><p>İnce ve uzun bacaklarıyla oluşturulan örümcek figürü, çizgilerin dikkat çekici örneklerindendir.</p></div>
+  </article>
+  <article class="gallery-card">
+   <img src="../images/nazca-figure.jpg" alt="Nazca insan benzeri figür" onclick="openImage(this.src)">
+   <div class="gallery-info"><small>FIGÜR 04</small><h3>İnsan Figürü</h3><p>İnsan benzeri tasvirler, Nazca bölgesinin sembolik dünyasına dair sorular doğurur.</p></div>
+  </article>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div class="kicker">03 / YAPIM TEKNİĞİ</div>
+  <h2>Bir çöl nasıl tuvale dönüştü?</h2>
+  <p class="section-intro">Bu dev çizimlerin ortaya çıkması için karmaşık makineler gerekmiyordu. Bölgenin doğal yüzeyi, dikkatli bir çalışma için yeterliydi.</p>
+ </div>
+ <div class="process">
+  <article class="process-card"><b>01</b><h3>Taşların kaldırılması</h3><p>Yüzeydeki koyu renkli taşlar kenara taşındı. Altındaki açık renkli toprak görünür hâle geldi.</p></article>
+  <article class="process-card"><b>02</b><h3>Çizgilerin belirlenmesi</h3><p>İnsanlar belirli güzergâhlar ve şekiller oluşturarak çöl zemininde uzun izler meydana getirdi.</p></article>
+  <article class="process-card"><b>03</b><h3>Doğal koruma</h3><p>Kurak iklim ve bölgenin özellikleri, çizgilerin uzun süre korunmasına yardımcı oldu.</p></article>
+ </div>
+</section>
+
+<section class="section">
+ <div class="feature">
+  <img src="../images/nazca-figure.jpg" alt="Nazca insan figürü">
+  <div>
+   <div class="kicker">04 / DİKKAT ÇEKEN AYRINTI</div>
+   <h3>Yerden bakınca ne görülüyordu?</h3>
+   <p>Nazca çizgilerinin tamamını anlamak için yüksekten bakmak oldukça yardımcı olur. Ancak bu durum, insanların çizgileri oluştururken hiçbir şekilde genel şekli göremediği anlamına gelmez.</p>
+   <p>Basit ölçüm ve işaretleme yöntemleriyle büyük tasarımların yerde planlanması mümkündür. Arkeolojik araştırmalar, bu çizgilerin insan topluluklarının emeğiyle oluşturulduğunu gösterir.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div class="kicker">05 / ÇÖZÜLMEYEN SORULAR</div>
+  <h2>Çizgiler neden yapıldı?</h2>
+  <p class="section-intro">Araştırmacılar farklı açıklamalar üzerinde çalışıyor. Başlıklara dokunarak bu yorumları inceleyebilirsin.</p>
+ </div>
+ <div class="theories">
+  <div class="theory open">
+   <button onclick="toggleTheory(this)">Su ve bereket ritüelleri <span>−</span></button>
+   <div class="theory-content"><div class="tag">ARAŞTIRILAN YORUM</div>Bazı araştırmacılar çizgilerin su, yağmur ve tarımsal bereketle bağlantılı törenlerde kullanılmış olabileceğini düşünüyor. Bölgenin kurak iklimi, suyun toplum yaşamındaki önemini artırmıştı.</div>
+  </div>
+  <div class="theory">
+   <button onclick="toggleTheory(this)">Gökyüzü ve astronomi <span>＋</span></button>
+   <div class="theory-content"><div class="tag">TARTIŞILAN YORUM</div>Bazı çizgilerin gök cisimleriyle ilişkili olabileceği öne sürülmüştür. Ancak bütün çizgilerin astronomik takvim olarak kullanıldığını doğrulayan genel bir bilimsel uzlaşma yoktur.</div>
+  </div>
+  <div class="theory">
+   <button onclick="toggleTheory(this)">Tören yolları <span>＋</span></button>
+   <div class="theory-content"><div class="tag">ARAŞTIRMA KONUSU</div>Çizgilerin bazıları insanların yürüyebileceği güzergâhlar oluşturur. Bu nedenle belirli çizgilerin toplu törenler ve ritüel yürüyüşlerle ilişkili olabileceği düşünülür.</div>
+  </div>
+  <div class="theory">
+   <button onclick="toggleTheory(this)">Uzaylılar tarafından mı yapıldı? <span>＋</span></button>
+   <div class="theory-content"><div class="tag">BİLİMSEL KANITI YOK</div>Popüler kültürde çizgilerin uzaylılar için yapıldığı iddia edilir. Ancak bu iddiayı destekleyen güvenilir arkeolojik kanıt bulunmamaktadır. Çizgilerin insan toplulukları tarafından yapılabildiği bilinmektedir.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div class="kicker">06 / KANIT LABORATUVARI</div>
+  <h2>Bilinenler ve bilinmeyenler</h2>
+ </div>
+ <div class="evidence-grid">
+  <div class="evidence">
+   <div class="tag">ARKEOLOJİK BULGULAR</div>
+   <h3>Kanıtlarla desteklenenler</h3>
+   <ul>
+    <li>Çizgiler insan eliyle oluşturulmuştur.</li>
+    <li>Koyu yüzey taşlarının kaldırılmasıyla yapılmışlardır.</li>
+    <li>Nazca kültürüyle ilişkili birçok figür antik döneme uzanır.</li>
+    <li>Kurak iklim, çizgilerin korunmasına katkıda bulunmuştur.</li>
+   </ul>
+  </div>
+  <div class="evidence">
+   <div class="tag">ARAŞTIRILMAYA DEVAM EDİYOR</div>
+   <h3>Hâlâ tartışılanlar</h3>
+   <ul>
+    <li>Bütün figürlerin kesin kullanım amaçları.</li>
+    <li>Farklı çizgi gruplarının birbirleriyle ilişkisi.</li>
+    <li>Törenlerin tam olarak nasıl gerçekleştiği.</li>
+    <li>Her bir figürün toplum içindeki özel anlamı.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div class="kicker">07 / BİLGİNİ TEST ET</div>
+  <h2>Nazca araştırmacısı olabilir misin?</h2>
+  <p class="section-intro">10 soruyu cevapla ve bu gizem dosyasından neler öğrendiğini keşfet.</p>
+ </div>
+ <div class="quiz-box">
+  <div id="quizArea">
+   <div class="question-count" id="questionCount">SORU 01 / 10</div>
+   <div class="progress"><div id="progressBar"></div></div>
+   <div class="question" id="questionText"></div>
+   <div class="answers" id="answers"></div>
+   <button class="quiz-next" id="nextButton" onclick="nextQuestion()" disabled>SONRAKİ SORU →</button>
+  </div>
+  <div class="result" id="result">
+   <div class="kicker">ARAŞTIRMA TAMAMLANDI</div>
+   <h2>Dosya Sonucu</h2>
+   <strong id="scoreText"></strong>
+   <p id="resultText" style="color:var(--muted);line-height:1.9"></p>
+   <button class="quiz-next" onclick="restartQuiz()">TESTİ YENİDEN ÇÖZ</button>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div class="kicker">08 / KAYNAK DOSYASI</div>
+  <h2>Araştırmaya devam et</h2>
+ </div>
+ <div class="sources">
+  <p>• <a href="https://whc.unesco.org/en/list/700/" target="_blank" rel="noopener">UNESCO – Lines and Geoglyphs of Nasca and Palpa</a></p>
+  <p>• <a href="https://www.britannica.com/place/Nazca-Lines" target="_blank" rel="noopener">Encyclopaedia Britannica – Nazca Lines</a></p>
+  <p>• <a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic – Arkeoloji</a></p>
+  <p style="margin-top:18px">Not: Çizgilerin yapım tekniği ve tarihi hakkında arkeolojik bulgular vardır. Kullanım amaçlarına ilişkin açıklamalar ise araştırma ve tartışma konusudur.</p>
+ </div>
+</section>
+
+<footer>
+ <span>THE OTHER SIDE</span>
+ <span>BEYOND WHAT WE KNOW</span>
+ <a href="../mysteries.html">← GİZEMLER ARŞİVİNE DÖN</a>
+   
+  
+  </footer>
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+ <button onclick="closeImage()">×</button>
+ <img id="lightboxImage" src="" alt="Büyütülmüş Nazca figürü">
+</div>
+
+<script>
+function toggleTheory(button){
+ const item=button.parentElement;
+ item.classList.toggle("open");
+ button.querySelector("span").textContent=
+ item.classList.contains("open")?"−":"＋";
+}
+
+function openImage(src){
+ document.getElementById("lightboxImage").src=src;
+ document.getElementById("lightbox").style.display="flex";
+}
+function closeImage(){
+ document.getElementById("lightbox").style.display="none";
+}
+
+const questions=[
+ {q:"Nazca Çizgileri hangi ülkededir?",a:["Mısır","Peru","Yunanistan","Hindistan"],c:1},
+ {q:"Çizgiler hangi coğrafyada bulunur?",a:["Yağmur ormanında","Buzullarda","Kurak çöl platosunda","Deniz altında"],c:2},
+ {q:"Çizgiler nasıl oluşturulmuştur?",a:["Taşlar kaldırılarak","Metal dökülerek","Ağaç dikilerek","Duvar örülerek"],c:0},
+ {q:"Çizgilerin korunmasına ne yardımcı olmuştur?",a:["Yoğun yağış","Kurak iklim","Kar yağışı","Orman örtüsü"],c:1},
+ {q:"Nazca figürlerinde hangisi görülür?",a:["Örümcek","Kutup ayısı","Penguen","Kutup tilkisi"],c:0},
+ {q:"Nazca Çizgileri hangi kültürle ilişkilidir?",a:["Viking","Roma","Nazca","Maya"],c:2},
+ {q:"Nazca Çizgileri UNESCO listesine hangi yıl alındı?",a:["1972","1984","1994","2005"],c:2},
+ {q:"Çizgilerin bütün kullanım amaçları kesin olarak biliniyor mu?",a:["Evet","Hayır"],c:1},
+ {q:"Uzaylıların çizgileri yaptığı iddiasının durumu nedir?",a:["Kesin kanıtlandı","Bilimsel kanıtı yok","UNESCO doğruladı","Arkeologlar kesinleştirdi"],c:1},
+ {q:"Nazca Çizgileri hangi kıtadadır?",a:["Afrika","Asya","Avrupa","Güney Amerika"],c:3}
+];
+
+let current=0;
+let score=0;
+let selected=false;
+
+function showQuestion(){
+ selected=false;
+ const q=questions[current];
+ document.getElementById("questionCount").textContent=
+ "SORU "+String(current+1).padStart(2,"0")+" / 10";
+ document.getElementById("progressBar").style.width=
+ (current/questions.length*100)+"%";
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("nextButton").disabled=true;
+ document.getElementById("nextButton").textContent=
+ current===questions.length-1?"SONUCU GÖR →":"SONRAKİ SORU →";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer;
+  btn.onclick=()=>chooseAnswer(index,btn);
+  area.appendChild(btn);
+ });
+}
+
+function chooseAnswer(index,button){
+ if(selected)return;
+ selected=true;
+ const correct=questions[current].c;
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correct)btn.classList.add("correct");
+ });
+ if(index===correct)score++;
+ else button.classList.add("wrong");
+ document.getElementById("nextButton").disabled=false;
+}
+
+function nextQuestion(){
+ if(!selected)return;
+ current++;
+ if(current<questions.length){
+  showQuestion();
+ }else{
+  document.getElementById("quizArea").style.display="none";
+  document.getElementById("result").style.display="block";
+  document.getElementById("scoreText").textContent=score+"/10";
+  let message="";
+  if(score>=9)message="Harika! Nazca dosyasındaki ayrıntıları çok iyi biliyorsun.";
+  else if(score>=6)message="Güzel sonuç! Birkaç ayrıntıyı daha keşfedebilirsin.";
+  else message="Araştırmaya devam! Dosyayı yeniden inceleyerek daha fazlasını öğrenebilirsin.";
+  document.getElementById("resultText").textContent=message;
+  document.getElementById("progressBar").style.width="100%";
+ }
+}
+
+function restartQuiz(){
+ current=0;score=0;
+ document.getElementById("quizArea").style.display="block";
+ document.getElementById("result").style.display="none";
+ showQuestion();
+}
+showQuestion();
+</script>
+
+</body>
+</html>

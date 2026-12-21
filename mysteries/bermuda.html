@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bermuda Üçgeni'nin gizemini keşfet. Tarihî olaylar, kayıp seferler, bilimsel açıklamalar ve okyanusun bilinmeyenleri.">
+<title>Bermuda Üçgeni | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#08131b;
+ --panel:#101f29;
+ --panel2:#142a35;
+ --gold:#c5a879;
+ --blue:#77a9bd;
+ --text:#e9e6df;
+ --muted:#a2b0b5;
+ --line:rgba(197,168,121,.23);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'DM Sans',sans-serif;line-height:1.8;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 7%;border-bottom:1px solid var(--line);
+}
+.logo{font-family:Georgia,serif;letter-spacing:4px;color:var(--gold);font-size:19px}
+.back{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.back:hover{color:var(--gold)}
+.hero{
+ min-height:650px;position:relative;display:flex;align-items:flex-end;
+ padding:90px 9%;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(4,13,20,.9),rgba(4,13,20,.25)),
+ linear-gradient(0deg,rgba(4,13,20,.9),transparent 75%),
+ url('../images/bermuda-ocean.jpg') center/cover;
+}
+.hero-content{max-width:760px;position:relative;z-index:1}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase}
+.hero h1{
+ font:600 clamp(55px,9vw,112px)/.95 'Cormorant Garamond',serif;
+ margin:22px 0;
+}
+.hero p{max-width:580px;color:#d0d8d8;font-size:15px}
+.hero-meta{display:flex;gap:25px;margin-top:30px;flex-wrap:wrap}
+.hero-meta span{font-size:10px;letter-spacing:2px;color:var(--blue)}
+.scroll{margin-top:42px;font-size:10px;letter-spacing:3px;color:var(--gold)}
+.container{width:min(1120px,86%);margin:auto}
+section{padding:100px 0}
+.section-tag{font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:14px}
+.section-title{
+ font:600 clamp(37px,5vw,58px)/1.05 'Cormorant Garamond',serif;
+ margin-bottom:24px;
+}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.intro-text{color:var(--muted);font-size:14px}
+.intro-text p+p{margin-top:17px}
+.image-frame{position:relative}
+.image-frame img{width:100%;display:block;object-fit:cover}
+.image-frame:after{
+ content:"";position:absolute;inset:12px -12px -12px 12px;
+ border:1px solid var(--gold);z-index:-1;
+}
+.caption{font-size:10px;color:var(--muted);margin-top:15px;letter-spacing:1px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+ margin-top:65px;
+}
+.stat{padding:28px 15px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font:600 34px 'Cormorant Garamond',serif;color:var(--gold)}
+.stat span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.dark-section{background:#0d1d27}
+.timeline{margin-top:45px;border-left:1px solid var(--gold);padding-left:35px}
+.event{position:relative;padding:0 0 40px}
+.event:before{
+ content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+ background:var(--gold);left:-40px;top:9px;
+}
+.year{font-size:11px;letter-spacing:3px;color:var(--gold)}
+.event h3{font:600 27px 'Cormorant Garamond',serif;margin:7px 0}
+.event p{font-size:13px;color:var(--muted);max-width:700px}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px;
+}
+.gallery-card{background:var(--panel);overflow:hidden}
+.gallery-card img{width:100%;height:280px;object-fit:cover;display:block;transition:.5s}
+.gallery-card:hover img{transform:scale(1.04)}
+.gallery-info{padding:20px 22px}
+.gallery-info span{color:var(--gold);font-size:10px;letter-spacing:2px}
+.gallery-info h3{font:600 25px 'Cormorant Garamond',serif;margin-top:5px}
+.gallery-info p{font-size:12px;color:var(--muted);margin-top:7px}
+.feature{
+ display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center;
+ margin-top:70px;
+}
+.feature img{width:100%;height:370px;object-fit:cover}
+.feature p{color:var(--muted);font-size:14px}
+.feature h3{font:600 34px 'Cormorant Garamond',serif;margin:12px 0}
+.label{
+ display:inline-block;color:var(--gold);border:1px solid var(--line);
+ padding:5px 12px;font-size:9px;letter-spacing:2px;margin-bottom:8px;
+}
+.theories{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:35px}
+.theory{background:var(--panel);padding:25px;border:1px solid var(--line)}
+.theory h3{font:600 25px 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:10px}
+.theory p{font-size:12px;color:var(--muted)}
+.status{font-size:9px;letter-spacing:2px;color:var(--blue);margin-top:16px}
+.lab{background:var(--panel);padding:35px;margin-top:35px;border:1px solid var(--line)}
+.lab h3{font:600 30px 'Cormorant Garamond',serif;margin-bottom:12px}
+.lab p{font-size:13px;color:var(--muted)}
+.lab button,.quiz button{
+ background:var(--gold);color:#101820;border:0;padding:12px 20px;
+ cursor:pointer;margin-top:20px;font-size:11px;letter-spacing:1px;
+}
+#labAnswer{display:none;margin-top:18px;padding:18px;background:var(--panel2);color:#d7e1e2;font-size:13px}
+.quiz{background:var(--panel);padding:35px;margin-top:30px;border:1px solid var(--line)}
+.quiz h3{font:600 30px 'Cormorant Garamond',serif;margin-bottom:20px}
+.question{padding:20px 0;border-bottom:1px solid var(--line)}
+.question p{margin-bottom:12px;font-size:14px}
+.question label{display:block;color:var(--muted);font-size:13px;padding:5px 0;cursor:pointer}
+.question input{accent-color:var(--gold);margin-right:8px}
+#quizResult{margin-top:20px;color:var(--gold);font-size:16px}
+.sources{font-size:12px;color:var(--muted);line-height:2}
+.sources a{color:var(--blue);text-decoration:underline}
+footer{text-align:center;padding:45px 15px;border-top:1px solid var(--line)}
+footer p{font-size:10px;letter-spacing:3px;color:var(--gold)}
+footer small{color:var(--muted)}
+@media(max-width:750px){
+ .hero{min-height:560px;padding:70px 7%}
+ .intro-grid,.feature{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .gallery,.theories{grid-template-columns:1fr}
+ .gallery-card img{height:240px}
+ section{padding:70px 0}
+ .container{width:88%}
+ .feature img{height:270px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <a class="logo" href="../index.html">THE OTHER SIDE</a>
+ <a class="back" href="../mysteries.html">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">THE ATLANTIC OCEAN · MYSTERY FILE 004</div>
+  <h1>BERMUDA<br>ÜÇGENİ</h1>
+  <p>Okyanusun ortasında, yıllardır kayboluş hikâyeleriyle anılan bir bölge. Gerçek olaylar, efsaneler ve bilimsel açıklamalar arasındaki sınırı keşfet.</p>
+  <div class="hero-meta">
+   <span>ATLANTİK OKYANUSU</span>
+   <span>ARAŞTIRMA DOSYASI 04</span>
+   <span>GİZEMLER</span>
+  </div>
+  <div class="scroll">↓ ARAŞTIRMAYA BAŞLA</div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="intro-grid">
+   <div>
+    <div class="section-tag">01 / THE LOCATION</div>
+    <h2 class="section-title">Okyanusun ortasındaki üçgen</h2>
+    <div class="intro-text">
+     <p>Bermuda Üçgeni, Kuzey Atlantik Okyanusu'nda Bermuda, Florida'nın güney ucu ve Porto Riko çevresindeki alanı tanımlamak için kullanılan popüler bir isimdir.</p>
+     <p>Bu bölge, özellikle 20. yüzyılda bazı gemi ve uçakların kaybolduğuna dair haberlerle dünya çapında ün kazandı. Ancak sınırları resmî olarak belirlenmiş özel bir coğrafi bölge değildir.</p>
+     <p>Asıl soru şu: Burada yaşanan olaylar gerçekten olağanüstü mü, yoksa okyanusun zorlu koşulları ve insan hatalarıyla açıklanabilir mi?</p>
+    </div>
+   </div>
+   <div class="image-frame">
+    <img src="../images/bermuda-island.jpg" alt="Bermuda bölgesinin havadan görünümü">
+    <div class="caption">ATLANTİK OKYANUSU · BÖLGENİN COĞRAFİ GÖRÜNÜMÜ</div>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><strong>3</strong><span>POPÜLER SINIR NOKTASI</span></div>
+   <div class="stat"><strong>ATLANTİK</strong><span>OKYANUS</span></div>
+   <div class="stat"><strong>1945</strong><span>FLIGHT 19 OLAYI</span></div>
+   <div class="stat"><strong>1950'ler</strong><span>GİZEMİN POPÜLERLEŞMESİ</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="dark-section">
+ <div class="container">
+  <div class="section-tag">02 / HISTORICAL RECORDS</div>
+  <h2 class="section-title">Gizem nasıl büyüdü?</h2>
+  <p class="intro-text">Bermuda Üçgeni hakkındaki anlatılar zaman içinde gazete haberleri, kitaplar ve popüler kültür aracılığıyla yayıldı. İşte bu hikâyenin öne çıkan dönüm noktaları.</p>
+
+  <div class="timeline">
+   <div class="event">
+    <div class="year">1918</div>
+    <h3>USS Cyclops'un kayboluşu</h3>
+    <p>ABD donanmasına ait USS Cyclops gemisi, Atlantik'te sefer hâlindeyken kayboldu. Geminin ve içindekilerin akıbeti kesin olarak belirlenemedi. Olay daha sonra Bermuda anlatılarında sıkça anıldı.</p>
+   </div>
+   <div class="event">
+    <div class="year">1945</div>
+    <h3>Flight 19</h3>
+    <p>ABD donanmasına ait beş eğitim uçağından oluşan Flight 19 görevi, Florida açıklarında kayboldu. Arama çalışmaları da olayın nedenini kesin olarak ortaya koyamadı.</p>
+   </div>
+   <div class="event">
+    <div class="year">1950</div>
+    <h3>Haberlerde gizem</h3>
+    <p>Atlantik'teki bazı kayboluşlar gazetelerde birlikte anılmaya başladı. Olaylar, ortak ve esrarengiz bir bölge fikrinin yayılmasına katkıda bulundu.</p>
+   </div>
+   <div class="event">
+    <div class="year">1964</div>
+    <h3>Bermuda Üçgeni adı</h3>
+    <p>Yazar Vincent Gaddis, Bermuda Üçgeni ifadesini popülerleştiren yazısıyla bölgeyi gizem anlatılarının merkezine taşıdı.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">03 / VISUAL ARCHIVE</div>
+  <h2 class="section-title">Okyanusun görsel kayıtları</h2>
+  <p class="intro-text">Bölgenin coğrafyası, deniz ulaşımı ve tarihî olaylarla ilgili görsel bir keşif.</p>
+
+  <div class="gallery">
+   <article class="gallery-card">
+    <img src="../images/bermuda-ocean.jpg" alt="Atlantik Okyanusu">
+    <div class="gallery-info">
+     <span>01 · GEOGRAPHY</span>
+     <h3>Atlantik'in enginliği</h3>
+     <p>Geniş okyanus alanı, değişken hava koşulları ve yoğun deniz trafiği.</p>
+    </div>
+   </article>
+   <article class="gallery-card">
+    <img src="../images/bermuda-map.jpg" alt="Tarihî Bermuda haritası">
+    <div class="gallery-info">
+     <span>02 · CARTOGRAPHY</span>
+     <h3>Haritalardaki üçgen</h3>
+     <p>Bermuda, Florida ve Porto Riko çevresinde tarif edilen popüler bölge.</p>
+    </div>
+   </article>
+   <article class="gallery-card">
+    <img src="../images/bermuda-plane.jpg" alt="Tarihî askerî uçaklar">
+    <div class="gallery-info">
+     <span>03 · FLIGHT 19</span>
+     <h3>Kayıp görev</h3>
+     <p>1945 yılında yaşanan Flight 19 olayı, Bermuda anlatılarının en bilinen parçalarından biridir.</p>
+    </div>
+   </article>
+   <article class="gallery-card">
+    <img src="../images/bermuda-storm.jpg" alt="Atlantik üzerinde fırtına">
+    <div class="gallery-info">
+     <span>04 · WEATHER</span>
+     <h3>Değişken hava</h3>
+     <p>Atlantik'te fırtınalar ve hızlı hava değişimleri denizciler için önemli riskler oluşturabilir.</p>
+    </div>
+   </article>
+  </div>
+
+  <div class="feature">
+   <img src="../images/bermuda-plane.jpg" alt="Flight 19 dönemini temsil eden uçak görseli">
+   <div>
+    <span class="label">CASE STUDY · 1945</span>
+    <h3>Flight 19: Çözülemeyen görev</h3>
+    <p>Flight 19, ABD donanmasının eğitim uçuşlarından biriydi. Olayın ardından yapılan aramalar, kayboluşun kesin nedenini ortaya çıkaramadı. Yön bulma sorunları, hava koşulları ve yakıtla ilgili ihtimaller tarihsel değerlendirmelerde ele alındı.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="dark-section">
+ <div class="container">
+  <div class="section-tag">04 / THE EXPLANATIONS</div>
+  <h2 class="section-title">Gizem mi, bilim mi?</h2>
+  <p class="intro-text">Bermuda Üçgeni hakkında çok sayıda teori ortaya atıldı. Ancak her iddianın bilimsel kanıtlarla desteklenmediğini unutmamak gerekir.</p>
+
+  <div class="theories">
+   <article class="theory">
+    <h3>01. Şiddetli hava olayları</h3>
+    <p>Atlantik'te tropikal fırtınalar, kasırgalar ve ani hava değişimleri görülebilir. Bu koşullar deniz ve hava ulaşımını zorlaştırabilir.</p>
+    <div class="status">● BİLİMSEL OLARAK BİLİNEN RİSK</div>
+   </article>
+   <article class="theory">
+    <h3>02. Gulf Stream akıntısı</h3>
+    <p>Bölgeden geçen güçlü Gulf Stream akıntısı, denizdeki enkaz ve yüzen nesneleri hızla başka yerlere taşıyabilir.</p>
+    <div class="status">● GERÇEK OKYANUS AKINTISI</div>
+   </article>
+   <article class="theory">
+    <h3>03. İnsan ve navigasyon hataları</h3>
+    <p>Yön bulma hataları, teknik arızalar ve yanlış kararlar deniz ve hava kazalarında etkili olabilir.</p>
+    <div class="status">● GENEL KAZA ETKENİ</div>
+   </article>
+   <article class="theory">
+    <h3>04. Doğaüstü iddialar</h3>
+    <p>Uzaylılar, zaman kapıları ve kayıp uygarlıklar gibi fikirler popüler anlatılarda yer alır. Bunları doğrulayan güvenilir bilimsel kanıt bulunmamaktadır.</p>
+    <div class="status">● KANITLANMAMIŞ İDDİA</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">05 / EVIDENCE LAB</div>
+  <h2 class="section-title">Kanıt laboratuvarı</h2>
+  <p class="intro-text">Bir gizemi araştırırken iddialarla doğrulanmış bilgileri birbirinden ayırmak gerekir. Aşağıdaki dosyayı aç ve önemli ayrıntıyı keşfet.</p>
+
+  <div class="lab">
+   <span class="label">RESEARCH NOTE 001</span>
+   <h3>Bermuda Üçgeni resmî olarak tanımlanmış mı?</h3>
+   <p>Bu bölgenin sınırları konusunda uluslararası kabul görmüş resmî bir tanım bulunuyor mu?</p>
+   <button onclick="document.getElementById('labAnswer').style.display='block';this.style.display='none'">DOSYAYI AÇ →</button>
+   <div id="labAnswer">Hayır. Bermuda Üçgeni'nin evrensel olarak kabul edilmiş resmî sınırları yoktur. Bölgenin tanımı, onu anlatan kaynaklara göre değişebilir. Bu nedenle farklı listelerde farklı olaylar bölgeyle ilişkilendirilir.</div>
+  </div>
+ </div>
+</section>
+
+<section class="dark-section">
+ <div class="container">
+  <div class="section-tag">06 / TEST YOUR KNOWLEDGE</div>
+  <h2 class="section-title">Araştırmacı testi</h2>
+  <p class="intro-text">Bermuda dosyasını ne kadar dikkatli inceledin? Beş soruyu cevapla ve araştırmacı seviyeni gör.</p>
+
+  <div class="quiz">
+   <h3>THE MYSTERY TEST</h3>
+   <form id="quizForm">
+    <div class="question">
+     <p>1. Bermuda Üçgeni hangi okyanusta bulunur?</p>
+     <label><input type="radio" name="q1" value="a"> Pasifik</label>
+     <label><input type="radio" name="q1" value="b"> Atlantik</label>
+     <label><input type="radio" name="q1" value="c"> Hint</label>
+    </div>
+    <div class="question">
+     <p>2. Flight 19 hangi yıl kayboldu?</p>
+     <label><input type="radio" name="q2" value="a"> 1918</label>
+     <label><input type="radio" name="q2" value="b"> 1964</label>
+     <label><input type="radio" name="q2" value="c"> 1945</label>
+    </div>
+    <div class="question">
+     <p>3. Gulf Stream nedir?</p>
+     <label><input type="radio" name="q3" value="a"> Bir okyanus akıntısı</label>
+     <label><input type="radio" name="q3" value="b"> Bir ada</label>
+     <label><input type="radio" name="q3" value="c"> Bir uçak modeli</label>
+    </div>
+    <div class="question">
+     <p>4. Bermuda Üçgeni'nin resmî sınırları var mıdır?</p>
+     <label><input type="radio" name="q4" value="a"> Evet, kesin sınırları vardır</label>
+     <label><input type="radio" name="q4" value="b"> Hayır, evrensel kabul görmüş sınırları yoktur</label>
+     <label><input type="radio" name="q4" value="c"> Sadece karada bulunur</label>
+    </div>
+    <div class="question">
+     <p>5. Doğaüstü açıklamalar bilimsel olarak kanıtlanmış mıdır?</p>
+     <label><input type="radio" name="q5" value="a"> Evet</label>
+     <label><input type="radio" name="q5" value="b"> Hayır</label>
+     <label><input type="radio" name="q5" value="c"> Her olayda kanıtlanmıştır</label>
+    </div>
+    <button type="submit">SONUÇLARI GÖR →</button>
+   </form>
+   <div id="quizResult" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">07 / FURTHER READING</div>
+  <h2 class="section-title">Kaynaklar ve ileri okuma</h2>
+  <div class="sources">
+   <p>• <a href="https://oceanservice.noaa.gov/" target="_blank" rel="noopener">NOAA Ocean Service</a> — Okyanus ve deniz olayları hakkında bilimsel bilgiler.</p>
+   <p>• <a href="https://www.history.navy.mil/" target="_blank" rel="noopener">Naval History and Heritage Command</a> — ABD donanmasının tarihî kayıtları.</p>
+   <p>• <a href="https://www.britannica.com/" target="_blank" rel="noopener">Encyclopaedia Britannica</a> — Bermuda Üçgeni ve tarihsel arka plan.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p>THE OTHER SIDE</p>
+ <small>BEYOND WHAT WE KNOW · MYSTERY FILE 004</small>
+ <br><br>
+ <a class="back" href="../mystries.html">← GİZEMLER ARŞİVİNE DÖN</a>
+</footer>
+
+<script>
+document.getElementById('quizForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const answers={q1:'b',q2:'c',q3:'a',q4:'b',q5:'b'};
+ let score=0;
+ let answered=0;
+ Object.keys(answers).forEach(function(q){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===answers[q]) score++;
+  }
+ });
+ const result=document.getElementById('quizResult');
+ if(answered<5){
+  result.textContent='Önce tüm soruları cevapla. Cevaplanan: '+answered+'/5';
+  return;
+ }
+ let message='';
+ if(score===5) message='Mükemmel! Gerçek bir gizem araştırmacısısın.';
+ else if(score>=3) message='Güzel iş! Dosyanın önemli ayrıntılarını öğrendin.';
+ else message='Araştırmaya devam et! Dosyayı tekrar inceleyebilirsin.';
+ result.textContent='Sonucun: '+score+'/5 — '+message;
+});
+</script>
+</body>
+</html>

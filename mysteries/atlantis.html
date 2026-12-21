@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlantis | THE OTHER SIDE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101719;--panel:#182629;--gold:#c4a66b;--cream:#e9e3d5;--muted:#a4b0aa;--line:rgba(196,166,107,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Manrope,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.topbar{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:25px;letter-spacing:4px;color:var(--gold)}
+.back{font-size:11px;color:var(--muted)}
+.hero{min-height:680px;display:flex;align-items:center;padding:90px 9%;background:linear-gradient(90deg,rgba(7,18,21,.96),rgba(7,18,21,.55),rgba(7,18,21,.2)),linear-gradient(0deg,var(--bg),transparent 40%),url("../images/atlantis.jpg") center/cover}
+.hero-content{max-width:700px}
+.eyebrow,.section-label{color:var(--gold);font-size:10px;letter-spacing:3px}
+.hero h1{font:500 clamp(65px,10vw,120px)/.95 "Cormorant Garamond",serif;margin:25px 0}
+.hero h1 span{display:block;color:var(--gold);font-style:italic}
+.hero p{max-width:570px;color:#d0d3ca;font-size:14px}
+.meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:35px}
+.meta div{border-left:1px solid var(--gold);padding-left:13px}
+.meta small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.meta strong{font-size:12px;font-weight:500}
+main{max-width:1180px;margin:auto;padding:0 6%}
+section{padding:90px 0;border-bottom:1px solid var(--line)}
+.section-top{display:flex;gap:15px;margin-bottom:20px}
+.number{color:var(--gold);font-size:11px}
+h2{font:500 clamp(38px,5vw,58px)/1.1 "Cormorant Garamond",serif;margin-bottom:25px}
+.gold{color:var(--gold)}
+p{color:#b9c2bb;font-size:14px;margin-bottom:17px}
+.intro-grid,.map-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.quote{padding:25px 28px;background:var(--panel);border-left:2px solid var(--gold);font:25px/1.5 "Cormorant Garamond",serif;margin-top:25px}
+.quote small{display:block;font:10px Manrope,sans-serif;color:var(--gold);letter-spacing:2px;margin-top:15px}
+.fact-panel{padding:30px;background:linear-gradient(145deg,#263b3d,#172326);border:1px solid var(--line)}
+.fact-panel>span{color:var(--gold);font-size:9px;letter-spacing:3px}
+.fact-row{padding:15px 0;border-bottom:1px solid var(--line)}
+.fact-row:last-child{border:0}
+.fact-row small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.fact-row strong{font:23px "Cormorant Garamond",serif}
+.map-art{height:370px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(196,166,107,.15),transparent 55%),repeating-radial-gradient(ellipse at center,transparent 0 27px,rgba(196,166,107,.13) 28px 29px),linear-gradient(145deg,#1b3438,#102023)}
+.map-art:before,.map-art:after{content:"";position:absolute;border:1px solid rgba(196,166,107,.4);border-radius:50%;width:250px;height:250px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.map-art:after{width:160px;height:160px}
+.island{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:75px;background:#9a8054;clip-path:polygon(10% 35%,28% 8%,65% 15%,90% 42%,77% 80%,40% 94%,15% 70%)}
+.map-label{position:absolute;color:var(--gold);font-size:9px;letter-spacing:2px}
+.map-label.a{top:12%;left:8%}.map-label.b{top:35%;right:7%}.map-label.c{bottom:13%;left:20%}
+.map-caption{position:absolute;bottom:12px;left:15px;color:var(--muted);font-size:9px}
+.notice{padding:17px;background:rgba(196,166,107,.08);border:1px solid var(--line);font-size:12px;margin-top:20px;color:#d9d0bd}
+.timeline{border-left:1px solid var(--gold);padding-left:30px;margin:35px 0 0 8px}
+.time-item{position:relative;padding-bottom:30px}
+.time-item:before{content:"";position:absolute;left:-35px;top:8px;width:9px;height:9px;background:var(--gold);border-radius:50%}
+.time-item small{color:var(--gold);font-size:10px;letter-spacing:2px}
+.time-item h3{font:26px "Cormorant Garamond",serif}
+.theory-grid,.evidence-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}
+.theory{padding:25px;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.theory:hover{background:#243538;transform:translateY(-3px)}
+.theory h3{font:25px "Cormorant Garamond",serif}
+.theory .symbol{float:right;color:var(--gold);font-size:20px}
+.theory p{display:none;margin:15px 0 0}
+.theory.open p{display:block}
+.tag{color:var(--gold);font-size:9px;letter-spacing:2px}
+.evidence-card{padding:28px;background:var(--panel);border-top:2px solid var(--gold)}
+.evidence-card h3{font:27px "Cormorant Garamond",serif;margin-bottom:12px}
+.evidence-card li{color:var(--muted);font-size:13px;margin:9px 0}
+.evidence-card ul{padding-left:18px}
+.quiz-box{padding:32px;background:linear-gradient(135deg,#263b3d,#172326);border:1px solid var(--line);margin-top:30px}
+.quiz-count{color:var(--gold);font-size:10px;letter-spacing:2px}
+.question{font:30px "Cormorant Garamond",serif;margin:15px 0 22px}
+.answers{display:grid;gap:10px}
+.answer{padding:14px 18px;text-align:left;color:var(--cream);background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;font-size:13px}
+.answer:hover:not(:disabled){border-color:var(--gold);background:rgba(196,166,107,.1)}
+.answer:disabled{cursor:default}
+.answer.correct{border-color:#8cae8a;background:rgba(100,150,100,.15)}
+.answer.wrong{border-color:#bd7770;background:rgba(150,70,70,.15)}
+.feedback{color:var(--gold);font-size:12px;margin-top:15px;min-height:24px}
+.next{display:none;margin-top:18px;padding:12px 22px;background:var(--gold);border:0;color:#101719;cursor:pointer;font-size:11px;letter-spacing:1px}
+.result{font:35px "Cormorant Garamond",serif;margin-top:15px}
+.sources{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.sources a{font-size:11px;color:var(--gold);border:1px solid var(--line);padding:10px 14px}
+footer{text-align:center;padding:50px 20px;color:var(--muted);font-size:10px;letter-spacing:2px}
+footer strong{display:block;font:23px "Cormorant Garamond",serif;color:var(--gold)}
+@media(max-width:760px){.hero{min-height:570px;padding:70px 7%}.intro-grid,.map-grid,.theory-grid,.evidence-grid{grid-template-columns:1fr}section{padding:65px 0}.map-art{height:310px}.topbar{padding:0 5%}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<a href="../index.html" class="logo">THE OTHER SIDE</a>
+<a href="../mysteries.html" class="back">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">KAYIP UYGARLIKLAR / DOSYA 002</div>
+<h1>ATLAN<span>TİS</span></h1>
+<p>Okyanusun ötesinde yükseldiği anlatılan görkemli bir ada. Güçlü bir uygarlık, ihtişamlı yapılar ve denizin altında kaybolan bir şehir... Atlantis gerçekten var oldu mu, yoksa insanlığın en etkileyici efsanelerinden biri mi?</p>
+<div class="meta">
+<div><small>İLK BİLİNEN ANLATIM</small><strong>Platon'un diyalogları</strong></div>
+<div><small>DÖNEM</small><strong>MÖ 4. yüzyıl</strong></div>
+<div><small>DURUM</small><strong>Kanıtlanmış değil</strong></div>
+</div>
+</div>
+</div>
+
+<main>
+<section>
+<div class="section-top"><span class="number">01</span><span class="section-label">KAYIP ŞEHRİN HİKÂYESİ</span></div>
+<div class="intro-grid">
+<div>
+<h2>Okyanusun altında saklanan <span class="gold">bir efsane.</span></h2>
+<p>Atlantis'in hikâyesi, Antik Yunan filozofu Platon'un MÖ 4. yüzyılda yazdığı <em>Timaeus</em> ve <em>Critias</em> diyaloglarında karşımıza çıkar. Platon, denizin ötesinde bulunduğunu söylediği güçlü bir ada uygarlığından söz eder.</p>
+<p>Anlatıya göre Atlantis; zengin kaynaklara, etkileyici yapılara ve güçlü bir yönetime sahipti. Zamanla gücün ve ihtirasın etkisiyle yozlaştığı, ardından büyük bir felaket sonucunda denizin altında kaldığı aktarılır.</p>
+<p>Ancak bu anlatının tarihsel bir olayın kaydı mı, yoksa Platon'un düşüncelerini aktarmak için oluşturduğu felsefi bir hikâye mi olduğu kesin olarak bilinmiyor.</p>
+<div class="quote">Bir uygarlığın izleri gerçekten okyanusun altında mı kaldı, yoksa Atlantis yalnızca insanlığın kayıp şehir arayışının bir yansıması mı?<small>THE OTHER SIDE / ARAŞTIRMA NOTU</small></div>
+</div>
+<div class="fact-panel">
+<span>ATLANTIS / ARŞİV KAYDI</span>
+<div class="fact-row"><small>ANLATININ KAYNAĞI</small><strong>Platon</strong></div>
+<div class="fact-row"><small>METİNLER</small><strong>Timaeus & Critias</strong></div>
+<div class="fact-row"><small>ANLATININ DÖNEMİ</small><strong>MÖ 4. yüzyıl</strong></div>
+<div class="fact-row"><small>ANLATILAN FELAKET</small><strong>Deprem ve su baskını</strong></div>
+<div class="fact-row"><small>ARKEOLOJİK DURUM</small><strong>Kesin kanıt yok</strong></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-top"><span class="number">02</span><span class="section-label">KAYIP COĞRAFYA</span></div>
+<div class="map-grid">
+<div class="map-art">
+<span class="map-label a">ATLANTİK OKYANUSU</span>
+<span class="map-label b">EFSANEVİ ADA</span>
+<span class="map-label c">ANTİK DÜNYA</span>
+<div class="island"></div>
+<div class="map-caption">ŞEMATİK GÖRSEL / TARİHÎ HARİTA DEĞİLDİR</div>
+</div>
+<div>
+<h2>Atlantis <span class="gold">neredeydi?</span></h2>
+<p>Platon'un anlatısında Atlantis, Herakles Sütunları'nın ötesinde, geleneksel olarak Cebelitarık Boğazı'nın ötesindeki okyanus bölgesinde konumlandırılır.</p>
+<p>Bu tarif, yüzyıllar boyunca araştırmacıların farklı bölgeleri Atlantis'le ilişkilendirmesine yol açtı. Fakat anlatıda geçen yer tarifinin gerçek bir coğrafyaya karşılık geldiği gösterilemedi.</p>
+<div class="notice"><strong>Harita notu:</strong> Bu çizim Atlantis'in gerçek konumunu göstermez. Yalnızca efsanenin okyanusla ilişkisini temsil eden dekoratif bir görseldir.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-top"><span class="number">03</span><span class="section-label">TARİHSEL ZAMAN ÇİZELGESİ</span></div>
+<h2>Bir efsanenin <span class="gold">izinde.</span></h2>
+<div class="timeline">
+<div class="time-item"><small>MÖ 4. YÜZYIL</small><h3>Platon'un anlatısı</h3><p>Atlantis, Platon'un Timaeus ve Critias diyaloglarında anlatılır. Günümüze ulaşan en eski ayrıntılı Atlantis anlatısı bu metinlerdir.</p></div>
+<div class="time-item"><small>ORTA ÇAĞ</small><h3>Metinlerin aktarılması</h3><p>Platon'un eserleri farklı dönemlerde kopyalanıp incelenerek sonraki kuşaklara aktarılır. Atlantis anlatısı da bu metin geleneği içinde yaşamaya devam eder.</p></div>
+<div class="time-item"><small>19. YÜZYIL</small><h3>Atlantis'e artan ilgi</h3><p>Atlantis, popüler kitaplarda ve çeşitli varsayımlarda kayıp bir uygarlık olarak daha fazla ilgi görmeye başlar.</p></div>
+<div class="time-item"><small>GÜNÜMÜZ</small><h3>Araştırmalar ve tartışmalar</h3><p>Atlantis kültürel bir merak konusu olmayı sürdürür. Ancak varlığını doğrulayan kabul edilmiş arkeolojik kanıt bulunmamaktadır.</p></div>
+</div>
+</section>
+
+<section>
+<div class="section-top"><span class="number">04</span><span class="section-label">ARAŞTIRMA MASASI</span></div>
+<h2>Atlantis için öne sürülen <span class="gold">teoriler.</span></h2>
+<p>Aşağıdaki başlıklara dokunarak farklı fikirleri inceleyebilirsin. Bunlar kanıtlanmış konumlar değil, çeşitli yorum ve varsayımlardır.</p>
+<div class="theory-grid">
+<div class="theory" onclick="toggleTheory(this)"><span class="symbol">＋</span><h3>Akdeniz / Santorini</h3><span class="tag">DOĞAL FELAKET YORUMU</span><p>Bazı araştırmacılar Atlantis anlatısını, Ege Denizi'ndeki Thera (Santorini) volkanik patlaması ve Minos uygarlığının yaşadığı yıkımla ilişkilendirmiştir. Bu benzerlik ilgi çekicidir ancak Atlantis'in Santorini olduğu kanıtlanmış değildir.</p></div>
+<div class="theory" onclick="toggleTheory(this)"><span class="symbol">＋</span><h3>Atlantik Okyanusu</h3><span class="tag">METİNDEKİ COĞRAFYA</span><p>Platon'un Herakles Sütunları'nın ötesine yaptığı gönderme nedeniyle Atlantis'in Atlantik Okyanusu'nda bulunduğu düşüncesi yaygındır. Fakat bu konumu doğrulayan arkeolojik bulgu yoktur.</p></div>
+<div class="theory" onclick="toggleTheory(this)"><span class="symbol">＋</span><h3>İberya ve çevresi</h3><span class="tag">COĞRAFİ YORUM</span><p>İberya'nın güneybatısı ve çevresindeki bazı kıyı bölgeleri, anlatıdaki coğrafi tarifle ilişkilendirilmiştir. Bu öneriler kesin kabul görmüş değildir.</p></div>
+<div class="theory" onclick="toggleTheory(this)"><span class="symbol">＋</span><h3>Felsefi bir anlatı</h3><span class="tag">METİN İNCELEMESİ</span><p>Birçok klasik dönem araştırmacısı Atlantis'i, Platon'un ideal devlet, adalet ve güç üzerine düşüncelerini aktarmak için oluşturduğu felsefi bir anlatı olarak yorumlar.</p></div>
+</div>
+</section>
+
+<section>
+<div class="section-top"><span class="number">05</span><span class="section-label">KANIT LABORATUVARI</span></div>
+<h2>Gerçek olan ve <span class="gold">bilinmeyen.</span></h2>
+<div class="evidence-grid">
+<div class="evidence-card">
+<h3>Bilinenler</h3>
+<ul>
+<li>Atlantis, Platon'un iki diyalogunda anlatılır.</li>
+<li>Metinler MÖ 4. yüzyıla aittir.</li>
+<li>Platon, Atlantis'i güçlü bir ada toplumu olarak betimler.</li>
+<li>Antik Yunan düşüncesinde bu anlatı önemli bir yere sahiptir.</li>
+</ul>
+</div>
+<div class="evidence-card">
+<h3>Kanıtlanamayanlar</h3>
+<ul>
+<li>Atlantis'in gerçek bir uygarlık olduğu.</li>
+<li>Platon'un anlattığı şehrin belirli bir yerde bulunduğu.</li>
+<li>Anlatılan felaketin tarihsel olarak aynen yaşandığı.</li>
+<li>Okyanus altında Atlantis'e ait olduğu doğrulanmış kalıntılar bulunduğu.</li>
+</ul>
+</div>
+</div>
+<div class="notice">Araştırma ilkesi: Bir teorinin ilgi çekici olması, onu tarihsel gerçek yapmaz. Arkeolojik bulgular ve güvenilir kaynaklar olmadan kesin sonuca varılamaz.</div>
+</section>
+
+<section>
+<div class="section-top"><span class="number">06</span><span class="section-label">KENDİNİ TEST ET</span></div>
+<h2>Atlantis dosyasında <span class="gold">ne kadar ilerledin?</span></h2>
+<p>10 soruluk mini araştırmacı testini çöz ve dosyadan ne kadar bilgi topladığını gör.</p>
+<div class="quiz-box" id="quiz">
+<div class="quiz-count" id="count">SORU 01 / 10</div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<button class="next" id="next" onclick="nextQuestion()">SONRAKİ SORU →</button>
+<div id="result"></div>
+</div>
+</section>
+
+<section>
+<div class="section-top"><span class="number">07</span><span class="section-label">KAYNAK DOSYASI</span></div>
+<h2>Araştırmaya <span class="gold">devam et.</span></h2>
+<p>Atlantis hakkındaki bilgileri değerlendirirken öncelikle antik metinlere ve akademik kaynaklara başvurmak önemlidir.</p>
+<div class="sources">
+<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener">Perseus Digital Library ↗</a>
+<a href="https://www.britannica.com/topic/Atlantis-legendary-island" target="_blank" rel="noopener">Encyclopaedia Britannica ↗</a>
+<a href="https://plato.stanford.edu/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy ↗</a>
+</div>
+</section>
+</main>
+
+<footer><strong>THE OTHER SIDE</strong>BEYOND WHAT WE KNOW · MYSTERY ARCHIVE 002</footer>
+
+<script>
+function toggleTheory(card){
+  card.classList.toggle("open");
+  card.querySelector(".symbol").textContent=card.classList.contains("open")?"−":"＋";
+}
+
+const questions=[
+{q:"Atlantis anlatısının günümüze ulaşan en eski ayrıntılı kaynağı kimdir?",a:["Aristoteles","Platon","Herodot","Sokrates"],c:1,e:"Atlantis, Platon'un Timaeus ve Critias diyaloglarında anlatılır."},
+{q:"Atlantis hangi iki Platon diyaloğunda geçer?",a:["Devlet ve Şölen","Timaeus ve Critias","Savunma ve Yasalar","Şölen ve Phaidon"],c:1,e:"Atlantis anlatısı Timaeus ve Critias metinlerinde yer alır."},
+{q:"Platon hangi dönemde yaşamıştır?",a:["MÖ 4. yüzyıl","MS 2. yüzyıl","MÖ 10. yüzyıl","MS 8. yüzyıl"],c:0,e:"Platon, MÖ 4. yüzyılda yaşamış Antik Yunan filozofudur."},
+{q:"Platon'un anlatısında Atlantis nasıl tanımlanır?",a:["Küçük bir köy","Güçlü bir ada uygarlığı","Bir dağ tapınağı","Bir çöl şehri"],c:1,e:"Anlatıda Atlantis güçlü ve zengin bir ada toplumu olarak betimlenir."},
+{q:"Herakles Sütunları genellikle hangi coğrafi geçitle ilişkilendirilir?",a:["İstanbul Boğazı","Cebelitarık Boğazı","Süveyş Kanalı","Panama Kanalı"],c:1,e:"Herakles Sütunları geleneksel olarak Cebelitarık Boğazı'yla ilişkilendirilir."},
+{q:"Atlantis'in varlığı arkeolojik olarak kanıtlanmış mıdır?",a:["Evet, kesin olarak","Hayır, kesin kanıt yok","Yalnızca yazıtlarla kanıtlandı","Uydu görüntüleriyle kanıtlandı"],c:1,e:"Atlantis'in gerçek bir uygarlık olduğunu doğrulayan kabul edilmiş arkeolojik kanıt bulunmamaktadır."},
+{q:"Santorini teorisi hangi uygarlıkla ilişkilendirilir?",a:["Minos uygarlığı","Roma uygarlığı","İnka uygarlığı","Hitit uygarlığı"],c:0,e:"Santorini'deki volkanik felaket, Minos uygarlığıyla ilişkilendirilen yorumlardan biridir."},
+{q:"Atlantis anlatısının felsefi bir hikâye olabileceğini düşünenler neyi inceler?",a:["Platon'un düşüncelerini","Modern haritaları","Uzay araştırmalarını","Sanayi devrimini"],c:0,e:"Bu yorum, Platon'un ideal devlet ve ahlak üzerine düşüncelerine odaklanır."},
+{q:"Atlantis'in kesin konumu biliniyor mu?",a:["Evet, Akdeniz'de","Evet, Atlantik'te","Hayır, bilinmiyor","Evet, Antarktika'da"],c:2,e:"Atlantis'in gerçek bir yer olduğu ve nerede bulunduğu kanıtlanmış değildir."},
+{q:"Tarihsel bir iddiayı değerlendirirken en güvenilir yaklaşım hangisidir?",a:["Her efsaneye inanmak","Yalnızca sosyal medyaya bakmak","Arkeolojik ve yazılı kanıtları incelemek","En popüler teoriyi seçmek"],c:2,e:"Tarihsel iddialar güvenilir kaynaklar ve doğrulanabilir kanıtlarla değerlendirilmelidir."}
+];
+
+let current=0,score=0,answered=false;
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("count").textContent="SORU "+String(current+1).padStart(2,"0")+" / 10";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").style.display="none";
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=String.fromCharCode(65+i)+". "+answer;
+  btn.onclick=()=>chooseAnswer(i,btn);
+  box.appendChild(btn);
+ });
+ answered=false;
+}
+function chooseAnswer(index,btn){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+ });
+ if(index===q.c){score++;document.getElementById("feedback").textContent="Doğru cevap! "+q.e;}
+ else{btn.classList.add("wrong");document.getElementById("feedback").textContent="Bu kez olmadı. "+q.e;}
+ document.getElementById("next").style.display="inline-block";
+ document.getElementById("next").textContent=current===9?"SONUCU GÖR →":"SONRAKİ SORU →";
+}
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<questions.length){showQuestion();return;}
+ document.getElementById("count").textContent="DOSYA TAMAMLANDI";
+ document.getElementById("question").textContent="Araştırma tamamlandı.";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").style.display="none";
+ let message=score>=9?"Mükemmel! Atlantis dosyasına hâkim bir araştırmacısın.":score>=7?"Çok iyi! Gizemin önemli ayrıntılarını öğrendin.":score>=5?"Güzel başlangıç! Biraz daha araştırmayla ilerleyebilirsin.":"Dosyayı yeniden incelemeye ne dersin?";
+ document.getElementById("result").innerHTML="<div class='result'>"+score+" / 10</div><p>"+message+"</p><button class='next' style='display:inline-block' onclick='restartQuiz()'>TESTİ YENİDEN ÇÖZ ↻</button>";
+}
+function restartQuiz(){current=0;score=0;document.getElementById("result").innerHTML="";showQuestion();}
+showQuestion();
+</script>
+</body>
+</html>

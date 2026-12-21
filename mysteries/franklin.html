@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franklin Seferi | THE OTHER SIDE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --bg:#101619;
+  --panel:#192226;
+  --panel2:#202b30;
+  --cream:#e9e3d6;
+  --muted:#a5aaa5;
+  --gold:#b99b69;
+  --line:rgba(214,196,158,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topbar{
+  height:75px;padding:0 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(16,22,25,.95);
+}
+.logo{
+  font-family:'Cinzel',serif;letter-spacing:4px;
+  font-size:17px;color:var(--gold);
+}
+.topbar small{color:var(--muted);letter-spacing:2px;font-size:10px}
+.back{
+  color:var(--gold);font-size:11px;letter-spacing:1.5px;
+  border:1px solid var(--line);padding:10px 15px;
+}
+.back:hover{background:var(--gold);color:#101619}
+.hero{
+  min-height:650px;position:relative;
+  display:flex;align-items:flex-end;
+  padding:90px 9%;
+  background:
+  linear-gradient(90deg,rgba(7,14,17,.94),rgba(7,14,17,.45)),
+  linear-gradient(0deg,rgba(7,14,17,.9),transparent 65%),
+  url('../images/franklin-cover.jpg') center/cover;
+}
+.hero-content{max-width:760px;position:relative}
+.eyebrow{
+  color:var(--gold);font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:22px;
+}
+h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(42px,7vw,82px);
+  font-weight:500;line-height:1.12;
+  letter-spacing:1px;margin-bottom:24px;
+}
+.hero p{max-width:620px;color:#d1d0c8;font-size:16px}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:25px;
+  margin-top:35px;color:var(--gold);
+  font-size:11px;letter-spacing:1.5px;
+}
+.hero-meta span{border-left:1px solid var(--gold);padding-left:12px}
+.container{width:min(1120px,86%);margin:auto}
+.intro{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  gap:65px;padding:100px 0;align-items:center;
+}
+.section-tag{color:var(--gold);font-size:10px;letter-spacing:3px;margin-bottom:14px}
+h2{
+  font-family:'Cinzel',serif;font-weight:500;
+  font-size:clamp(27px,4vw,42px);line-height:1.25;
+  margin-bottom:24px;
+}
+h3{font-family:'Cinzel',serif;font-weight:500;font-size:21px}
+p{color:#c2c6c1}
+.intro p+p{margin-top:17px}
+.intro-image{height:430px;position:relative}
+.intro-image img{width:100%;height:100%;object-fit:cover;filter:sepia(.12)}
+.image-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:15px;background:linear-gradient(transparent,rgba(0,0,0,.85));
+  color:#e7ddc8;font-size:11px;letter-spacing:1px;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-bottom:100px;
+}
+.stat{padding:30px 15px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{
+  display:block;font-family:'Cinzel',serif;
+  font-size:32px;color:var(--gold);font-weight:500;
+}
+.stat span{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.section{padding:30px 0 100px}
+.section-heading{max-width:680px;margin-bottom:42px}
+.section-heading p{font-size:14px}
+.ship-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+}
+.ship-card{background:var(--panel);border:1px solid var(--line)}
+.ship-card img{width:100%;height:280px;object-fit:cover;display:block}
+.ship-text{padding:28px}
+.ship-text h3{color:var(--gold);margin-bottom:12px}
+.ship-text p{font-size:14px}
+.ship-label{
+  color:var(--muted);font-size:10px;letter-spacing:2px;
+  margin-bottom:9px;
+}
+.quote{
+  margin:65px 0;padding:38px 45px;
+  border-left:2px solid var(--gold);
+  background:var(--panel);
+}
+.quote p{
+  font-family:'Cinzel',serif;font-size:22px;
+  color:var(--cream);line-height:1.6;
+}
+.quote small{display:block;margin-top:15px;color:var(--gold);letter-spacing:1px}
+.timeline{position:relative;margin-top:40px;padding-left:30px}
+.timeline:before{
+  content:"";position:absolute;left:6px;top:5px;bottom:5px;
+  width:1px;background:var(--gold);
+}
+.time-item{position:relative;padding:0 0 38px 25px}
+.time-item:before{
+  content:"";position:absolute;left:-29px;top:8px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 5px rgba(185,155,105,.12);
+}
+.time-item strong{
+  display:block;color:var(--gold);
+  font-family:'Cinzel',serif;font-size:19px;margin-bottom:6px;
+}
+.time-item p{font-size:14px;max-width:760px}
+.gallery{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:35px;
+}
+.gallery figure{position:relative;height:250px;overflow:hidden;background:var(--panel)}
+.gallery img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s;filter:saturate(.75);
+}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:25px 15px 13px;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));
+  font-size:11px;letter-spacing:1px;color:#fff;
+}
+.info-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:18px;margin-top:35px;
+}
+.info-card{
+  padding:27px;background:var(--panel);
+  border:1px solid var(--line);
+}
+.info-card .number{color:var(--gold);font-family:'Cinzel',serif;font-size:27px}
+.info-card h3{margin:8px 0 12px}
+.info-card p{font-size:14px}
+.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:35px}
+.evidence-card{
+  background:var(--panel);padding:25px;
+  border-top:2px solid var(--gold);
+}
+.evidence-card span{font-size:10px;color:var(--gold);letter-spacing:2px}
+.evidence-card h3{font-size:18px;margin:13px 0}
+.evidence-card p{font-size:13px}
+.status{
+  display:inline-block;margin-top:16px;padding:5px 9px;
+  font-size:9px;letter-spacing:1px;border:1px solid var(--line);
+  color:#d6c39d;
+}
+.question-list{margin-top:30px}
+.question{
+  border-bottom:1px solid var(--line);
+}
+.question button{
+  width:100%;background:none;border:0;color:var(--cream);
+  display:flex;justify-content:space-between;align-items:center;
+  text-align:left;padding:22px 5px;cursor:pointer;
+  font-family:'Cinzel',serif;font-size:16px;
+}
+.question button span{color:var(--gold);font-size:22px}
+.answer{display:none;padding:0 5px 22px;color:#bfc5c0;font-size:14px}
+.question.open .answer{display:block}
+.question.open button span{transform:rotate(45deg)}
+.research-note{
+  padding:30px;background:var(--panel2);
+  border:1px solid var(--line);margin-top:30px;
+}
+.research-note h3{color:var(--gold);margin-bottom:12px}
+.research-note p{font-size:14px}
+.quiz{
+  background:linear-gradient(135deg,#202d31,#151e22);
+  border:1px solid var(--line);padding:45px;
+}
+.quiz-top{display:flex;justify-content:space-between;gap:15px;margin-bottom:30px}
+.quiz-top span{color:var(--gold);font-size:11px;letter-spacing:2px}
+.progress{height:3px;background:#344044;margin-bottom:30px}
+.progress div{height:100%;background:var(--gold);width:0%;transition:.3s}
+#questionText{font-family:'Cinzel',serif;font-size:23px;margin-bottom:25px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer-option{
+  text-align:left;padding:16px;background:#253238;
+  color:var(--cream);border:1px solid #39464a;cursor:pointer;
+  transition:.2s;
+}
+.answer-option:hover{border-color:var(--gold)}
+.answer-option.correct{background:#254237;border-color:#7ca98b}
+.answer-option.wrong{background:#482d2c;border-color:#c27c70}
+.answer-option:disabled{cursor:default}
+.quiz-feedback{min-height:30px;color:var(--gold);font-size:13px;margin-top:18px}
+.quiz-next{
+  margin-top:15px;padding:12px 22px;
+  background:var(--gold);color:#111a1d;border:0;
+  cursor:pointer;letter-spacing:1px;font-size:11px;
+  display:none;
+}
+.result{display:none;text-align:center;padding:25px}
+.result strong{
+  display:block;font-family:'Cinzel',serif;
+  font-size:48px;color:var(--gold);margin:15px;
+}
+.restart{
+  margin-top:20px;padding:12px 22px;
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);cursor:pointer;
+}
+.sources{padding:65px 0;border-top:1px solid var(--line)}
+.sources h2{font-size:25px}
+.sources ul{padding-left:20px}
+.sources li{margin:10px 0;color:var(--muted);font-size:13px}
+.sources a{color:var(--gold);text-decoration:underline}
+.footer{
+  text-align:center;padding:30px;border-top:1px solid var(--line);
+  color:#818b87;font-size:10px;letter-spacing:2px;
+}
+@media(max-width:750px){
+  .topbar{padding:0 5%;height:65px}
+  .topbar small{display:none}
+  .hero{min-height:570px;padding:65px 7%}
+  .container{width:88%}
+  .intro{grid-template-columns:1fr;gap:30px;padding:70px 0}
+  .intro-image{height:300px}
+  .stats{grid-template-columns:1fr 1fr;margin-bottom:65px}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .ship-grid,.info-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery figure{height:190px}
+  .evidence{grid-template-columns:1fr}
+  .answers{grid-template-columns:1fr}
+  .quiz{padding:25px 18px}
+  .quote{padding:25px}
+  .section{padding-bottom:65px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="../index.html">THE OTHER SIDE</a>
+  <small>BEYOND WHAT WE KNOW</small>
+  <a class="back" href="../mysteries.html">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE LOST EXPEDITION · 1845</div>
+    <h1>FRANKLIN<br>SEFERİ</h1>
+    <p>
+      Kuzey Kutbu'nun buzları arasında kaybolan iki gemi,
+      129 kişilik bir mürettebat ve yüzyıllar boyunca
+      cevabı aranan bir keşif hikâyesi.
+    </p>
+    <div class="hero-meta">
+      <span>ARCTIC MYSTERY</span>
+      <span>HMS EREBUS</span>
+      <span>HMS TERROR</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="intro">
+  <div>
+    <div class="section-tag">01 / DOSYANIN AÇILIŞI</div>
+    <h2>Buzların yuttuğu keşif</h2>
+    <p>
+      19. yüzyılda Avrupa'nın en büyük coğrafi hedeflerinden biri,
+      Atlantik ve Pasifik okyanuslarını Kuzey Amerika'nın kuzeyinden
+      birbirine bağlayan Kuzeybatı Geçidi'ni bulmaktı.
+    </p>
+    <p>
+      İngiliz Kraliyet Donanması, bu hedef için deneyimli denizci
+      Sir John Franklin komutasında iki gemilik bir keşif seferi
+      düzenledi. HMS Erebus ve HMS Terror, Mayıs 1845'te İngiltere'den
+      ayrıldı.
+    </p>
+    <p>
+      Seferin başlangıcında her şey planlandığı gibi görünüyordu.
+      Ancak gemilerden bir daha haber alınamadı. Ardından başlayan
+      aramalar, tarihin en uzun ve dikkat çekici kutup araştırmalarından
+      birine dönüştü.
+    </p>
+  </div>
+  <div class="intro-image">
+    <img src="../images/franklin-portrait.jpg" alt="Sir John Franklin portresi">
+    <div class="image-caption">SIR JOHN FRANKLIN · SEFERİN KOMUTANI</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong>1845</strong><span>SEFERİN BAŞLANGICI</span></div>
+  <div class="stat"><strong>2</strong><span>KEŞİF GEMİSİ</span></div>
+  <div class="stat"><strong>129</strong><span>MÜRETTEBAT</span></div>
+  <div class="stat"><strong>2014–16</strong><span>BATIKLARIN BULUNMASI</span></div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="section-tag">02 / KAYIP GEMİLER</div>
+    <h2>İki gemi, tek hedef</h2>
+    <p>
+      Erebus ve Terror, kutup koşullarına uygun hâle getirilmiş,
+      dönemleri için gelişmiş donanıma sahip iki Kraliyet Donanması
+      gemisiydi. İkisi de daha önce kutup keşiflerinde görev almıştı.
+    </p>
+  </div>
+  <div class="ship-grid">
+    <article class="ship-card">
+      <img src="../images/franklin-erebus.jpg" alt="HMS Erebus">
+      <div class="ship-text">
+        <div class="ship-label">GEMİ DOSYASI 01</div>
+        <h3>HMS EREBUS</h3>
+        <p>
+          Sir John Franklin'in komuta ettiği gemiydi. Daha önce
+          Antarktika keşiflerinde de kullanılmıştı. 2014 yılında
+          enkazına ulaşıldı.
+        </p>
+      </div>
+    </article>
+    <article class="ship-card">
+      <img src="../images/franklin-terror.jpg" alt="HMS Terror">
+      <div class="ship-text">
+        <div class="ship-label">GEMİ DOSYASI 02</div>
+        <h3>HMS TERROR</h3>
+        <p>
+          Kaptan Francis Crozier'in komutasındaki ikinci gemiydi.
+          Zorlu deniz ve buz koşullarında görev yapabilecek şekilde
+          güçlendirilmişti. Enkazı 2016'da bulundu.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="section-tag">03 / OLAYLARIN AKIŞI</div>
+    <h2>Seferin zaman çizelgesi</h2>
+    <p>
+      Kaynaklardan ve bulunan belgelerden oluşturulan bu zaman çizelgesi,
+      keşif gezisinin bilinen dönüm noktalarını gösteriyor.
+    </p>
+  </div>
+  <div class="timeline">
+    <div class="time-item">
+      <strong>19 Mayıs 1845</strong>
+      <p>
+        HMS Erebus ve HMS Terror, 129 kişilik mürettebatıyla
+        İngiltere'den Kuzeybatı Geçidi'ni araştırmak üzere ayrıldı.
+      </p>
+    </div>
+    <div class="time-item">
+      <strong>Ağustos 1845</strong>
+      <p>
+        Gemiler Baffin Körfezi civarında balina avcılarıyla karşılaştı.
+        Bu, Avrupalıların sefer ekibiyle bilinen son karşılaşmalarından
+        biriydi.
+      </p>
+    </div>
+    <div class="time-item">
+      <strong>Eylül 1846</strong>
+      <p>
+        Gemilerin King William Adası çevresinde buzlar arasında
+        mahsur kaldığı, daha sonra bulunan Victory Point notuyla
+        doğrulandı.
+      </p>
+    </div>
+    <div class="time-item">
+      <strong>11 Haziran 1847</strong>
+      <p>
+        Victory Point notunda Franklin'in bu tarihte hayatını
+        kaybettiği kaydedilmişti.
+      </p>
+    </div>
+    <div class="time-item">
+      <strong>Nisan 1848</strong>
+      <p>
+        Gemilerin terk edildiğini bildiren ikinci not eklendi.
+        Belgede, hayatta kalan mürettebatın güneye doğru ilerlemeyi
+        planladığı yazıyordu.
+      </p>
+    </div>
+    <div class="time-item">
+      <strong>1859</strong>
+      <p>
+        Arama ekibi King William Adası'nda Victory Point notunu
+        buldu. Bu belge, seferin son dönemine ilişkin en önemli
+        yazılı kanıtlardan biri oldu.
+      </p>
+    </div>
+    <div class="time-item">
+      <strong>2014</strong>
+      <p>
+        Inuit bilgisi ve modern arama teknolojilerinin katkısıyla
+        HMS Erebus'un enkazı bulundu.
+      </p>
+    </div>
+    <div class="time-item">
+      <strong>2016</strong>
+      <p>
+        HMS Terror'un enkazı da bulundu. Böylece iki geminin
+        uzun süren kayboluşuna ilişkin araştırmalarda yeni bir
+        dönem başladı.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="section-tag">04 / GÖRSEL ARŞİV</div>
+    <h2>Seferden geriye kalan izler</h2>
+    <p>
+      Haritalar, tarihî çizimler ve arkeolojik buluntular,
+      araştırmacıların geçmişi yeniden anlamlandırmasına yardımcı oluyor.
+    </p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img src="../images/franklin-map.jpg" alt="Kuzey Kutbu keşif haritası">
+      <figcaption>ARCTIC · KEŞİF HARİTASI</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/franklin-artifacts.jpg" alt="Franklin seferi tarihî buluntuları">
+      <figcaption>ARKEOLOJİK BULUNTULAR</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/franklin-portrait.jpg" alt="John Franklin portresi">
+      <figcaption>SEFERİN KOMUTANI</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="section-tag">05 / KAYIP SEFERİN KANITLARI</div>
+    <h2>Gerçeğe açılan belgeler</h2>
+    <p>
+      Franklin seferi hakkındaki bilgiler yalnızca Avrupa arşivlerinden
+      gelmiyor. Inuit halkının aktardığı bilgiler ve bölgede bulunan
+      tarihî izler de araştırmanın temel parçaları.
+    </p>
+  </div>
+  <div class="info-grid">
+    <article class="info-card">
+      <div class="number">01</div>
+      <h3>Victory Point Notu</h3>
+      <p>
+        1859'da bulunan bu belge, seferin durumuna ilişkin iki ayrı
+        kayıt içeriyordu. İlk kayıt 1847'de yazılmış ve o sırada
+        her şeyin yolunda olduğunu bildiriyordu. 1848'de eklenen
+        ikinci kayıt ise gemilerin terk edildiğini açıklıyordu.
+      </p>
+    </article>
+    <article class="info-card">
+      <div class="number">02</div>
+      <h3>Inuit Sözlü Tarihi</h3>
+      <p>
+        Bölgede nesiller boyunca yaşayan Inuit halkının aktardığı
+        bilgiler, kayıp gemilerin aranmasında önemli rol oynadı.
+        Bu anlatılar, araştırmacıların arama alanlarını belirlemesine
+        yardımcı oldu.
+      </p>
+    </article>
+    <article class="info-card">
+      <div class="number">03</div>
+      <h3>Deniz Altındaki Enkazlar</h3>
+      <p>
+        Erebus ve Terror'un bulunması, seferin son dönemine ilişkin
+        yeni arkeolojik araştırmaların önünü açtı. Gemilerdeki
+        nesneler, dönemin yaşam koşulları hakkında bilgi veriyor.
+      </p>
+    </article>
+    <article class="info-card">
+      <div class="number">04</div>
+      <h3>Modern Araştırma</h3>
+      <p>
+        Sonar sistemleri, su altı araçları ve arkeolojik incelemeler,
+        tarihî anlatıları fiziksel kanıtlarla karşılaştırmayı
+        mümkün kıldı.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="section-tag">06 / ARAŞTIRMA MASASI</div>
+    <h2>Ne biliyoruz, neyi bilmiyoruz?</h2>
+    <p>
+      Bir tarihî gizemi incelerken doğrulanmış bilgileri,
+      güçlü açıklamaları ve henüz cevaplanmamış soruları
+      birbirinden ayırmak gerekir.
+    </p>
+  </div>
+  <div class="evidence">
+    <article class="evidence-card">
+      <span>DOĞRULANMIŞ BİLGİ</span>
+      <h3>Gemiler buzda mahsur kaldı</h3>
+      <p>
+        Victory Point notu, gemilerin 1846'dan itibaren buzlar
+        arasında kaldığını gösteriyor.
+      </p>
+      <div class="status">BELGEYLE DESTEKLENİYOR</div>
+    </article>
+    <article class="evidence-card">
+      <span>DOĞRULANMIŞ BİLGİ</span>
+      <h3>İki enkaz da bulundu</h3>
+      <p>
+        Erebus 2014'te, Terror ise 2016'da bulundu.
+        Bu keşiflerde Inuit bilgisi önemli rol oynadı.
+      </p>
+      <div class="status">ARKEOLOJİK KANIT</div>
+    </article>
+    <article class="evidence-card">
+      <span>ARAŞTIRILAN KONU</span>
+      <h3>Son günlerin ayrıntıları</h3>
+      <p>
+        Mürettebatın son dönemine ilişkin bütün ayrıntılar
+        kesin olarak bilinmiyor. Farklı kanıtlar araştırılmaya
+        devam ediyor.
+      </p>
+      <div class="status">TAM OLARAK ÇÖZÜLMEDİ</div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="section-tag">07 / TEORİ DOSYASI</div>
+    <h2>Sefer neden başarısız oldu?</h2>
+    <p>
+      Araştırmacılar seferin sonunu tek bir nedene bağlamıyor.
+      Birden fazla çevresel ve lojistik etkenin birlikte rol
+      oynamış olması mümkün.
+    </p>
+  </div>
+  <div class="question-list">
+    <div class="question">
+      <button onclick="toggleQuestion(this)">
+        Kutup buzları ve iklim koşulları <span>+</span>
+      </button>
+      <div class="answer">
+        Gemilerin uzun süre buzlar arasında mahsur kaldığı belgelenmiştir.
+        Kuzey Kutbu'nun değişken buz koşulları, hareket etmeyi ve
+        erzak taşımayı son derece zorlaştırmış olabilir. Bu, seferin
+        bilinen en önemli sorunlarından biridir.
+      </div>
+    </div>
+    <div class="question">
+      <button onclick="toggleQuestion(this)">
+        Yiyecek ve lojistik sorunları <span>+</span>
+      </button>
+      <div class="answer">
+        Uzun süreli kutup seferlerinde yiyecek, temiz su, yakıt ve
+        ulaşım planlaması hayati öneme sahipti. Franklin seferinin
+        yaşadığı güçlüklerde lojistik koşulların da etkili olmuş
+        olması mümkündür. Ancak bütün ayrıntılar kesinleşmiş değildir.
+      </div>
+    </div>
+    <div class="question">
+      <button onclick="toggleQuestion(this)">
+        Hastalık ve sağlık koşulları <span>+</span>
+      </button>
+      <div class="answer">
+        Soğuk iklim, sınırlı imkânlar ve uzun süreli izolasyon,
+        mürettebatın sağlığını olumsuz etkilemiş olabilir.
+        Bazı sağlık sorunlarına ilişkin araştırmalar yapılmış olsa da
+        tüm mürettebat için tek bir açıklama sunmak mümkün değildir.
+      </div>
+    </div>
+    <div class="question">
+      <button onclick="toggleQuestion(this)">
+        Gemilerin terk edilmesi <span>+</span>
+      </button>
+      <div class="answer">
+        1848 tarihli not, gemilerin terk edildiğini doğruluyor.
+        Ancak mürettebatın bu kararının bütün ayrıntıları ve
+        sonrasında yaşananların tam akışı kesin olarak bilinmiyor.
+      </div>
+    </div>
+  </div>
+  <div class="research-note">
+    <h3>Araştırmacı notu</h3>
+    <p>
+      Bu teoriler birbirini dışlamak zorunda değildir. Tarihî belgeler,
+      arkeolojik buluntular ve Inuit sözlü tarihleri birlikte
+      değerlendirildiğinde daha güçlü bir açıklama ortaya çıkabilir.
+      Kanıtlanmamış iddiaları kesin gerçek gibi kabul etmemek gerekir.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="section-tag">08 / SONUÇ RAPORU</div>
+    <h2>Bir gizem tamamen çözüldü mü?</h2>
+    <p>
+      İki geminin bulunması, Franklin seferinin bütün sorularının
+      cevaplandığı anlamına gelmiyor.
+    </p>
+  </div>
+  <div class="info-grid">
+    <article class="info-card">
+      <h3>Artık bildiklerimiz</h3>
+      <p>
+        Seferin amacı, gemilerin kimlikleri, buzlar arasında mahsur
+        kalmaları, Victory Point notunun içeriği ve iki enkazın
+        bulunduğu yıllar tarihî belgelerle ve araştırmalarla
+        destekleniyor.
+      </p>
+    </article>
+    <article class="info-card">
+      <h3>Araştırılmaya devam edenler</h3>
+      <p>
+        Mürettebatın son dönemine ilişkin bütün ayrıntılar,
+        gemilerin kayboluş sürecinin tüm aşamaları ve bazı
+        arkeolojik buluntuların hikâyesi hâlâ araştırılıyor.
+      </p>
+    </article>
+  </div>
+  <div class="quote">
+    <p>
+      “Bazen bir keşfin en önemli parçası, bulunan şey değil;
+      o şeye ulaşmamızı sağlayan bilgidir.”
+    </p>
+    <small>THE OTHER SIDE · ARAŞTIRMA ARŞİVİ</small>
+  </div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="section-heading">
+    <div class="section-tag">09 / BİLGİNİ TEST ET</div>
+    <h2>Franklin dosyası: Test</h2>
+    <p>
+      Araştırma dosyasını tamamladın. Şimdi öğrendiklerini
+      10 soruluk kısa bir testle dene.
+    </p>
+  </div>
+  <div class="quiz">
+    <div id="quizGame">
+      <div class="quiz-top">
+        <span id="questionCount">SORU 1 / 10</span>
+        <span id="scoreText">PUAN: 0</span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="questionText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+      <button class="quiz-next" id="nextButton" onclick="nextQuestion()">SONRAKİ SORU →</button>
+    </div>
+    <div class="result" id="result">
+      <div class="section-tag">DOSYA TAMAMLANDI</div>
+      <h3>Test sonucu</h3>
+      <strong id="finalScore"></strong>
+      <p id="resultMessage"></p>
+      <button class="restart" onclick="restartQuiz()">TESTİ YENİDEN ÇÖZ</button>
+    </div>
+  </div>
+</section>
+
+<section class="sources">
+  <div class="section-tag">10 / KAYNAK DOSYASI</div>
+  <h2>Kaynaklar ve ileri okuma</h2>
+  <p style="margin-bottom:20px">
+    Bu sayfadaki tarihî bilgiler için başvurulan kaynaklar:
+  </p>
+  <ul>
+    <li><a href="https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history" target="_blank" rel="noopener">Parks Canada – History of the Franklin Expedition</a></li>
+    <li><a href="https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/qui-who" target="_blank" rel="noopener">Parks Canada – Who's Who in the Franklin Expedition</a></li>
+    <li><a href="https://www.canada.ca/en/parks-canada/news/2017/09/the_wrecks_of_hmser ebusandhmsterror.html" target="_blank" rel="noopener">Parks Canada – The Wrecks of HMS Erebus and HMS Terror</a></li>
+    <li><a href="https://www.canada.ca/en/parks-canada/news/2024/08/parks-canada-and-kitikmeot-inuit-celebrate-the-10th-anniversary-of-locating-the-wreck-of-hms-erebus.html" target="_blank" rel="noopener">Parks Canada – Erebus keşfinin 10. yılı</a></li>
+  </ul>
+  <p style="font-size:11px;margin-top:22px;color:#89918d">
+    THE OTHER SIDE · BEYOND WHAT WE KNOW
+  </p>
+</section>
+
+</main>
+
+<footer class="footer">
+  THE OTHER SIDE · MYSTERY ARCHIVE · 2026
+</footer>
+
+<script>
+function toggleQuestion(button){
+  const item=button.parentElement;
+  item.classList.toggle('open');
+}
+
+const quizData=[
+  {
+    q:"Franklin seferinin temel amacı neydi?",
+    a:["Güney Kutbu'nu keşfetmek","Kuzeybatı Geçidi'ni araştırmak","Yeni bir kıta bulmak","Atlantik'i geçmek"],
+    c:1,
+    e:"Sefer, Kuzey Amerika'nın kuzeyinden geçen Kuzeybatı Geçidi'ni araştırmak için düzenlendi."
+  },
+  {
+    q:"Seferde kaç gemi bulunuyordu?",
+    a:["Bir","İki","Üç","Dört"],
+    c:1,
+    e:"HMS Erebus ve HMS Terror olmak üzere iki gemi sefere katıldı."
+  },
+  {
+    q:"Sefer hangi yıl İngiltere'den ayrıldı?",
+    a:["1820","1835","1845","1859"],
+    c:2,
+    e:"İki gemi 19 Mayıs 1845'te İngiltere'den ayrıldı."
+  },
+  {
+    q:"HMS Erebus'un enkazı hangi yıl bulundu?",
+    a:["1992","2008","2014","2016"],
+    c:2,
+    e:"HMS Erebus'un enkazı 2014 yılında bulundu."
+  },
+  {
+    q:"HMS Terror'un enkazı hangi yıl bulundu?",
+    a:["2001","2010","2014","2016"],
+    c:3,
+    e:"HMS Terror'un enkazı 2016 yılında bulundu."
+  },
+  {
+    q:"Victory Point notu neden önemlidir?",
+    a:["Gemilerin tasarımını anlatır","Seferin son dönemine ilişkin bilgi verir","Yeni bir kıta tanımlar","Gemilerin yapım tarihini verir"],
+    c:1,
+    e:"Not, gemilerin buzda mahsur kaldığını ve daha sonra terk edildiğini bildiren önemli bir belgedir."
+  },
+  {
+    q:"Franklin seferinin komutanı kimdi?",
+    a:["James Cook","Francis Crozier","John Franklin","William Hobson"],
+    c:2,
+    e:"Seferin komutanı Sir John Franklin'di."
+  },
+  {
+    q:"Kayıp gemilerin bulunmasına hangi topluluğun bilgisi önemli katkı sağladı?",
+    a:["Vikingler","Inuit halkı","Roma halkı","Maya halkı"],
+    c:1,
+    e:"Inuit halkının sözlü tarihi ve bölge bilgisi arama çalışmalarına önemli katkı sağladı."
+  },
+  {
+    q:"HMS Terror'un kaptanı kimdi?",
+    a:["Francis Crozier","John Franklin","William Hobson","James Cook"],
+    c:0,
+    e:"HMS Terror, Kaptan Francis Crozier'in komutasındaydı."
+  },
+  {
+    q:"Franklin seferi hakkında bugün hangi ifade doğrudur?",
+    a:["Bütün sorular cevaplandı","Gemiler hiç bulunamadı","Bazı ayrıntılar hâlâ araştırılıyor","Seferin amacı bilinmiyor"],
+    c:2,
+    e:"Gemiler bulundu ancak seferin son dönemine ilişkin bazı ayrıntılar hâlâ araştırılıyor."
+  }
+];
+
+let current=0;
+let score=0;
+let answered=false;
+
+function loadQuestion(){
+  answered=false;
+  const q=quizData[current];
+  document.getElementById('questionCount').textContent=`SORU ${current+1} / ${quizData.length}`;
+  document.getElementById('scoreText').textContent=`PUAN: ${score}`;
+  document.getElementById('progressBar').style.width=`${(current/quizData.length)*100}%`;
+  document.getElementById('questionText').textContent=q.q;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('nextButton').style.display='none';
+
+  const area=document.getElementById('answers');
+  area.innerHTML='';
+
+  q.a.forEach((answer,index)=>{
+    const btn=document.createElement('button');
+    btn.className='answer-option';
+    btn.textContent=answer;
+    btn.onclick=()=>chooseAnswer(index,btn);
+    area.appendChild(btn);
+  });
+}
+
+function chooseAnswer(index,button){
+  if(answered)return;
+  answered=true;
+
+  const q=quizData[current];
+  const buttons=document.querySelectorAll('.answer-option');
+
+  buttons.forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.c)btn.classList.add('correct');
+  });
+
+  if(index===q.c){
+    score++;
+    document.getElementById('feedback').textContent='Doğru cevap! '+q.e;
+  }else{
+    button.classList.add('wrong');
+    document.getElementById('feedback').textContent='Bu kez olmadı. '+q.e;
+  }
+
+  document.getElementById('scoreText').textContent=`PUAN: ${score}`;
+  document.getElementById('nextButton').style.display='inline-block';
+  document.getElementById('nextButton').textContent=
+    current===quizData.length-1?'SONUCU GÖR →':'SONRAKİ SORU →';
+}
+
+function nextQuestion(){
+  current++;
+  if(current<quizData.length){
+    loadQuestion();
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById('quizGame').style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('progressBar').style.width='100%';
+  document.getElementById('finalScore').textContent=`${score} / 10`;
+
+  let message='';
+  if(score>=9){
+    message='Harika! Franklin seferinin araştırma dosyasına tamamen hâkimsin.';
+  }else if(score>=7){
+    message='Çok iyi! Tarihî olayların büyük bölümünü doğru hatırlıyorsun.';
+  }else if(score>=5){
+    message='Güzel başlangıç! Dosyayı tekrar inceleyerek daha fazlasını öğrenebilirsin.';
+  }else{
+    message='Araştırmaya devam! Dosyayı yeniden inceleyip testini tekrar deneyebilirsin.';
+  }
+  document.getElementById('resultMessage').textContent=message;
+}
+
+function restartQuiz(){
+  current=0;
+  score=0;
+  document.getElementById('quizGame').style.display='block';
+  document.getElementById('result').style.display='none';
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyatlov Geçidi | THE OTHER SIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#0a1118;
+ --bg2:#101b25;
+ --panel:#152431;
+ --panel2:#1b2c39;
+ --text:#e8edf0;
+ --muted:#a2b0bb;
+ --ice:#a9cbdc;
+ --gold:#c5ad83;
+ --line:rgba(190,215,228,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.8;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;max-width:100%}
+
+.topbar{
+ position:absolute;top:0;left:0;width:100%;
+ z-index:10;padding:23px 7%;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid rgba(255,255,255,.15);
+}
+.logo{font-size:17px;letter-spacing:5px;font-weight:600}
+.logo span{color:var(--ice)}
+.top-link{
+ font-size:10px;letter-spacing:2px;
+ border:1px solid rgba(255,255,255,.35);
+ padding:10px 16px;transition:.3s;
+}
+.top-link:hover{background:var(--ice);color:#09121a}
+
+.hero{
+ min-height:720px;
+ display:flex;align-items:flex-end;
+ padding:120px 9% 90px;
+ position:relative;
+ background:
+ linear-gradient(90deg,rgba(4,10,16,.94),rgba(4,10,16,.45) 70%,rgba(4,10,16,.2)),
+ linear-gradient(0deg,var(--bg),transparent 65%),
+ url('../images/dyatlov-cover.jpg') center/cover no-repeat;
+}
+.hero-content{max-width:800px;position:relative}
+.eyebrow,.tag{
+ color:var(--ice);font-size:10px;
+ letter-spacing:4px;text-transform:uppercase;
+}
+.hero h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(65px,11vw,125px);
+ line-height:.83;font-weight:500;
+ letter-spacing:-3px;margin:25px 0;
+}
+.hero h1 span{display:block;color:var(--ice);font-style:italic}
+.hero-desc{max-width:620px;color:#d0dbe2;font-size:15px}
+.hero-meta{
+ display:flex;flex-wrap:wrap;gap:25px;
+ margin-top:35px;color:#d0dbe2;
+ font-size:10px;letter-spacing:2px;
+}
+.hero-meta span{border-left:1px solid var(--ice);padding-left:12px}
+
+.container{width:min(1120px,86%);margin:auto}
+section{padding:95px 0}
+.section-title{
+ font-family:'Cormorant Garamond',serif;
+ font-weight:500;font-size:clamp(40px,5vw,62px);
+ line-height:1.05;margin:14px 0 25px;
+}
+.section-intro{color:var(--muted);max-width:760px;font-size:14px}
+.body-copy{color:#b8c4cc;font-size:14px}
+.body-copy p{margin:0 0 19px}
+.body-copy strong{color:#edf2f5;font-weight:600}
+.small-label{font-size:10px;color:var(--gold);letter-spacing:2px}
+
+.intro-grid{
+ display:grid;grid-template-columns:1fr .9fr;
+ gap:55px;align-items:center;
+}
+.intro-image{height:480px;position:relative;overflow:hidden}
+.intro-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.7)}
+.image-caption{
+ position:absolute;bottom:0;left:0;width:100%;
+ padding:40px 20px 16px;
+ background:linear-gradient(transparent,rgba(0,0,0,.8));
+ color:#e0e8ed;font-size:10px;letter-spacing:2px;
+}
+
+.note{
+ padding:22px 25px;margin-top:25px;
+ background:rgba(169,203,220,.07);
+ border-left:2px solid var(--ice);
+ color:#bdcbd3;font-size:13px;
+}
+.note strong{color:var(--ice)}
+
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ margin-top:60px;border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+.stat{padding:28px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{
+ display:block;font:500 38px 'Cormorant Garamond',serif;
+ color:var(--ice);
+}
+.stat span{font-size:9px;letter-spacing:2px;color:var(--muted)}
+
+.dark-section{background:var(--bg2)}
+.two-col{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:50px;align-items:start;
+}
+.text-card{
+ background:var(--panel);padding:30px;
+ border:1px solid var(--line);
+}
+.text-card h3{
+ font:500 30px 'Cormorant Garamond',serif;
+ margin-bottom:15px;
+}
+.text-card p{font-size:13px;color:var(--muted);margin-bottom:15px}
+
+.roster{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:35px;
+}
+.roster-card{
+ padding:22px;background:var(--panel);
+ border:1px solid var(--line);
+}
+.roster-card strong{
+ display:block;color:var(--ice);
+ font:500 25px 'Cormorant Garamond',serif;
+}
+.roster-card span{font-size:11px;color:var(--muted)}
+
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:40px;
+}
+.gallery-card{height:300px;position:relative;overflow:hidden;background:var(--panel)}
+.gallery-card img{
+ width:100%;height:100%;object-fit:cover;
+ filter:brightness(.75) saturate(.7);transition:.6s;
+}
+.gallery-card:hover img{transform:scale(1.06);filter:brightness(.95)}
+.gallery-caption{
+ position:absolute;bottom:0;left:0;width:100%;
+ padding:50px 18px 17px;
+ background:linear-gradient(transparent,rgba(0,0,0,.85));
+}
+.gallery-caption small{font-size:9px;letter-spacing:2px;color:var(--ice)}
+.gallery-caption h3{font:500 26px 'Cormorant Garamond',serif}
+
+.timeline{
+ margin:45px 0 0 8px;
+ border-left:1px solid rgba(169,203,220,.45);
+}
+.timeline-item{position:relative;padding:0 0 42px 35px}
+.timeline-item:before{
+ content:"";position:absolute;left:-5px;top:9px;
+ width:9px;height:9px;border-radius:50%;
+ background:var(--ice);box-shadow:0 0 15px rgba(169,203,220,.5);
+}
+.timeline-item h3{
+ font:500 27px 'Cormorant Garamond',serif;color:var(--ice);
+}
+.timeline-item p{font-size:13px;color:var(--muted);max-width:760px}
+
+.fact-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;margin-top:40px;
+}
+.fact-card{
+ padding:26px;background:linear-gradient(140deg,#1a2b38,#111d27);
+ border:1px solid var(--line);
+}
+.fact-card .number{font:500 32px 'Cormorant Garamond',serif;color:var(--gold)}
+.fact-card h3{font:500 25px 'Cormorant Garamond',serif;margin:5px 0 10px}
+.fact-card p{font-size:13px;color:var(--muted)}
+
+.theory-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:17px;margin-top:40px;
+}
+.theory-card{
+ padding:30px;background:var(--panel);
+ border:1px solid var(--line);transition:.3s;
+}
+.theory-card:hover{border-color:rgba(169,203,220,.55);transform:translateY(-3px)}
+.theory-card .tag{font-size:9px}
+.theory-card h3{
+ font:500 31px 'Cormorant Garamond',serif;
+ margin:12px 0;
+}
+.theory-card p{font-size:13px;color:var(--muted)}
+.status{
+ display:inline-block;margin-top:18px;
+ padding:6px 10px;border:1px solid rgba(169,203,220,.35);
+ color:var(--ice);font-size:9px;letter-spacing:1px;
+}
+
+.research-box{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:30px;margin-top:40px;
+}
+.research-panel{
+ background:var(--panel);padding:30px;
+ border:1px solid var(--line);
+}
+.research-panel h3{
+ font:500 31px 'Cormorant Garamond',serif;margin-bottom:15px;
+}
+.research-panel p{font-size:13px;color:var(--muted);margin-bottom:15px}
+.research-panel ul{padding-left:20px;color:#b8c4cc;font-size:13px}
+.research-panel li{margin:9px 0}
+
+.comparison{margin-top:40px;overflow:hidden;border:1px solid var(--line)}
+.comparison-row{
+ display:grid;grid-template-columns:180px 1fr;
+ border-bottom:1px solid var(--line);
+}
+.comparison-row:last-child{border-bottom:0}
+.comparison-row div{padding:17px 20px;font-size:13px;color:var(--muted)}
+.comparison-row div:first-child{background:var(--panel2);color:var(--ice);font-weight:600}
+.comparison-head div{background:#213747;color:#e8edf0;font-size:10px;letter-spacing:2px}
+
+.question-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;margin-top:35px;
+}
+.question-card{
+ background:var(--panel);padding:25px;
+ border:1px solid var(--line);
+}
+.question-card h3{font:500 25px 'Cormorant Garamond',serif;margin-bottom:10px}
+.question-card p{font-size:13px;color:var(--muted)}
+
+.quiz-section{background:#0e1923}
+.quiz-box{
+ max-width:780px;margin:40px auto 0;
+ background:#142431;border:1px solid var(--line);
+ padding:35px;
+}
+.quiz-count{font-size:10px;letter-spacing:2px;color:var(--ice)}
+.quiz-progress{height:3px;background:#30414e;margin:15px 0 30px}
+.quiz-progress div{height:100%;width:0;background:var(--ice);transition:.3s}
+.quiz-question{font:500 30px 'Cormorant Garamond',serif;margin-bottom:22px}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{
+ border:1px solid var(--line);background:transparent;
+ color:#d2dce2;padding:13px 15px;text-align:left;cursor:pointer;
+ transition:.2s;
+}
+.quiz-option:hover{border-color:var(--ice);background:rgba(169,203,220,.08)}
+.quiz-option.selected{border-color:var(--ice);background:rgba(169,203,220,.15)}
+.quiz-option:disabled{cursor:default}
+.quiz-feedback{min-height:50px;margin-top:17px;font-size:13px;color:var(--ice)}
+.quiz-next{
+ padding:12px 22px;background:var(--ice);color:#0a1118;
+ border:0;cursor:pointer;font-size:10px;letter-spacing:2px;
+}
+.quiz-next:disabled{opacity:.35;cursor:not-allowed}
+.quiz-result{display:none;text-align:center;padding:20px}
+.quiz-result strong{
+ display:block;font:500 65px 'Cormorant Garamond',serif;color:var(--ice);
+}
+
+.source-list{display:grid;gap:12px;margin-top:30px}
+.source-link{
+ display:flex;justify-content:space-between;gap:20px;
+ padding:18px 20px;border:1px solid var(--line);
+ background:var(--panel);transition:.2s;
+}
+.source-link:hover{border-color:var(--ice)}
+.source-link strong{font-size:13px;color:#e2e9ee}
+.source-link span{font-size:11px;color:var(--ice)}
+
+.footer{
+ border-top:1px solid var(--line);padding:25px 7%;
+ display:flex;justify-content:space-between;
+ color:#82919c;font-size:10px;letter-spacing:2px;
+}
+
+@media(max-width:760px){
+ .topbar{padding:17px 5%}
+ .hero{min-height:650px;padding:110px 7% 65px}
+ .container{width:88%}
+ section{padding:70px 0}
+ .intro-grid,.two-col,.research-box{grid-template-columns:1fr}
+ .intro-image{height:330px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+ .roster{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-card{height:240px}
+ .fact-grid,.theory-grid,.question-grid{grid-template-columns:1fr}
+ .comparison-row{grid-template-columns:115px 1fr}
+ .comparison-row div{padding:12px;font-size:11px}
+ .footer{flex-direction:column;gap:10px}
+}
+@media(max-width:430px){
+ .gallery-grid{grid-template-columns:1fr}
+ .gallery-card{height:270px}
+ .roster{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:68px}
+ .quiz-box{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+ <a href="../mysteries.html" class="top-link">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">THE UNEXPLAINED FILES · CASE 006</div>
+  <h1>DYATLOV <span>GEÇİDİ</span></h1>
+  <p class="hero-desc">
+   1959 yılında Kuzey Uralları'nda gerçekleştirilen bir kış keşif gezisi,
+   tarihin en çok tartışılan dağcılık olaylarından birine dönüştü.
+   Aradan geçen onlarca yıla rağmen bu dosya, bilim insanlarının ve
+   tarih araştırmacılarının ilgisini çekmeye devam ediyor.
+  </p>
+  <div class="hero-meta">
+   <span>RUSYA · KUZEY URALLARI</span>
+   <span>1959</span>
+   <span>HISTORICAL CASE FILE</span>
+  </div>
+ </div>
+</section>
+
+<!-- 01 -->
+<section>
+ <div class="container">
+  <div class="intro-grid">
+   <div>
+    <div class="tag">01 / DOSYANIN AÇILIŞI</div>
+    <h2 class="section-title">Bir keşif gezisi,<br>birçok soru</h2>
+    <div class="body-copy">
+     <p>
+      Dyatlov Geçidi olayı, 1959 kışında Sovyetler Birliği sınırları
+      içindeki Kuzey Ural Dağları'nda yaşanan bir dağcılık trajedisidir.
+      Olay, adını keşif grubunun lideri olan genç dağcı
+      <strong>Igor Dyatlov</strong>'dan alır.
+     </p>
+     <p>
+      Ural Politeknik Enstitüsü çevresinden bir araya gelen grup,
+      zorlu kış koşullarında uzun bir kayak ve yürüyüş rotası
+      gerçekleştirmek üzere yola çıkmıştı. Katılımcıların çoğu
+      deneyimli yürüyüşçü ve kayakçılardı.
+     </p>
+     <p>
+      Planlanan dönüşün ardından gruptan haber alınamayınca arama
+      çalışmaları başladı. Arama ekiplerinin bulduğu kamp alanı ve
+      soruşturma sırasında ortaya çıkan belgeler, olayın nasıl
+      geliştiğine ilişkin farklı yorumlara yol açtı.
+     </p>
+     <p>
+      Olayın popüler kültürde gizemli bir efsaneye dönüşmesinin
+      nedeni yalnızca bilinmeyenler değildir. Aynı zamanda ilk
+      soruşturmanın dili, bölgenin sert doğa koşulları ve yıllar
+      sonra geliştirilen bilimsel açıklamalar arasındaki tartışmadır.
+     </p>
+    </div>
+   </div>
+   <div class="intro-image">
+    <img src="../images/dyatlov-ural.jpg" alt="Kuzey Ural Dağları">
+    <div class="image-caption">KUZEY URALLARI · KIŞ COĞRAFYASI</div>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><strong>1959</strong><span>KEŞİF YILI</span></div>
+   <div class="stat"><strong>10</strong><span>İLK GRUPTAKİ KİŞİ SAYISI</span></div>
+   <div class="stat"><strong>9</strong><span>ROTAYA DEVAM EDENLER</span></div>
+   <div class="stat"><strong>2021</strong><span>BİLİMSEL MODELLEME</span></div>
+  </div>
+  <div class="note">
+   <strong>Önemli ayrıntı:</strong> Grup başlangıçta on kişiden oluşuyordu.
+   Yuri Yudin sağlık gerekçesiyle değil, rahatsızlığı nedeniyle değil,
+   yolculuk sırasında geri dönmeye karar verdiği için diğerlerinden ayrıldı.
+   Keşif gezisine dokuz kişi devam etti.
+  </div>
+ </div>
+</section>
+
+<!-- 02 -->
+<section class="dark-section">
+ <div class="container">
+  <div class="tag">02 / KEŞİF EKİBİ</div>
+  <h2 class="section-title">Yola çıkan insanlar</h2>
+  <p class="section-intro">
+   Bu gezi, rastgele bir macera arayışından ibaret değildi.
+   Katılımcılar üniversite çevresinden gelen, uzun yürüyüş ve
+   kayak deneyimine sahip genç insanlardı.
+  </p>
+
+  <div class="two-col" style="margin-top:40px">
+   <div class="text-card">
+    <h3>Igor Dyatlov kimdi?</h3>
+    <p>
+     Igor Dyatlov, Ural Politeknik Enstitüsü'nde eğitim gören
+     ve dağcılık faaliyetlerine katılan genç bir mühendislik
+     öğrencisiydi. Keşif gezisinin organizasyonunu üstlenmişti.
+    </p>
+    <p>
+     Grup üyelerinin rotasını, gerekli ekipmanlarını ve yolculuğun
+     genel planını hazırlama sorumluluğu ona aitti. Olaydan sonra
+     bölge, onun soyadıyla anılmaya başladı.
+    </p>
+    <p>
+     Dyatlov Geçidi adı, olayın yaşandığı dağlık alanla özdeşleşti.
+     Bugün bu isim, hem tarihsel bir olayı hem de dağlık bölgelerde
+     doğa koşullarının önemini hatırlatan bir yer adı olarak bilinir.
+    </p>
+   </div>
+   <div class="text-card">
+    <h3>Yuri Yudin'in önemi</h3>
+    <p>
+     Yuri Yudin, başlangıçta keşif ekibinin bir üyesiydi.
+     Yolculuk devam ederken sağlık sorunları nedeniyle gruptan
+     ayrılarak geri döndü.
+    </p>
+    <p>
+     Bu nedenle keşif gezisinin tamamını yaşamış olan tek ekip
+     üyesi olarak olayın tarihsel anlatısında özel bir yere sahiptir.
+     Daha sonraki yıllarda grubun anısını yaşatmak için çalışmalar yaptı.
+    </p>
+    <p>
+     Yudin'in geride bıraktığı anlatılar ve grup üyelerinin
+     fotoğrafları, keşif gezisinin kişisel ve tarihsel yönünü
+     anlamak açısından önemlidir.
+    </p>
+   </div>
+  </div>
+
+  <div class="roster">
+   <div class="roster-card"><strong>Igor Dyatlov</strong><span>Keşif lideri</span></div>
+   <div class="roster-card"><strong>Yuri Yudin</strong><span>Yolculuktan dönen ekip üyesi</span></div>
+   <div class="roster-card"><strong>Zinaida Kolmogorova</strong><span>Keşif katılımcısı</span></div>
+   <div class="roster-card"><strong>Lyudmila Dubinina</strong><span>Keşif katılımcısı</span></div>
+   <div class="roster-card"><strong>Rustem Slobodin</strong><span>Keşif katılımcısı</span></div>
+   <div class="roster-card"><strong>Alexander Kolevatov</strong><span>Keşif katılımcısı</span></div>
+   <div class="roster-card"><strong>Yuri Doroshenko</strong><span>Keşif katılımcısı</span></div>
+   <div class="roster-card"><strong>Yuri Krivonischenko</strong><span>Keşif katılımcısı</span></div>
+   <div class="roster-card"><strong>Alexander Zolotaryov</strong><span>Keşif katılımcısı</span></div>
+   <div class="roster-card"><strong>Nikolai Thibeaux-Brignolle</strong><span>Keşif katılımcısı</span></div>
+  </div>
+  <div class="note">
+   İsimler tarihsel kayıtlarda farklı alfabe ve çeviri biçimleriyle
+   yazılabilir. Bu sayfadaki yazımlar yaygın kullanılan Latin
+   harfli biçimlerdir.
+  </div>
+ </div>
+</section>
+
+<!-- 03 -->
+<section>
+ <div class="container">
+  <div class="tag">03 / COĞRAFYA DOSYASI</div>
+  <h2 class="section-title">Kholat Syakhl:<br>Dağın dili</h2>
+  <div class="intro-grid">
+   <div class="body-copy">
+    <p>
+     Olayın merkezindeki bölge, Kuzey Ural Dağları'nda bulunan
+     Kholat Syakhl dağıdır. Adı, Mansi dilinden genellikle
+     "Ölü Dağ" şeklinde çevrilir.
+    </p>
+    <p>
+     Bu bölge, yüksek dağ zirvelerinden çok geniş yamaçlar,
+     açık alanlar, ormanlık kesimler ve sert kış koşullarıyla
+     tanımlanır. Kış aylarında görüş mesafesi düşebilir; rüzgâr
+     karı taşıyarak arazi yüzeyinde yeni kar birikimleri oluşturabilir.
+    </p>
+    <p>
+     Dağlık arazilerde hava koşulları kısa mesafelerde bile
+     değişebilir. Rüzgârın yönü, sıcaklık, karın yapısı ve
+     yamacın eğimi bir araya geldiğinde çevre koşullarını
+     değerlendirmek zorlaşabilir.
+    </p>
+    <p>
+     Bu yüzden Dyatlov olayını anlamak için yalnızca kişilerin
+     kararlarına değil, bölgenin fiziksel özelliklerine de
+     bakmak gerekir.
+    </p>
+   </div>
+   <div class="intro-image">
+    <img src="../images/dyatlov-mountain.jpg" alt="Karlı Ural dağ sırtları">
+    <div class="image-caption">KHOLAT SYAKHL · DAĞLIK ARAZİ</div>
+   </div>
+  </div>
+
+  <div class="fact-grid">
+   <div class="fact-card">
+    <div class="number">01</div>
+    <h3>Rüzgârın etkisi</h3>
+    <p>
+     Dağ sırtları ve yamaçlar rüzgârın hızını ve yönünü değiştirebilir.
+     Rüzgâr, gevşek karı bir bölgeden başka bir bölgeye taşıyabilir.
+    </p>
+   </div>
+   <div class="fact-card">
+    <div class="number">02</div>
+    <h3>Kar tabakaları</h3>
+    <p>
+     Kar örtüsü tek parça ve değişmez bir yapı değildir. Farklı
+     zamanlarda yağan kar, farklı yoğunluk ve dayanıklılıkta katmanlar
+     oluşturabilir.
+    </p>
+   </div>
+   <div class="fact-card">
+    <div class="number">03</div>
+    <h3>Görüş mesafesi</h3>
+    <p>
+     Sis, kar yağışı ve kuvvetli rüzgâr, dağlık alanlarda yön bulmayı
+     ve çevredeki işaretleri fark etmeyi güçleştirebilir.
+    </p>
+   </div>
+   <div class="fact-card">
+    <div class="number">04</div>
+    <h3>Uzaklık ve erişim</h3>
+    <p>
+     Uzak dağlık alanlarda arama çalışmaları, hava koşulları ve
+     ulaşım imkânları nedeniyle zorlaşabilir.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 04 -->
+<section class="dark-section">
+ <div class="container">
+  <div class="tag">04 / GÖRSEL ARŞİV</div>
+  <h2 class="section-title">Fotoğrafların anlattıkları</h2>
+  <p class="section-intro">
+   Arşiv fotoğrafları, keşif gezisinin atmosferini ve bölgenin
+   coğrafyasını anlamaya yardımcı olur. Görsellerin tarihsel
+   belge olup olmadığı, kaynağına göre ayrıca değerlendirilmelidir.
+  </p>
+
+  <div class="gallery-grid">
+   <div class="gallery-card">
+    <img src="../images/dyatlov-camp.jpg" alt="Karlı dağ kampı">
+    <div class="gallery-caption"><small>FIELD RECORD 01</small><h3>Kamp ortamı</h3></div>
+   </div>
+   <div class="gallery-card">
+    <img src="../images/dyatlov-expedition.jpg" alt="Tarihi keşif fotoğrafı">
+    <div class="gallery-caption"><small>FIELD RECORD 02</small><h3>Keşif ekibi</h3></div>
+   </div>
+   <div class="gallery-card">
+    <img src="../images/dyatlov-map.jpg" alt="Ural bölgesinin haritası">
+    <div class="gallery-caption"><small>FIELD RECORD 03</small><h3>Bölgenin haritası</h3></div>
+   </div>
+   <div class="gallery-card">
+    <img src="../images/dyatlov-ural.jpg" alt="Ural dağları">
+    <div class="gallery-caption"><small>FIELD RECORD 04</small><h3>Kuzey Uralları</h3></div>
+   </div>
+   <div class="gallery-card">
+    <img src="../images/dyatlov-mountain.jpg" alt="Dağ sırtı">
+    <div class="gallery-caption"><small>FIELD RECORD 05</small><h3>Dağ sırtları</h3></div>
+   </div>
+   <div class="gallery-card">
+    <img src="../images/dyatlov-cover.jpg" alt="Kış manzarası">
+    <div class="gallery-caption"><small>FIELD RECORD 06</small><h3>Kış coğrafyası</h3></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 05 -->
+<section>
+ <div class="container">
+  <div class="tag">05 / TARİHSEL KRONOLOJİ</div>
+  <h2 class="section-title">Bir dosyanın yıllara yayılan hikâyesi</h2>
+  <p class="section-intro">
+   Olayın anlaşılabilmesi için keşif gezisinin başlangıcından
+   sonraki resmî değerlendirmelere kadar uzanan süreci birlikte
+   inceleyelim.
+  </p>
+
+  <div class="timeline">
+   <div class="timeline-item">
+    <h3>Ocak 1959 · Hazırlık ve başlangıç</h3>
+    <p>
+     Ural Politeknik Enstitüsü çevresinden bir grup, Kuzey Uralları'nda
+     planlanan kayak ve yürüyüş rotası için hazırlık yaptı. Gezi,
+     zorlu kış koşullarında gerçekleştirilecek uzun bir keşif
+     faaliyeti olarak planlanmıştı.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>1959 · Ekibin ayrılması</h3>
+    <p>
+     Katılımcılardan Yuri Yudin, yolculuğun erken aşamasında
+     gruptan ayrılarak geri döndü. Diğer ekip üyeleri planlanan
+     keşif gezisine devam etti.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>Şubat 1959 · Haber alınamaması</h3>
+    <p>
+     Grubun beklenen dönüşünün gerçekleşmemesi üzerine yakınları
+     ve yetkililer endişelendi. Bunun ardından bölgede arama
+     çalışmaları başlatıldı.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>Şubat 1959 · Kamp alanının bulunması</h3>
+    <p>
+     Arama ekipleri, Kholat Syakhl yamacında grubun kamp alanına
+     ulaştı. Bulunan çadır ve ekipmanlar, soruşturmanın temel
+     parçaları hâline geldi.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>1959 · Resmî soruşturma</h3>
+    <p>
+     Sovyet yetkilileri olayın nedenini araştırdı. Soruşturmanın
+     kapanışında, grubun ölümüne "karşı konulamaz bir doğal güç"
+     neden olduğu yönünde bir ifade kullanıldı. Bu ifade,
+     doğal etkenin tam olarak ne olduğunu açıklamıyordu.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>2015 · Dosyanın yeniden incelenmesi</h3>
+    <p>
+     Rusya'da soruşturma dosyası yeniden ele alındı. Olayın
+     doğal koşullarla açıklanıp açıklanamayacağı yeniden
+     değerlendirilmeye başlandı.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>2019–2020 · Resmî değerlendirme</h3>
+    <p>
+     Rus savcılığı tarafından yürütülen yeni incelemenin
+     açıklanan sonucunda çığ, olayın en olası açıklaması
+     olarak değerlendirildi.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>2021 · Bilimsel araştırma</h3>
+    <p>
+     Johan Gaume ve Alexander Puzrin, Nature bünyesindeki
+     Communications Earth &amp; Environment dergisinde
+     kar tabakası çığına ilişkin fiziksel bir model yayımladı.
+    </p>
+   </div>
+   <div class="timeline-item">
+    <h3>2022 · Sonraki saha araştırmaları</h3>
+    <p>
+     Araştırmacılar, bölgede yaptıkları sonraki incelemelerin
+     ardından Dyatlov Geçidi çevresinde çığların sanıldığı
+     kadar sıra dışı olmadığını belirten bir değerlendirme yayımladı.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 06 -->
+<section class="dark-section">
+ <div class="container">
+  <div class="tag">06 / BULGULARIN İNCELENMESİ</div>
+  <h2 class="section-title">Soruşturma bize ne söylüyor?</h2>
+  <p class="section-intro">
+   Bu dosyanın en önemli kısmı, bulunan bulguların nasıl yorumlandığıdır.
+   Bir bulgu tek başına bütün olayı açıklamayabilir; farklı kayıtların
+   birlikte değerlendirilmesi gerekir.
+  </p>
+
+  <div class="fact-grid">
+   <div class="fact-card">
+    <div class="number">01 / KAMP</div>
+    <h3>Çadır ve ekipmanlar</h3>
+    <p>
+     Arama ekiplerinin bulduğu kamp alanı, soruşturmanın en önemli
+     fiziksel kanıtlarından biriydi. Çadırın durumu ve geride
+     kalan eşyalar, olayın nasıl geliştiği konusunda araştırmacıların
+     dikkatini çekti.
+    </p>
+   </div>
+   <div class="fact-card">
+    <div class="number">02 / ÇEVRE</div>
+    <h3>Dağlık arazi</h3>
+    <p>
+     Kamp alanının bulunduğu yamacın eğimi, çevredeki kar örtüsü
+     ve arazinin biçimi, çığ ihtimalini değerlendirmek için
+     sonraki araştırmalarda incelendi.
+    </p>
+   </div>
+   <div class="fact-card">
+    <div class="number">03 / BELGELER</div>
+    <h3>1959 soruşturması</h3>
+    <p>
+     İlk soruşturmanın sonuçları, olayın doğal bir güçle
+     bağlantılı olduğu görüşünü içeriyordu. Ancak kullanılan
+     ifade, belirli bir mekanizmayı ayrıntılı biçimde açıklamıyordu.
+    </p>
+   </div>
+   <div class="fact-card">
+    <div class="number">04 / BİLİM</div>
+    <h3>Sonraki modellemeler</h3>
+    <p>
+     Modern araştırmacılar, dönemin belgelerini ve arazi
+     koşullarını fiziksel modellerle yeniden değerlendirmeye
+     çalıştı. Bu çalışmalar eski sorulara yeni açıklamalar getirdi.
+    </p>
+   </div>
+  </div>
+
+  <div class="note">
+   <strong>Bilimsel dikkat:</strong> Bir açıklamanın bazı bulgularla
+   uyumlu olması, bütün ayrıntıların kesin olarak çözüldüğü anlamına
+   gelmez. Dyatlov dosyasında bu ayrım özellikle önemlidir.
+  </div>
+ </div>
+</section>
+
+<!-- 07 -->
+<section>
+ <div class="container">
+  <div class="tag">07 / BİLİMSEL AÇIKLAMA</div>
+  <h2 class="section-title">Çığ teorisi nasıl ortaya çıktı?</h2>
+
+  <div class="intro-grid">
+   <div class="body-copy">
+    <p>
+     Çığ teorisi, olayın doğal koşullarla açıklanabileceğini
+     savunan en önemli görüşlerden biridir. Ancak burada
+     söz konusu olan, yalnızca büyük ve hızlı bir kar kütlesinin
+     yamaçtan aşağı kayması değildir.
+    </p>
+    <p>
+     2021 yılında yayımlanan araştırmada Johan Gaume ve
+     Alexander Puzrin, <strong>kar tabakası çığı</strong>
+     olarak bilinen bir mekanizmayı inceledi.
+    </p>
+    <p>
+     Kar örtüsü farklı katmanlardan oluşabilir. Bazı katmanlar
+     daha sağlam, bazıları ise daha zayıf olabilir. Bu katmanların
+     birbirine tutunma gücü değiştiğinde kar örtüsünün dengesi
+     bozulabilir.
+    </p>
+    <p>
+     Araştırmacılar, bölgenin düzensiz arazi yapısını,
+     kar örtüsünün özelliklerini ve rüzgârın karı taşıma
+     etkisini birlikte ele alan bir model geliştirdi.
+    </p>
+   </div>
+   <div class="intro-image">
+    <img src="../images/dyatlov-mountain.jpg" alt="Karlarla kaplı dağ yamacı">
+    <div class="image-caption">KAR TABAKALARI · DAĞLIK ARAZİ</div>
+   </div>
+  </div>
+
+  <div class="research-box">
+   <div class="research-panel">
+    <div class="small-label">MEKANİZMA 01</div>
+    <h3>Kar katmanlarının yapısı</h3>
+    <p>
+     Kar örtüsü, farklı zamanlarda oluşmuş katmanlardan meydana
+     gelebilir. Katmanlar arasında dayanıklılık farkı bulunması,
+     kar örtüsünün dengesini etkileyebilir.
+    </p>
+    <p>
+     Bu nedenle yalnızca yüzeyde görünen kar miktarına bakarak
+     yamacın kararlılığı hakkında kesin karar verilemez.
+    </p>
+   </div>
+   <div class="research-panel">
+    <div class="small-label">MEKANİZMA 02</div>
+    <h3>Rüzgârla taşınan kar</h3>
+    <p>
+     Kuvvetli rüzgâr, karı açık alanlardan taşıyarak belirli
+     bölgelerde biriktirebilir. Böylece bazı alanlarda kar
+     yükü zamanla artabilir.
+    </p>
+    <p>
+     Araştırmacıların modeli, rüzgârla taşınan karın ve
+     arazi biçiminin birlikte oluşturabileceği koşulları
+     değerlendirdi.
+    </p>
+   </div>
+  </div>
+
+  <div class="note">
+   <strong>Araştırmanın sonucu:</strong> 2021 tarihli çalışma,
+   belirli koşullarda küçük bir kar tabakası çığının oluşmasının
+   fiziksel olarak mümkün olduğunu gösterdi. Bu, teorinin
+   bilimsel açıdan incelenebilir olduğunu ortaya koyar;
+   olayın her ayrıntısının kesin biçimde kanıtlandığı anlamına gelmez.
+  </div>
+ </div>
+</section>
+
+<!-- 08 -->
+<section class="dark-section">
+ <div class="container">
+  <div class="tag">08 / TEORİLER DOSYASI</div>
+  <h2 class="section-title">Diğer açıklamalar</h2>
+  <p class="section-intro">
+   Olayın uzun yıllar çözülememiş görünmesi, çok sayıda farklı
+   teorinin ortaya çıkmasına neden oldu. Ancak her teori aynı
+   ölçüde kanıta sahip değildir.
+  </p>
+
+  <div class="theory-grid">
+   <article class="theory-card">
+    <div class="tag">THEORY 01 · DOĞAL ETKEN</div>
+    <h3>Kar tabakası çığı</h3>
+    <p>
+     Bu teoriye göre kar örtüsündeki katmanların dengesizliği,
+     rüzgârla taşınan kar ve arazinin biçimi birlikte bir
+     çığ oluşumuna katkıda bulunmuş olabilir.
+    </p>
+    <span class="status">BİLİMSEL MODELLEMEYLE İNCELENDİ</span>
+   </article>
+   <article class="theory-card">
+    <div class="tag">THEORY 02 · ÇEVRESEL ETKEN</div>
+    <h3>Şiddetli hava koşulları</h3>
+    <p>
+     Kuvvetli rüzgâr, düşük sıcaklık ve görüş mesafesindeki
+     azalma gibi etkenlerin olayın gelişiminde rol oynamış
+     olabileceği değerlendirildi.
+    </p>
+    <span class="status">ÖNEMLİ ÇEVRESEL FAKTÖRLER</span>
+   </article>
+   <article class="theory-card">
+    <div class="tag">THEORY 03 · İNSAN ETKENİ</div>
+    <h3>Dışarıdan müdahale iddiaları</h3>
+    <p>
+     Bazı popüler anlatılarda bölgede başka kişilerin bulunduğu
+     veya olayın insan kaynaklı olduğu öne sürüldü. Ancak
+     bu iddialar için güvenilir ve kesin kanıt ortaya konmuş değildir.
+    </p>
+    <span class="status">DOĞRULANMIŞ DEĞİL</span>
+   </article>
+   <article class="theory-card">
+    <div class="tag">THEORY 04 · POPÜLER KÜLTÜR</div>
+    <h3>UFO ve doğaüstü iddialar</h3>
+    <p>
+     Zamanla olay, UFO gözlemleri ve açıklanamayan ışıklar
+     gibi anlatılarla ilişkilendirildi. Bu iddialar gizem
+     kültüründe yer bulsa da güvenilir bilimsel kanıtlarla
+     desteklenmemektedir.
+    </p>
+    <span class="status">KANITLANMAMIŞ İDDİALAR</span>
+   </article>
+   <article class="theory-card">
+    <div class="tag">THEORY 05 · ATMOSFER</div>
+    <h3>Rüzgâr kaynaklı sesler</h3>
+    <p>
+     Bazı açıklamalarda rüzgârın oluşturabileceği düşük frekanslı
+     seslerin etkisi tartışıldı. Ancak bu görüşün olayın tamamını
+     açıklayabildiğini gösteren yeterli kanıt bulunmamaktadır.
+    </p>
+    <span class="status">TARTIŞMALI HİPOTEZ</span>
+   </article>
+   <article class="theory-card">
+    <div class="tag">THEORY 06 · TARİHSEL İDDİA</div>
+    <h3>Gizli askerî faaliyetler</h3>
+    <p>
+     Olayın gizli askerî çalışmalarla bağlantılı olduğu yönünde
+     çeşitli iddialar ortaya atıldı. Ancak bu anlatıları
+     doğrulayacak güvenilir birincil belge gösterilememiştir.
+    </p>
+    <span class="status">DOĞRULANMIŞ DEĞİL</span>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- 09 -->
+<section>
+ <div class="container">
+  <div class="tag">09 / ARAŞTIRMA KARŞILAŞTIRMASI</div>
+  <h2 class="section-title">1959'dan 2021'e:<br>Bir açıklama nasıl değişti?</h2>
+  <p class="section-intro">
+   Olayın araştırılmasında önemli olan noktalardan biri,
+   farklı dönemlerde kullanılan yöntemlerin birbirinden
+   farklı olmasıdır.
+  </p>
+
+  <div class="comparison">
+   <div class="comparison-row comparison-head">
+    <div>DÖNEM</div>
+    <div>ARAŞTIRMANIN ÖZETİ</div>
+   </div>
+   <div class="comparison-row">
+    <div>1959</div>
+    <div>İlk soruşturma, olayın doğal bir güç nedeniyle yaşandığı sonucuna ulaştı; ancak bu gücün niteliği açık biçimde tanımlanmadı.</div>
+   </div>
+   <div class="comparison-row">
+    <div>2015–2019</div>
+    <div>Dosya yeniden ele alındı ve çığ ihtimali resmî araştırmalarda öne çıktı.</div>
+   </div>
+   <div class="comparison-row">
+    <div>2020</div>
+    <div>Rus savcılığı, çığı en olası açıklama olarak duyurdu.</div>
+   </div>
+   <div class="comparison-row">
+    <div>2021</div>
+    <div>Bilim insanları, kar tabakası çığının belirli koşullarda nasıl oluşabileceğini matematiksel ve fiziksel bir modelle inceledi.</div>
+   </div>
+   <div class="comparison-row">
+    <div>2022</div>
+    <div>Sonraki saha araştırmaları, bölgedeki çığ koşullarının daha ayrıntılı değerlendirilmesine katkıda bulundu.</div>
+   </div>
+  </div>
+
+  <div class="note">
+   <strong>Buradaki temel fark:</strong> Resmî soruşturma bir olay
+   açıklaması sunar; bilimsel modelleme ise bu açıklamanın fiziksel
+   olarak mümkün olup olmadığını belirli varsayımlar altında test eder.
+   İkisi aynı tür çalışma değildir.
+  </div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="dark-section">
+ <div class="container">
+  <div class="tag">10 / ÇÖZÜLMEMİŞ NOKTALAR</div>
+  <h2 class="section-title">Peki hâlâ neyi bilmiyoruz?</h2>
+  <p class="section-intro">
+   Çığ açıklaması önemli bir bilimsel ilerleme olsa da araştırmacıların
+   tartıştığı bütün ayrıntıları tek başına açıklamıyor.
+  </p>
+
+  <div class="question-grid">
+   <div class="question-card">
+    <h3>İlk soruşturmanın sınırları</h3>
+    <p>
+     1959 yılında kullanılan yöntemler ve eldeki teknik imkânlar,
+     bugünkü araştırma araçlarından farklıydı. Bu nedenle eski
+     belgelerin yeniden yorumlanması önem taşıyor.
+    </p>
+   </div>
+   <div class="question-card">
+    <h3>Çevresel koşulların etkisi</h3>
+    <p>
+     Rüzgâr, kar örtüsü ve arazi yapısının birlikte nasıl
+     etkili olduğu, bilimsel modellerin temel araştırma
+     konularından biri olmaya devam ediyor.
+    </p>
+   </div>
+   <div class="question-card">
+    <h3>Her ayrıntı aynı teoriyle açıklanabilir mi?</h3>
+    <p>
+     Bir teori olayın bazı yönleriyle uyumlu olabilir.
+     Ancak bütün tarihsel kayıtları açıklayabilmesi için
+     daha fazla kanıtla değerlendirilmesi gerekir.
+    </p>
+   </div>
+   <div class="question-card">
+    <h3>Popüler anlatılar ve belgeler</h3>
+    <p>
+     Yıllar içinde olay hakkında çok sayıda kitap, film ve
+     internet anlatısı üretildi. Bunların bir kısmı tarihsel
+     belgeye değil, varsayımlara dayanıyor.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section>
+ <div class="container">
+  <div class="tag">11 / SONUÇ RAPORU</div>
+  <h2 class="section-title">Gizem tamamen çözüldü mü?</h2>
+  <div class="two-col">
+   <div class="body-copy">
+    <p>
+     Dyatlov Geçidi olayını bugün değerlendirirken iki uçtan
+     kaçınmak gerekir: Her şeyi doğaüstü bir olaya bağlamak
+     da tüm soruların kesin olarak yanıtlandığını söylemek de
+     doğru bir yaklaşım değildir.
+    </p>
+    <p>
+     Rus savcılığının 2020'de duyurduğu değerlendirme, çığı
+     en olası açıklama olarak öne çıkardı. 2021'de yayımlanan
+     bilimsel çalışma ise belirli arazi ve kar koşullarında
+     küçük bir kar tabakası çığının mümkün olabileceğini gösterdi.
+    </p>
+    <p>
+     Bu çalışmalar, olayın doğal koşullarla açıklanabileceğine
+     ilişkin önemli bir temel sunuyor. Bununla birlikte bilimsel
+     araştırmanın kendi sınırları da var: Bir model, geçmişte
+     yaşanan her ayrıntıyı doğrudan gözlemlemiş gibi kabul edilemez.
+    </p>
+   </div>
+   <div class="text-card">
+    <div class="small-label">DOSYANIN BUGÜNKÜ DURUMU</div>
+    <h3>En güçlü açıklama</h3>
+    <p>
+     Resmî değerlendirmede çığ ihtimali öne çıkıyor.
+     Bilimsel araştırmalar, kar tabakası çığının fiziksel
+     mekanizmasını açıklamaya çalışıyor.
+    </p>
+    <h3 style="margin-top:25px">Açık kalan nokta</h3>
+    <p>
+     Tarihsel kayıtlardaki bütün ayrıntıların tek bir
+     açıklamayla kesin biçimde çözüldüğünü söylemek mümkün değil.
+    </p>
+    <span class="status">BİLİMSEL OLARAK İNCELENMEYE DEVAM EDİYOR</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 QUIZ -->
+<section class="quiz-section">
+ <div class="container">
+  <div style="text-align:center">
+   <div class="tag">12 / ARAŞTIRMACI SINAVI</div>
+   <h2 class="section-title">Dosyayı ne kadar çözdün?</h2>
+   <p class="section-intro" style="margin:auto">
+    Bu dosyada öğrendiklerini 10 soruluk testte dene.
+    Her sorudan sonra cevabının açıklamasını göreceksin.
+   </p>
+  </div>
+
+  <div class="quiz-box">
+   <div id="quiz-area">
+    <div class="quiz-count" id="quiz-count">SORU 1 / 10</div>
+    <div class="quiz-progress"><div id="quiz-bar"></div></div>
+    <h3 class="quiz-question" id="quiz-question"></h3>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="quiz-next" id="quiz-next" disabled>SONRAKİ SORU →</button>
+   </div>
+   <div class="quiz-result" id="quiz-result">
+    <div class="tag">DOSYA TAMAMLANDI</div>
+    <strong id="quiz-score">0/10</strong>
+    <h3 id="quiz-message"></h3>
+    <p style="color:var(--muted);margin:15px 0 25px">Dyatlov Geçidi araştırma dosyasını tamamladın.</p>
+    <button class="quiz-next" onclick="restartQuiz()">TESTİ YENİDEN ÇÖZ</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SOURCES -->
+<section class="dark-section">
+ <div class="container">
+  <div class="tag">13 / KAYNAK ARŞİVİ</div>
+  <h2 class="section-title">Araştırmanın kaynakları</h2>
+  <p class="section-intro">
+   Bu sayfadaki tarihsel ve bilimsel açıklamaları daha ayrıntılı
+   incelemek için aşağıdaki yayınlara göz atabilirsin.
+  </p>
+
+  <div class="source-list">
+   <a class="source-link" href="https://www.nature.com/articles/s43247-020-00081-8" target="_blank" rel="noopener">
+    <strong>Gaume &amp; Puzrin · 2021 — Kar tabakası çığı araştırması</strong>
+    <span>MAKALEYİ İNCELE ↗</span>
+   </a>
+   <a class="source-link" href="https://www.nature.com/articles/s43247-022-00393-x" target="_blank" rel="noopener">
+    <strong>Puzrin &amp; Gaume · 2022 — Sonraki saha araştırmaları</strong>
+    <span>MAKALEYİ İNCELE ↗</span>
+   </a>
+   <a class="source-link" href="https://www.epfl.ch/" target="_blank" rel="noopener">
+    <strong>EPFL — Bilimsel araştırma ve üniversite kaynakları</strong>
+    <span>KAYNAĞI AÇ ↗</span>
+   </a>
+   <a class="source-link" href="https://geomechanics.ethz.ch/project-list/Dyatlov_pass.html" target="_blank" rel="noopener">
+    <strong>ETH Zürich — Dyatlov Geçidi araştırma projesi</strong>
+    <span>PROJEYİ İNCELE ↗</span>
+   </a>
+  </div>
+
+  <div class="note">
+   Bu sayfa, tarihsel kayıtları ve yayımlanmış bilimsel araştırmaları
+   temel alan bilgilendirici bir çalışmadır. Teoriler, kanıtlanmış
+   gerçekler gibi sunulmamıştır.
+  </div>
+ </div>
+</section>
+
+<footer class="footer">
+ <span>THE OTHER SIDE</span>
+ <span>BEYOND WHAT WE KNOW</span>
+ <span>MYSTERY ARCHIVE · 006</span>
+</footer>
+
+<script>
+const questions=[
+ {
+  q:"Dyatlov Geçidi olayı hangi yıl yaşandı?",
+  a:["1945","1959","1968","1975"],
+  c:1,
+  e:"Olay, 1959 yılında Kuzey Uralları'nda yaşandı."
+ },
+ {
+  q:"Keşif gezisinin lideri kimdi?",
+  a:["Yuri Yudin","Igor Dyatlov","Johan Gaume","Alexander Puzrin"],
+  c:1,
+  e:"Keşif gezisine Igor Dyatlov liderlik ediyordu."
+ },
+ {
+  q:"Grubun başlangıçtaki kişi sayısı kaçtı?",
+  a:["5","7","10","15"],
+  c:2,
+  e:"Grup başlangıçta on kişiydi. Yuri Yudin yolculuk sırasında geri döndü."
+ },
+ {
+  q:"Olay hangi dağlık bölgede gerçekleşti?",
+  a:["Alpler","And Dağları","Kuzey Uralları","Himalayalar"],
+  c:2,
+  e:"Olay, Rusya'nın Kuzey Ural Dağları bölgesinde gerçekleşti."
+ },
+ {
+  q:"Kholat Syakhl adı genellikle nasıl çevrilir?",
+  a:["Beyaz Vadi","Ölü Dağ","Buz Denizi","Kuzey Ormanı"],
+  c:1,
+  e:"Mansi dilindeki ad genellikle 'Ölü Dağ' şeklinde çevrilir."
+ },
+ {
+  q:"1959 soruşturmasının kapanışında hangi ifade kullanıldı?",
+  a:["Uzaylı müdahalesi","Karşı konulamaz doğal güç","Deniz kazası","Volkanik patlama"],
+  c:1,
+  e:"İlk soruşturma, karşı konulamaz bir doğal güç ifadesini kullandı."
+ },
+ {
+  q:"2020 yılında Rus savcılığının en olası açıklama olarak değerlendirdiği teori nedir?",
+  a:["Çığ","UFO","Gizli şehir","Hayvan saldırısı"],
+  c:0,
+  e:"Savcılık çığı en olası açıklama olarak duyurdu."
+ },
+ {
+  q:"2021 yılında yayımlanan bilimsel araştırma hangi konuyu modelledi?",
+  a:["Deprem dalgalarını","Kar tabakası çığını","Uzay yolculuğunu","Deniz akıntılarını"],
+  c:1,
+  e:"Gaume ve Puzrin, kar tabakası çığının fiziksel mekanizmasını modelledi."
+ },
+ {
+  q:"Rüzgârın kar örtüsü üzerindeki etkilerinden biri nedir?",
+  a:["Karı başka alanlara taşıyıp biriktirebilir","Dağları yok eder","Sıcaklığı her zaman artırır","Kar katmanlarını tamamen ortadan kaldırır"],
+  c:0,
+  e:"Rüzgâr, karı taşıyarak bazı alanlarda yeni birikimler oluşturabilir."
+ },
+ {
+  q:"Bir teoriyi bilimsel açıdan değerlendirirken neye bakmalıyız?",
+  a:["Ne kadar gizemli olduğuna","Kaç kişinin anlattığına","Kanıtlara ve araştırma yöntemine","Ne kadar eski olduğuna"],
+  c:2,
+  e:"Bilimsel değerlendirme, kanıtların ve yöntemlerin incelenmesine dayanır."
+ }
+];
+
+let current=0;
+let score=0;
+let answered=false;
+
+const questionEl=document.getElementById("quiz-question");
+const optionsEl=document.getElementById("quiz-options");
+const countEl=document.getElementById("quiz-count");
+const feedbackEl=document.getElementById("quiz-feedback");
+const nextBtn=document.getElementById("quiz-next");
+const bar=document.getElementById("quiz-bar");
+
+function loadQuestion(){
+ answered=false;
+ const q=questions[current];
+ countEl.textContent="SORU "+(current+1)+" / "+questions.length;
+ questionEl.textContent=q.q;
+ optionsEl.innerHTML="";
+ feedbackEl.textContent="";
+ nextBtn.disabled=true;
+ nextBtn.textContent=current===questions.length-1?"SONUCU GÖR →":"SONRAKİ SORU →";
+ bar.style.width=(current/questions.length*100)+"%";
+
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="quiz-option";
+  btn.textContent=String.fromCharCode(65+index)+". "+answer;
+  btn.addEventListener("click",()=>selectAnswer(index,btn));
+  optionsEl.appendChild(btn);
+ });
+}
+
+function selectAnswer(index,btn){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ const buttons=optionsEl.querySelectorAll("button");
+ buttons.forEach(b=>b.disabled=true);
+
+ if(index===q.c){
+  score++;
+  btn.classList.add("selected");
+  feedbackEl.textContent="DOĞRU! "+q.e;
+ }else{
+  btn.style.borderColor="#c58b82";
+  buttons[q.c].classList.add("selected");
+  feedbackEl.textContent="TEKRAR DÜŞÜN. "+q.e;
+ }
+ nextBtn.disabled=false;
+}
+
+nextBtn.addEventListener("click",()=>{
+ if(!answered)return;
+ current++;
+ if(current<questions.length){
+  loadQuestion();
+ }else{
+  document.getElementById("quiz-area").style.display="none";
+  document.getElementById("quiz-result").style.display="block";
+  document.getElementById("quiz-score").textContent=score+"/10";
+  document.getElementById("quiz-message").textContent=
+   score>=9?"Mükemmel! Dosyanın ayrıntılarını çok iyi öğrendin.":
+   score>=7?"Çok iyi! Araştırma dosyasını dikkatle incelemişsin.":
+   score>=5?"Güzel başlangıç! Bazı bölümleri yeniden inceleyebilirsin.":
+   "Dosyayı tekrar inceleyip bilgilerini geliştirebilirsin.";
+  bar.style.width="100%";
+ }
+});
+
+function restartQuiz(){
+ current=0;
+ score=0;
+ document.getElementById("quiz-area").style.display="block";
+ document.getElementById("quiz-result").style.display="none";
+ loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

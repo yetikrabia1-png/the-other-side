@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archaeology — The Other Side</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root{
+--bg:#11120f;
+--panel:#1b1c17;
+--panel2:#22231c;
+--gold:#c6a36c;
+--cream:#e9e2d5;
+--muted:#aaa596;
+--line:rgba(198,163,108,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:'DM Sans',sans-serif;
+line-height:1.8;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+header{
+height:76px;padding:0 7%;
+display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid var(--line);
+background:#11120f;position:relative;z-index:5;
+}
+.logo{
+font-family:'Cormorant Garamond',serif;
+font-size:25px;letter-spacing:3px;
+}
+.logo span{color:var(--gold)}
+.nav{display:flex;gap:25px;font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.nav a:hover{color:var(--gold)}
+.hero{
+min-height:650px;
+display:flex;align-items:flex-end;
+padding:90px 9%;
+position:relative;
+background:
+linear-gradient(90deg,rgba(9,10,8,.91),rgba(9,10,8,.35)),
+linear-gradient(0deg,#11120f 0%,transparent 65%),
+url('../images/archaeology-cover.jpg') center/cover;
+}
+.hero-content{max-width:900px}
+.eyebrow,.tag{
+color:var(--gold);font-size:10px;letter-spacing:3px;
+}
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(65px,12vw,135px);
+font-weight:400;line-height:.85;
+letter-spacing:3px;margin:25px 0;
+}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{max-width:620px;color:#d0c9bb;font-size:15px}
+.hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:35px;color:#c1b9a8;font-size:9px;letter-spacing:2px}
+.hero-meta span{border-left:1px solid var(--gold);padding-left:10px}
+section{padding:95px 9%}
+.section-title{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(38px,5vw,58px);
+font-weight:400;line-height:1.05;margin:15px 0 25px;
+}
+.lead{font-size:15px;color:#d0c9bb;max-width:850px}
+.body-text{color:var(--muted);font-size:14px;margin:15px 0}
+.intro-grid{display:grid;grid-template-columns:1fr .9fr;gap:55px;align-items:center}
+.intro-image{width:100%;height:440px;object-fit:cover;filter:brightness(.82)}
+.quote{
+font-family:'Cormorant Garamond',serif;
+font-size:26px;color:var(--cream);
+border-left:2px solid var(--gold);
+padding:15px 22px;margin-top:25px;
+}
+.fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:45px}
+.fact{
+border-top:1px solid var(--line);padding:18px 8px;
+}
+.fact strong{font-family:'Cormorant Garamond';font-size:35px;color:var(--gold);display:block;font-weight:400}
+.fact span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.dark{background:#191a15}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:40px}
+.gallery figure{background:var(--panel);overflow:hidden}
+.gallery img{width:100%;height:245px;object-fit:cover;transition:.5s;filter:brightness(.83)}
+.gallery figure:hover img{transform:scale(1.04);filter:brightness(1)}
+.gallery figcaption{padding:15px}
+.gallery b{font-family:'Cormorant Garamond';font-size:22px;font-weight:500;display:block}
+.gallery small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.history-intro{max-width:850px}
+.era{
+margin-top:55px;padding-top:30px;border-top:1px solid var(--line);
+}
+.era-head{display:flex;gap:25px;align-items:baseline;margin-bottom:25px}
+.era-date{font-family:'Cormorant Garamond';font-size:34px;color:var(--gold);white-space:nowrap}
+.era h3{font-family:'Cormorant Garamond';font-size:31px;font-weight:500}
+.era p{font-size:14px;color:var(--muted);margin:13px 0}
+.case{
+padding:42px 0;border-bottom:1px solid var(--line);
+}
+.case-top{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.case-number{font-family:'Cormorant Garamond';font-size:55px;color:var(--gold);opacity:.8}
+.case h3{font-family:'Cormorant Garamond';font-size:37px;font-weight:500}
+.case .date{color:var(--gold);font-size:10px;letter-spacing:2px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:20px}
+.case-grid p{color:var(--muted);font-size:13px}
+.case-facts{background:var(--panel);padding:23px;border-left:2px solid var(--gold)}
+.case-facts b{color:var(--gold);font-weight:500}
+.case-facts p{margin:7px 0}
+.note{
+margin-top:25px;background:#24241d;border:1px solid var(--line);
+padding:25px;
+}
+.note h4{font-family:'Cormorant Garamond';font-size:25px;color:var(--gold);margin-bottom:8px}
+.note p{font-size:13px;color:var(--muted)}
+.timeline{margin-top:35px;border-left:1px solid var(--gold);padding-left:30px}
+.event{position:relative;padding:0 0 32px}
+.event:before{
+content:"";position:absolute;left:-36px;top:9px;
+width:10px;height:10px;border-radius:50%;background:var(--gold);
+}
+.event strong{color:var(--gold);font-size:11px;letter-spacing:2px}
+.event h3{font-family:'Cormorant Garamond';font-size:26px;font-weight:500;margin:4px 0}
+.event p{font-size:13px;color:var(--muted);max-width:750px}
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:35px}
+.method{background:var(--panel);border:1px solid var(--line);padding:25px}
+.method .num{font-family:'Cormorant Garamond';font-size:35px;color:var(--gold)}
+.method h3{font-family:'Cormorant Garamond';font-size:25px;font-weight:500}
+.method p{color:var(--muted);font-size:13px;margin-top:8px}
+.compare{width:100%;border-collapse:collapse;margin-top:30px;font-size:12px}
+.compare th,.compare td{border-bottom:1px solid var(--line);padding:15px;text-align:left;vertical-align:top}
+.compare th{color:var(--gold);font-weight:500;letter-spacing:1px}
+.compare td{color:var(--muted)}
+.compare td:first-child{color:var(--cream)}
+.lab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:30px}
+.lab-card{padding:25px;background:var(--panel);border:1px solid var(--line)}
+.lab-card h3{font-family:'Cormorant Garamond';font-size:26px;color:var(--gold);font-weight:500}
+.lab-card p{font-size:13px;color:var(--muted);margin-top:8px}
+.question{padding:25px 0;border-bottom:1px solid var(--line)}
+.question h3{font-family:'Cormorant Garamond';font-size:24px;font-weight:500;margin-bottom:14px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answers button{
+padding:13px;text-align:left;cursor:pointer;
+background:#20211b;border:1px solid var(--line);
+color:var(--cream);font-family:inherit;font-size:12px;
+}
+.answers button:hover{border-color:var(--gold)}
+.answers button.correct{background:#263528;border-color:#779b72}
+.answers button.wrong{background:#392522;border-color:#b87868}
+#result{margin-top:25px;color:var(--gold);font-size:16px}
+.sources{display:grid;gap:13px;margin-top:25px}
+.sources a{font-size:12px;color:var(--gold);text-decoration:underline}
+footer{
+padding:35px 9%;border-top:1px solid var(--line);
+display:flex;justify-content:space-between;
+color:var(--muted);font-size:10px;letter-spacing:1.5px;
+}
+@media(max-width:760px){
+header{padding:0 5%}.nav{gap:12px;font-size:9px}
+.hero{min-height:550px;padding:65px 7%}
+section{padding:65px 7%}
+.intro-grid,.case-grid{grid-template-columns:1fr;gap:25px}
+.intro-image{height:310px}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.gallery img{height:190px}
+.fact-row{grid-template-columns:repeat(2,1fr)}
+.case-top{align-items:flex-start}
+.case h3{font-size:30px}
+}
+@media(max-width:450px){
+.nav a:nth-child(2),.nav a:nth-child(3){display:none}
+.gallery,.method-grid,.lab-grid{grid-template-columns:1fr}
+.gallery img{height:235px}
+.answers{grid-template-columns:1fr}
+.era-head{display:block}
+.compare{font-size:10px}
+.compare th,.compare td{padding:9px 6px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+<nav class="nav">
+<a href="../index.html">ANA SAYFA</a>
+<a href="../mysteries.html">GİZEMLER</a>
+<a href="#discoveries">KEŞİFLER</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">THE OTHER SIDE / HISTORICAL INVESTIGATION</div>
+<h1>ARCH<span>ÆOLOGY</span></h1>
+<p>Binlerce yıl boyunca toprağın altında saklanan şehirler, unutulmuş uygarlıklar ve insanlık tarihini yeniden yazan keşifler. Geçmişin izlerini takip et.</p>
+<div class="hero-meta">
+<span>HISTORY</span>
+<span>EXCAVATIONS</span>
+<span>ANCIENT CIVILIZATIONS</span>
+</div>
+</div>
+</div>
+
+<section>
+<div class="intro-grid">
+<div>
+<div class="tag">01 / THE BEGINNING</div>
+<h2 class="section-title">Geçmiş, Toprağın Altında Saklıdır</h2>
+<p class="lead">Bugün arkeoloji dediğimiz bilim, yalnızca eski eşyaları bulmaktan çok daha fazlasıdır. İnsanlığın geçmişini; şehirlerin kalıntılarından, evlerin duvarlarından, mezarlardan, araçlardan ve yazılı belgelerden yeniden kurma çabasıdır.</p>
+<p class="body-text">Bir zamanlar insanların yaşadığı bir şehir terk edildiğinde, zamanla doğa tarafından örtülebilir. Yapılar çöker, yollar kaybolur, eşyalar toprağın içinde kalır. Fakat bu kalıntılar tamamen sessiz değildir. Doğru yöntemlerle incelendiklerinde geçmişteki yaşam biçimlerini, ticaret ilişkilerini, inançları ve teknolojileri anlatabilirler.</p>
+<p class="body-text">Arkeolog için küçük bir seramik parçası bile önemlidir. Çünkü o parça, bulunduğu katman ve çevresindeki diğer kalıntılarla birlikte değerlendirildiğinde bir dönemin üretim alışkanlıklarını veya başka toplumlarla kurduğu ilişkileri gösterebilir.</p>
+<div class="quote">“Geçmişi anlamak, yalnızca ne bulduğumuzu değil, bulduğumuz şeyin nerede ve nasıl bulunduğunu da bilmektir.”</div>
+</div>
+<img class="intro-image" src="../images/archaeology-artifact.jpg" alt="Arkeolojik eser">
+</div>
+
+<div class="fact-row">
+<div class="fact"><strong>Binlerce yıl</strong><span>İNSANLIK TARİHİNİN İZLERİ</span></div>
+<div class="fact"><strong>1748</strong><span>POMPEII'DE KAZILARIN BAŞLANGICI</span></div>
+<div class="fact"><strong>1870</strong><span>TROYA'DA SCHLIEMANN KAZILARI</span></div>
+</div>
+</section>
+
+<section class="dark">
+<div class="tag">02 / BEFORE MODERN ARCHAEOLOGY</div>
+<h2 class="section-title">Arkeoloji Bilimi Doğmadan Önce</h2>
+<div class="history-intro">
+<p class="lead">İnsanlar eski uygarlıkların kalıntılarını modern arkeoloji ortaya çıkmadan çok önce merak ediyordu. Ancak geçmişte yapılan kazıların önemli bir bölümü bilimsel araştırmadan ziyade değerli nesneler, heykeller ve hazineler bulmaya yönelikti.</p>
+<p class="body-text">Antik çağlarda bazı hükümdarlar kendilerinden önceki kralların anıtlarını inceletiyor, eski eserleri topluyor ve geçmişin izlerini korumaya çalışıyordu. Mezopotamya'da Yeni Babil Kralı Nabonidus'un eski tapınakları araştırdığı ve yapıların geçmişine ilişkin yazıtlarla ilgilendiği bilinir. Bu faaliyetler bugünkü anlamıyla arkeoloji değildi; fakat insanların geçmişi araştırma merakının çok eski olduğunu gösterir.</p>
+</div>
+
+<div class="era">
+<div class="era-head">
+<div class="era-date">MÖ 6. yy</div>
+<h3>Nabonidus ve Eski Eserlerin Araştırılması</h3>
+</div>
+<p>Yeni Babil Kralı Nabonidus, kendisinden önceki dönemlere ait tapınaklar ve yapı kalıntılarıyla ilgileniyordu. Eski yapıların temellerini araştırdığı, geçmiş hükümdarlara ait izleri bulmaya çalıştığı ve bazı eserleri yeniden düzenlettiği bilinir.</p>
+<p>Bu çalışmalar, eski eserlerin yalnızca süs veya ganimet olarak görülmediği, geçmişin hükümdarları ve toplumları hakkında bilgi taşıyabileceğinin de fark edildiği erken örnekler arasında değerlendirilir.</p>
+</div>
+
+<div class="era">
+<div class="era-head">
+<div class="era-date">15–17. yy</div>
+<h3>Rönesans ve Antik Çağa Dönüş</h3>
+</div>
+<p>Avrupa'da Rönesans döneminde Antik Yunan ve Roma kültürüne yönelik ilgi arttı. Heykeller, yazıtlar, sikkeler ve antik mimari eserler araştırmacıların ve koleksiyoncuların dikkatini çekti. Roma'da yürütülen çalışmalar, eski yapıların ve sanat eserlerinin yeniden incelenmesini sağladı.</p>
+<p>Ancak bu dönemde eserlerin bulundukları yerle ilişkisi çoğu zaman yeterince kaydedilmiyordu. Bir heykelin veya eşyanın kendisi değerli görülüyor, onu çevreleyen arkeolojik bilgi ikinci planda kalabiliyordu.</p>
+</div>
+
+<div class="era">
+<div class="era-head">
+<div class="era-date">18. yy</div>
+<h3>Hazine Arayışından Sistemli Kazıya</h3>
+</div>
+<p>Pompeii ve Herculaneum'da başlayan kazılar, antik şehirlerin geniş ölçekte araştırılmasını sağladı. İlk çalışmalar günümüzdeki bilimsel standartlara sahip değildi. Zamanla plan çizimleri, buluntu kayıtları, mimari incelemeler ve koruma çalışmaları önem kazandı.</p>
+<p>Bu değişim, arkeolojinin yalnızca eser toplamakla sınırlı kalmayan bir araştırma alanına dönüşmesinin temel adımlarından biri oldu.</p>
+</div>
+</section>
+
+<section id="discoveries">
+<div class="tag">03 / THE EXCAVATION ARCHIVE</div>
+<h2 class="section-title">Toprağın Altından Çıkan Dünya</h2>
+<p class="lead">Her kazı, geçmişe açılan farklı bir kapıdır. Bazıları bir şehrin günlük yaşamını ortaya çıkarırken bazıları insanlık tarihinin başlangıcına dair soruları yeniden gündeme getirmiştir.</p>
+
+<div class="gallery">
+<figure>
+<img src="../images/archaeology-cover.jpg" alt="Göbeklitepe kazı alanı">
+<figcaption><b>Göbeklitepe</b><small>TAŞ DEVRİ / ANADOLU</small></figcaption>
+</figure>
+<figure>
+<img src="../images/archaeology-artifact.jpg" alt="Arkeolojik eser">
+<figcaption><b>Toprağın İçinden</b><small>ESERLER VE BULUNTULAR</small></figcaption>
+</figure>
+<figure>
+<img src="../images/archaeology-tomb.jpg" alt="Antik mezar">
+<figcaption><b>Antik Mezarlar</b><small>ÖLÜM VE İNANÇ</small></figcaption>
+</figure>
+<figure>
+<img src="../images/archaeology-excavation.jpg" alt="Arkeolojik kazı">
+<figcaption><b>Kazı Alanı</b><small>SAHA ARAŞTIRMASI</small></figcaption>
+</figure>
+<figure>
+<img src="../images/archaeology-tablet.jpg" alt="Antik tablet">
+<figcaption><b>Kil Tabletler</b><small>YAZI VE BELLEK</small></figcaption>
+</figure>
+<figure>
+<img src="../images/archaeology-map.jpg" alt="Arkeolojik harita">
+<figcaption><b>Kayıp Yerleşimler</b><small>HARİTALAMA VE BELGELEME</small></figcaption>
+</figure>
+</div>
+</section>
+
+<section class="dark">
+<div class="tag">04 / CASE FILE 01</div>
+<div class="case">
+<div class="case-top">
+<div>
+<div class="date">ITALY / 18TH CENTURY</div>
+<h3>Pompeii ve Herculaneum</h3>
+</div>
+<div class="case-number">01</div>
+</div>
+<div class="case-grid">
+<div>
+<p>MS 79 yılında Vezüv Yanardağı'nın patlaması, Roma döneminin iki önemli yerleşimi olan Pompeii ve Herculaneum'u volkanik malzemelerin altında bıraktı. Bu olay, kentlerin büyük bölümünün korunmasına yol açtı. Sokaklar, evler, dükkânlar, duvar resimleri ve gündelik yaşamla ilgili pek çok kalıntı sonraki yüzyıllara ulaştı.</p>
+<p>Herculaneum'da kazıların ilk önemli aşaması 18. yüzyılın başlarında başladı. Pompeii'de ise sistemli kazı çalışmaları 1748'de, Bourbon yönetimi döneminde başladı. İlk araştırmalarda değerli eserleri çıkarma isteği ön plandaydı. Bu nedenle bazı buluntuların konumları günümüzdeki standartlarla yeterince belgelenmedi.</p>
+<p>Zamanla kazı anlayışı değişti. Giuseppe Fiorelli'nin 19. yüzyıldaki çalışmaları, Pompeii'nin bölgelere ve yapı adalarına ayrılarak sistemli biçimde kaydedilmesine katkı sağladı. Böylece tek tek eserlerden çok, bütün bir kentin yapısı ve yaşam düzeni araştırılmaya başlandı.</p>
+</div>
+<div class="case-facts">
+<p><b>Kazıların başlangıcı:</b> Herculaneum 18. yüzyıl başları; Pompeii 1748</p>
+<p><b>Önemli isim:</b> Giuseppe Fiorelli</p>
+<p><b>Araştırma alanı:</b> Roma kent yaşamı, mimari, sanat ve gündelik hayat</p>
+<p><b>Tarihî önemi:</b> Antik kentlerin bütün olarak incelenmesine öncülük eden kazılardan biri</p>
+</div>
+</div>
+<div class="note">
+<h4>Neden Bu Kadar Önemli?</h4>
+<p>Pompeii ve Herculaneum, antik Roma toplumunu yalnızca anıtsal yapılar üzerinden değil; mutfaklar, dükkânlar, evler, duvar yazıları ve günlük eşyalar üzerinden de incelememizi sağlar. Bu iki kent, geçmişte sıradan insanların yaşamına dair olağanüstü miktarda bilgi sunar.</p>
+</div>
+</div>
+
+<div class="case">
+<div class="case-top">
+<div>
+<div class="date">ANATOLIA / 19TH CENTURY</div>
+<h3>Troya: Efsanenin Ardındaki Şehir</h3>
+</div>
+<div class="case-number">02</div>
+</div>
+<div class="case-grid">
+<div>
+<p>Troya, Çanakkale yakınlarında bulunan ve binlerce yıl boyunca farklı yerleşimlere ev sahipliği yapmış bir arkeolojik alandır. Homeros'un İlyada destanında anlatılan Troya Savaşı ile özdeşleşmesi, burayı uzun süre araştırmacıların ilgisini çeken bir yer hâline getirdi.</p>
+<p>1860'larda Frank Calvert bölgede araştırmalar yaptı. Heinrich Schliemann ise 1870'te Hisarlık'ta kazılara başladı. Schliemann, destanlarda anlatılan şehri bulduğuna inanıyordu. Ancak kazılar sırasında uyguladığı yöntemler, bazı tarihî katmanlara zarar verdiği için bugün eleştirilir.</p>
+<p>Troya'da tek bir şehir yoktu. Farklı dönemlerde aynı bölgede yeniden yerleşimler kurulmuş, yapılar yıkılmış ve yenileri inşa edilmişti. Bu nedenle arkeologlar Troya'yı farklı arkeolojik tabakalar üzerinden inceler. Bu katmanlar, bölgenin uzun tarihini anlamamızı sağlar.</p>
+</div>
+<div class="case-facts">
+<p><b>Önemli kazı başlangıcı:</b> 1870</p>
+<p><b>İsimler:</b> Frank Calvert ve Heinrich Schliemann</p>
+<p><b>Yer:</b> Hisarlık, Çanakkale</p>
+<p><b>Araştırma alanı:</b> Tunç Çağı yerleşimleri ve Anadolu-Akdeniz ilişkileri</p>
+</div>
+</div>
+<div class="note">
+<h4>Efsane mi, Tarih mi?</h4>
+<p>Troya'nın arkeolojik bir yerleşim olduğu kesindir. Ancak Homeros'un destanındaki olayların hangi tarihî olaylarla ilişkili olduğu, savaşın kapsamı ve anlatıdaki karakterlerin tarihsel kimliği araştırılmaya devam etmektedir. Arkeoloji, destanın her ayrıntısını doğrulamış değildir.</p>
+</div>
+</div>
+
+<div class="case">
+<div class="case-top">
+<div>
+<div class="date">CRETE / 1900 ONWARDS</div>
+<h3>Knossos ve Minos Uygarlığı</h3>
+</div>
+<div class="case-number">03</div>
+</div>
+<div class="case-grid">
+<div>
+<p>Girit Adası'ndaki Knossos, Ege dünyasının en önemli tarih öncesi yerleşimlerinden biridir. Buradaki saray kompleksi, Minos uygarlığının mimarisi, yönetim düzeni, sanatı ve ticaret ilişkileri hakkında önemli bilgiler sunar.</p>
+<p>İngiliz arkeolog Arthur Evans, 1900 yılında Knossos'ta geniş kapsamlı kazılara başladı. Saray yapılarının ortaya çıkarılması, Minos uygarlığının modern araştırmalarda tanınmasında belirleyici oldu.</p>
+<p>Knossos'ta bulunan duvar resimleri, depolama alanları, avlular ve yazılı belgeler, sarayın yalnızca bir hükümdar konutu olmadığını; idari, ekonomik ve törensel işlevler de taşıdığını düşündürür.</p>
+</div>
+<div class="case-facts">
+<p><b>Kazı başlangıcı:</b> 1900</p>
+<p><b>Önemli isim:</b> Arthur Evans</p>
+<p><b>Yer:</b> Girit, Yunanistan</p>
+<p><b>Araştırma alanı:</b> Minos kültürü, saray düzeni ve Ege tarihi</p>
+</div>
+</div>
+<div class="note">
+<h4>Minos Sarayı'nın Sırrı</h4>
+<p>Knossos'un karmaşık mimarisi, çok sayıda oda ve koridoru nedeniyle labirent anlatılarıyla ilişkilendirilmiştir. Ancak mitolojik labirent ile gerçek saray yapısı arasında doğrudan ve kesin bir eşitlik kurmak mümkün değildir.</p>
+</div>
+</div>
+
+<div class="case">
+<div class="case-top">
+<div>
+<div class="date">EGYPT / 1922</div>
+<h3>Tutankhamun'un Mezarı</h3>
+</div>
+<div class="case-number">04</div>
+</div>
+<div class="case-grid">
+<div>
+<p>Mısır'ın Yeni Krallık döneminde hüküm süren Tutankhamun, genç yaşta tahta çıkmış bir firavundu. Ölümünden sonra Krallar Vadisi'ne gömüldü. Mezarının keşfi, 20. yüzyıl arkeolojisinin en çok tanınan olaylarından biri oldu.</p>
+<p>İngiliz arkeolog Howard Carter, Lord Carnarvon'un desteğiyle Krallar Vadisi'nde uzun yıllar araştırma yürüttü. 1922 yılında mezarın girişine ulaşıldı. Mezarın içindeki eşyalar, mobilyalar, heykeller ve diğer nesneler, dönemin kraliyet yaşamına ilişkin olağanüstü bir koleksiyon oluşturuyordu.</p>
+<p>Keşfin önemi yalnızca altın eserlerden kaynaklanmıyordu. Mezarın büyük ölçüde korunmuş olması, Mısır'ın 18. Hanedan dönemindeki sanat, zanaat, inanç ve gömü geleneklerini incelemek için eşsiz bir fırsat sağladı.</p>
+</div>
+<div class="case-facts">
+<p><b>Keşif yılı:</b> 1922</p>
+<p><b>Önemli isim:</b> Howard Carter</p>
+<p><b>Destekçi:</b> Lord Carnarvon</p>
+<p><b>Yer:</b> Krallar Vadisi, Mısır</p>
+</div>
+</div>
+<div class="note">
+<h4>Keşfin Bilimsel Değeri</h4>
+<p>Mezardan çıkarılan nesneler, yalnızca zenginliği göstermekle kalmadı. Ahşap işçiliği, metal üretimi, tekstil, resim ve dinsel semboller hakkında da bilgi sağladı. Buluntuların belgelenmesi ve sınıflandırılması, keşfin bilimsel değerini artırdı.</p>
+</div>
+</div>
+
+<div class="case">
+<div class="case-top">
+<div>
+<div class="date">ANATOLIA / 1958–PRESENT</div>
+<h3>Çatalhöyük: Şehir Hayatının İlk İzleri</h3>
+</div>
+<div class="case-number">05</div>
+</div>
+<div class="case-grid">
+<div>
+<p>Konya'nın Çumra ilçesi yakınlarındaki Çatalhöyük, Neolitik dönemin önemli yerleşim alanlarından biridir. Burada bulunan evler, duvar resimleri, figürinler ve günlük kullanım eşyaları, binlerce yıl önceki toplulukların yaşamını anlamamıza yardımcı olur.</p>
+<p>Alan, 1958 yılında James Mellaart ve ekibi tarafından arkeolojik araştırmalara konu edildi. Mellaart'ın 1961–1965 yılları arasındaki kazıları, çok sayıda evin ve maddi kültür kalıntısının ortaya çıkarılmasını sağladı.</p>
+<p>1993 yılında başlayan yeni araştırma dönemi, Ian Hodder yönetiminde farklı yöntemlerle devam etti. Bu çalışmalar yalnızca büyük yapıların değil, evlerin içindeki küçük buluntuların, insan faaliyetlerinin ve çevresel verilerin de ayrıntılı biçimde incelenmesine odaklandı.</p>
+</div>
+<div class="case-facts">
+<p><b>Yeniden keşif:</b> 1958</p>
+<p><b>İlk büyük kazı dönemi:</b> 1961–1965</p>
+<p><b>Yeni araştırma dönemi:</b> 1993'ten itibaren</p>
+<p><b>Yer:</b> Çumra, Konya</p>
+</div>
+</div>
+<div class="note">
+<h4>Evler Neden Birbirine Bitişik?</h4>
+<p>Çatalhöyük'teki evler çoğunlukla bitişik düzenlenmişti ve yapılara genellikle çatılardan erişiliyordu. Bu mimari düzen, yerleşimin sosyal ilişkileri ve ortak yaşam biçimleri hakkında önemli araştırma soruları doğurur.</p>
+</div>
+</div>
+
+<div class="case">
+<div class="case-top">
+<div>
+<div class="date">ANATOLIA / 1990s–PRESENT</div>
+<h3>Göbeklitepe: Tarih Öncesine Yeni Bir Bakış</h3>
+</div>
+<div class="case-number">06</div>
+</div>
+<div class="case-grid">
+<div>
+<p>Şanlıurfa yakınlarındaki Göbeklitepe, anıtsal taş yapıları ve üzerlerindeki hayvan kabartmalarıyla tanınır. Alan, avcı-toplayıcı toplulukların mimari ve ortak faaliyetleri hakkında bildiklerimizi yeniden değerlendirmemize neden olmuştur.</p>
+<p>Göbeklitepe, 1960'larda yürütülen bölgesel araştırmalarda fark edilmiş olsa da alanın önemini ortaya koyan kazı çalışmaları 1990'larda Klaus Schmidt'in katılımıyla başladı. Sonraki araştırmalar, büyük taş dikmelerin bulunduğu anıtsal yapıların tarih öncesi toplulukların örgütlenme becerileri hakkında önemli ipuçları sunduğunu gösterdi.</p>
+<p>Göbeklitepe'nin önemi, yalnızca eski olması değildir. Avcı-toplayıcı toplulukların karmaşık yapılar inşa edebilmesi, ortak emek ve ritüel faaliyetlerin erken toplumlardaki rolü üzerine yeni sorular ortaya çıkarmıştır.</p>
+</div>
+<div class="case-facts">
+<p><b>Önemli araştırma dönemi:</b> 1990'lar</p>
+<p><b>Önemli isim:</b> Klaus Schmidt</p>
+<p><b>Yer:</b> Şanlıurfa</p>
+<p><b>Araştırma alanı:</b> Neolitik dönem, anıtsal mimari ve toplumsal örgütlenme</p>
+</div>
+</div>
+<div class="note">
+<h4>İnsanlık Tarihindeki Yeri</h4>
+<p>Göbeklitepe, tarımın ve yerleşik hayatın gelişimi ile anıtsal yapıların ortaya çıkışı arasındaki ilişkiyi yeniden tartışmaya açmıştır. Ancak bu alan tek başına bütün toplulukların yaşam biçimini açıklamaz; çevredeki diğer Neolitik yerleşimlerle birlikte değerlendirilmelidir.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="tag">05 / A CHANGING DISCIPLINE</div>
+<h2 class="section-title">Kazı Yöntemleri Nasıl Değişti?</h2>
+<p class="lead">Arkeolojinin tarihi, yalnızca bulunan eserlerin tarihi değildir. Aynı zamanda insanların geçmişi araştırmak için geliştirdiği yöntemlerin de tarihidir.</p>
+
+<div class="timeline">
+<div class="event">
+<strong>18. YÜZYIL</strong>
+<h3>Eser Odaklı Kazılar</h3>
+<p>İlk büyük Pompeii ve Herculaneum kazılarında heykeller, duvar resimleri ve değerli nesneler ön plandaydı. Buluntuların çevresi ve konumu her zaman ayrıntılı kaydedilmiyordu.</p>
+</div>
+<div class="event">
+<strong>19. YÜZYIL</strong>
+<h3>Katmanların ve Yerleşimlerin İncelenmesi</h3>
+<p>Arkeolojik alanların planlanması, yapıların kaydedilmesi ve farklı dönemlere ait katmanların ayrıştırılması daha önemli hâle geldi. Troya gibi çok katmanlı yerleşimler bu araştırma anlayışının gelişiminde etkili oldu.</p>
+</div>
+<div class="event">
+<strong>20. YÜZYIL BAŞLARI</strong>
+<h3>Bilimsel Belgelemenin Güçlenmesi</h3>
+<p>Buluntuların konumları, mimari ilişkileri ve kazı kayıtları daha sistemli tutulmaya başlandı. Tutankhamun'un mezarı gibi büyük keşiflerde ayrıntılı belgelemenin önemi daha görünür oldu.</p>
+</div>
+<div class="event">
+<strong>20. YÜZYILIN İKİNCİ YARISI</strong>
+<h3>Disiplinler Arası Araştırma</h3>
+<p>Arkeoloji; jeoloji, antropoloji, botanik, zooloji ve kimya gibi alanlarla daha yakın çalışmaya başladı. İnsanların beslenmesi, çevre koşulları ve üretim biçimleri farklı bilimsel verilerle araştırıldı.</p>
+</div>
+<div class="event">
+<strong>21. YÜZYIL</strong>
+<h3>Dijital Arkeoloji</h3>
+<p>Uydu görüntüleri, coğrafi bilgi sistemleri, üç boyutlu modelleme ve uzaktan algılama yöntemleri arkeolojik alanların incelenmesini destekliyor. Teknoloji, kazı yapılmadan önce de bazı izlerin fark edilmesine yardımcı olabiliyor.</p>
+</div>
+</div>
+</section>
+
+<section class="dark">
+<div class="tag">06 / HOW ARCHAEOLOGISTS WORK</div>
+<h2 class="section-title">Bir Kazının Perde Arkası</h2>
+<p class="lead">Bir arkeolojik keşif, toprağı kazmakla başlamaz. Önce araştırma sorusu belirlenir; ardından alan incelenir, belgelenir ve uygun yöntemler seçilir.</p>
+
+<div class="method-grid">
+<div class="method">
+<div class="num">01</div>
+<h3>Yüzey Araştırması</h3>
+<p>Bir bölgenin geçmişte nasıl kullanıldığına ilişkin izler aranır. Yüzeydeki seramikler, taş yapılar, eski haritalar ve tarihî kayıtlar araştırmanın yönünü belirleyebilir.</p>
+</div>
+<div class="method">
+<div class="num">02</div>
+<h3>Jeofizik İnceleme</h3>
+<p>Yer altındaki bazı yapı ve farklılıkları belirlemek için manyetik ölçüm ve yer radarı gibi yöntemlerden yararlanılabilir. Bu yöntemler her yapıyı kesin olarak tanımlamaz; araştırmaya rehberlik eder.</p>
+</div>
+<div class="method">
+<div class="num">03</div>
+<h3>Stratigrafi</h3>
+<p>Toprak ve yerleşim katmanları incelenir. Katmanların sırası, farklı dönemlerdeki insan faaliyetlerini anlamak için önemli ipuçları sağlar.</p>
+</div>
+<div class="method">
+<div class="num">04</div>
+<h3>Buluntu Kaydı</h3>
+<p>Her buluntunun bulunduğu konum, derinlik, çevresindeki kalıntılar ve diğer özellikleri kaydedilir. Bu bilgiler daha sonra yapılan yorumların temelini oluşturur.</p>
+</div>
+<div class="method">
+<div class="num">05</div>
+<h3>Laboratuvar Araştırması</h3>
+<p>Seramik, taş, metal, kemik, tohum ve diğer malzemeler uygun bilimsel yöntemlerle incelenir. Bazı organik örnekler radyokarbon tarihlemesi için değerlendirilebilir.</p>
+</div>
+<div class="method">
+<div class="num">06</div>
+<h3>Koruma ve Yayın</h3>
+<p>Buluntuların korunması, kayıtların düzenlenmesi ve sonuçların bilim dünyasıyla paylaşılması araştırmanın ayrılmaz parçalarıdır.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="tag">07 / EVIDENCE & INTERPRETATION</div>
+<h2 class="section-title">Bir Buluntu Bize Ne Anlatabilir?</h2>
+<p class="lead">Arkeolojik bir nesne tek başına bütün bir hikâyeyi anlatmaz. Farklı kanıtlar birlikte incelendiğinde daha güçlü sonuçlara ulaşılabilir.</p>
+
+<table class="compare">
+<thead>
+<tr><th>KANIT</th><th>ARAŞTIRDIĞI KONULAR</th><th>ÖRNEK</th></tr>
+</thead>
+<tbody>
+<tr><td>Seramik</td><td>Üretim, ticaret, yemek kültürü ve teknoloji</td><td>Kapların biçimi ve yapım tekniği</td></tr>
+<tr><td>Mimari</td><td>Yerleşim düzeni, toplumsal yaşam ve yapı teknolojisi</td><td>Evler, tapınaklar ve surlar</td></tr>
+<tr><td>Yazılı belgeler</td><td>Yönetim, ekonomi, dil ve inanç</td><td>Kil tabletler ve yazıtlar</td></tr>
+<tr><td>Bitki kalıntıları</td><td>Tarım, beslenme ve çevre</td><td>Tohum ve polen örnekleri</td></tr>
+<tr><td>Hayvan kalıntıları</td><td>Beslenme, hayvancılık ve avcılık</td><td>Hayvan kemikleri</td></tr>
+<tr><td>İnsan kalıntıları</td><td>Sağlık, yaşam koşulları ve nüfus tarihi</td><td>Uzmanlarca incelenen arkeolojik iskeletler</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<h4>Kanıt ile Yorum Arasındaki Fark</h4>
+<p>Bir kazıda bulunan yapı veya nesne doğrudan gözlemlenebilir. Ancak onun hangi amaçla kullanıldığı, kimler tarafından yapıldığı veya hangi inançla ilişkili olduğu bazen farklı açıklamalara açık olabilir. Bilimsel araştırma, bu yorumları kanıtlarla karşılaştırır ve belirsizlikleri açıkça belirtir.</p>
+</div>
+</section>
+
+<section class="dark">
+<div class="tag">08 / THE UNANSWERED QUESTIONS</div>
+<h2 class="section-title">Hâlâ Cevap Bekleyen Sorular</h2>
+<div class="lab-grid">
+<div class="lab-card">
+<h3>Kayıp Yerleşimler</h3>
+<p>Henüz bulunmamış veya yalnızca yazılı kaynaklardan bilinen yerleşimler nerelerde olabilir? Yeni yüzey araştırmaları ve uzaktan algılama yöntemleri bu soruya yanıt arıyor.</p>
+</div>
+<div class="lab-card">
+<h3>Eski Diller</h3>
+<p>Bazı antik yazı sistemleri hâlâ çözülemedi. Yazılı belgelerin okunması, geçmiş toplumların düşünce ve iletişim dünyasını anlamak için büyük önem taşıyor.</p>
+</div>
+<div class="lab-card">
+<h3>Günlük Yaşam</h3>
+<p>Krallar ve büyük yapılar kadar sıradan insanların yaşamı da araştırılıyor. Evler, küçük eşyalar ve çevresel kalıntılar bu konuda önemli veriler sunuyor.</p>
+</div>
+<div class="lab-card">
+<h3>İklim ve Göç</h3>
+<p>Geçmişteki iklim değişimleri, çevresel koşullar ve insan hareketliliği arasındaki ilişkiler farklı arkeolojik verilerle araştırılıyor.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="tag">09 / KNOWLEDGE TEST</div>
+<h2 class="section-title">Arkeoloji Araştırmacısı Testi</h2>
+<p class="body-text">Dosyayı ne kadar dikkatli inceledin? Soruları cevapla ve araştırma puanını öğren.</p>
+<div id="quiz"></div>
+<div id="result"></div>
+</section>
+
+<section class="dark">
+<div class="tag">10 / THE RESEARCH DESK</div>
+<h2 class="section-title">Kaynak Dosyası</h2>
+<p class="body-text">Sayfadaki tarihî bilgiler için başvurulan kurumsal ve araştırma kaynakları:</p>
+<div class="sources">
+<a href="https://pompeii.museum/discover/excavation-history/" target="_blank">Pompeii Archaeological Park — Excavation History</a>
+<a href="https://whc.unesco.org/en/list/829/" target="_blank">UNESCO — Pompeii, Herculaneum and Torre Annunziata</a>
+<a href="https://whc.unesco.org/pg.cfm?cid=31&id_site=849" target="_blank">UNESCO — Archaeological Site of Troy</a>
+<a href="https://catalhoyuk.com/project/history" target="_blank">Çatalhöyük Research Project — History of Excavations</a>
+<a href="https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=KCO01" target="_blank">T.C. Kültür ve Turizm Bakanlığı — Çatalhöyük</a>
+<a href="https://www.britishmuseum.org/collection/galleries/egyptian-sculpture" target="_blank">The British Museum — Ancient Egypt Collections</a>
+<a href="https://www.britishmuseum.org/learn/schools/ages-7-11/ancient-egypt" target="_blank">The British Museum — Ancient Egypt</a>
+</div>
+</section>
+
+<footer>
+<span>THE OTHER SIDE © 2026</span>
+<span>BEYOND WHAT WE KNOW</span>
+</footer>
+
+<script>
+const questions=[
+{
+q:"Pompeii'de sistemli kazılar hangi yılda başladı?",
+a:["1549","1748","1870","1922"],c:1
+},
+{
+q:"Troya'daki kazılarla tanınan Heinrich Schliemann hangi yıl kazılara başladı?",
+a:["1870","1900","1922","1958"],c:0
+},
+{
+q:"Knossos kazılarında öne çıkan arkeolog kimdir?",
+a:["Howard Carter","Ian Hodder","Arthur Evans","Giuseppe Fiorelli"],c:2
+},
+{
+q:"Tutankhamun'un mezarının keşfi hangi yıla tarihlenir?",
+a:["1748","1870","1900","1922"],c:3
+},
+{
+q:"Çatalhöyük hangi ilimizin sınırları içerisindedir?",
+a:["İzmir","Konya","Şanlıurfa","Çanakkale"],c:1
+},
+{
+q:"Göbeklitepe hangi ilimizin yakınındadır?",
+a:["Konya","Antalya","Şanlıurfa","İstanbul"],c:2
+},
+{
+q:"Stratigrafi neyi inceler?",
+a:["Yıldızları","Toprak ve yerleşim katmanlarını","Deniz canlılarını","Modern şehirleri"],c:1
+},
+{
+q:"Bir buluntunun bağlamı neden önemlidir?",
+a:["Yalnızca maddi değerini gösterir","Çevresiyle ilişkisini anlamamızı sağlar","Rengini belirler","Otomatik olarak tarihini verir"],c:1
+},
+{
+q:"Radyokarbon tarihlemesi hangi tür örneklerde kullanılabilir?",
+a:["Uygun organik örneklerde","Her türlü metal eşyada","Modern plastiklerde","Bütün taş yapılarda"],c:0
+},
+{
+q:"Arkeolojik araştırmanın sonuçları neden yayımlanır?",
+a:["Bilgiyi bilim dünyasıyla paylaşmak için","Buluntuları saklamak için","Eserleri satmak için","Kazı alanını değiştirmek için"],c:0
+}
+];
+
+let score=0;
+let answered=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((item,i)=>{
+const box=document.createElement("div");
+box.className="question";
+box.innerHTML=`<h3>${i+1}. ${item.q}</h3><div class="answers"></div>`;
+const answers=box.querySelector(".answers");
+
+item.a.forEach((answer,j)=>{
+const btn=document.createElement("button");
+btn.textContent=String.fromCharCode(65+j)+") "+answer;
+btn.addEventListener("click",()=>{
+if(box.dataset.done)return;
+box.dataset.done="yes";
+answered++;
+if(j===item.c){
+score++;
+btn.classList.add("correct");
+}else{
+btn.classList.add("wrong");
+answers.children[item.c].classList.add("correct");
+}
+if(answered===questions.length){
+document.getElementById("result").textContent=
+"ARAŞTIRMA TAMAMLANDI: "+score+" / 10 doğru cevap.";
+}
+});
+answers.appendChild(btn);
+});
+quiz.appendChild(box);
+});
+</script>
+
+</body>
+</html>

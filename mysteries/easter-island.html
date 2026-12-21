@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Paskalya Adası'nın Moai heykellerini, Rapa Nui uygarlığını ve geçmişten kalan gizemlerini keşfet.">
+<title>Paskalya Adası | THE OTHER SIDE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#111312;
+ --panel:#1b201e;
+ --gold:#c3a477;
+ --cream:#eee6d7;
+ --muted:#aaa99e;
+ --line:rgba(195,164,119,.25);
+ --green:#65786c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topline{
+ height:3px;
+ background:linear-gradient(90deg,transparent,var(--gold),#e8d5b5,transparent);
+}
+header{
+ position:absolute;
+ top:0;left:0;width:100%;
+ z-index:5;
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid rgba(255,255,255,.15);
+}
+.logo{
+ font-family:'Cinzel',serif;
+ letter-spacing:4px;
+ font-size:18px;
+}
+.logo span{color:var(--gold)}
+.header-link{
+ font-size:10px;
+ letter-spacing:2px;
+ color:#e0d2b9;
+}
+.hero{
+ min-height:720px;
+ display:flex;
+ align-items:center;
+ padding:150px 9% 100px;
+ position:relative;
+ background:
+ linear-gradient(90deg,rgba(10,15,13,.94),rgba(10,15,13,.58) 52%,rgba(10,15,13,.1)),
+ linear-gradient(0deg,var(--bg),transparent 35%),
+ url('../images/easter-cover.jpg') center/cover;
+}
+.hero-content{max-width:700px}
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ margin-bottom:23px;
+}
+.hero h1{
+ font-family:'Cinzel',serif;
+ font-weight:500;
+ font-size:clamp(43px,8vw,88px);
+ line-height:1.08;
+}
+.hero h1 span{color:var(--gold)}
+.hero-desc{
+ max-width:550px;
+ margin-top:25px;
+ color:#d0d0c6;
+ font-size:15px;
+}
+.hero-meta{
+ display:flex;
+ flex-wrap:wrap;
+ gap:25px;
+ margin-top:30px;
+ color:#d0b98f;
+ font-size:10px;
+ letter-spacing:2px;
+}
+.hero-button{
+ display:inline-block;
+ margin-top:35px;
+ padding:13px 22px;
+ border:1px solid var(--gold);
+ color:#e8d7b8;
+ font-size:10px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+.hero-button:hover{background:var(--gold);color:#111}
+.section{
+ max-width:1450px;
+ margin:auto;
+ padding:95px 9%;
+}
+.tag{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ margin-bottom:13px;
+}
+h2{
+ font-family:'Cinzel',serif;
+ font-size:clamp(27px,4vw,43px);
+ line-height:1.3;
+ font-weight:500;
+}
+.intro{
+ color:var(--muted);
+ max-width:730px;
+ font-size:14px;
+ margin-top:18px;
+}
+.gold-line{
+ width:65px;
+ height:1px;
+ background:var(--gold);
+ margin:25px 0;
+}
+.intro-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+}
+.intro-text p{
+ color:#c2c2b8;
+ font-size:14px;
+ margin-bottom:17px;
+}
+.intro-image{
+ width:100%;
+ height:440px;
+ object-fit:cover;
+ border:1px solid var(--line);
+ filter:saturate(.75);
+}
+.facts{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ margin-top:45px;
+}
+.fact{
+ padding:24px 15px;
+ border-right:1px solid var(--line);
+}
+.fact:last-child{border:0}
+.fact strong{
+ display:block;
+ color:var(--gold);
+ font-family:'Cinzel',serif;
+ font-size:27px;
+ font-weight:500;
+}
+.fact span{
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+}
+.dark{
+ background:#171c19;
+ border-top:1px solid rgba(255,255,255,.04);
+ border-bottom:1px solid rgba(255,255,255,.04);
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(12,1fr);
+ gap:16px;
+ margin-top:40px;
+}
+.gallery-item{
+ position:relative;
+ overflow:hidden;
+ background:#252a26;
+ border:1px solid var(--line);
+}
+.gallery-item:nth-child(1){grid-column:span 7}
+.gallery-item:nth-child(2){grid-column:span 5}
+.gallery-item:nth-child(3){grid-column:span 5}
+.gallery-item:nth-child(4){grid-column:span 7}
+.gallery-item img{
+ display:block;
+ width:100%;
+ height:300px;
+ object-fit:cover;
+ filter:saturate(.78);
+ transition:.6s;
+}
+.gallery-item:hover img{
+ transform:scale(1.05);
+ filter:saturate(1);
+}
+.gallery-caption{
+ position:absolute;
+ bottom:0;left:0;right:0;
+ padding:35px 20px 17px;
+ background:linear-gradient(transparent,rgba(0,0,0,.9));
+}
+.gallery-caption b{
+ font-family:'Cinzel',serif;
+ font-weight:500;
+ font-size:16px;
+}
+.gallery-caption small{
+ display:block;
+ color:#d2bd9a;
+ font-size:10px;
+ letter-spacing:2px;
+}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+ margin-top:40px;
+}
+.info-card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:27px;
+ transition:.3s;
+}
+.info-card:hover{
+ transform:translateY(-5px);
+ border-color:var(--gold);
+}
+.number{
+ color:var(--gold);
+ font-family:'Cinzel',serif;
+ font-size:28px;
+}
+.info-card h3{
+ font-family:'Cinzel',serif;
+ font-size:18px;
+ font-weight:500;
+ margin:12px 0;
+}
+.info-card p{
+ color:var(--muted);
+ font-size:13px;
+}
+.feature-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center;
+ margin-top:40px;
+}
+.feature-grid img{
+ width:100%;
+ height:390px;
+ object-fit:cover;
+ border:1px solid var(--line);
+}
+.feature-text p{
+ color:#bdbdb2;
+ font-size:14px;
+ margin:15px 0;
+}
+.timeline{
+ margin-top:40px;
+ border-left:1px solid var(--gold);
+ margin-left:10px;
+}
+.timeline-item{
+ position:relative;
+ padding:0 0 32px 32px;
+}
+.timeline-item:before{
+ content:'';
+ position:absolute;
+ left:-5px;top:8px;
+ width:9px;height:9px;
+ background:var(--gold);
+ border-radius:50%;
+ box-shadow:0 0 13px rgba(195,164,119,.5);
+}
+.timeline-item strong{
+ color:var(--gold);
+ font-family:'Cinzel',serif;
+ font-size:19px;
+}
+.timeline-item p{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:5px;
+}
+.evidence-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ margin-top:35px;
+}
+.evidence{
+ background:#1a201c;
+ border:1px solid var(--line);
+ padding:25px;
+}
+.status{
+ font-size:9px;
+ letter-spacing:2px;
+ color:#a8c39e;
+}
+.status.uncertain{color:#d8b57b}
+.evidence h3{
+ font-family:'Cinzel',serif;
+ font-size:17px;
+ font-weight:500;
+ margin:10px 0;
+}
+.evidence p{
+ color:var(--muted);
+ font-size:13px;
+}
+.question-box{
+ margin-top:30px;
+ padding:28px;
+ background:#202620;
+ border:1px solid var(--line);
+}
+.question-box h3{
+ font-family:'Cinzel',serif;
+ font-weight:500;
+ font-size:20px;
+}
+.question-box p{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:10px;
+}
+.reveal-button{
+ margin-top:18px;
+ padding:10px 18px;
+ border:1px solid var(--gold);
+ color:#e6d1aa;
+ background:transparent;
+ font-size:10px;
+ letter-spacing:2px;
+ cursor:pointer;
+}
+.reveal{
+ display:none;
+ margin-top:15px;
+ padding:15px;
+ background:#111713;
+ color:#d3c8b5;
+ font-size:13px;
+}
+.reveal.show{display:block}
+.quiz{
+ margin-top:35px;
+ padding:30px;
+ background:#1a201c;
+ border:1px solid var(--line);
+}
+.quiz-question{
+ padding:20px 0;
+ border-bottom:1px solid var(--line);
+}
+.quiz-question h4{
+ font-size:14px;
+ margin-bottom:12px;
+}
+.option{
+ display:block;
+ padding:10px 13px;
+ border:1px solid rgba(255,255,255,.1);
+ margin:7px 0;
+ color:#c8c7bd;
+ font-size:13px;
+ cursor:pointer;
+ transition:.2s;
+}
+.option:hover{border-color:var(--gold)}
+.option input{
+ margin-right:9px;
+ accent-color:var(--gold);
+}
+.quiz-button{
+ background:var(--gold);
+ color:#111;
+ border:0;
+ padding:13px 22px;
+ margin-top:25px;
+ cursor:pointer;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+#result{
+ margin-top:20px;
+ color:#e8d3ac;
+ font-family:'Cinzel',serif;
+ font-size:18px;
+}
+.sources{
+ display:flex;
+ flex-wrap:wrap;
+ gap:15px;
+ margin-top:25px;
+}
+.sources a{
+ color:#d8bd91;
+ font-size:12px;
+ border-bottom:1px solid var(--gold);
+ padding-bottom:4px;
+}
+footer{
+ padding:35px 8%;
+ text-align:center;
+ border-top:1px solid var(--line);
+ color:#92958c;
+ font-size:10px;
+ letter-spacing:2px;
+}
+footer span{color:var(--gold)}
+@media(max-width:750px){
+ header{padding:20px 6%}
+ .hero{min-height:630px;padding:130px 7% 70px}
+ .section{padding:70px 7%}
+ .intro-grid,.feature-grid{grid-template-columns:1fr}
+ .intro-image{height:300px}
+ .facts{grid-template-columns:1fr 1fr}
+ .fact:nth-child(2){border-right:0}
+ .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .gallery-item:nth-child(n){grid-column:span 12}
+ .gallery-item img{height:250px}
+ .info-grid{grid-template-columns:1fr}
+ .evidence-grid{grid-template-columns:1fr}
+ .feature-grid img{height:290px}
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header>
+ <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+ <a href="../mysteries.html" class="header-link">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">LOST CIVILIZATIONS / CASE 007</div>
+  <h1>PASKALYA<br><span>ADASI</span></h1>
+  <p class="hero-desc">
+   Pasifik Okyanusu'nun ortasında, dev taş yüzlerin sessizce ufka baktığı
+   uzak bir ada. Binlerce kilometre boyunca uzanan okyanusun ortasında
+   bir uygarlık nasıl doğdu ve bu heykeller neden yapıldı?
+  </p>
+  <div class="hero-meta">
+   <span>RAPA NUI</span>
+   <span>PASİFİK OKYANUSU</span>
+   <span>MOAI HEYKELLERİ</span>
+  </div>
+  <a href="#kesif" class="hero-button">ADANIN HİKÂYESİNİ KEŞFET ↓</a>
+ </div>
+</section>
+
+<section class="section" id="kesif">
+ <div class="intro-grid">
+  <div class="intro-text">
+   <div class="tag">01 / ADANIN HİKÂYESİ</div>
+   <h2>Okyanusun ortasında bir uygarlık</h2>
+   <div class="gold-line"></div>
+   <p>
+    Paskalya Adası, yerel adıyla Rapa Nui, Şili'ye bağlı ve Pasifik
+    Okyanusu'nun güneydoğusunda bulunan volkanik bir adadır.
+    Dünyanın en uzak yerleşim bölgelerinden biri olarak bilinir.
+   </p>
+   <p>
+    Ada, özellikle Moai adı verilen dev taş heykelleriyle tanınır.
+    Bu heykeller, Rapa Nui halkı tarafından yüzyıllar boyunca
+    volkanik kayalardan oyulmuştur.
+   </p>
+   <p>
+    Moai heykellerinin çoğu, ataları ve toplulukların önemli kişilerini
+    temsil ettiği düşünülen anıtsal eserlerdir. Birçoğu, ahu adı verilen
+    taş platformların üzerine yerleştirilmiştir.
+   </p>
+   <p>
+    Adanın geçmişi yalnızca heykellerden ibaret değildir. Rapa Nui halkının
+    dili, gelenekleri, taş işçiliği ve kuş adam kültürü de bu uygarlığın
+    önemli parçalarıdır.
+   </p>
+  </div>
+  <img class="intro-image" src="../images/easter-landscape.jpg"
+       alt="Rapa Nui adasının volkanik manzarası">
+ </div>
+
+ <div class="facts">
+  <div class="fact"><strong>887</strong><span>ENVANTERE ALINAN MOAI</span></div>
+  <div class="fact"><strong>163 km²</strong><span>YAKLAŞIK ADA ALANI</span></div>
+  <div class="fact"><strong>1722</strong><span>AVRUPA KAYITLARINDAKİ İLK TEMAS</span></div>
+  <div class="fact"><strong>UNESCO</strong><span>DÜNYA MİRASI</span></div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="section">
+  <div class="tag">02 / GÖRSEL ARŞİV</div>
+  <h2>Taşlara kazınmış bir geçmiş</h2>
+  <p class="intro">
+   Rapa Nui'nin farklı noktalarında bulunan heykeller, taş ocakları
+   ve kutsal alanlar adanın tarihine dair önemli ipuçları sunuyor.
+  </p>
+
+  <div class="gallery">
+   <div class="gallery-item">
+    <img src="../images/easter-quarry.jpg" alt="Rano Raraku taş ocağı">
+    <div class="gallery-caption">
+     <b>Rano Raraku</b>
+     <small>MOAI HEYKELLERİNİN OCAĞI</small>
+    </div>
+   </div>
+   <div class="gallery-item">
+    <img src="../images/easter-buried.jpg" alt="Rano Raraku bölgesindeki heykeller">
+    <div class="gallery-caption">
+     <b>Toprağın İçindeki Heykeller</b>
+     <small>YÜZYILLARIN İZLERİ</small>
+    </div>
+   </div>
+   <div class="gallery-item">
+    <img src="../images/easter-birdman.jpg" alt="Orongo kuş adam kültürü kaya çizimleri">
+    <div class="gallery-caption">
+     <b>Kuş Adam Kültürü</b>
+     <small>ORONGO KAYA SANATI</small>
+    </div>
+   </div>
+   <div class="gallery-item">
+    <img src="../images/easter-crater.jpg" alt="Rano Kau volkanik krateri">
+    <div class="gallery-caption">
+     <b>Rano Kau</b>
+     <small>VOLKANİK PEYZAJ</small>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="tag">03 / MOAI'NİN SIRRI</div>
+ <h2>Dev taş yüzler neden yapıldı?</h2>
+ <p class="intro">
+  Moai heykelleri yalnızca büyük taş bloklar değildir.
+  Rapa Nui halkının inançlarını, toplumsal yapısını ve atalarına
+  duyduğu saygıyı yansıtan kültürel eserlerdir.
+ </p>
+
+ <div class="info-grid">
+  <div class="info-card">
+   <div class="number">01</div>
+   <h3>Ataların Temsili</h3>
+   <p>Moai heykellerinin önemli kişileri ve ataları temsil ettiği
+   düşünülür. Toplulukların geçmişleriyle bağ kurmalarında
+   önemli bir rol oynamış olabilirler.</p>
+  </div>
+  <div class="info-card">
+   <div class="number">02</div>
+   <h3>Ahu Platformları</h3>
+   <p>Birçok Moai, ahu adı verilen taş platformlar üzerinde bulunur.
+   Bu alanlar yalnızca mimari yapılar değil, aynı zamanda
+   törensel ve toplumsal mekânlardır.</p>
+  </div>
+  <div class="info-card">
+   <div class="number">03</div>
+   <h3>Gözlerin Anlamı</h3>
+   <p>Bazı heykellerin gözleri beyaz mercan ve kırmızı taş gibi
+   malzemelerle tamamlanmıştır. Bu ayrıntıların heykellere
+   törensel bir anlam kazandırdığı düşünülür.</p>
+  </div>
+ </div>
+
+ <div class="feature-grid">
+  <img src="../images/easter-buried.jpg" alt="Rano Raraku'daki Moai heykelleri">
+  <div class="feature-text">
+   <div class="tag">ARKEOLOJİK NOT</div>
+   <h2>Heykeller gerçekten gömülü müydü?</h2>
+   <p>
+    Rano Raraku taş ocağında bulunan bazı Moai heykellerinin yalnızca
+    başları görünür. Ancak bu heykellerin önemli bir kısmı aslında
+    tam gövdeli yapılardır.
+   </p>
+   <p>
+    Zaman içinde yamaçlardan taşınan toprak ve tortular, heykellerin
+    alt bölümlerini örtmüştür. Arkeolojik kazılar, gövdelerdeki
+    ayrıntıları ve yüzeylere kazınmış işaretleri ortaya çıkarmıştır.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="section">
+  <div class="tag">04 / BÜYÜK SORU</div>
+  <h2>Moai heykelleri nasıl taşındı?</h2>
+  <p class="intro">
+   Tonlarca ağırlıktaki heykellerin taş ocaklarından adanın farklı
+   bölgelerine götürülmesi, Rapa Nui arkeolojisinin en ilgi çekici
+   araştırma konularından biridir.
+  </p>
+
+  <div class="feature-grid">
+   <div class="feature-text">
+    <h2>Yürüyen heykeller</h2>
+    <p>
+     Rapa Nui sözlü geleneğinde heykellerin yürüdüğüne dair anlatılar
+     bulunur. Bu anlatı, araştırmacıların dikkatini çekmiştir.
+    </p>
+    <p>
+     2012 yılında yayımlanan deneysel bir araştırma, uygun biçimde
+     dengelenmiş Moai replikalarının halatlar kullanılarak dik
+     konumda hareket ettirilebileceğini göstermiştir.
+    </p>
+    <p>
+     Bu yöntem, geçmişte bütün heykellerin kesinlikle böyle taşındığını
+     kanıtlamaz. Ancak heykellerin nasıl taşınmış olabileceğine dair
+     güçlü araştırma modellerinden biridir.
+    </p>
+   </div>
+   <img src="../images/easter-cover.jpg" alt="Moai heykellerinin sıralandığı alan">
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="tag">05 / TARİHSEL ZAMAN ÇİZELGESİ</div>
+ <h2>Rapa Nui'nin zaman yolculuğu</h2>
+ <p class="intro">
+  Adanın yerleşiminden günümüze uzanan tarihsel dönüm noktaları.
+ </p>
+
+ <div class="timeline">
+  <div class="timeline-item">
+   <strong>İlk yerleşim dönemi</strong>
+   <p>Polinezya kökenli toplulukların adaya yerleşmesiyle Rapa Nui kültürünün
+   gelişmeye başladığı kabul edilir. Kesin tarihleme araştırmalarda tartışmalıdır.</p>
+  </div>
+  <div class="timeline-item">
+   <strong>Moai kültürünün gelişimi</strong>
+   <p>Yüzyıllar boyunca heykel yapımı, taş işçiliği ve ahu platformları
+   adanın kültürel peyzajını şekillendirdi.</p>
+  </div>
+  <div class="timeline-item">
+   <strong>1722</strong>
+   <p>Hollandalı denizci Jacob Roggeveen'in seferi sırasında ada,
+   Avrupa kayıtlarına Paskalya Adası adıyla geçti.</p>
+  </div>
+  <div class="timeline-item">
+   <strong>1860'lar</strong>
+   <p>Köle baskınları ve hastalıklar Rapa Nui toplumunda ağır
+   nüfus ve kültürel kayıplara yol açtı.</p>
+  </div>
+  <div class="timeline-item">
+   <strong>1888</strong>
+   <p>Şili, ada üzerinde egemenlik kurdu. Rapa Nui halkının toprak
+   ve haklarıyla ilgili sorunlar sonraki dönemlerde de sürdü.</p>
+  </div>
+  <div class="timeline-item">
+   <strong>1995</strong>
+   <p>Rapa Nui Ulusal Parkı UNESCO Dünya Mirası Listesi'ne alındı.</p>
+  </div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="section">
+  <div class="tag">06 / KUŞ ADAM KÜLTÜRÜ</div>
+  <div class="feature-grid">
+   <img src="../images/easter-birdman.jpg" alt="Orongo kuş adam kültürüne ait kaya çizimleri">
+   <div class="feature-text">
+    <h2>Moai'lerden başka bir dünya</h2>
+    <p>
+     Rapa Nui kültürünün önemli unsurlarından biri de Tangata Manu,
+     yani Kuş Adam geleneğidir.
+    </p>
+    <p>
+     Bu gelenek, Orongo adlı törensel yerleşim ve deniz kuşlarıyla
+     bağlantılı bir yarışma etrafında şekillenmiştir.
+    </p>
+    <p>
+     Yarışma, kutsal kabul edilen bir deniz kuşunun ilk yumurtasını
+     bulan kişinin temsilcisine ve topluluğuna özel bir statü
+     kazandırdığı bir ritüeldi.
+    </p>
+    <p>
+     Orongo çevresindeki kaya çizimleri, bu inanç dünyasının
+     günümüze ulaşan önemli izleri arasındadır.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="tag">07 / KANIT LABORATUVARI</div>
+ <h2>Gerçekler ve yanlış bilinenler</h2>
+ <p class="intro">
+  Paskalya Adası hakkında anlatılan her hikâye tarihsel gerçek değildir.
+  Arkeolojik kanıtları efsanelerden ayırmak gerekir.
+ </p>
+
+ <div class="evidence-grid">
+  <div class="evidence">
+   <div class="status">● ARKEOLOJİK KANIT</div>
+   <h3>Moai'ler insan emeğiyle yapıldı</h3>
+   <p>Heykellerin volkanik tüften oyulduğu, taş aletlerin ve taş ocaklarının
+   arkeolojik kalıntılarıyla belgelenmiştir.</p>
+  </div>
+  <div class="evidence">
+   <div class="status">● ARAŞTIRMALARLA DESTEKLENİYOR</div>
+   <h3>Heykeller dik taşınmış olabilir</h3>
+   <p>Deneysel çalışmalar, bazı Moai heykellerinin halatlarla dik
+   konumda hareket ettirilebileceğini göstermiştir.</p>
+  </div>
+  <div class="evidence">
+   <div class="status uncertain">● TARTIŞILAN KONU</div>
+   <h3>Toplumsal çöküşün nedenleri</h3>
+   <p>Adanın geçmişindeki nüfus ve çevre değişimleri tek bir sebeple
+   açıklanamaz. Çevresel koşullar, toplumsal değişimler ve dış temaslar
+   birlikte değerlendirilmelidir.</p>
+  </div>
+  <div class="evidence">
+   <div class="status uncertain">● KANITSIZ İDDİA</div>
+   <h3>Uzaylılar mı yaptı?</h3>
+   <p>Moai heykellerinin dünya dışı varlıklar tarafından yapıldığına
+   dair güvenilir arkeolojik kanıt bulunmamaktadır.</p>
+  </div>
+ </div>
+
+ <div class="question-box">
+  <h3>ARAŞTIRMA SORUSU</h3>
+  <p>Bir ada topluluğu, tonlarca ağırlıktaki heykelleri modern makineler
+  olmadan nasıl taşıyabilmiş olabilir?</p>
+  <button class="reveal-button" onclick="revealAnswer()">ARAŞTIRMA NOTUNU AÇ</button>
+  <div class="reveal" id="answer">
+   Deneysel arkeoloji, dik konumda halatlarla hareket ettirme yönteminin
+   uygulanabilir olduğunu göstermiştir. Bununla birlikte farklı heykeller
+   ve güzergâhlar için birden fazla taşıma yöntemi kullanılmış olması da
+   mümkündür. Araştırmalar bu konuyu incelemeye devam ediyor.
+  </div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="section">
+  <div class="tag">08 / BİLGİNİ TEST ET</div>
+  <h2>Rapa Nui araştırma testi</h2>
+  <p class="intro">10 soruda adanın tarihini, kültürünü ve Moai heykellerini ne kadar öğrendiğini gör.</p>
+
+  <div class="quiz">
+   <div class="quiz-question">
+    <h4>1. Paskalya Adası'nın yerel adı nedir?</h4>
+    <label class="option"><input type="radio" name="q1" value="1"> Rapa Nui</label>
+    <label class="option"><input type="radio" name="q1" value="0"> Atlantis</label>
+    <label class="option"><input type="radio" name="q1" value="0"> Tahiti</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>2. Adadaki dev taş heykellerin adı nedir?</h4>
+    <label class="option"><input type="radio" name="q2" value="0"> Obelisk</label>
+    <label class="option"><input type="radio" name="q2" value="1"> Moai</label>
+    <label class="option"><input type="radio" name="q2" value="0"> Sfenks</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>3. Moai heykellerinin yapımında en çok hangi malzeme kullanılmıştır?</h4>
+    <label class="option"><input type="radio" name="q3" value="0"> Mermer</label>
+    <label class="option"><input type="radio" name="q3" value="1"> Volkanik tüf</label>
+    <label class="option"><input type="radio" name="q3" value="0"> Granit</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>4. Moai heykellerinin çoğu hangi amaçla ilişkilendirilir?</h4>
+    <label class="option"><input type="radio" name="q4" value="1"> Ataların ve önemli kişilerin temsili</label>
+    <label class="option"><input type="radio" name="q4" value="0"> Deniz feneri</label>
+    <label class="option"><input type="radio" name="q4" value="0"> Savunma duvarı</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>5. Moai heykellerinin yapıldığı önemli taş ocağının adı nedir?</h4>
+    <label class="option"><input type="radio" name="q5" value="0"> Rano Kau</label>
+    <label class="option"><input type="radio" name="q5" value="1"> Rano Raraku</label>
+    <label class="option"><input type="radio" name="q5" value="0"> Orongo</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>6. Moai heykellerinin yerleştirildiği taş platformlara ne denir?</h4>
+    <label class="option"><input type="radio" name="q6" value="0"> Piramit</label>
+    <label class="option"><input type="radio" name="q6" value="0"> Dolmen</label>
+    <label class="option"><input type="radio" name="q6" value="1"> Ahu</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>7. Paskalya Adası 1722 yılında hangi Avrupalı denizcinin seferiyle kayıtlara geçti?</h4>
+    <label class="option"><input type="radio" name="q7" value="1"> Jacob Roggeveen</label>
+    <label class="option"><input type="radio" name="q7" value="0"> Kristof Kolomb</label>
+    <label class="option"><input type="radio" name="q7" value="0"> Vasco da Gama</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>8. Tangata Manu ne anlama gelir?</h4>
+    <label class="option"><input type="radio" name="q8" value="0"> Deniz savaşçısı</label>
+    <label class="option"><input type="radio" name="q8" value="1"> Kuş Adam</label>
+    <label class="option"><input type="radio" name="q8" value="0"> Taş ustası</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>9. Moai'lerin taşınmasıyla ilgili deneysel araştırmalarda hangi yöntem incelenmiştir?</h4>
+    <label class="option"><input type="radio" name="q9" value="1"> Halatlarla dik konumda hareket ettirme</label>
+    <label class="option"><input type="radio" name="q9" value="0"> Uçan araçlarla taşıma</label>
+    <label class="option"><input type="radio" name="q9" value="0"> Elektrikli vinç kullanımı</label>
+   </div>
+
+   <div class="quiz-question">
+    <h4>10. Rapa Nui Ulusal Parkı hangi yıl UNESCO Dünya Mirası Listesi'ne alındı?</h4>
+    <label class="option"><input type="radio" name="q10" value="0"> 1972</label>
+    <label class="option"><input type="radio" name="q10" value="0"> 2005</label>
+    <label class="option"><input type="radio" name="q10" value="1"> 1995</label>
+   </div>
+
+   <button class="quiz-button" onclick="checkQuiz()">SONUÇLARI HESAPLA</button>
+   <div id="result" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="tag">09 / KAYNAK ARŞİVİ</div>
+ <h2>Daha fazlasını keşfet</h2>
+ <p class="intro">
+  Rapa Nui tarihi ve arkeolojisi hakkında daha fazla bilgi için
+  aşağıdaki bilimsel ve kurumsal kaynakları inceleyebilirsin.
+ </p>
+ <div class="sources">
+  <a href="https://whc.unesco.org/en/list/715/" target="_blank" rel="noopener">UNESCO – Rapa Nui National Park</a>
+  <a href="https://www.eisp.org/" target="_blank" rel="noopener">Easter Island Statue Project</a>
+  <a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a>
+  <a href="https://www.britannica.com/place/Easter-Island" target="_blank" rel="noopener">Britannica – Easter Island</a>
+ </div>
+</section>
+
+<footer>
+ THE OTHER SIDE <span>•</span> BEYOND WHAT WE KNOW
+ <br><br>
+ RAPA NUI / ARKEOLOJİK ARAŞTIRMA DOSYASI
+</footer>
+
+<script>
+function revealAnswer(){
+ document.getElementById('answer').classList.toggle('show');
+}
+
+function checkQuiz(){
+ let score=0;
+ let unanswered=0;
+
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+
+  if(!selected){
+   unanswered++;
+  }else{
+   score+=Number(selected.value);
+  }
+ }
+
+ const result=document.getElementById('result');
+
+ if(unanswered>0){
+  result.textContent='Lütfen tüm soruları cevapla. Eksik soru: '+unanswered;
+  return;
+ }
+
+ let message='';
+
+ if(score===10){
+  message='Mükemmel! Rapa Nui tarihini çok iyi biliyorsun.';
+ }else if(score>=8){
+  message='Harika! Bir Rapa Nui araştırmacısı gibisin.';
+ }else if(score>=6){
+  message='Güzel sonuç! Biraz daha keşfetmeye devam et.';
+ }else{
+  message='Araştırmaya devam! Dosyayı tekrar inceleyebilirsin.';
+ }
+
+ result.textContent='SONUÇ: '+score+'/10 — '+message;
+}
+</script>
+</body>
+</html>

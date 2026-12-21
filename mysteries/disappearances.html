@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarihin Kayıp İzleri | The Other Side</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#111310;
+ --panel:#1b1d18;
+ --cream:#e9e2d2;
+ --muted:#aaa99b;
+ --gold:#c2a46b;
+ --line:rgba(194,164,107,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+img{width:100%;display:block;object-fit:cover}
+header{
+ height:76px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:#111310;
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:25px;letter-spacing:3px}
+.logo span{color:var(--gold)}
+.back{font-size:11px;letter-spacing:2px;color:var(--gold)}
+.hero{
+ min-height:590px;
+ display:flex;align-items:flex-end;
+ padding:80px 9%;
+ position:relative;
+ background:
+ linear-gradient(90deg,rgba(12,14,12,.95),rgba(12,14,12,.48)),
+ linear-gradient(0deg,rgba(12,14,12,.9),transparent),
+ url('../images/traces-cover.jpg') center/cover no-repeat;
+}
+.hero-content{max-width:760px;position:relative}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase}
+h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(52px,8vw,94px);
+ line-height:1.02;font-weight:500;margin:18px 0;
+}
+.hero p{color:#d0cabb;max-width:600px;font-size:15px}
+.hero-line{width:75px;height:2px;background:var(--gold);margin:28px 0}
+.hero-meta{font-size:10px;letter-spacing:2px;color:var(--gold)}
+.intro{
+ max-width:1000px;margin:auto;padding:85px 7%;
+ display:grid;grid-template-columns:1fr 1.4fr;gap:55px;
+}
+.section-label{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.intro h2,.section-title{
+ font-family:'Cormorant Garamond',serif;
+ font-size:42px;line-height:1.15;font-weight:500;
+}
+.intro p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.contents{
+ margin:0 7% 70px;padding:28px 32px;
+ border:1px solid var(--line);background:var(--panel);
+}
+.contents h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin-bottom:15px}
+.contents-list{display:flex;flex-wrap:wrap;gap:12px 25px}
+.contents-list a{font-size:12px;color:var(--muted)}
+.contents-list a:hover{color:var(--gold)}
+.case{
+ padding:85px 8%;
+ border-top:1px solid var(--line);
+}
+.case:nth-of-type(even){background:#151712}
+.case-inner{max-width:1100px;margin:auto}
+.case-head{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:25px;margin-bottom:35px;
+}
+.case-number{font-family:'Cormorant Garamond',serif;font-size:65px;color:var(--gold);opacity:.75}
+.case h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(37px,5vw,58px);font-weight:500;line-height:1.1;
+}
+.case-date{color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:9px}
+.case-grid{
+ display:grid;grid-template-columns:1.1fr 1fr;gap:38px;align-items:start;
+}
+.case-image{height:390px;border:1px solid var(--line)}
+.case-image img{height:100%}
+.case-text p{font-size:14px;color:#c2c0b5;margin-bottom:17px}
+.case-text h3{
+ font-family:'Cormorant Garamond',serif;font-size:27px;
+ color:var(--gold);margin:22px 0 8px;
+}
+.fact{
+ border-left:2px solid var(--gold);
+ padding:14px 18px;background:rgba(194,164,107,.07);
+ margin-top:22px;font-size:13px;color:#d5cdbd;
+}
+.case-tag{display:inline-block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:12px}
+.note{
+ max-width:1100px;margin:50px auto 0;padding:22px 25px;
+ border:1px solid var(--line);color:var(--muted);font-size:12px;
+}
+.timeline{max-width:1000px;margin:85px auto;padding:0 7%}
+.timeline h2,.closing h2{
+ font-family:'Cormorant Garamond',serif;font-size:43px;font-weight:500;
+ margin:12px 0 30px;
+}
+.timeline-item{
+ display:grid;grid-template-columns:100px 1fr;gap:25px;
+ padding:20px 0;border-bottom:1px solid var(--line);
+}
+.timeline-item strong{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:23px}
+.timeline-item p{font-size:13px;color:var(--muted)}
+.closing{
+ text-align:center;padding:85px 8%;
+ background:var(--panel);border-top:1px solid var(--line);
+}
+.closing p{max-width:650px;margin:auto;color:var(--muted);font-size:14px}
+footer{
+ padding:30px 7%;display:flex;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;color:#77796f;font-size:10px;letter-spacing:1px;
+}
+@media(max-width:700px){
+ header{padding:0 5%;height:65px}
+ .hero{min-height:500px;padding:65px 7%}
+ .intro{grid-template-columns:1fr;gap:20px;padding:60px 7%}
+ .contents{margin:0 5% 45px;padding:22px}
+ .case{padding:65px 6%}
+ .case-head{align-items:start}
+ .case-number{font-size:48px}
+ .case-grid{grid-template-columns:1fr;gap:22px}
+ .case-image{height:280px}
+ .timeline{margin:60px auto}
+ .timeline-item{grid-template-columns:70px 1fr;gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="logo" href="../index.html">THE <span>OTHER</span> SIDE</a>
+ <a class="back" href="../mysteries.html">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">THE ARCHIVE OF LOST HISTORY</div>
+  <h1>Tarihin<br>Kayıp İzleri</h1>
+  <div class="hero-line"></div>
+  <p>
+   Zamanın içinden silinmiş koloniler, terk edilmiş gemiler,
+   cevapsız kalan keşifler ve tarihin karanlıkta bıraktığı izler...
+   Geçmişin çözülemeyen dosyalarına yakından bak.
+  </p>
+  <div class="hero-meta">5 TARİHÎ DOSYA &nbsp; / &nbsp; ARAŞTIRMA ARŞİVİ</div>
+ </div>
+</section>
+
+<section class="intro">
+ <div>
+  <div class="section-label">THE MISSING RECORDS / 01</div>
+  <h2>Kaybolmak, tarihten silinmek midir?</h2>
+ </div>
+ <div>
+  <p>
+   Tarih yalnızca yaşanan olaylardan oluşmaz. Bazen geride kalan
+   belgeler, haritalar ve tanıklıklar bir hikâyenin tamamını anlatmaya
+   yetmez. Bazı yerleşimler terk edilir, bazı seferler geri dönmez,
+   bazı eserler ise yüzyıllar boyunca iz bırakmadan ortadan kaybolur.
+  </p>
+  <p>
+   Bu arşivde beş farklı tarihî vakayı inceliyoruz. Her dosyada
+   doğrulanmış bilgiler ile henüz kesinlik kazanmamış açıklamaları
+   birbirinden ayırıyoruz.
+  </p>
+ </div>
+</section>
+
+<nav class="contents">
+ <h3>Arşivdeki Dosyalar</h3>
+ <div class="contents-list">
+  <a href="#roanoke">01 — Roanoke Kolonisi</a>
+  <a href="#mary">02 — Mary Celeste</a>
+  <a href="#earhart">03 — Amelia Earhart</a>
+  <a href="#amber">04 — Kehribar Oda</a>
+  <a href="#legion">05 — Dokuzuncu Lejyon</a>
+ </div>
+</nav>
+
+<!-- DOSYA 01 -->
+<section class="case" id="roanoke">
+ <div class="case-inner">
+  <div class="case-head">
+   <div>
+    <div class="case-tag">DOSYA 01 / KAYIP YERLEŞİM</div>
+    <h2>Roanoke Kolonisi</h2>
+    <div class="case-date">1587 · ROANOKE ADASI · KUZEY AMERİKA</div>
+   </div>
+   <div class="case-number">01</div>
+  </div>
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/traces-roanoke.jpg" alt="Roanoke Kolonisi tarihî görseli">
+   </div>
+   <div class="case-text">
+    <p>
+     16. yüzyılın sonlarında İngiltere, Kuzey Amerika kıyılarında
+     kalıcı bir yerleşim kurmaya çalışıyordu. Roanoke Adası'na
+     gönderilen kolonistler arasında aileler ve çocuklar da vardı.
+    </p>
+    <h3>Geri dönüldüğünde ne bulundu?</h3>
+    <p>
+     Koloniye destek sağlamak için İngiltere'ye dönen John White,
+     1590 yılında adaya geri geldiğinde yerleşimin boşaltıldığını
+     gördü. Kolonistlerin nerede olduğu bilinmiyordu.
+    </p>
+    <h3>Tek ipucu: CROATOAN</h3>
+    <p>
+     Yerleşimde görülen en dikkat çekici iz, bir direğe kazınmış
+     CROATOAN kelimesiydi. Bu kelime, yakınlardaki Croatoan
+     topluluğuyla bağlantılı olabilecek bir işaret olarak yorumlandı.
+    </p>
+    <div class="fact">
+     <strong>Bilinen gerçek:</strong> Koloninin akıbeti kesin olarak
+     açıklanmış değildir. Başka topluluklara katılma veya farklı
+     bölgelere göç etme ihtimalleri araştırılmaktadır.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DOSYA 02 -->
+<section class="case" id="mary">
+ <div class="case-inner">
+  <div class="case-head">
+   <div>
+    <div class="case-tag">DOSYA 02 / TERK EDİLMİŞ GEMİ</div>
+    <h2>Mary Celeste</h2>
+    <div class="case-date">1872 · ATLANTİK OKYANUSU</div>
+   </div>
+   <div class="case-number">02</div>
+  </div>
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/traces-mary-celeste.jpg" alt="Mary Celeste gemisi">
+   </div>
+   <div class="case-text">
+    <p>
+     Mary Celeste, 1872 yılında Atlantik Okyanusu'nda terk edilmiş
+     hâlde bulunan bir ticaret gemisiydi. Geminin rotası ve yolculuğu
+     hakkında kayıtlar bulunmasına rağmen mürettebatın nerede olduğu
+     açıklığa kavuşmadı.
+    </p>
+    <h3>Gemide neler vardı?</h3>
+    <p>
+     Gemi denize elverişli durumdaydı ve yükünün büyük bölümü
+     yerindeydi. Ancak mürettebat ve kaptanın ailesi gemide değildi.
+     Geminin küçük filikasının da bulunmaması dikkat çekti.
+    </p>
+    <h3>Olası açıklamalar</h3>
+    <p>
+     Hava koşulları, gemiye su girdiği endişesi, teknik sorunlar
+     veya yanlış değerlendirilmiş bir tehlike nedeniyle geminin
+     geçici olarak terk edilmiş olabileceği düşünülür.
+    </p>
+    <div class="fact">
+     <strong>Bilinen gerçek:</strong> Mary Celeste gerçekten
+     terk edilmiş olarak bulundu; mürettebatın başına gelenler
+     kesin biçimde açıklanamadı.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DOSYA 03 -->
+<section class="case" id="earhart">
+ <div class="case-inner">
+  <div class="case-head">
+   <div>
+    <div class="case-tag">DOSYA 03 / KAYIP HAVACI</div>
+    <h2>Amelia Earhart</h2>
+    <div class="case-date">1937 · PASİFİK OKYANUSU</div>
+   </div>
+   <div class="case-number">03</div>
+  </div>
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/traces-earhart.jpg" alt="Amelia Earhart portresi">
+   </div>
+   <div class="case-text">
+    <p>
+     Amelia Earhart, havacılık tarihinde önemli bir yere sahip
+     Amerikalı bir pilottu. Uzun mesafeli uçuşları ve kadınların
+     havacılıkta daha fazla yer alması için yürüttüğü çalışmalarla
+     tanındı.
+    </p>
+    <h3>Son büyük yolculuk</h3>
+    <p>
+     1937 yılında Fred Noonan ile birlikte dünya çevresinde uçuş
+     girişiminde bulundu. Pasifik üzerindeki yolculuk sırasında
+     uçaklarıyla iletişim kesildi.
+    </p>
+    <h3>Araştırmalar neden zor?</h3>
+    <p>
+     Geniş okyanus alanı, sınırlı dönem teknolojisi ve kesin bir
+     enkaz konumunun belirlenememesi araştırmaları güçleştirdi.
+     Yıllar boyunca farklı arama çalışmaları yürütüldü.
+    </p>
+    <div class="fact">
+     <strong>Bilinen gerçek:</strong> Earhart ve Noonan'ın
+     1937'deki uçuşları sırasında kaybolduğu doğrulanmıştır.
+     Uçağın kesin konumu ve sonrasında yaşananlar kesinleşmemiştir.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DOSYA 04 -->
+<section class="case" id="amber">
+ <div class="case-inner">
+  <div class="case-head">
+   <div>
+    <div class="case-tag">DOSYA 04 / KAYIP SANAT ESERİ</div>
+    <h2>Kehribar Oda</h2>
+    <div class="case-date">18. YÜZYIL – 1940'LAR · AVRUPA</div>
+   </div>
+   <div class="case-number">04</div>
+  </div>
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/traces-amber-room.jpg" alt="Kehribar Oda">
+   </div>
+   <div class="case-text">
+    <p>
+     Kehribar Oda, duvarları kehribar paneller, aynalar ve
+     süslemelerle kaplanmış görkemli bir sanat eseriydi.
+     18. yüzyılda Prusya'da hazırlanmış, daha sonra Rusya'ya
+     gönderilerek Çarskoye Selo Sarayı'na yerleştirilmişti.
+    </p>
+    <h3>Savaş sırasında kayboluş</h3>
+    <p>
+     II. Dünya Savaşı sırasında Nazi Almanyası'nın Sovyetler
+     Birliği'ni işgaliyle oda sökülerek Königsberg'e taşındı.
+     Savaşın son döneminde izleri kayboldu.
+    </p>
+    <h3>Bugün ne biliniyor?</h3>
+    <p>
+     Eserin savaş sırasında yok edilmiş, parçalanmış veya başka
+     yerlere taşınmış olabileceği düşünülüyor. Ancak orijinal
+     panellerin tamamının nerede olduğu kesin olarak bilinmiyor.
+    </p>
+    <div class="fact">
+     <strong>Bilinen gerçek:</strong> Orijinal Kehribar Oda'nın
+     akıbeti kesinleşmemiştir. Günümüzde sarayda görülen oda,
+     tarihî belgelere ve tasvirlere dayanılarak yeniden yapılmıştır.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DOSYA 05 -->
+<section class="case" id="legion">
+ <div class="case-inner">
+  <div class="case-head">
+   <div>
+    <div class="case-tag">DOSYA 05 / KAYIP ROMA BİRLİĞİ</div>
+    <h2>Dokuzuncu Lejyon</h2>
+    <div class="case-date">ROMA İMPARATORLUĞU · MS 2. YÜZYIL</div>
+   </div>
+   <div class="case-number">05</div>
+  </div>
+  <div class="case-grid">
+   <div class="case-image">
+    <img src="../images/traces-roman-legion.jpg" alt="Roma lejyonerlerini gösteren tarihî canlandırma">
+   </div>
+   <div class="case-text">
+    <p>
+     Legio IX Hispana, Roma ordusunun tarihî lejyonlarından
+     biriydi. İspanya, Britanya ve Roma İmparatorluğu'nun
+     farklı bölgelerinde görev yaptığı bilinir.
+    </p>
+    <h3>Kayboluş tartışması</h3>
+    <p>
+     Lejyonun Britanya'daki varlığına ilişkin kayıtlar MS 2.
+     yüzyılın başlarına kadar uzanır. Daha sonraki dönemlerde
+     kaynaklarda adının görülmemesi, lejyonun akıbeti hakkında
+     tartışmalara yol açmıştır.
+    </p>
+    <h3>Gerçekten yok mu oldu?</h3>
+    <p>
+     Lejyonun Britanya'da büyük bir savaşta yok olduğu düşüncesi
+     popüler kültürde sıkça anlatılır. Ancak başka bir bölgeye
+     gönderilmiş veya zamanla başka askerî birliklere katılmış
+     olması da mümkündür.
+    </p>
+    <div class="fact">
+     <strong>Bilinen gerçek:</strong> Lejyonun sonraki tarihi
+     konusunda kesin bir uzlaşma yoktur. Britanya'da tamamen
+     yok edildiği iddiası kanıtlanmış değildir.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="timeline">
+ <div class="section-label">CHRONOLOGY / ZAMAN ÇİZELGESİ</div>
+ <h2>Kayboluşların İzinde</h2>
+
+ <div class="timeline-item">
+  <strong>1587</strong>
+  <p>Roanoke Adası'nda İngiliz kolonisi kuruldu.</p>
+ </div>
+ <div class="timeline-item">
+  <strong>1590</strong>
+  <p>John White geri döndüğünde koloniyi boş buldu.</p>
+ </div>
+ <div class="timeline-item">
+  <strong>1872</strong>
+  <p>Mary Celeste terk edilmiş olarak bulundu.</p>
+ </div>
+ <div class="timeline-item">
+  <strong>1937</strong>
+  <p>Amelia Earhart ve Fred Noonan'ın uçağıyla iletişim kesildi.</p>
+ </div>
+ <div class="timeline-item">
+  <strong>1940'lar</strong>
+  <p>Kehribar Oda'nın savaş sırasındaki akıbeti belirsizleşti.</p>
+ </div>
+ <div class="timeline-item">
+  <strong>MS 2. yy</strong>
+  <p>Dokuzuncu Lejyon'un sonraki tarihine ilişkin kayıtlar tartışmalı hâle geldi.</p>
+ </div>
+</section>
+
+<section class="closing">
+ <div class="section-label">END OF THE FILE</div>
+ <h2>Her kayıp, bir iz bırakır.</h2>
+ <p>
+  Tarihî gizemleri anlamak için yalnızca ihtimallere değil,
+  belgelerin ne söylediğine ve neyi kanıtlayamadığına da bakmak
+  gerekir. Bir hikâyenin bilinmeyen kısmı, kesin gerçekmiş gibi
+  anlatılmamalıdır.
+ </p>
+</section>
+
+<footer>
+ <span>THE OTHER SIDE · BEYOND WHAT WE KNOW</span>
+ <span>HISTORICAL MYSTERIES ARCHIVE</span>
+ <a href="../mysteries.html">GİZEMLER ARŞİVİ ↑</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W13KZSXVBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W13KZSXVBG');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciphers | THE OTHER SIDE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --bg:#11120f;
+  --panel:#1b1d19;
+  --panel2:#22241e;
+  --cream:#e9e2d2;
+  --muted:#aaa797;
+  --gold:#b99b68;
+  --line:rgba(233,226,210,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+
+header{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:#11120f;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  letter-spacing:3px;
+}
+.logo span{color:var(--gold)}
+.back{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+.back:hover{color:var(--gold)}
+
+.hero{
+  min-height:650px;
+  display:flex;
+  align-items:flex-end;
+  padding:90px 9%;
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(12,13,11,.94),rgba(12,13,11,.55),rgba(12,13,11,.12)),
+    linear-gradient(0deg,rgba(12,13,11,.95),transparent 70%),
+    url('../images/ciphers-cover.jpg') center/cover;
+}
+.hero-content{max-width:760px;position:relative}
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(65px,11vw,125px);
+  line-height:.88;
+  font-weight:500;
+  margin:25px 0;
+}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{
+  max-width:590px;
+  color:#d1cbbb;
+  font-size:14px;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  margin-top:35px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.container{width:min(1120px,86%);margin:auto}
+section{padding:95px 0}
+.label{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+.heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.1;
+  font-weight:500;
+  margin-bottom:22px;
+}
+.intro{
+  max-width:750px;
+  color:var(--muted);
+  font-size:14px;
+}
+.intro-grid{
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  gap:60px;
+  align-items:center;
+}
+.intro-image{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  filter:sepia(.16);
+}
+.quote{
+  border-left:2px solid var(--gold);
+  padding:15px 22px;
+  margin-top:30px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  color:#d6cbb5;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin-top:60px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.stat{padding:25px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;
+  font-weight:500;
+}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+
+.dark-section{background:#171914}
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.split-image{
+  width:100%;
+  height:390px;
+  object-fit:cover;
+}
+.text-block p{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:17px;
+}
+.text-block h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:39px;
+  font-weight:500;
+  margin-bottom:18px;
+}
+.highlight{
+  color:#d5c29c;
+  border-left:2px solid var(--gold);
+  padding:12px 18px;
+  margin-top:22px;
+  font-size:12px;
+}
+
+.history-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:45px;
+}
+.history-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:26px;
+  min-height:225px;
+}
+.history-card .number{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+}
+.history-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;
+  font-weight:500;
+  margin:12px 0;
+}
+.history-card p{color:var(--muted);font-size:12px}
+
+.enigma-section{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:55px;
+  align-items:center;
+}
+.enigma-image{
+  width:100%;
+  height:460px;
+  object-fit:cover;
+}
+.enigma-facts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+.fact{
+  background:var(--panel2);
+  padding:17px;
+  border:1px solid var(--line);
+}
+.fact strong{
+  display:block;
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  font-weight:500;
+}
+.fact span{font-size:11px;color:var(--muted)}
+
+.bletchley{
+  margin-top:45px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+.bletchley img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+}
+.bletchley p{color:var(--muted);font-size:13px;margin-bottom:15px}
+
+.timeline{margin-top:45px;position:relative}
+.timeline:before{
+  content:"";
+  position:absolute;
+  left:105px;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:var(--line);
+}
+.time{
+  display:grid;
+  grid-template-columns:105px 1fr;
+  gap:35px;
+  padding-bottom:35px;
+  position:relative;
+}
+.time:before{
+  content:"";
+  position:absolute;
+  left:100px;
+  top:9px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.year{
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+}
+.time h3{font-size:15px;font-weight:500;margin-bottom:6px}
+.time p{font-size:13px;color:var(--muted)}
+
+.mystery-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:40px;
+}
+.mystery-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:30px;
+}
+.mystery-card small{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:10px;
+}
+.mystery-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  font-weight:500;
+  margin:10px 0;
+}
+.mystery-card p{color:var(--muted);font-size:13px}
+
+.lab{background:#171914}
+.lab-box{
+  margin-top:35px;
+  padding:35px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.lab-box h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+.lab-box>p{font-size:12px;color:var(--muted);margin-bottom:22px}
+.lab-input{
+  width:100%;
+  padding:15px;
+  color:var(--cream);
+  background:#11130f;
+  border:1px solid var(--line);
+  outline:none;
+  margin-bottom:15px;
+}
+.lab-input:focus{border-color:var(--gold)}
+.lab-controls{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.lab-controls label{font-size:12px;color:var(--muted)}
+.lab-controls select{
+  background:#11130f;
+  border:1px solid var(--line);
+  color:var(--cream);
+  padding:10px;
+}
+.lab-btn{
+  border:0;
+  padding:12px 20px;
+  background:var(--gold);
+  color:#171811;
+  cursor:pointer;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.lab-result{
+  background:#11130f;
+  border:1px solid var(--line);
+  padding:18px;
+  margin-top:20px;
+  min-height:60px;
+  overflow-wrap:anywhere;
+  color:#d7c39b;
+  font-family:monospace;
+  font-size:15px;
+}
+.lab-note{font-size:11px!important;margin-top:12px!important}
+
+.accordion{margin-top:35px}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{
+  width:100%;
+  padding:22px 0;
+  background:none;
+  border:0;
+  color:var(--cream);
+  display:flex;
+  justify-content:space-between;
+  text-align:left;
+  cursor:pointer;
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+}
+.acc-btn span{color:var(--gold)}
+.acc-content{
+  display:none;
+  padding:0 30px 23px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+.acc-item.open .acc-content{display:block}
+.acc-item.open .acc-btn span{transform:rotate(45deg)}
+
+.quiz{
+  margin-top:35px;
+  padding:35px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.quiz-progress{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:18px;
+}
+.quiz-question{
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  margin-bottom:25px;
+}
+.quiz-answers{display:grid;gap:12px}
+.quiz-answer{
+  padding:14px 17px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--cream);
+  text-align:left;
+  cursor:pointer;
+  font-size:13px;
+}
+.quiz-answer:hover{border-color:var(--gold)}
+.quiz-answer.correct{border-color:#829b75;background:#263126}
+.quiz-answer.wrong{border-color:#b47b6c;background:#30231f}
+.quiz-feedback{min-height:25px;margin-top:15px;color:var(--muted);font-size:12px}
+.quiz-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-top:20px;
+}
+.quiz-next{
+  background:var(--gold);
+  color:#171811;
+  border:0;
+  padding:12px 20px;
+  cursor:pointer;
+  font-size:11px;
+}
+.quiz-next:disabled{opacity:.35;cursor:not-allowed}
+.sources{padding:70px 0}
+.source-list{display:grid;gap:13px;margin-top:25px}
+.source-list a{
+  font-size:12px;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+}
+.source-list a:hover{color:var(--gold)}
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+@media(max-width:760px){
+  header{padding:0 5%;height:65px}
+  .hero{min-height:570px;padding:70px 7%}
+  .container{width:88%}
+  section{padding:70px 0}
+  .intro-grid,.split,.enigma-section,.bletchley{grid-template-columns:1fr;gap:28px}
+  .intro-image,.split-image{height:300px}
+  .history-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .enigma-image{height:320px}
+  .mystery-grid{grid-template-columns:1fr}
+  .lab-box,.quiz{padding:22px}
+  .timeline:before{left:75px}
+  .time{grid-template-columns:75px 1fr;gap:25px}
+  .time:before{left:70px}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="../index.html" class="logo">THE <span>OTHER</span> SIDE</a>
+  <a href="../mysteries.html" class="back">← GİZEMLER ARŞİVİ</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">SECRET ARCHIVES · FILE 007</div>
+    <h1>CIPHER<span>S</span></h1>
+    <p>
+      Bir mesajın gerçek anlamını saklamak için harfleri değiştirmek,
+      sembolleri kullanmak veya kelimeleri farklı bir düzende yazmak...
+      İnsanlık yüzyıllardır sırlarını şifrelerin arkasında saklıyor.
+      Peki bu gizli mesajların ardındaki sistemleri kim çözebildi?
+    </p>
+    <div class="hero-meta">
+      <span>KRİPTOGRAFİ</span>
+      <span>GİZLİ MESAJLAR</span>
+      <span>ŞİFRE ÇÖZÜMLEME TARİHİ</span>
+    </div>
+  </div>
+</section>
+
+<section>
+<div class="container">
+  <div class="intro-grid">
+    <div>
+      <div class="label">DOSYA GİRİŞİ · 01</div>
+      <h2 class="heading">Görünenin arkasındaki anlam.</h2>
+      <p class="intro">
+        Bir metin herkes tarafından okunabiliyorsa sır değildir.
+        Ancak mesajın içeriğini yalnızca belirli kişilerin anlayabileceği
+        bir biçime dönüştürürsen iletişim bambaşka bir hâl alır.
+      </p>
+      <p class="intro" style="margin-top:17px">
+        Kriptografi, bilgiyi korumak için kullanılan yöntemlerin
+        genel adıdır. Kriptanaliz ise şifreli mesajları ve kullanılan
+        sistemleri inceleyerek anlamaya çalışan alandır.
+        Bu iki disiplin tarih boyunca birbirini geliştirmiştir.
+      </p>
+      <div class="quote">
+        “Bir şifre, yalnızca saklanan bir mesaj değil; onu anlamak için
+        gereken anahtarın da hikâyesidir.”
+      </div>
+    </div>
+    <img class="intro-image" src="../images/ciphers-cover.jpg" alt="Tarihî şifre çözüm belgesi">
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>2.000+</strong><span>YILLIK ŞİFRELEME TARİHİ</span></div>
+    <div class="stat"><strong>3</strong><span>TEMEL TARİHÎ DOSYA</span></div>
+    <div class="stat"><strong>1</strong><span>ŞİFRELEME LABORATUVARI</span></div>
+    <div class="stat"><strong>∞</strong><span>GİZLİ MESAJ İHTİMALİ</span></div>
+  </div>
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container">
+  <div class="label">TARİHÎ İZLER · 02</div>
+  <h2 class="heading">Şifrelerin ilk izleri</h2>
+  <p class="intro">
+    Şifreleme, bilgisayarların ortaya çıkışından çok önce vardı.
+    İnsanlar askerî haberleşme, diplomasi ve kişisel yazışmalarında
+    mesajlarını korumak için farklı yöntemler geliştirdi.
+  </p>
+
+  <div class="history-grid">
+    <article class="history-card">
+      <div class="number">01 / ANTİK YUNAN</div>
+      <h3>Skytale</h3>
+      <p>
+        Antik Yunan kaynaklarıyla ilişkilendirilen bu yöntemde,
+        yazılı bir şerit silindirik bir çubuğa sarıldığında
+        mesajın harfleri doğru sırayla okunabiliyordu.
+        Bu sistem, harflerin yerini değiştirmeye dayanan
+        bir aktarma yöntemidir.
+      </p>
+    </article>
+    <article class="history-card">
+      <div class="number">02 / ANTİK ROMA</div>
+      <h3>Sezar Şifresi</h3>
+      <p>
+        Julius Caesar ile ilişkilendirilen bu yöntemde harfler
+        alfabede belirli sayıda ileri kaydırılır.
+        Basit yapısına rağmen şifreleme tarihinin en bilinen
+        örneklerinden biri olmuştur.
+      </p>
+    </article>
+    <article class="history-card">
+      <div class="number">03 / ORTA ÇAĞ</div>
+      <h3>Harf Analizi</h3>
+      <p>
+        El-Kindî gibi araştırmacılar, bir dilde harflerin
+        kullanım sıklıklarını inceleyerek basit yerine koyma
+        şifrelerinin çözümlenmesine yönelik yöntemleri geliştirdi.
+      </p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="split">
+    <img class="split-image" src="../images/ciphers-caesar.jpg" alt="Sezar şifreleme çarkı">
+    <div class="text-block">
+      <div class="label">DOSYA 01 · ROMA</div>
+      <h3>Sezar Şifresi</h3>
+      <p>
+        Sezar şifresi, yerine koyma yönteminin en tanınmış örneklerinden
+        biridir. Orijinal mesajdaki her harf, alfabede belirli sayıda
+        ilerideki başka bir harfle değiştirilir.
+      </p>
+      <p>
+        Örneğin İngiliz alfabesinde üç harflik bir kaydırma seçilirse
+        A harfi D'ye, B harfi E'ye dönüşür. Alfabedeki son harflere
+        ulaşıldığında başa dönülür.
+      </p>
+      <p>
+        Burada önemli kavram <b>anahtar</b>dır. Anahtar, harflerin
+        kaç basamak kaydırılacağını belirler. Alıcı aynı anahtarı
+        bildiğinde mesajı geri çevirebilir.
+      </p>
+      <div class="highlight">
+        Sezar şifresi tarihî açıdan önemlidir; ancak modern güvenli
+        iletişim için yeterince güçlü değildir.
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container">
+  <div class="split">
+    <div class="text-block">
+      <div class="label">DOSYA 02 · ANTİK MISIR</div>
+      <h3>Rosetta Taşı</h3>
+      <p>
+        Rosetta Taşı, 1799 yılında Mısır'da bulunan ve aynı metnin
+        üç farklı yazı biçimiyle kaydedildiği tarihî bir eserdir:
+        hiyeroglif, Demotik ve Antik Yunanca.
+      </p>
+      <p>
+        Antik Yunanca okunabildiği için taş, Mısır hiyerogliflerinin
+        çözümlenmesinde önemli bir karşılaştırma kaynağı oldu.
+        Jean-François Champollion'un çalışmaları bu süreçte
+        belirleyici rol oynadı.
+      </p>
+      <p>
+        Rosetta Taşı aslında şifreli bir mesaj değildir.
+        Ancak bilinmeyen bir yazı sistemini anlamak için
+        karşılaştırmalı çözümlemenin nasıl kullanılabileceğini
+        gösteren çok önemli bir örnektir.
+      </p>
+      <div class="highlight">
+        Bir yazıyı çözmek ile şifreyi çözmek aynı şey değildir;
+        fakat ikisi de işaretlerin anlamını araştırmayı gerektirir.
+      </div>
+    </div>
+    <img class="split-image" src="../images/ciphers-rosetta.jpg" alt="Rosetta Taşı">
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="enigma-section">
+    <img class="enigma-image" src="../images/ciphers-enigma.jpg" alt="Enigma şifreleme makinesi">
+    <div class="text-block">
+      <div class="label">DOSYA 03 · İKİNCİ DÜNYA SAVAŞI</div>
+      <h2 class="heading">Enigma Makinesi</h2>
+      <p>
+        Enigma, 20. yüzyılın en tanınmış şifreleme makinelerinden biridir.
+        Almanya tarafından özellikle askerî haberleşmede kullanılmıştır.
+      </p>
+      <p>
+        Makinenin içindeki döner mekanik parçalar, tuşlanan harflerin
+        farklı harflere dönüşmesini sağlıyordu. Her tuş basımında
+        sistemin durumu değişebildiği için aynı harf, mesajın farklı
+        noktalarında farklı sonuçlar verebiliyordu.
+      </p>
+      <p>
+        Enigma'nın çözümlenmesi tek bir kişinin başarısı değildi.
+        Polonyalı matematikçilerin öncü çalışmaları, ardından
+        İngiltere'deki Bletchley Park'ta yürütülen çalışmalar
+        bu sürecin önemli parçalarıydı.
+      </p>
+      <div class="enigma-facts">
+        <div class="fact">
+          <strong>1918</strong>
+          <span>Arthur Scherbius'un patent başvurusu dönemi</span>
+        </div>
+        <div class="fact">
+          <strong>1930'lar</strong>
+          <span>Askerî kullanımlarının genişlemesi</span>
+        </div>
+        <div class="fact">
+          <strong>Polonya</strong>
+          <span>Erken dönem çözümleme çalışmaları</span>
+        </div>
+        <div class="fact">
+          <strong>Bletchley</strong>
+          <span>İngiltere'deki önemli çözümleme merkezi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container">
+  <div class="label">TARİHÎ MERKEZ · 04</div>
+  <h2 class="heading">Bletchley Park: Gizli çalışmaların merkezi</h2>
+  <div class="bletchley">
+    <img src="../images/ciphers-bletchley.jpg" alt="Bletchley Park tarihî binası">
+    <div>
+      <p>
+        İngiltere'deki Bletchley Park, İkinci Dünya Savaşı sırasında
+        şifre çözümleme çalışmalarının yürütüldüğü önemli merkezlerden
+        biriydi. Farklı uzmanlık alanlarından insanlar burada birlikte
+        çalıştı.
+      </p>
+      <p>
+        Matematikçiler, dil uzmanları, mühendisler ve başka uzmanlar,
+        ele geçirilen şifreli haberleşmeleri incelemek için ortak
+        yöntemler geliştirdi.
+      </p>
+      <p>
+        Alan Turing bu çalışmaların tanınan isimlerinden biridir.
+        Ancak başarı, Turing'in yanı sıra Gordon Welchman, Joan Clarke,
+        Polonyalı kriptanalistler ve çok sayıda başka kişinin katkılarını
+        da içerir.
+      </p>
+      <p>
+        Bu çalışmalar, bilgisayar biliminin ve modern bilgi işlem
+        tarihinin gelişiminde de önemli bir yere sahiptir.
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="label">ZAMAN ÇİZELGESİ · 05</div>
+  <h2 class="heading">Şifreleme tarihinin dönüm noktaları</h2>
+  <p class="intro">
+    Basit harf değişimlerinden mekanik makinelere uzanan uzun bir gelişim.
+  </p>
+
+  <div class="timeline">
+    <div class="time">
+      <div class="year">Antik Çağ</div>
+      <div>
+        <h3>İlk gizli haberleşme yöntemleri</h3>
+        <p>Farklı toplumlarda mesajları gizlemek veya okunmasını zorlaştırmak için çeşitli yöntemler kullanıldı.</p>
+      </div>
+    </div>
+    <div class="time">
+      <div class="year">MÖ / MS</div>
+      <div>
+        <h3>Sezar şifresi</h3>
+        <p>Harflerin alfabede belirli bir miktar kaydırılmasına dayanan yöntem tarihî kaynaklarla ilişkilendirildi.</p>
+      </div>
+    </div>
+    <div class="time">
+      <div class="year">9. yy</div>
+      <div>
+        <h3>El-Kindî ve harf sıklığı analizi</h3>
+        <p>Şifreli metinlerin dil özellikleri kullanılarak incelenmesine yönelik önemli çalışmalar yapıldı.</p>
+      </div>
+    </div>
+    <div class="time">
+      <div class="year">1799</div>
+      <div>
+        <h3>Rosetta Taşı'nın bulunması</h3>
+        <p>Üç farklı yazı biçimiyle hazırlanmış taş, Mısır hiyerogliflerinin anlaşılmasında önemli bir kaynak oldu.</p>
+      </div>
+    </div>
+    <div class="time">
+      <div class="year">1918</div>
+      <div>
+        <h3>Enigma için patent başvurusu</h3>
+        <p>Arthur Scherbius'un tasarladığı şifreleme makinesi için patent başvurusu yapıldı.</p>
+      </div>
+    </div>
+    <div class="time">
+      <div class="year">1930'lar</div>
+      <div>
+        <h3>Polonyalı uzmanların çalışmaları</h3>
+        <p>Enigma'nın anlaşılması ve çözümlenmesinde önemli matematiksel yöntemler geliştirildi.</p>
+      </div>
+    </div>
+    <div class="time">
+      <div class="year">1940'lar</div>
+      <div>
+        <h3>Bletchley Park çalışmaları</h3>
+        <p>İngiltere'de şifre çözümleme çalışmaları geniş ölçekte sürdürüldü.</p>
+      </div>
+    </div>
+    <div class="time">
+      <div class="year">Günümüz</div>
+      <div>
+        <h3>Dijital kriptografi</h3>
+        <p>Şifreleme; internet iletişimi, veri güvenliği ve dijital sistemlerin korunmasında kullanılıyor.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container">
+  <div class="label">ÇÖZÜLEMEYEN DOSYALAR · 06</div>
+  <h2 class="heading">Hâlâ merak uyandıran şifreler</h2>
+  <p class="intro">
+    Tarih boyunca bazı mesajlar çözüldü, bazılarıysa bugün bile
+    tartışılmaya devam ediyor. Her bilinmeyen metnin mutlaka
+    şifre olduğu düşünülmemeli.
+  </p>
+
+  <div class="mystery-grid">
+    <article class="mystery-card">
+      <small>GİZEM 01</small>
+      <h3>Voynich El Yazması</h3>
+      <p>
+        Bilinmeyen yazı sistemi, sıra dışı bitki çizimleri ve
+        astronomik görünümlü sayfalarıyla tanınan el yazması.
+        Metnin dili, amacı ve nasıl oluşturulduğu konusunda
+        kesin bir uzlaşma bulunmuyor.
+      </p>
+    </article>
+    <article class="mystery-card">
+      <small>GİZEM 02</small>
+      <h3>Beale Şifreleri</h3>
+      <p>
+        ABD'de bir hazine hikâyesiyle ilişkilendirilen üç şifreli
+        metin. Bunlardan birinin çözüldüğü iddia edilse de hikâyenin
+        güvenilirliği ve diğer metinlerin anlamı tartışmalıdır.
+      </p>
+    </article>
+    <article class="mystery-card">
+      <small>GİZEM 03</small>
+      <h3>Kryptos</h3>
+      <p>
+        CIA merkezinin bahçesinde bulunan, sanatçı Jim Sanborn
+        tarafından tasarlanmış şifreli heykel. Üzerindeki dört
+        bölümden bazıları çözüldü; son bölüm uzun süre gizemini korudu.
+      </p>
+    </article>
+    <article class="mystery-card">
+      <small>GİZEM 04</small>
+      <h3>Zodiac Mesajları</h3>
+      <p>
+        1960'ların sonlarında gazetelere gönderilen şifreli mesajlarla
+        tanınan dosya. Bazı mesajlar çözümlendi; bazıları ise uzun
+        süre araştırmacıların ilgisini çekti.
+      </p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="lab">
+<div class="container">
+  <div class="label">INTERACTIVE LAB · 07</div>
+  <h2 class="heading">Kendi şifreni oluştur</h2>
+  <p class="intro">
+    Şimdi basit bir Sezar şifreleme örneğini deneyebilirsin.
+    Bir mesaj yaz, kaydırma miktarını seç ve sonucu gör.
+    Bu yalnızca tarihî yöntemi öğrenmek için hazırlanmış bir örnektir.
+  </p>
+
+  <div class="lab-box">
+    <h3>Caesar Cipher Simulator</h3>
+    <p>İngiliz alfabesindeki A–Z harfleriyle çalışan basit bir demo.</p>
+
+    <textarea id="plainText" class="lab-input" rows="3" placeholder="Mesajını buraya yaz..."></textarea>
+
+    <div class="lab-controls">
+      <label for="shift">Kaydırma miktarı:</label>
+      <select id="shift">
+        <option value="1">1 harf</option>
+        <option value="2">2 harf</option>
+        <option value="3" selected>3 harf</option>
+        <option value="4">4 harf</option>
+        <option value="5">5 harf</option>
+        <option value="6">6 harf</option>
+        <option value="7">7 harf</option>
+        <option value="8">8 harf</option>
+        <option value="9">9 harf</option>
+        <option value="10">10 harf</option>
+      </select>
+      <button class="lab-btn" id="encryptBtn">ŞİFRELE</button>
+      <button class="lab-btn" id="decryptBtn">ÇÖZ</button>
+    </div>
+
+    <div class="lab-result" id="labResult">Sonuç burada görünecek...</div>
+    <p class="lab-note">
+      Not: Bu örnek yalnızca A–Z İngilizce harflerini dönüştürür.
+      Türkçe karakterler ve diğer semboller olduğu gibi bırakılır.
+    </p>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="label">ARAŞTIRMA NOTLARI · 08</div>
+  <h2 class="heading">Şifreler hakkında daha fazlası</h2>
+
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-btn">Kod ile şifre arasındaki fark nedir? <span>+</span></button>
+      <div class="acc-content">
+        Günlük dilde birbirlerinin yerine kullanılabilseler de teknik olarak
+        farklı kavramlardır. Kod, kelimeleri veya ifadeleri başka işaretlerle
+        temsil edebilir. Şifre ise mesajı belirli bir algoritma ve anahtar
+        yardımıyla dönüştürür.
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn">Şifreleme ile şifre çözme aynı şey midir? <span>+</span></button>
+      <div class="acc-content">
+        Hayır. Şifreleme, okunabilir bilgiyi gizlenmiş bir biçime dönüştürür.
+        Şifre çözme, doğru anahtar kullanılarak bu bilgiyi tekrar okunabilir
+        hâle getirir. Kriptanaliz ise sistemin nasıl çalıştığını ve
+        şifreli metnin nasıl anlaşılabileceğini araştırır.
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn">Enigma neden bu kadar önemliydi? <span>+</span></button>
+      <div class="acc-content">
+        Enigma, mekanik ve elektriksel bileşenlerle karmaşık bir şifreleme
+        sistemi oluşturuyordu. Onun çözümlenmesi, matematiksel düşünme,
+        ekip çalışması ve hesaplama yöntemlerinin önemini gösterdi.
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn">Modern dünyada şifreleme nerelerde kullanılır? <span>+</span></button>
+      <div class="acc-content">
+        Dijital iletişimde, çevrim içi alışverişte, veri depolamada,
+        kimlik doğrulamada ve kurumsal bilgi sistemlerinde şifreleme
+        önemli bir güvenlik katmanıdır.
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container">
+  <div class="label">DOSYA SONU TESTİ · 09</div>
+  <h2 class="heading">Şifreleri çözebilecek misin?</h2>
+  <p class="intro">Bu dosyada öğrendiklerini küçük bir testle kontrol et.</p>
+
+  <div class="quiz" id="quiz">
+    <div class="quiz-progress" id="quizProgress">SORU 1 / 8</div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-answers" id="quizAnswers"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-bottom">
+      <span id="quizScore" style="font-size:12px;color:var(--muted)">Puan: 0</span>
+      <button class="quiz-next" id="quizNext" disabled>SONRAKİ →</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="sources">
+<div class="container">
+  <div class="label">KAYNAK ARŞİVİ · 10</div>
+  <h2 class="heading">Araştırmaya devam et</h2>
+  <p class="intro">
+    Kriptografi tarihi, Enigma ve tarihî yazı sistemleri hakkında
+    daha ayrıntılı bilgi için:
+  </p>
+  <div class="source-list">
+    <a href="https://academic.oup.com/book/40641/chapter-abstract/348304993" target="_blank" rel="noopener">Oxford Academic — A Brief History of Cryptography from Caesar to Bletchley Park</a>
+    <a href="https://thereader.mitpress.mit.edu/a-history-of-cryptography-from-the-spartans-to-the-fbi/" target="_blank" rel="noopener">MIT Press Reader — A History of Cryptography</a>
+    <a href="https://www.history.com/articles/ciphers-secret-codes-enigma-morse" target="_blank" rel="noopener">HISTORY — 8 Ciphers That Shaped History</a>
+    <a href="https://www.bletchleypark.org.uk/" target="_blank" rel="noopener">Bletchley Park — Official Website</a>
+    <a href="https://www.britishmuseum.org/collection" target="_blank" rel="noopener">The British Museum — Collection</a>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <span>THE OTHER SIDE · BEYOND WHAT WE KNOW</span>
+  <span>CIPHERS · SECRET ARCHIVES</span>
+</footer>
+
+<script>
+/* ACCORDION */
+document.querySelectorAll('.acc-btn').forEach(button=>{
+  button.addEventListener('click',()=>{
+    button.parentElement.classList.toggle('open');
+  });
+});
+
+/* CAESAR CIPHER DEMO */
+function caesarTransform(message,shift){
+  return message.replace(/[a-zA-Z]/g,char=>{
+    const base = char === char.toUpperCase() ? 65 : 97;
+    return String.fromCharCode(
+      (char.charCodeAt(0)-base+shift+26)%26+base
+    );
+  });
+}
+
+const messageInput=document.getElementById('plainText');
+const shiftInput=document.getElementById('shift');
+const resultBox=document.getElementById('labResult');
+
+document.getElementById('encryptBtn').addEventListener('click',()=>{
+  const message=messageInput.value;
+  const shift=Number(shiftInput.value);
+  if(!message.trim()){
+    resultBox.textContent='Önce bir mesaj yazmalısın.';
+    return;
+  }
+  resultBox.textContent=caesarTransform(message,shift);
+});
+
+document.getElementById('decryptBtn').addEventListener('click',()=>{
+  const message=messageInput.value;
+  const shift=Number(shiftInput.value);
+  if(!message.trim()){
+    resultBox.textContent='Önce şifreli mesajı yazmalısın.';
+    return;
+  }
+  resultBox.textContent=caesarTransform(message,-shift);
+});
+
+/* QUIZ */
+const quizData=[
+  {
+    q:"Sezar şifresinin temel çalışma mantığı nedir?",
+    a:["Harfleri belirli sayıda kaydırmak","Kelimeleri tersten yazmak","Resimleri sayılara çevirmek","Sesleri kaydetmek"],
+    c:0
+  },
+  {
+    q:"Rosetta Taşı neden önemlidir?",
+    a:["İlk bilgisayarı içerir","Hiyerogliflerin çözülmesine yardımcı olmuştur","Enigma'nın parçasıdır","Bir şifre makinesidir"],
+    c:1
+  },
+  {
+    q:"Enigma hangi dönemde özellikle askerî haberleşmede kullanılmıştır?",
+    a:["Antik Roma","Orta Çağ","İkinci Dünya Savaşı dönemi","Sanayi Devrimi'nin başları"],
+    c:2
+  },
+  {
+    q:"Bletchley Park hangi ülkededir?",
+    a:["Fransa","İngiltere","Almanya","İtalya"],
+    c:1
+  },
+  {
+    q:"Enigma'nın çözüm sürecinde hangi isim önemli rol oynamıştır?",
+    a:["Alan Turing","Julius Caesar","Jean-François Champollion","Leonardo da Vinci"],
+    c:0
+  },
+  {
+    q:"Kriptografi neyle ilgilenir?",
+    a:["Yalnızca eski dillerle","Bilgiyi korumak için şifreleme yöntemleriyle","Sadece harita çizimiyle","Mimari yapılarla"],
+    c:1
+  },
+  {
+    q:"Sezar şifresinde kullanılan kaydırma miktarına ne denir?",
+    a:["Harita","Anahtar","Arşiv","Sembol"],
+    c:1
+  },
+  {
+    q:"Aşağıdakilerden hangisi modern dünyada şifrelemenin kullanım alanıdır?",
+    a:["Dijital iletişim","Veri güvenliği","Çevrim içi işlemler","Hepsi"],
+    c:3
+  }
+];
+
+let quizIndex=0;
+let quizPoints=0;
+let quizSelected=false;
+
+const qProgress=document.getElementById('quizProgress');
+const qQuestion=document.getElementById('quizQuestion');
+const qAnswers=document.getElementById('quizAnswers');
+const qFeedback=document.getElementById('quizFeedback');
+const qScore=document.getElementById('quizScore');
+const qNext=document.getElementById('quizNext');
+
+function renderQuiz(){
+  quizSelected=false;
+  const item=quizData[quizIndex];
+
+  qProgress.textContent=`SORU ${quizIndex+1} / ${quizData.length}`;
+  qQuestion.textContent=item.q;
+  qAnswers.innerHTML='';
+  qFeedback.textContent='';
+  qNext.disabled=true;
+  qNext.textContent=quizIndex===quizData.length-1?'SONUCU GÖR →':'SONRAKİ →';
+
+  item.a.forEach((answer,index)=>{
+    const button=document.createElement('button');
+    button.className='quiz-answer';
+    button.textContent=answer;
+
+    button.addEventListener('click',()=>{
+      if(quizSelected)return;
+      quizSelected=true;
+
+      const allButtons=qAnswers.querySelectorAll('button');
+      allButtons.forEach((b,i)=>{
+        b.disabled=true;
+        if(i===item.c)b.classList.add('correct');
+      });
+
+      if(index===item.c){
+        quizPoints++;
+        qFeedback.textContent='Doğru cevap! Güzel iş.';
+      }else{
+        button.classList.add('wrong');
+        qFeedback.textContent='Bu sorunun doğru cevabı yeşil renkle gösterildi.';
+      }
+
+      qScore.textContent=`Puan: ${quizPoints}`;
+      qNext.disabled=false;
+    });
+
+    qAnswers.appendChild(button);
+  });
+}
+
+qNext.addEventListener('click',()=>{
+  if(!quizSelected)return;
+
+  quizIndex++;
+
+  if(quizIndex<quizData.length){
+    renderQuiz();
+  }else{
+    qProgress.textContent='DOSYA TAMAMLANDI';
+    qQuestion.textContent='Şifre arşivini tamamladın.';
+    qAnswers.innerHTML=`
+      <div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold)">
+        ${quizPoints} / ${quizData.length} doğru cevap
+      </div>
+      <p style="color:var(--muted);font-size:13px;margin-top:12px">
+        Tarihî şifreler dosyasındaki keşfin sona erdi.
+      </p>`;
+    qFeedback.textContent='';
+    qNext.textContent='TEKRAR ÇÖZ';
+    qNext.disabled=false;
+    qNext.onclick=()=>{
+      quizIndex=0;
+      quizPoints=0;
+      qScore.textContent='Puan: 0';
+      qNext.onclick=null;
+      renderQuiz();
+    };
+  }
+});
+
+renderQuiz();
+</script>
+
+</body>
+</html>
