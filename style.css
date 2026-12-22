@@ -1422,6 +1422,8 @@ input:focus-visible {
 @media (max-width: 768px) {
     .menu-toggle {
         display: block;
+        position: relative;
+        z-index: 9999;
     }
 }
 @media (max-width: 768px) {
