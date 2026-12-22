@@ -31,11 +31,13 @@
     <a href="index.html" class="logo">✳ THE OTHER SIDE.</a>
 
     <button class="menu-toggle" id="menuToggle"
-        aria-label="Menüyü aç"
-        aria-expanded="false"
-        aria-controls="mainNavbar">
-    ☰
-</button>
+            onclick="var m=document.getElementById('mainNavbar'); if(m.style.display==='flex'){m.style.display='none';}else{m.style.display='flex'; m.style.flexDirection='column'; m.style.position='fixed'; m.style.top='70px'; m.style.left='0'; m.style.width='100%'; m.style.background='#14110f'; m.style.padding='20px'; m.style.zIndex='9999999';}"
+            style="position:relative; z-index:9999999; pointer-events:auto;"
+            aria-label="Menüyü aç"
+            aria-expanded="false"
+            aria-controls="mainNavbar">
+            ☰
+        </button>
 
 <nav class="navbar" id="mainNavbar">
     <a href="index.html">Ana Sayfa</a>
