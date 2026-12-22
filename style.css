@@ -1658,3 +1658,21 @@ input:focus-visible {
         line-height: 1.6;
     }
 }
+/* Masaüstü görünümde menü linklerini geri getir */
+@media (min-width: 769px) {
+    .navbar {
+        display: flex !important;
+        position: static !important;
+        flex-direction: row !important;
+        gap: 24px !important;
+        background: transparent !important;
+        width: auto !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .menu-toggle,
+    .mobil-ozel-menu {
+        display: none !important;
+    }
+}
