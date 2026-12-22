@@ -30,22 +30,33 @@
 <header class="header">
     <a href="index.html" class="logo">✳ THE OTHER SIDE.</a>
 
-    <button class="menu-toggle" id="menuToggle"
-            onclick="var m=document.getElementById('mainNavbar'); if(m.style.display==='flex'){m.style.display='none';}else{m.style.display='flex'; m.style.flexDirection='column'; m.style.position='fixed'; m.style.top='70px'; m.style.left='0'; m.style.width='100%'; m.style.background='#14110f'; m.style.padding='20px'; m.style.zIndex='9999999';}"
-            style="position:relative; z-index:9999999; pointer-events:auto;"
-            aria-label="Menüyü aç"
-            aria-expanded="false"
-            aria-controls="mainNavbar">
-            ☰
-        </button>
+    <!-- MASAÜSTÜ MENÜSÜ (Büyük ekranda görünür) -->
+        <nav class="navbar" id="mainNavbar">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="#categories">Kategoriler</a>
+            <a href="#laboratory">Keşif Laboratuvarı</a>
+            <a href="museum.html">Dijital Müze</a>
+            <a href="about.html">Hakkımızda</a>
+        </nav>
 
-<nav class="navbar" id="mainNavbar">
-    <a href="index.html">Ana Sayfa</a>
-    <a href="#categories">Kategoriler</a>
-    <a href="#laboratory">Keşif Laboratuvarı</a>
-    <a href="museum.html">Dijital Müze</a>
-    <a href="about.html">Hakkımızda</a>
-</nav>
+        <!-- MOBİL MENÜ (Sadece telefonda görünür ve %100 çalışır) -->
+        <details class="mobil-ozel-menu">
+            <summary style="list-style:none; cursor:pointer; font-size:26px; color:#f4efe6; user-select:none;">☰</summary>
+            <div style="display:flex; flex-direction:column; position:fixed; top:70px; left:0; width:100%; background:#14110f; padding:20px; gap:15px; z-index:999999; border-bottom:1px solid #c9a96e;">
+                <a href="index.html" style="color:#f4efe6; text-decoration:none; font-size:16px;">Ana Sayfa</a>
+                <a href="#categories" style="color:#f4efe6; text-decoration:none; font-size:16px;">Kategoriler</a>
+                <a href="#laboratory" style="color:#f4efe6; text-decoration:none; font-size:16px;">Keşif Laboratuvarı</a>
+                <a href="museum.html" style="color:#f4efe6; text-decoration:none; font-size:16px;">Dijital Müze</a>
+                <a href="about.html" style="color:#f4efe6; text-decoration:none; font-size:16px;">Hakkımızda</a>
+            </div>
+        </details>
+
+        <style>
+          .mobil-ozel-menu { display: none; }
+          @media (max-width: 768px) {
+            .mobil-ozel-menu { display: block; position: relative; z-index: 999999; }
+          }
+        </style>
     <div class="header-actions">
         <div class="search-wrap">
             <input
